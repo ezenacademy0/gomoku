@@ -18,3 +18,5 @@ The two short games expose an actual strength gap under that clock; they do not 
 [Independent tactical analysis of only the two scored games](../analysis/standard_v3_fresh_audit.md) found that threats were already forced well before the final open fours. It found no candidate attacking continuous-four sequence through seven attacker turns at any of the 41 candidate decision points; this does not rule out other or deeper winning plans.
 
 **Not Rapfi:** [original-vs-revised development ladder](ladder-own-vcf-vs-m1-standard-200ms/receipt.json), eight completed 200ms games, 4–4 with Black winning every fixture. No resampling; [replay and scope](../docs/development-ladder.md).
+
+[Ordinary assigned-color, center-first Renju placement](ordinary-renju-29a5e9a2-500ms/receipt.json): two 500ms games on one allowed CPU, stock Rapfi at strength 100 with relevant NNUE loaded. Candidate 29a5e9a2 lost as Black after 50 plies and as White after 31, both exact fives on the board; zero fouls or timeouts. Not a negotiated RIF opening and not a 20-second acceptance sample. [Replay](../docs/renju-placement-diagnostic.md).

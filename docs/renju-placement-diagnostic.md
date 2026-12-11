@@ -54,3 +54,9 @@ files: this runner, development_ladder.py, match.py, renju_referee.py.
 
 Test harnesses inject inert model files and fabricated local engines in-process;
 the real CLI has no option to override the official resource hashes.
+
+Completed scope: [sealed receipt](../benchmarks/ordinary-renju-29a5e9a2-500ms/receipt.json). Both sides played the opening themselves. All 81 moves met the hard 500ms bound; match maxima were 476.906ms and 482.391ms (rounded up). Independently replay: 
+
+```sh
+python3 -B tools/renju_placement_diagnostic.py audit --evidence benchmarks/ordinary-renju-29a5e9a2-500ms --scope 761782e6c5a4b1a35b00e476e8a8400156278ea0aab67c4db0414e9873a0d398
+```
