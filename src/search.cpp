@@ -1,0 +1,188 @@
+// Deterministic selective alpha-beta search. Pattern scores guide ordering, never
+// substitute for the rule referee when declaring a win or playing a move.
+#include "gomoku.hpp"
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cstdint>
+#include <cstdlib>
+#include <vector>
+
+namespace gomoku {
+namespace {
+using Clock=std::chrono::steady_clock;
+constexpr int DX[]{1,0,1,1}, DY[]{0,1,1,-1};
+constexpr int MATE=100000000, INF=MATE+100000;
+struct Pattern {int rank, score;}; // rank 5 already five; 4 open four; 3 four; 2 open three
+bool five(const std::array<int,9>& a) {
+    for(int s=0;s<=4;++s){int i=s;while(i<s+5&&a[i]==1)++i;if(i==s+5)return true;}
+    return false;
+}
+int finishes(std::array<int,9>& a) {
+    int n=0;for(int i=0;i<9;++i)if(!a[i]){a[i]=1;n+=five(a);a[i]=0;}return n;
+}
+Pattern classify(std::array<int,9> a){
+    if(five(a))return {5,4000000};
+    const int w=finishes(a);
+    if(w>=2)return {4,750000};
+    if(w==1)return {3,100000};
+    int straight3=0,closed3=0;for(int i=0;i<9;++i)if(!a[i]){
+        a[i]=1;int n=finishes(a);a[i]=0;straight3+=(n>=2);closed3+=(n==1);
+    }
+    if(straight3)return {2,11000+straight3*450};
+    if(closed3>=2)return {1,1300+closed3*65};
+    int best=0,sum=0;
+    for(int s=0;s<=4;++s){int count=0;bool blocked=false;for(int i=s;i<s+5;++i){blocked|=a[i]==2;count+=a[i]==1;}
+        if(!blocked){best=std::max(best,count);sum+=count*count;}}
+    return {0,best==0?0:best*best*10+sum};
+}
+const std::array<Pattern,6561>& table(){
+    static const auto t=[](){std::array<Pattern,6561> out{};for(int i=0;i<6561;++i){
+        int x=i;std::array<int,9>a{};a[4]=1;for(int j=0;j<9;++j)if(j!=4){a[j]=x%3;x/=3;}out[i]=classify(a);}return out;}();
+    return t;
+}
+struct Threat {int score=0;bool five=false;};
+struct Candidate {Move m; int own=0,opp=0,order=0; bool win=false,block=false;};
+struct TT {std::uint64_t key=0;int depth=-1,score=0,flag=0,move=-1;};
+std::uint64_t scramble(std::uint64_t z){
+    z+=0x9e3779b97f4a7c15ULL;z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;
+    z=(z^(z>>27))*0x94d049bb133111ebULL;return z^(z>>31);
+}
+struct Search {
+    Board b; Clock::time_point until; bool expired=false;
+    const std::array<Pattern,6561>& patterns;std::vector<TT> tt;
+    std::vector<std::array<std::uint64_t,3>> keys; std::uint64_t hash=0;
+    // Precompute all ray indices; sentinel cell omitted from board accesses.
+    std::vector<std::array<int,32>> ray;
+    std::vector<int> near; int stones=0;
+    Search(const Board& original,int millis):b(original),
+        until(Clock::now()+std::chrono::milliseconds(std::max(0,millis-std::max(1,std::min(150,millis/20))))),
+        patterns(table()),tt(1u<<16),keys(b.n*b.n),ray(b.n*b.n),near(b.n*b.n,0){
+        for(int i=0;i<b.n*b.n;++i){int x=i%b.n,y=i/b.n;
+            for(int c=1;c<=2;++c)keys[i][c]=scramble(i*2+c);
+            for(int d=0;d<4;++d){int j=0;for(int k=-4;k<=4;++k)if(k){int xx=x+DX[d]*k,yy=y+DY[d]*k;
+                ray[i][d*8+j++]=(xx<0||yy<0||xx>=b.n||yy>=b.n)?-1:yy*b.n+xx;}}
+            if(b.cells[i]){hash^=keys[i][b.cells[i]];change_near({x,y},1);++stones;}
+        }
+    }
+    bool time_up(){if(!expired&&Clock::now()>=until)expired=true; return expired;}
+    int idx(Move m)const{return m.y*b.n+m.x;}
+    void change_near(Move m,int delta){
+        for(int y=std::max(0,m.y-2);y<=std::min(b.n-1,m.y+2);++y)
+            for(int x=std::max(0,m.x-2);x<=std::min(b.n-1,m.x+2);++x)near[y*b.n+x]+=delta;
+    }
+    void put(Move m,int c){const int i=idx(m);b.set(m,c);hash^=keys[i][c];change_near(m,1);++stones;}
+    void pop(Move m,int c){const int i=idx(m);b.set(m,0);hash^=keys[i][c];change_near(m,-1);--stones;}
+    void threats(int i,Threat& bl,Threat& wh)const{
+        int ct[2][6]{};
+        int scores[2]{};
+        for(int d=0;d<4;++d){int eb=0,ew=0;
+            for(int j=7;j>=0;--j){int k=ray[i][d*8+j],s=k<0?-1:b.cells[k];
+                eb=eb*3+(s==0?0:s==1?1:2);ew=ew*3+(s==0?0:s==2?1:2);}
+            const Pattern p[]={patterns[eb],patterns[ew]};
+            for(int c=0;c<2;++c){scores[c]+=p[c].score;++ct[c][p[c].rank];}
+        }
+        for(int c=0;c<2;++c){
+            if(ct[c][3]>=2)scores[c]+=570000;
+            else if(ct[c][3]&&ct[c][2])scores[c]+=155000;
+            else if(ct[c][2]>=2)scores[c]+=76000;
+        }
+        bl={scores[0],ct[0][5]!=0};wh={scores[1],ct[1][5]!=0};
+    }
+    std::vector<Candidate> generate(int color){
+        std::vector<Candidate> v;v.reserve(b.cells.size()/2);
+        for(int i=0;i<b.n*b.n;++i)if(b.cells[i]==0&&near[i]){
+            Candidate a;a.m={i%b.n,i/b.n};Threat t[2];threats(i,t[0],t[1]);
+            const auto& me=t[color-1];const auto& opp=t[2-color];a.own=me.score;a.opp=opp.score;
+            if(me.five){a.win=b.wins(a.m,color)&&b.legal(a.m,color);if(!a.win)a.own=0;}
+            if(opp.five){a.block=b.wins(a.m,3-color)&&b.legal(a.m,3-color);if(!a.block)a.opp=0;}
+            // Slight tempo bias, then proximity to centre for equal patterns.
+            a.order=std::max(a.own,a.opp*9/10)+std::min(a.own,a.opp)/4-
+                (std::abs(2*a.m.x-(b.n-1))+std::abs(2*a.m.y-(b.n-1)))/2;
+            v.push_back(a);
+        }
+        return v;
+    }
+    static bool better(const Candidate& a,const Candidate& b){
+        if(a.win!=b.win)return a.win>b.win;
+        if(a.block!=b.block)return a.block>b.block;
+        if(a.order!=b.order)return a.order>b.order;
+        return a.m.y==b.m.y?a.m.x<b.m.x:a.m.y<b.m.y;
+    }
+    Move fallback(int c){
+        Move best{-1,-1};int dist=100000;
+        for(int y=0;y<b.n;++y)for(int x=0;x<b.n;++x){
+            int d=std::abs(2*x-(b.n-1))+std::abs(2*y-(b.n-1)); Move m{x,y};
+            if(d<dist&&b.at(x,y)==0&&b.legal(m,c)){best=m;dist=d;}
+        }return best;
+    }
+    int static_value(const std::vector<Candidate>& v,int c){
+        // Only the strongest legal threat needs exact Renju validation. Limit the
+        // score to well below a proven terminal result.
+        int own=0,other=0;
+        for(const auto& a:v){
+            if(a.own>own&&(b.rule!=Rule::Renju||c!=1||b.legal(a.m,c)))own=a.own;
+            if(a.opp>other&&(b.rule!=Rule::Renju||c!=2||b.legal(a.m,3-c)))other=a.opp;
+        }
+        return own-other*3/4;
+    }
+    int search(int c,int depth,int ply,int alpha,int beta) {
+        if(time_up())return 0;
+        if(stones>=b.n*b.n)return 0;
+        const std::uint64_t key=hash^(c==1?0x98706fd01d9ecc45ULL:0xa01957d3523c690dULL);
+        const int aorig=alpha,borig=beta;
+        TT& e=tt[key&(tt.size()-1)]; int hint=-1;
+        if(e.depth>=0&&e.key==key){hint=e.move;if(depth>=0&&e.depth>=depth){
+            if(e.flag==0)return e.score;
+            if(e.flag==1)alpha=std::max(alpha,e.score);else beta=std::min(beta,e.score);
+            if(alpha>=beta)return e.score;}}
+        auto v=generate(c);bool block=false;
+        for(const auto& a:v){if(a.win)return MATE-ply;block|=a.block;}
+        if(!block&&depth<=0)return static_value(v,c);
+        int nblock=0;for(const auto& a:v)nblock+=a.block;
+        if(nblock>=2)return -MATE+ply+1;
+        if(block&&depth<=-3)return static_value(v,c); // bound forced-block extensions
+        if(hint>=0)for(auto& a:v)if(idx(a.m)==hint)a.order+=12000000;
+        std::sort(v.begin(),v.end(),better);
+        const int limit=ply==1?15:(depth>=3?10:8);
+        int seen=0,best=-INF,bestmove=-1;
+        for(auto& a:v){if(block&&!a.block)break;if(!b.legal(a.m,c))continue;
+            put(a.m,c);int val=-search(3-c,depth-1,ply+1,-beta,-alpha);pop(a.m,c);
+            if(expired)return 0;
+            if(val>best){best=val;bestmove=idx(a.m);}
+            alpha=std::max(alpha,val);if(alpha>=beta||++seen>=limit)break;
+        }
+        if(best==-INF)best=block?-MATE+ply+1:(fallback(c).x<0?0:static_value(v,c));
+        if(depth>=0 && (!e.depth||e.key!=key||e.depth<=depth))
+            e={key,depth,best,best<=aorig?2:best>=borig?1:0,bestmove};
+        return best;
+    }
+    Move run(int c){
+        if(stones==0){Move m{b.n/2,b.n/2};return b.legal(m,c)?m:fallback(c);}
+        auto v=generate(c);std::sort(v.begin(),v.end(),better);
+        bool block=false;for(const auto& a:v){if(a.win)return a.m;block|=a.block;}
+        std::vector<Candidate> legal;
+        for(auto a:v){if(block&&!a.block)break;if(b.legal(a.m,c))legal.push_back(a);if(legal.size()>=24)break;}
+        if(legal.empty())return fallback(c);
+        Move best=legal.front().m;
+        if(legal.size()==1||time_up())return best;
+        for(int depth=1;depth<=10;++depth){
+            int a=-INF,value=-INF;Move next=best;
+            // Keep the previous principal move first to improve alpha-beta pruning.
+            auto position=std::find_if(legal.begin(),legal.end(),[&](const Candidate& x){return x.m.x==best.x&&x.m.y==best.y;});
+            if(position!=legal.end())std::rotate(legal.begin(),position,position+1);
+            for(auto& m:legal){put(m.m,c);int score=-search(3-c,depth-1,1,-INF,-a);pop(m.m,c);
+                if(expired)return best;
+                if(score>value){value=score;next=m.m;}a=std::max(a,score);
+                if(value>=MATE-depth-1)break;
+            }best=next;if(value>=MATE-depth-1||time_up())break;
+        }
+        return best;
+    }
+};
+}
+Move choose_move(const Board& b,int color,int millis) {
+    if((color!=1&&color!=2)||b.n<=0||b.cells.size()!=static_cast<std::size_t>(b.n)*b.n)return {-1,-1};
+    return Search(b,millis).run(color);
+}
+}
