@@ -1,7 +1,7 @@
 AGENTS.md
 
 최종 목표 : 
-오목 rapfi 상대로 90% 이상 승률을 기록하는 새로운 오목 봇(엔진)을 만드세요
+오목 rapfi 상대로 90% 이상 승률을 기록하는 새로운 오목 봇(엔진)을 만드세요.
 
 rapfi 저장소 = https://github.com/dotb1ue/rapfi
 버전 - 최신 버전
@@ -23,4 +23,5 @@ rapfi 저장소 = https://github.com/dotb1ue/rapfi
 ---
 
 권한 :
-전체 권한 - 에이전트가 사용할 수 있는 모든 권한을 허용합니다
+전체 권한 - 모든 권한을 허용합니다.
+VM, GITHUB, PLUGIN ... 등등 가능한 모든 도구를 활용하세요.
