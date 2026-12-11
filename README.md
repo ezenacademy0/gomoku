@@ -2,7 +2,11 @@
 
 오목 대회용 C++17 엔진과 독립 Python 대국 심판입니다. **Rapfi에 대한 90% 승률을 달성했다는 주장이 아닙니다.** 목표는 각 규칙별 실전 10판(흑 5·백 5), 착수당 20초, 9승 이상입니다. 무승부는 승리가 아닙니다.
 
-[규칙별 현재 성적과 미검증 항목](docs/rule-scorecard.md)
+[규칙별 현재 성적과 미검증 항목](docs/rule-scorecard.md) · [한 명령으로 기보 검증하기](docs/offline-scorecard.md)
+
+```sh
+python3 -B tools/verify_scorecard.py   # 엔진 실행·파일 수정·네트워크 없음
+```
 
 ## 빌드 및 실행
 

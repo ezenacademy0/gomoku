@@ -1,0 +1,660 @@
+[
+ {
+  "origin": "from-empty; both neutral candidates make each decision",
+  "scope": "two candidate opening policies only; not a match or stock Rapfi support",
+  "initial": [],
+  "trace": [
+   {
+    "seat": "A",
+    "action": "place",
+    "data": [
+     7,
+     7
+    ],
+    "prior_black": "A",
+    "black_after": "A",
+    "phase_before": "place",
+    "phase_after": "decision",
+    "elapsed_ns": 936071,
+    "hard_ms": 200,
+    "policy": {
+     "value": 0,
+     "placements": 1
+    }
+   },
+   {
+    "seat": "B",
+    "action": "swap",
+    "data": null,
+    "prior_black": "A",
+    "black_after": "B",
+    "phase_before": "decision",
+    "phase_after": "place",
+    "elapsed_ns": 931614,
+    "hard_ms": 200,
+    "policy": {
+     "utilities": {
+      "keep": -52,
+      "swap": 52
+     },
+     "placements": 8
+    }
+   },
+   {
+    "seat": "A",
+    "action": "place",
+    "data": [
+     6,
+     6
+    ],
+    "prior_black": "B",
+    "black_after": "B",
+    "phase_before": "place",
+    "phase_after": "decision",
+    "elapsed_ns": 913136,
+    "hard_ms": 200,
+    "policy": {
+     "value": -52,
+     "placements": 8
+    }
+   },
+   {
+    "seat": "B",
+    "action": "swap",
+    "data": null,
+    "prior_black": "B",
+    "black_after": "A",
+    "phase_before": "decision",
+    "phase_after": "place",
+    "elapsed_ns": 1078096,
+    "hard_ms": 200,
+    "policy": {
+     "utilities": {
+      "keep": -19,
+      "swap": 19
+     },
+     "placements": 23
+    }
+   },
+   {
+    "seat": "A",
+    "action": "place",
+    "data": [
+     8,
+     6
+    ],
+    "prior_black": "A",
+    "black_after": "A",
+    "phase_before": "place",
+    "phase_after": "decision",
+    "elapsed_ns": 1267564,
+    "hard_ms": 200,
+    "policy": {
+     "value": -19,
+     "placements": 23
+    }
+   },
+   {
+    "seat": "B",
+    "action": "swap",
+    "data": null,
+    "prior_black": "A",
+    "black_after": "B",
+    "phase_before": "decision",
+    "phase_after": "place",
+    "elapsed_ns": 1444503,
+    "hard_ms": 200,
+    "policy": {
+     "utilities": {
+      "keep": -67,
+      "swap": 67
+     },
+     "placements": 46
+    }
+   },
+   {
+    "seat": "A",
+    "action": "place",
+    "data": [
+     6,
+     8
+    ],
+    "prior_black": "B",
+    "black_after": "B",
+    "phase_before": "place",
+    "phase_after": "decision",
+    "elapsed_ns": 1351932,
+    "hard_ms": 200,
+    "policy": {
+     "value": -67,
+     "placements": 46
+    }
+   },
+   {
+    "seat": "B",
+    "action": "swap",
+    "data": null,
+    "prior_black": "B",
+    "black_after": "A",
+    "phase_before": "decision",
+    "phase_after": "place",
+    "elapsed_ns": 5912626,
+    "hard_ms": 200,
+    "policy": {
+     "utilities": {
+      "keep": -51,
+      "swap": 51,
+      "offer10": -174
+     },
+     "placements": 77,
+     "offers_considered": 221,
+     "ten_scores": [
+      [
+       [
+        6,
+        7
+       ],
+       -51
+      ],
+      [
+       [
+        6,
+        5
+       ],
+       -76
+      ],
+      [
+       [
+        6,
+        9
+       ],
+       -76
+      ],
+      [
+       [
+        6,
+        4
+       ],
+       -120
+      ],
+      [
+       [
+        6,
+        10
+       ],
+       -144
+      ],
+      [
+       [
+        10,
+        4
+       ],
+       -146
+      ],
+      [
+       [
+        9,
+        5
+       ],
+       -147
+      ],
+      [
+       [
+        11,
+        3
+       ],
+       -150
+      ],
+      [
+       [
+        7,
+        5
+       ],
+       -156
+      ],
+      [
+       [
+        9,
+        7
+       ],
+       -174
+      ]
+     ]
+    }
+   },
+   {
+    "seat": "A",
+    "action": "place",
+    "data": [
+     6,
+     7
+    ],
+    "prior_black": "A",
+    "black_after": "A",
+    "phase_before": "place",
+    "phase_after": "decision",
+    "elapsed_ns": 2667980,
+    "hard_ms": 200,
+    "policy": {
+     "value": -51,
+     "placements": 77
+    }
+   },
+   {
+    "seat": "B",
+    "action": "keep",
+    "data": null,
+    "prior_black": "A",
+    "black_after": "A",
+    "phase_before": "decision",
+    "phase_after": "place",
+    "elapsed_ns": 962360,
+    "hard_ms": 200,
+    "policy": {
+     "utilities": {
+      "keep": 51,
+      "swap": -51
+     },
+     "placements": 220
+    }
+   },
+   {
+    "seat": "B",
+    "action": "place",
+    "data": [
+     5,
+     7
+    ],
+    "prior_black": "A",
+    "black_after": "A",
+    "phase_before": "place",
+    "phase_after": "done",
+    "elapsed_ns": 926596,
+    "hard_ms": 200,
+    "policy": {
+     "value": 51,
+     "placements": 220
+    }
+   }
+  ],
+  "moves": [
+   [
+    7,
+    7,
+    1
+   ],
+   [
+    6,
+    6,
+    2
+   ],
+   [
+    8,
+    6,
+    1
+   ],
+   [
+    6,
+    8,
+    2
+   ],
+   [
+    6,
+    7,
+    1
+   ],
+   [
+    5,
+    7,
+    2
+   ]
+  ],
+  "final_colors": {
+   "1": "A",
+   "2": "B"
+  },
+  "handoff": {
+   "next_seat": "A",
+   "next_color": 1,
+   "base_rule": 4,
+   "relative_board_command": "BOARD\n7,7,1\n6,6,2\n8,6,1\n6,8,2\n6,7,1\n5,7,2\nDONE"
+  }
+ },
+ {
+  "origin": "from explicit legal four-stone prefix, chosen from seeded exploratory fixtures; candidate decisions begin at incoming Black",
+  "scope": "two candidate opening policies only; not a match or stock Rapfi support",
+  "initial": [
+   [
+    "A",
+    "place",
+    [
+     7,
+     7
+    ]
+   ],
+   [
+    "B",
+    "keep",
+    null
+   ],
+   [
+    "B",
+    "place",
+    [
+     8,
+     8
+    ]
+   ],
+   [
+    "A",
+    "keep",
+    null
+   ],
+   [
+    "A",
+    "place",
+    [
+     8,
+     6
+    ]
+   ],
+   [
+    "B",
+    "keep",
+    null
+   ],
+   [
+    "B",
+    "place",
+    [
+     4,
+     5
+    ]
+   ]
+  ],
+  "trace": [
+   {
+    "seat": "A",
+    "action": "offer10",
+    "data": [
+     [
+      6,
+      8
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      9,
+      7
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      7,
+      8
+     ]
+    ],
+    "prior_black": "A",
+    "black_after": "A",
+    "phase_before": "decision",
+    "phase_after": "select",
+    "elapsed_ns": 5954659,
+    "hard_ms": 200,
+    "policy": {
+     "utilities": {
+      "keep": -1,
+      "swap": 1,
+      "offer10": 5
+     },
+     "placements": 77,
+     "offers_considered": 221,
+     "ten_scores": [
+      [
+       [
+        6,
+        8
+       ],
+       70
+      ],
+      [
+       [
+        9,
+        5
+       ],
+       46
+      ],
+      [
+       [
+        9,
+        7
+       ],
+       37
+      ],
+      [
+       [
+        7,
+        5
+       ],
+       22
+      ],
+      [
+       [
+        7,
+        6
+       ],
+       21
+      ],
+      [
+       [
+        6,
+        7
+       ],
+       13
+      ],
+      [
+       [
+        9,
+        6
+       ],
+       13
+      ],
+      [
+       [
+        6,
+        6
+       ],
+       10
+      ],
+      [
+       [
+        8,
+        7
+       ],
+       10
+      ],
+      [
+       [
+        7,
+        8
+       ],
+       5
+      ]
+     ]
+    }
+   },
+   {
+    "seat": "B",
+    "action": "select",
+    "data": [
+     7,
+     8
+    ],
+    "prior_black": "A",
+    "black_after": "A",
+    "phase_before": "select",
+    "phase_after": "place",
+    "elapsed_ns": 1168564,
+    "hard_ms": 200,
+    "policy": {
+     "value": -5,
+     "black_after_white_reply": [
+      [
+       [
+        6,
+        8
+       ],
+       70
+      ],
+      [
+       [
+        9,
+        5
+       ],
+       46
+      ],
+      [
+       [
+        9,
+        7
+       ],
+       37
+      ],
+      [
+       [
+        7,
+        5
+       ],
+       22
+      ],
+      [
+       [
+        7,
+        6
+       ],
+       21
+      ],
+      [
+       [
+        6,
+        7
+       ],
+       13
+      ],
+      [
+       [
+        9,
+        6
+       ],
+       13
+      ],
+      [
+       [
+        6,
+        6
+       ],
+       10
+      ],
+      [
+       [
+        8,
+        7
+       ],
+       10
+      ],
+      [
+       [
+        7,
+        8
+       ],
+       5
+      ]
+     ]
+    }
+   },
+   {
+    "seat": "B",
+    "action": "place",
+    "data": [
+     7,
+     9
+    ],
+    "prior_black": "A",
+    "black_after": "A",
+    "phase_before": "place",
+    "phase_after": "done",
+    "elapsed_ns": 955911,
+    "hard_ms": 200,
+    "policy": {
+     "value": -5,
+     "placements": 220
+    }
+   }
+  ],
+  "moves": [
+   [
+    7,
+    7,
+    1
+   ],
+   [
+    8,
+    8,
+    2
+   ],
+   [
+    8,
+    6,
+    1
+   ],
+   [
+    4,
+    5,
+    2
+   ],
+   [
+    7,
+    8,
+    1
+   ],
+   [
+    7,
+    9,
+    2
+   ]
+  ],
+  "final_colors": {
+   "1": "A",
+   "2": "B"
+  },
+  "handoff": {
+   "next_seat": "A",
+   "next_color": 1,
+   "base_rule": 4,
+   "relative_board_command": "BOARD\n7,7,1\n8,8,2\n8,6,1\n4,5,2\n7,8,1\n7,9,2\nDONE"
+  }
+ }
+]
