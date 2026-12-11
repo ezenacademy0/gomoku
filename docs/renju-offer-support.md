@@ -24,3 +24,7 @@ That step would still leave the first 26-way proposal, offers/declarations, repe
 
 Report such results as **candidate vs. Rapfi 250615 + named opening adapter** (supported components and version documented), unless native upstream support is actually established. Do not count unqualified native-Rapfi wins under any of these four rule names.
 
+
+**Measured terminal-only experiment:** a [recorded external RIF offer selector](../analysis/rif-terminal/README.md) validated both legal fifth stones at the same root depth on one supplied four-stone board and played a real White sixth. The offered pair, prior swap and opening were supplied, not selected by the engine. This does not provide stock native RIF support.
+
+**Candidate-side complete policy, not a stock-Rapfi match:** [two original opening actors](../analysis/rif-policy/README.md) actually chose a 26-class opening, swap decision, fourth stone, two distinct fifth-stone offers, White’s selection and sixth. The ordinary engine then accepted the resulting board. Both actors used the same simple static window policy; no official Rapfi opponent negotiation, no complete game, no acceptance result.

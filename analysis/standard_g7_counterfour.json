@@ -1,0 +1,177 @@
+{
+  "game": 7,
+  "ply": 49,
+  "rule": "standard_15_exact",
+  "perspective": "all black choices",
+  "summary": {
+    "prefix": [],
+    "legal": 177,
+    "direct": 175,
+    "compound": 2,
+    "verified_children": [
+      {
+        "played": [
+          6,
+          11
+        ],
+        "mandatory": [
+          7,
+          12
+        ]
+      },
+      {
+        "played": [
+          7,
+          12
+        ],
+        "mandatory": [
+          6,
+          11
+        ]
+      }
+    ],
+    "unknown": [],
+    "witnesses_sha256": "d7728e4096dc9b2116ac18bd8c50baace3d5b98fe5ad11d29359b19fc5ce27c9"
+  },
+  "nodes": [
+    {
+      "prefix": [
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "legal": 173,
+      "direct": 173,
+      "compound": 0,
+      "verified_children": [],
+      "unknown": [],
+      "witnesses_sha256": "962d7b51ed631a5246dab4206171607366348c6db55c709c0a34f51820903652"
+    },
+    {
+      "prefix": [
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          10
+        ]
+      ],
+      "legal": 173,
+      "direct": 173,
+      "compound": 0,
+      "verified_children": [],
+      "unknown": [],
+      "witnesses_sha256": "962d7b51ed631a5246dab4206171607366348c6db55c709c0a34f51820903652"
+    },
+    {
+      "prefix": [
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          12
+        ]
+      ],
+      "legal": 175,
+      "direct": 173,
+      "compound": 2,
+      "verified_children": [
+        {
+          "played": [
+            6,
+            10
+          ],
+          "mandatory": [
+            6,
+            12
+          ]
+        },
+        {
+          "played": [
+            6,
+            12
+          ],
+          "mandatory": [
+            6,
+            10
+          ]
+        }
+      ],
+      "unknown": [],
+      "witnesses_sha256": "962d7b51ed631a5246dab4206171607366348c6db55c709c0a34f51820903652"
+    },
+    {
+      "prefix": [
+        [
+          7,
+          12
+        ],
+        [
+          6,
+          11
+        ]
+      ],
+      "legal": 175,
+      "direct": 175,
+      "compound": 0,
+      "verified_children": [],
+      "unknown": [],
+      "witnesses_sha256": "a7728560c68b7b14751ddd54da25360d9cad2c65054d4f8dd5da2a5e0f9d0192"
+    },
+    {
+      "prefix": [],
+      "legal": 177,
+      "direct": 175,
+      "compound": 2,
+      "verified_children": [
+        {
+          "played": [
+            6,
+            11
+          ],
+          "mandatory": [
+            7,
+            12
+          ]
+        },
+        {
+          "played": [
+            7,
+            12
+          ],
+          "mandatory": [
+            6,
+            11
+          ]
+        }
+      ],
+      "unknown": [],
+      "witnesses_sha256": "d7728e4096dc9b2116ac18bd8c50baace3d5b98fe5ad11d29359b19fc5ce27c9"
+    }
+  ]
+}

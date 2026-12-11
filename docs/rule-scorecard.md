@@ -8,7 +8,7 @@
 | Swap2 | 양쪽 엔진이 제안과 색을 실제 선택. 표준 정확히 5목, 공식 Rapfi 방언 지원 | [150ms 진단](../benchmarks/swap2-diagnostic.json) 후보 2패, 최종 색 모두 백. 20초 성적 없음 |
 | Soosõrv-8 | 제안 수·재교환·선택의 독립 심판. 공식 Rapfi의 해당 개국 의사결정 미지원 | 완료 성적 없음 |
 | Yamaguchi | 제안 수 및 선택의 독립 심판. 공식 Rapfi의 해당 개국 의사결정 미지원 | 완료 성적 없음 |
-| RIF Opening Rule | 2개 제안·색 선택의 독립 심판. 공식 Rapfi의 해당 개국 의사결정 미지원 | 완료 성적 없음 |
+| RIF Opening Rule | [후보 정책끼리 실제 교환 결정과 6수까지 진행](../analysis/rif-policy/README.md). 공식 Rapfi를 활용한 외부 정책은 [미리 주어진 제안 둘 중 선택·실제 6수](../analysis/rif-terminal/README.md)만 검증. 공식 Rapfi 자체의 전체 개국 미지원 | 완료 성적 없음 |
 | 렌주 | 엔진·독립 금수 판정·상대 NNUE 로딩/착수 확인. [일반 착수 단계의 렌주 전용 강제승 증명](../analysis/renju_proof.md). 별도 협상 개국은 포함하지 않음 | [500ms 일반 착수 진단](../benchmarks/ordinary-renju-29a5e9a2-500ms/receipt.json) 후보 흑 50수 패·백 31수 패. 두 판 모두 정확한 5목으로 종료. 20초 완료 성적 없음 |
 | 표준 고모쿠 | 양쪽 엔진·독립 정확히 5목 심판·시계·기보 재생 | [초기 후보 20초](../benchmarks/standard-20s-interrupted.md) 흑 4패·백 4패, 9번째 중단, 10번째 미실시. [새 후보 500ms](../benchmarks/standard-deep-v3-500ms-status.json) 2패, 3번째 미완료, 4번째 미실시 |
 | 자유 고모쿠 | 양쪽 엔진·독립 5목 이상 심판·시계·기보 재생 | 500ms 흑백 한 판씩, [초기 후보](../benchmarks/freestyle-smoke-500ms.jsonl) 2패, [별도 개정 후보](../benchmarks/freestyle-search-v2-500ms.jsonl) 2패. 20초 완료 성적 없음 |
@@ -22,3 +22,5 @@
 ### 후보끼리 둔 8판은 Rapfi 전적이 아닙니다
 
 공격 탐색을 넣은 후보와 최초 후보를 처음 보는 4개 오프닝에서 흑백을 바꿔 200ms씩 대조했습니다. 8판 모두 정상적으로 끝났고 **4승 4패**였습니다. 흑이 전승해 네 쌍 모두 1:1이었으며, 미리 명시한 “6점 이상 및 세 쌍 이상 승리” 조건을 통과하지 못했습니다. 두 후보가 똑같이 강하다는 통계적 결론도 아닙니다. [기보와 무결성 영수증](../benchmarks/ladder-own-vcf-vs-m1-standard-200ms/receipt.json) · [대조 방법](development-ladder.md).
+
+**기보에서 무엇을 고칠 수 있나:** [일반 렌주 두 판의 초기 강제패와 아직 미확정인 대안](../analysis/renju_placement_loss.md) · [표준 네 국면의 20초 단일 착수와 이미 늦은 49수](../analysis/standard_historical_20s.md). 둘 다 새 대국 결과가 아닙니다.

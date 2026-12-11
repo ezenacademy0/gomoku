@@ -1,0 +1,351 @@
+{
+  "verified_nodes": 16,
+  "direct_terminal_types": {
+    "two_or_more_ends": 2680,
+    "immediate_win": 412
+  },
+  "roots": {
+    "1": {
+      "legal": 187,
+      "proved_losing": 183,
+      "exhaustive": false,
+      "unknown": [
+        [
+          6,
+          3
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          14,
+          3
+        ]
+      ]
+    },
+    "2": {
+      "legal": 210,
+      "proved_losing": 207,
+      "exhaustive": false,
+      "unknown": [
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          9,
+          6
+        ]
+      ]
+    }
+  },
+  "nodes": {
+    "g1-45.160": {
+      "legal": 181,
+      "proved_losing": 181,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g1-45.176": {
+      "legal": 181,
+      "proved_losing": 181,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g1-43": {
+      "legal": 183,
+      "proved_losing": 183,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g1-43.160": {
+      "legal": 183,
+      "proved_losing": 183,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g1-43.176": {
+      "legal": 183,
+      "proved_losing": 183,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g1-41": {
+      "legal": 185,
+      "proved_losing": 185,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g1-39": {
+      "legal": 187,
+      "proved_losing": 183,
+      "exhaustive": false,
+      "unknown": [
+        [
+          6,
+          3
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          14,
+          3
+        ]
+      ]
+    },
+    "g2-26.153": {
+      "legal": 200,
+      "proved_losing": 200,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g2-26.139": {
+      "legal": 200,
+      "proved_losing": 200,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g2-24": {
+      "legal": 202,
+      "proved_losing": 202,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g2-24.153": {
+      "legal": 202,
+      "proved_losing": 202,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g2-24.139": {
+      "legal": 202,
+      "proved_losing": 202,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g2-22": {
+      "legal": 204,
+      "proved_losing": 204,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g2-20": {
+      "legal": 206,
+      "proved_losing": 206,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g2-18": {
+      "legal": 208,
+      "proved_losing": 208,
+      "exhaustive": true,
+      "unknown": []
+    },
+    "g2-16": {
+      "legal": 210,
+      "proved_losing": 207,
+      "exhaustive": false,
+      "unknown": [
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          9,
+          6
+        ]
+      ]
+    }
+  },
+  "recorded_immediate_checks": [
+    {
+      "game": 1,
+      "candidate_color": 1,
+      "plies": 50,
+      "decision_checks": [
+        {
+          "ply": 33,
+          "own_wins": [],
+          "opponent_wins": [
+            [
+              13,
+              3
+            ]
+          ],
+          "legal_block_points": [
+            [
+              13,
+              3
+            ]
+          ],
+          "played": [
+            13,
+            3
+          ]
+        },
+        {
+          "ply": 47,
+          "own_wins": [],
+          "opponent_wins": [
+            [
+              10,
+              3
+            ]
+          ],
+          "legal_block_points": [
+            [
+              10,
+              3
+            ]
+          ],
+          "played": [
+            10,
+            3
+          ]
+        },
+        {
+          "ply": 49,
+          "own_wins": [],
+          "opponent_wins": [
+            [
+              8,
+              0
+            ],
+            [
+              13,
+              5
+            ]
+          ],
+          "legal_block_points": [
+            [
+              8,
+              0
+            ],
+            [
+              13,
+              5
+            ]
+          ],
+          "played": [
+            13,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "game": 2,
+      "candidate_color": 2,
+      "plies": 31,
+      "decision_checks": [
+        {
+          "ply": 18,
+          "own_wins": [],
+          "opponent_wins": [
+            [
+              10,
+              5
+            ]
+          ],
+          "legal_block_points": [
+            [
+              10,
+              5
+            ]
+          ],
+          "played": [
+            10,
+            5
+          ]
+        },
+        {
+          "ply": 20,
+          "own_wins": [],
+          "opponent_wins": [
+            [
+              6,
+              2
+            ]
+          ],
+          "legal_block_points": [
+            [
+              6,
+              2
+            ]
+          ],
+          "played": [
+            6,
+            2
+          ]
+        },
+        {
+          "ply": 28,
+          "own_wins": [],
+          "opponent_wins": [
+            [
+              10,
+              8
+            ]
+          ],
+          "legal_block_points": [
+            [
+              10,
+              8
+            ]
+          ],
+          "played": [
+            10,
+            8
+          ]
+        },
+        {
+          "ply": 30,
+          "own_wins": [],
+          "opponent_wins": [
+            [
+              11,
+              3
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "legal_block_points": [
+            [
+              11,
+              3
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "played": [
+            6,
+            8
+          ]
+        }
+      ]
+    }
+  ]
+}

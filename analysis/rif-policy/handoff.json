@@ -1,0 +1,14 @@
+{
+  "scope": "one unscored B7 from a genuine negotiated-path fixture; no opponent and no game",
+  "rule": 4,
+  "placements_sha256": "29a5e9a2ad8f91899d86cf6851d26b8e017f0b23ae5e1f060e046483268e4e9d",
+  "opening_trace_sha256": "e9e762a1396084bff13b98b73729c75ad79c9f60c4e8dbb6e12197127dcd4e74",
+  "next_acting_participant": "A",
+  "B7": [
+    5,
+    8
+  ],
+  "sent_board": "BOARD\n7,7,1\n7,6,2\n6,6,1\n6,7,2\n8,5,1\n4,9,2\nDONE",
+  "shared_ns": 428798144,
+  "exit_code": 0
+}
