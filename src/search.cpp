@@ -1,6 +1,7 @@
 // Deterministic selective alpha-beta search. Pattern scores guide ordering, never
 // substitute for the rule referee when declaring a win or playing a move.
 #include "gomoku.hpp"
+#include "forced_reply.hpp"
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -166,6 +167,18 @@ struct Search {
         if(legal.empty())return fallback(c);
         Move best=legal.front().m;
         if(legal.size()==1||time_up())return best;
+        // Before trusting a forcing four, check whether its required reply
+        // sets up a provable win for the opponent. Unknown is not eliminated.
+        const auto left=std::chrono::duration_cast<std::chrono::milliseconds>(until-Clock::now()).count();
+        if((b.rule==Rule::Freestyle || b.rule==Rule::Standard) && b.n==15 && left>=40){
+            forced_reply::Probe p{Clock::now()+std::chrono::milliseconds(std::min<long long>(120,left/8))};
+            std::vector<Candidate> remaining;
+            for(const auto& m:legal) {
+                if(Clock::now()>=p.stop || m.own<100000 || !p.poisoned(b,m.m,c))
+                    remaining.push_back(m);
+            }
+            if(!remaining.empty()){legal.swap(remaining);best=legal.front().m;}
+        }
         for(int depth=1;depth<=10;++depth){
             int a=-INF,value=-INF;Move next=best;
             // Keep the previous principal move first to improve alpha-beta pruning.
