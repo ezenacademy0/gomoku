@@ -55,9 +55,9 @@ struct Session {
     int n=0, self=0, rule_id=0, timeout=1000, time_left=2147483647;
     std::optional<Board> board;
     pro::Mode opening=pro::Mode::None, bound_opening=pro::Mode::None;
-    bool finished=false;
+    bool finished=false, awaiting_swap_board=false;
     void reset(int size) {
-        n=size; self=0; finished=false;
+        n=size; self=0; finished=false; awaiting_swap_board=false;
         board.emplace(n,rule_from(rule_id).value_or(Rule::Freestyle));
     }
     bool ready(bool replacing=false) {
@@ -129,6 +129,7 @@ struct Session {
     }
     void turn(const std::string& args) {
         if (!ready()) return;
+        if (awaiting_swap_board) { say("ERROR BOARD required after Swap2"); return; }
         if (finished) { say("ERROR terminal position"); return; }
         int pos[3]{};
         if (!positions(args,pos,2)) { say("ERROR malformed coordinate"); return; }
@@ -163,10 +164,11 @@ struct Session {
                 say("ERROR invalid Renju history"); return;
             }
             if (b.rule==Rule::Renju && b.wins(s.p,c)) { say("ERROR terminal Renju history"); return; }
+            if (pro::enabled(opening) && b.wins(s.p,c)) { say("ERROR terminal Pro history"); return; }
             b.set(s.p,c); ++ply;
         }
         if (terminal(b)) { say("ERROR terminal position"); return; }
-        board=std::move(b); self=side; finished=false; emit_move();
+        board=std::move(b); self=side; finished=false; awaiting_swap_board=false; emit_move();
     }
 
     // SWAP2BOARD is negotiated separately from INFO rule. After this opening
@@ -178,7 +180,7 @@ struct Session {
             say("ERROR invalid Swap2 stage or non-standard rule"); return;
         }
         if (in.empty()) {
-            int c=n/2;
+            int c=n/2; awaiting_swap_board=true;
             say(xy({c,c})+" "+xy({c+1,c})+" "+xy({c-1,c+1}));
             return;
         }
@@ -191,10 +193,10 @@ struct Session {
         Move a=in[0].p,z=in[2].p;
         int dx=std::abs(a.x-z.x),dy=std::abs(a.y-z.y);
         bool aligned=(dx==0 || dy==0 || dx==dy);
-        if (aligned && std::max(dx,dy)<=2) { say("SWAP"); return; }
+        if (aligned && std::max(dx,dy)<=2) { awaiting_swap_board=true; say("SWAP"); return; }
         Move p=choose_move(b,2,budget());
         if (b.at(p.x,p.y)!=0 || !b.legal(p,2)) say("ERROR no legal Swap2 choice");
-        else say(xy(p));
+        else { awaiting_swap_board=true; say(xy(p)); }
     }
     void block(bool swap) {
         std::string line; std::vector<Stone> input;
@@ -242,6 +244,7 @@ struct Session {
             } else if (cmd=="TURN") turn(args);
             else if (cmd=="BEGIN") {
                 if (!ready()) continue;
+                if (awaiting_swap_board) { say("ERROR BOARD required after Swap2"); continue; }
                 if (!empty() || finished) { say("ERROR BEGIN requires empty board"); continue; }
                 self=1; emit_move();
             } else if (cmd=="BOARD" || cmd=="SWAP2BOARD") block(cmd=="SWAP2BOARD");

@@ -1,0 +1,39 @@
+{"color":1,"id":"af2219ffe20432a8dd7d38287c2b8cf76c73e6f5fc28daf4e74bac60492dd941","ns":12570883713563,"number":1,"scope":"997d32126a8594584c4b295a93db62e4a4655c0abb22e43dcdc62069daf90e57","t":"interval_start","utc":"2026-12-11T16:44:57.563463+00:00","variant":"pro"}
+{"binary_sha256": {"candidate": "29a5e9a2ad8f91899d86cf6851d26b8e017f0b23ae5e1f060e046483268e4e9d", "rapfi": "b1e313a98d8c6d683ecd6e0b2c1f976aee9f643636b20fead44ff89453567801"}, "candidate_color": "black", "cpu_affinity": [3], "platform": "Linux-6.18.64-x86_64-with-glibc2.41", "qualification": "single game only; declare full resource profile and evaluate each variant over all 10 games", "rapfi_release": "250615", "schema": 1, "setup_ms": 15000, "stock_caution_factor": 3, "stock_files_sha256": {"config.toml": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c", "mix9svqstandard_bs15.bin.lz4": "84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d", "model210901.bin": "2fa08cb15cf240d9533548c3e011b03d46809f6858362e97ee873d0632aa2015"}, "strength": 100, "thread_request": 1, "turn_ms": 500, "type": "manifest", "utc": "2026-12-11T16:44:57.575883+00:00", "variant": "pro"}
+{"actor":"candidate","affinity":[3],"t":"spawn"}
+{"actor":"candidate","digest":"ec3fdfdad86631e01d6f914ea68009a5382f747fc886171a110e299249e3bbe2","hi":12570901808600,"lo":12570899953953,"ms":15000,"ns":1847506,"reply":"OK","t":"io"}
+{"actor":"candidate","t":"option","value":"INFO rule 1"}
+{"actor":"candidate","t":"option","value":"INFO timeout_turn 500"}
+{"actor":"candidate","t":"option","value":"INFO timeout_match 0"}
+{"actor":"candidate","t":"option","value":"INFO pondering 0"}
+{"actor":"candidate","t":"option","value":"INFO strength 100"}
+{"actor":"candidate","t":"option","value":"INFO thread_num 1"}
+{"actor":"candidate","digest":"e7161a7aeedcff1411aa4d36400f21cf1f1743fd7ce2d9d30921af82caaa426b","hi":12570903912751,"lo":12570901988961,"ms":15000,"ns":1917711,"reply":"6,7","t":"io"}
+{"actor":"candidate","digest":"0ce770318c438ba39fa6bab8cb1ada4861faa15ee9df6449680aef202a6062ed","hi":12570903953673,"lo":12570903931780,"ms":15000,"ns":18518,"reply":"OK","t":"io"}
+{"actor":"candidate","t":"option","value":"INFO opening pro"}
+{"actor":"candidate","digest":"a8162916043651baef2840419aa9d70de9250d25bc48898f82947a48da2a6858","hi":12570903984439,"lo":12570903970688,"ms":15000,"ns":12308,"reply":"OPENING PRO","t":"io"}
+{"actor": "candidate", "messages": [], "type": "setup"}
+{"actor":"rapfi","affinity":[3],"t":"spawn"}
+{"actor":"rapfi","digest":"ec3fdfdad86631e01d6f914ea68009a5382f747fc886171a110e299249e3bbe2","hi":12571113684555,"lo":12570904375126,"ms":15000,"ns":209304191,"reply":"OK","t":"io"}
+{"actor":"rapfi","t":"option","value":"INFO rule 1"}
+{"actor":"rapfi","t":"option","value":"INFO timeout_turn 500"}
+{"actor":"rapfi","t":"option","value":"INFO timeout_match 0"}
+{"actor":"rapfi","t":"option","value":"INFO pondering 0"}
+{"actor":"rapfi","t":"option","value":"INFO strength 100"}
+{"actor":"rapfi","t":"option","value":"INFO thread_num 1"}
+{"actor":"rapfi","digest":"e7161a7aeedcff1411aa4d36400f21cf1f1743fd7ce2d9d30921af82caaa426b","hi":12571202773356,"lo":12571113788521,"ms":15000,"ns":88970323,"reply":"6,7","t":"io"}
+{"actor":"rapfi","t":"clear"}
+{"actor":"rapfi","digest":"0ce770318c438ba39fa6bab8cb1ada4861faa15ee9df6449680aef202a6062ed","hi":12571207068624,"lo":12571202857031,"ms":15000,"ns":4197862,"reply":"OK","t":"io"}
+{"actor": "rapfi", "messages": ["MESSAGE Load config from \"config.toml\"", "MESSAGE Evaluator set to mix9svq.", "MESSAGE mix9svq nnue: load weight from mix9svqstandard_bs15.bin.lz4", "MESSAGE Transposition table cleared."], "type": "setup"}
+{"base": "exact-five", "colors": {"1": "candidate", "2": "rapfi"}, "size": 15, "turn_ms": 500, "type": "start", "variant": "pro"}
+{"actor":"candidate","digest":"a8402858d4f1e1d27afee976520485ebb4b96a5387355b823f0d0b8079729032","hi":12571207264509,"lo":12571207200703,"ms":500,"ns":53360,"reply":"7,7","t":"io"}
+{"actor": "candidate", "color": 1, "constraint": "center", "ns": 53360, "ply": 1, "type": "move", "xy": [7, 7]}
+{"actor":"rapfi","digest":"81f7aa9825fbd3de815b91b0241218515081eb0795b72559fd68f5d57133d9af","hi":12571678507196,"lo":12571207454975,"ms":500,"ns":471048746,"reply":"7,6","t":"io"}
+{"actor": "rapfi", "color": 2, "constraint": null, "ns": 471048746, "ply": 2, "type": "move", "xy": [7, 6]}
+{"actor":"candidate","digest":"6df0ef9f8a97f8f323174a2421379f5b47fb904ac434a9a39f074cd578f44de2","hi":12571679821741,"lo":12571678682058,"ms":500,"ns":1128415,"reply":"7,10","t":"io"}
+{"actor": "candidate", "color": 1, "constraint": "candidate-pro-restriction", "ns": 1128415, "ply": 3, "type": "move", "xy": [7, 10]}
+{"actor":"rapfi","digest":"9f58b0523e90d72c6e219606ccaf1f9dd2a0cde92d09d80149d1942ae305b8e4","hi":12571680987893,"lo":12571679860399,"ms":500,"ns":1124580,"reply":"ERROR Unknown command: 7,7,2","t":"io"}
+{"reason": "rapfi ply 4: invalid move 'ERROR Unknown command: 7,7,2'", "status": "incomplete", "type": "result", "winner": null}
+{"actor":"rapfi","rc":0,"t":"exit"}
+{"actor":"candidate","rc":0,"t":"exit"}
+{"id":"af2219ffe20432a8dd7d38287c2b8cf76c73e6f5fc28daf4e74bac60492dd941","ns":12571688742554,"rc":1,"t":"interval_end","utc":"2026-12-11T16:44:58.368476+00:00"}

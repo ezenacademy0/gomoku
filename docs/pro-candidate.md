@@ -19,3 +19,5 @@ one-ply response to the highest-ranked options within a short time budget. The
 host does not replay a scripted opening or pick the third placement. After the
 opening, both players use ordinary exact-five search. This is a baseline
 opening policy; legal opening choices do not establish strength against Rapfi.
+
+Chronological Pro/Long Pro BOARD input rejects a replay that continues after an exact five, even when a later overline makes the final position no longer show that win. This does not change normal play; do not apply this chronology rule to unordered Standard BOARD fixtures. After Swap2 completion a fresh authoritative BOARD (or a reset to a new game) is required before incremental TURN/BEGIN; a failed BOARD does not clear the barrier.

@@ -56,6 +56,17 @@ class ProCandidate(unittest.TestCase):
             self.assertTrue(all(a.startswith('ERROR') for a in out[1:3]))
             self.assertEqual(out[-1],'7,7')
 
+    def test_post_win_history_cannot_hide_an_earlier_five_in_a_final_six(self):
+        # Chronological Pro input, both variants. After B at x4 Black already
+        # won; further B at x5 makes that line look like a harmless six.
+        black=[(7,7),(0,9),(1,9),(2,9),(3,9),(4,9),(5,9)]
+        white=[(0,0),(2,0),(4,0),(6,0),(8,0),(10,0),(12,0)]
+        rows=[f"{p[0]},{p[1]},{field}" for a,b in zip(black,white)
+              for p,field in ((a,1),(b,2))]
+        for mode,_ in self.modes:
+            out=brain(setup(mode)+["BOARD",*rows,"DONE","BEGIN"])
+            self.assertEqual(out,["OK","ERROR terminal Pro history","7,7"])
+
     def test_restart_preserves_mode_and_disallows_swap2_mix(self):
         out=brain(setup('long-pro')+['BEGIN','RESTART','SWAP2BOARD','DONE',
                                      'BOARD','7,7,1','8,7,2','DONE'])

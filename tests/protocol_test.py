@@ -85,6 +85,17 @@ class ProtocolTest(unittest.TestCase):
         self.assertTrue(out[1].startswith("ERROR"))
         moves_in(out[2])
 
+    def test_swap2_requires_authoritative_colors_before_incremental_play(self):
+        for stage in ([], ["7,7","8,6","8,7"], ["2,2","3,4","9,7"]):
+            out=run_brain(["START 15","INFO rule 1","SWAP2BOARD",*stage,"DONE",
+                           "TURN 7,8","BEGIN","BOARD","7,7,1","DONE","BEGIN",
+                           "BOARD","7,7,2","DONE","RESTART","BEGIN"])
+            self.assertEqual(out[2:4], ["ERROR BOARD required after Swap2"]*2)
+            self.assertTrue(out[4].startswith("ERROR"))
+            self.assertEqual(out[5],"ERROR BOARD required after Swap2")
+            self.assertNotEqual(moves_in(out[6]), [(7,7)])
+            self.assertEqual(out[7:], ["OK","7,7"])
+
     def test_swap2_real_stages_and_color_assignment_reset(self):
         out = run_brain(["START 15","INFO rule 1","SWAP2BOARD","DONE",
                          "SWAP2BOARD","7,7","7,8","8,7","DONE",
