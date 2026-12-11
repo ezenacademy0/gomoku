@@ -2,6 +2,7 @@
 #include "gomoku.hpp"
 #include "pro_policy.hpp"
 #include "root_split_probe.hpp"
+#include "root_split_resource.hpp"
 #include <algorithm>
 #include <charconv>
 #include <cctype>
@@ -53,7 +54,7 @@ std::optional<Rule> rule_from(int v) {
 }
 
 struct Session {
-    int requested_threads=1;
+    int requested_threads=1; bool deep_search=false;
     bool saw_swap_negotiation=false;
     int n=0, self=0, rule_id=0, timeout=1000, time_left=2147483647;
     std::optional<Board> board;
@@ -77,6 +78,13 @@ struct Session {
     int budget() const {
         int ms=std::max(1,std::min({timeout,time_left,20000}));
         return std::max(1,ms-std::min(50,ms/8));
+    }
+    bool ordinary_standard() const {
+        return board && n==15 && rule_id==1 && opening==pro::Mode::None && !saw_swap_negotiation;
+    }
+    int ceiling() const {return standard_iteration_ceiling(deep_search && ordinary_standard(),budget());}
+    bool team_requested() const {
+        return ordinary_standard() && requested_threads>1 && std::min(timeout,time_left)>=200;
     }
     bool empty() const {
         return std::all_of(board->cells.begin(),board->cells.end(),[](int c){return c==0;});
@@ -103,8 +111,8 @@ struct Session {
         else if(board->rule==Rule::Renju && opening==pro::Mode::None && n==15 && ply>=6)
             // emit_move requests a stone, not a swap, proposal, selection, or color.
             p=choose_ordinary_renju_move(*board,self,budget());
-        else if(requested_threads>1&&std::min(timeout,time_left)>=200&&!saw_swap_negotiation&&board->rule==Rule::Standard&&opening==pro::Mode::None&&n==15)
-            p=choose_standard_threaded_move(*board,self,budget(),requested_threads);
+        else if(team_requested() || ceiling()>10)
+            p=choose_standard_threaded_move(*board,self,budget(),requested_threads,deep_search);
         else p=choose_move(*board,self,budget());
         if (board->at(p.x,p.y)!=0 || !board->legal(p,self) || !pro::permitted(opening,p,self,ply)) {
             say("ERROR no legal move found"); return;
@@ -128,6 +136,8 @@ struct Session {
             return;
         }
         bool ok=single && number(token,v);
+        // INFO has no protocol reply; every malformed setting fails closed to off.
+        if (key=="DEEP_SEARCH") {deep_search=single && token=="1";return;}
         if (key=="THREAD_NUM") {requested_threads=(ok&&v>=1)?v:1;return;}
         if (key=="RULE") rule_id=ok?v:-1;
         else if (key=="TIMEOUT_TURN" && ok && v>=0) timeout=v;
@@ -196,10 +206,19 @@ struct Session {
             if (b.at(p.x,p.y)!=0) { say("ERROR invalid Swap2 opening"); return; }
             b.set(p,1+static_cast<int>(i%2));
         }
-        Move a=in[0].p,z=in[2].p;
-        int dx=std::abs(a.x-z.x),dy=std::abs(a.y-z.y);
-        bool aligned=(dx==0 || dy==0 || dx==dy);
-        if (aligned && std::max(dx,dy)<=2) { saw_swap_negotiation=true; awaiting_swap_board=true; say("SWAP"); return; }
+        auto connected=[](Move a,Move z){
+            int dx=std::abs(a.x-z.x),dy=std::abs(a.y-z.y);
+            return (dx==0||dy==0||dx==dy)&&std::max(dx,dy)<=2;
+        };
+        bool take_black=connected(in[0].p,in[2].p);
+        if(n==15 && in.size()==5){
+            // All three possible first black pairs lead to the same board
+            // and color-choice right. Majority preserves the most old choices
+            // (each pair appears in exactly four of the twelve valid histories).
+            const Move a=in[0].p,b3=in[2].p,b5=in[4].p;
+            take_black=(int(take_black)+int(connected(a,b5))+int(connected(b3,b5)))>=2;
+        }
+        if (take_black) { saw_swap_negotiation=true; awaiting_swap_board=true; say("SWAP"); return; }
         Move p=choose_move(b,2,budget());
         if (b.at(p.x,p.y)!=0 || !b.legal(p,2)) say("ERROR no legal Swap2 choice");
         else { saw_swap_negotiation=true; awaiting_swap_board=true; say(xy(p)); }
@@ -230,6 +249,18 @@ struct Session {
             std::string args=(k==std::string::npos?"":trim(line.substr(k+1)));
             if (cmd=="END") break;
             if (cmd=="INFO") { info(args); continue; }
+            if (cmd=="YXSEARCHPROFILE") {
+                const auto r=rule_from(rule_id);
+                if (!args.empty() || !board || !r || !pro::compatible(opening,n,*r))
+                    say("ERROR invalid search profile query or context");
+                else {
+                    int team=team_requested()?root_split::resources(std::min(requested_threads,3)).team:1;
+                    say("SEARCH_PROFILE v1 deep_search="+std::to_string(deep_search)+
+                        " ceiling="+std::to_string(ceiling())+" thread_num="+std::to_string(requested_threads)+
+                        " team_limit="+std::to_string(team));
+                }
+                continue;
+            }
             if (cmd=="YXOPENINGINFO") {
                 auto r=rule_from(rule_id);
                 if (!board || !r || !pro::compatible(opening,n,*r))

@@ -1,0 +1,88 @@
+{
+  "oracle_sha256": "28ee326d1dbd8f0a01c0b43ecbfaf1f002abdc8a189d65c829f28eb1accb7b0e",
+  "binary_sha256": "bcf3b8d8c8ee8673cfc246bece4fa9b1e33d8b8aad4a273571975dccc3fd799a",
+  "affinity": [
+    1
+  ],
+  "rules": "Standard, exact unrestricted five",
+  "clock_ms": 20000,
+  "rows": [
+    {
+      "vacant": 11,
+      "deep_search": 0,
+      "clock_ms": 20000,
+      "profile": "SEARCH_PROFILE v1 deep_search=0 ceiling=10 thread_num=1 team_limit=1",
+      "elapsed_ns": 7326683,
+      "move": {
+        "xy": [
+          4,
+          11
+        ],
+        "wdl": "W",
+        "terminal_plies": 3
+      },
+      "wdl_optimal": true,
+      "input_sha256": "3592407fe2cab3a604a50d43146f2827ea48869c930c2fd2ac06d2eebea11501",
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "vacant": 11,
+      "deep_search": 1,
+      "clock_ms": 20000,
+      "profile": "SEARCH_PROFILE v1 deep_search=1 ceiling=16 thread_num=1 team_limit=1",
+      "elapsed_ns": 2943054,
+      "move": {
+        "xy": [
+          4,
+          11
+        ],
+        "wdl": "W",
+        "terminal_plies": 3
+      },
+      "wdl_optimal": true,
+      "input_sha256": "3592407fe2cab3a604a50d43146f2827ea48869c930c2fd2ac06d2eebea11501",
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "vacant": 12,
+      "deep_search": 1,
+      "clock_ms": 20000,
+      "profile": "SEARCH_PROFILE v1 deep_search=1 ceiling=16 thread_num=1 team_limit=1",
+      "elapsed_ns": 2921642,
+      "move": {
+        "xy": [
+          14,
+          5
+        ],
+        "wdl": "W",
+        "terminal_plies": 3
+      },
+      "wdl_optimal": true,
+      "input_sha256": "159834f338c4ed71d8b4c0eff643f5eed35598901d04aa63dfdc2edd906a3da5",
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "vacant": 12,
+      "deep_search": 0,
+      "clock_ms": 20000,
+      "profile": "SEARCH_PROFILE v1 deep_search=0 ceiling=10 thread_num=1 team_limit=1",
+      "elapsed_ns": 1808909,
+      "move": {
+        "xy": [
+          14,
+          5
+        ],
+        "wdl": "W",
+        "terminal_plies": 3
+      },
+      "wdl_optimal": true,
+      "input_sha256": "159834f338c4ed71d8b4c0eff643f5eed35598901d04aa63dfdc2edd906a3da5",
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "child_cpu_seconds": 0.028083999999999998
+}

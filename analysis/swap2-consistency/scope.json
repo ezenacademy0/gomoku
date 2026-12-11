@@ -1,0 +1,321 @@
+{
+  "rule": "Standard exact-five Swap2, unrestricted vacant chronological geometry, 15x15",
+  "gate": "5 isolated five-stone boards with 2 orderings each; 3 three-stone boards. No additional boards or live games. Actual stock and variant SWAP2BOARD twice, warm, 500ms shared decision excluding setup, on CPU2. Full White next moves against exact Black fork in <=2 attacker turns, also VCF through 5 where applicable. SWAP places no new stone: credit Black only against every possible White reply; ONE unchecked/unknown reply defeats that positive claim. Report all misses. No proof by bounded heuristic. Optional two-stone offer unexercised by both; same fixed 3-stone proposal. Stage-by-stage role validation via independent host.",
+  "policy": "Search from White-to-move single shared absolute deadline, full first legal White frontier, skip verified immediate-fork loss if other defenses exist. Single native iterative Standard search, fixed depth <=4. Take Black only if all replies are short forced losses or completed White values at d3 AND d4 are negative. Otherwise White uses last completed search choice. Reject as a strength upgrade unless at least one actual chosen action changes a verified loss/win; ordering invariance independently measured.",
+  "boards": [
+    {
+      "family": "broken-centre",
+      "stones": [
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "variant": "original"
+    },
+    {
+      "family": "diagonal-hole",
+      "stones": [
+        [
+          3,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "variant": "original"
+    },
+    {
+      "family": "l-shape",
+      "stones": [
+        [
+          5,
+          9
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          4
+        ]
+      ],
+      "variant": "original"
+    },
+    {
+      "family": "edge-chain",
+      "stones": [
+        [
+          0,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "variant": "original"
+    },
+    {
+      "family": "clamped",
+      "stones": [
+        [
+          3,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "variant": "original"
+    },
+    {
+      "family": "broken-centre",
+      "stones": [
+        [
+          4,
+          7
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "variant": "reordered"
+    },
+    {
+      "family": "diagonal-hole",
+      "stones": [
+        [
+          3,
+          4
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "variant": "reordered"
+    },
+    {
+      "family": "l-shape",
+      "stones": [
+        [
+          5,
+          9
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      "variant": "reordered"
+    },
+    {
+      "family": "edge-chain",
+      "stones": [
+        [
+          0,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "variant": "reordered"
+    },
+    {
+      "family": "clamped",
+      "stones": [
+        [
+          3,
+          8
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "variant": "reordered"
+    },
+    {
+      "family": "corner-vs-center",
+      "stones": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "variant": "original"
+    },
+    {
+      "family": "adjacent-on-edge",
+      "stones": [
+        [
+          0,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "variant": "original"
+    },
+    {
+      "family": "blocked-neighbors",
+      "stones": [
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "variant": "original"
+    }
+  ]
+}

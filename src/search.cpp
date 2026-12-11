@@ -4,7 +4,7 @@
 #include "caro_parry.hpp"
 #include "offensive_vcf.hpp"
 #include "renju_proof.hpp"
-#ifdef GOMOKU_TRACE_RENJU_PROOF
+#if defined(GOMOKU_TRACE_RENJU_PROOF) || defined(GOMOKU_TRACE_DEPTH_PROFILE)
 #include <cstdio>
 #endif
 #include "ray_codes.hpp"
@@ -68,6 +68,7 @@ struct Search {
     const std::array<Pattern,6561>& patterns;std::vector<TT> tt;
     std::vector<std::array<std::uint64_t,3>> keys; std::uint64_t hash=0;
     RayCodes rays;
+    int iteration_ceiling=10;
     bool fixed_membership=false;
     bool count_nodes=false;std::uint64_t evaluated=0;
     std::vector<int> near; int stones=0;
@@ -213,7 +214,7 @@ struct Search {
         for(auto* s:w)s->count_nodes=log!=nullptr;
         if(log)log->team=static_cast<int>(w.size());
         const auto full=fixed>0;
-        for(int d=1;d<=(fixed?std::abs(fixed):10)&&!time_up();++d){
+        for(int d=1;d<=(fixed?std::abs(fixed):iteration_ceiling)&&!time_up();++d){
             auto pivot=std::find_if(legal.begin(),legal.end(),[&](auto x){return x.m.x==best.x&&x.m.y==best.y;});
             if(pivot!=legal.end())std::rotate(legal.begin(),pivot,pivot+1);
             std::vector<int> scores(legal.size(),-INF);std::atomic<std::size_t> next{1};std::atomic<bool> fault{false};
@@ -252,6 +253,9 @@ struct Search {
         return best;
     }
     Move run(int c,bool ordinary_renju=false,int team=0,int fixed=0,RootProbe* log=nullptr){
+#ifdef GOMOKU_TRACE_DEPTH_PROFILE
+        std::fprintf(stderr,"DEPTH_PROFILE ceiling=%d team=%d\n",iteration_ceiling,std::max(team,1));
+#endif
         if(stones==0){Move m{b.n/2,b.n/2};return b.legal(m,c)?m:fallback(c);}
         auto v=generate(c);std::sort(v.begin(),v.end(),better);
         bool block=false;for(const auto& a:v){if(a.win)return a.m;block|=a.block;}
@@ -347,7 +351,7 @@ struct Search {
             try{return split(c,legal,best,team,fixed,log);}catch(const std::bad_alloc&){return best;}
         }
         count_nodes=log!=nullptr;
-        for(int depth=1;depth<=(fixed?std::abs(fixed):10);++depth){
+        for(int depth=1;depth<=(fixed?std::abs(fixed):iteration_ceiling);++depth){
             int a=-INF,value=-INF;Move next=best;
             // Keep the previous principal move first to improve alpha-beta pruning.
             auto position=std::find_if(legal.begin(),legal.end(),[&](const Candidate& x){return x.m.x==best.x&&x.m.y==best.y;});
@@ -368,10 +372,14 @@ RootProbe root_split_probe(const Board& b,int c,int ms,int threads,int fixed,boo
     out.move=search.run(c,false,stock?0:r.team,fixed,&out);out.returned_by_guard=out.depth==0;
     return out;
 }
-Move choose_standard_threaded_move(const Board& b,int c,int ms,int request){
-    if(request<=1 || ms<175 || b.rule!=Rule::Standard||b.n!=15)return choose_move(b,c,ms);
+Move choose_standard_threaded_move(const Board& b,int c,int ms,int request,bool deep_search){
+    const int cap=standard_iteration_ceiling(deep_search,ms);
+    const bool deep=cap>10;
+    if((request<=1 && !deep) || ms<175 || b.rule!=Rule::Standard||b.n!=15)return choose_move(b,c,ms);
     if((c!=1&&c!=2)||b.cells.size()!=225)return {-1,-1};
+    if(request<=1){Search s(b,ms);s.iteration_ceiling=cap;return s.run(c);}
     auto deadline=budget_stop(Clock::now(),ms);auto r=root_split::resources(std::min(request,3));Search s(b,ms,r.team<=1);s.until=deadline;
+    s.iteration_ceiling=cap;
     return s.run(c,false,r.team>1?r.team:0);
 }
 Move choose_ordinary_renju_move(const Board& b,int color,int millis){

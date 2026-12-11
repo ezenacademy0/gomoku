@@ -1,0 +1,3633 @@
+{
+  "binaries": {
+    "stock": "3993a25bde01bf9092e8f8b4f64ca0528d20ec6121de6e97c3d40c8c47c237c4",
+    "fix": "71e9625c7a20eb40d4b7ad85a2afdfe734b202efecb9ac87be7ca4dc9ec13bea"
+  },
+  "nominal_ms": 40,
+  "safety_wall_ms": 500,
+  "rows": [
+    {
+      "name": "broken-centre",
+      "phase": 5,
+      "aligned_pairs": 2,
+      "history": [
+        {
+          "seq": [
+            [
+              4,
+              7
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.014071
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.010726
+          }
+        },
+        {
+          "seq": [
+            [
+              4,
+              7
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.009304
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007621
+          }
+        },
+        {
+          "seq": [
+            [
+              4,
+              7
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "8,7",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.161014
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.012229
+          }
+        },
+        {
+          "seq": [
+            [
+              4,
+              7
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "8,7",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.107604
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.01299
+          }
+        },
+        {
+          "seq": [
+            [
+              5,
+              7
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.010916
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.008473
+          }
+        },
+        {
+          "seq": [
+            [
+              5,
+              7
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.008473
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.008492
+          }
+        },
+        {
+          "seq": [
+            [
+              5,
+              7
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.008122
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.008943
+          }
+        },
+        {
+          "seq": [
+            [
+              5,
+              7
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007832
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007541
+          }
+        },
+        {
+          "seq": [
+            [
+              7,
+              7
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "8,7",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.100534
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.011838
+          }
+        },
+        {
+          "seq": [
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "8,7",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.095265
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.011297
+          }
+        },
+        {
+          "seq": [
+            [
+              7,
+              7
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.009474
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007501
+          }
+        },
+        {
+          "seq": [
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007651
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00699
+          }
+        }
+      ]
+    },
+    {
+      "name": "diagonal-hole",
+      "phase": 5,
+      "aligned_pairs": 2,
+      "history": [
+        {
+          "seq": [
+            [
+              3,
+              4
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007291
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00721
+          }
+        },
+        {
+          "seq": [
+            [
+              3,
+              4
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00673
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.006881
+          }
+        },
+        {
+          "seq": [
+            [
+              3,
+              4
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "stock": {
+            "action": "7,8",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.121576
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.010986
+          }
+        },
+        {
+          "seq": [
+            [
+              3,
+              4
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "stock": {
+            "action": "7,8",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.145882
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.010847
+          }
+        },
+        {
+          "seq": [
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.010105
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007181
+          }
+        },
+        {
+          "seq": [
+            [
+              4,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007261
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007592
+          }
+        },
+        {
+          "seq": [
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.0072
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00708
+          }
+        },
+        {
+          "seq": [
+            [
+              4,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00659
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "stock": {
+            "action": "7,8",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.084139
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.010847
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              7
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "stock": {
+            "action": "7,8",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.11094
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.011798
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.009364
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.008513
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              7
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007352
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007661
+          }
+        }
+      ]
+    },
+    {
+      "name": "l-shape",
+      "phase": 5,
+      "aligned_pairs": 1,
+      "history": [
+        {
+          "seq": [
+            [
+              5,
+              9
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.045639
+          },
+          "fix": {
+            "action": "8,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.095646
+          }
+        },
+        {
+          "seq": [
+            [
+              5,
+              9
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.019038
+          },
+          "fix": {
+            "action": "8,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.100644
+          }
+        },
+        {
+          "seq": [
+            [
+              5,
+              9
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "stock": {
+            "action": "8,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.101676
+          },
+          "fix": {
+            "action": "8,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.921498
+          }
+        },
+        {
+          "seq": [
+            [
+              5,
+              9
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "stock": {
+            "action": "8,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.096968
+          },
+          "fix": {
+            "action": "8,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.123639
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              9
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.011387
+          },
+          "fix": {
+            "action": "8,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.107684
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              9
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.011056
+          },
+          "fix": {
+            "action": "8,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.109267
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              9
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "stock": {
+            "action": "8,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.107564
+          },
+          "fix": {
+            "action": "8,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.084129
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              9
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "stock": {
+            "action": "8,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.101585
+          },
+          "fix": {
+            "action": "8,9",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.112642
+          }
+        },
+        {
+          "seq": [
+            [
+              9,
+              4
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "stock": {
+            "action": "8,9",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.11103
+          },
+          "fix": {
+            "action": "8,9",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.114704
+          }
+        },
+        {
+          "seq": [
+            [
+              9,
+              4
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "stock": {
+            "action": "8,9",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.117801
+          },
+          "fix": {
+            "action": "8,9",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.172582
+          }
+        },
+        {
+          "seq": [
+            [
+              9,
+              4
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "stock": {
+            "action": "8,9",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.666547
+          },
+          "fix": {
+            "action": "8,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.134876
+          }
+        },
+        {
+          "seq": [
+            [
+              9,
+              4
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "stock": {
+            "action": "8,9",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.422903
+          },
+          "fix": {
+            "action": "8,9",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.129847
+          }
+        }
+      ]
+    },
+    {
+      "name": "edge-chain",
+      "phase": 5,
+      "aligned_pairs": 2,
+      "history": [
+        {
+          "seq": [
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.012799
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.009314
+          }
+        },
+        {
+          "seq": [
+            [
+              0,
+              6
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.008433
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007321
+          }
+        },
+        {
+          "seq": [
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "4,6",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.121276
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.016896
+          }
+        },
+        {
+          "seq": [
+            [
+              0,
+              6
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "7,7",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.349717
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.011237
+          }
+        },
+        {
+          "seq": [
+            [
+              1,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.009764
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.008423
+          }
+        },
+        {
+          "seq": [
+            [
+              1,
+              6
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007882
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007411
+          }
+        },
+        {
+          "seq": [
+            [
+              1,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.0069
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00689
+          }
+        },
+        {
+          "seq": [
+            [
+              1,
+              6
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007031
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00686
+          }
+        },
+        {
+          "seq": [
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "7,7",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.106183
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.010566
+          }
+        },
+        {
+          "seq": [
+            [
+              3,
+              6
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "7,7",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.108916
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.010886
+          }
+        },
+        {
+          "seq": [
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.009804
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007672
+          }
+        },
+        {
+          "seq": [
+            [
+              3,
+              6
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007622
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00682
+          }
+        }
+      ]
+    },
+    {
+      "name": "clamped",
+      "phase": 5,
+      "aligned_pairs": 2,
+      "history": [
+        {
+          "seq": [
+            [
+              3,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.008553
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007671
+          }
+        },
+        {
+          "seq": [
+            [
+              3,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007221
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007
+          }
+        },
+        {
+          "seq": [
+            [
+              3,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "10,6",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.099953
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.011077
+          }
+        },
+        {
+          "seq": [
+            [
+              3,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "10,6",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.106382
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.012509
+          }
+        },
+        {
+          "seq": [
+            [
+              4,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.009274
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007612
+          }
+        },
+        {
+          "seq": [
+            [
+              4,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007912
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.0069
+          }
+        },
+        {
+          "seq": [
+            [
+              4,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00703
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00677
+          }
+        },
+        {
+          "seq": [
+            [
+              4,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.006811
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00684
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "10,6",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.104641
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.011478
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "10,6",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.113934
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.012759
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.009384
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007612
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00701
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00705
+          }
+        }
+      ]
+    },
+    {
+      "name": "corner-vs-center",
+      "phase": 3,
+      "aligned_pairs": 0,
+      "history": [
+        {
+          "seq": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "stock": {
+            "action": "7,7",
+            "actor": "responder",
+            "role": "White",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 34.484202
+          },
+          "fix": {
+            "action": "7,7",
+            "actor": "responder",
+            "role": "White",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 34.554736
+          }
+        },
+        {
+          "seq": [
+            [
+              14,
+              14
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "stock": {
+            "action": "7,7",
+            "actor": "responder",
+            "role": "White",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 34.116649
+          },
+          "fix": {
+            "action": "7,7",
+            "actor": "responder",
+            "role": "White",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 34.10147
+          }
+        }
+      ]
+    },
+    {
+      "name": "adjacent-on-edge",
+      "phase": 3,
+      "aligned_pairs": 1,
+      "history": [
+        {
+          "seq": [
+            [
+              0,
+              5
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "responder",
+            "role": "Black",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 0.011968
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "responder",
+            "role": "Black",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 0.009374
+          }
+        },
+        {
+          "seq": [
+            [
+              1,
+              5
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "responder",
+            "role": "Black",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 0.008643
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "responder",
+            "role": "Black",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 0.007211
+          }
+        }
+      ]
+    },
+    {
+      "name": "blocked-neighbors",
+      "phase": 3,
+      "aligned_pairs": 1,
+      "history": [
+        {
+          "seq": [
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "responder",
+            "role": "Black",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 0.010927
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "responder",
+            "role": "Black",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 0.00706
+          }
+        },
+        {
+          "seq": [
+            [
+              7,
+              8
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "responder",
+            "role": "Black",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 0.007251
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "responder",
+            "role": "Black",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 0.006489
+          }
+        }
+      ]
+    },
+    {
+      "name": "none-close",
+      "phase": 5,
+      "aligned_pairs": 0,
+      "history": [
+        {
+          "seq": [
+            [
+              2,
+              2
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ]
+          ],
+          "stock": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.180504
+          },
+          "fix": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.103699
+          }
+        },
+        {
+          "seq": [
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              10
+            ]
+          ],
+          "stock": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.087475
+          },
+          "fix": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.109497
+          }
+        },
+        {
+          "seq": [
+            [
+              2,
+              2
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              12,
+              2
+            ]
+          ],
+          "stock": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 35.80126
+          },
+          "fix": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.10481
+          }
+        },
+        {
+          "seq": [
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              12,
+              2
+            ]
+          ],
+          "stock": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.093052
+          },
+          "fix": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.102817
+          }
+        },
+        {
+          "seq": [
+            [
+              12,
+              2
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ]
+          ],
+          "stock": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.11165
+          },
+          "fix": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.112061
+          }
+        },
+        {
+          "seq": [
+            [
+              12,
+              2
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              10
+            ]
+          ],
+          "stock": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.103658
+          },
+          "fix": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.12521
+          }
+        },
+        {
+          "seq": [
+            [
+              12,
+              2
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "stock": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.107004
+          },
+          "fix": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 73.668795
+          }
+        },
+        {
+          "seq": [
+            [
+              12,
+              2
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "stock": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.094377
+          },
+          "fix": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.103509
+          }
+        },
+        {
+          "seq": [
+            [
+              8,
+              10
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              12,
+              2
+            ]
+          ],
+          "stock": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.100153
+          },
+          "fix": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.094896
+          }
+        },
+        {
+          "seq": [
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              12,
+              2
+            ]
+          ],
+          "stock": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.103087
+          },
+          "fix": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.116079
+          }
+        },
+        {
+          "seq": [
+            [
+              8,
+              10
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "stock": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 35.945684
+          },
+          "fix": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.111945
+          }
+        },
+        {
+          "seq": [
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "stock": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.098826
+          },
+          "fix": {
+            "action": "6,5",
+            "actor": "proposer",
+            "role": "White",
+            "black": "responder",
+            "white": "proposer",
+            "ms": 34.113247
+          }
+        }
+      ]
+    },
+    {
+      "name": "all-close",
+      "phase": 5,
+      "aligned_pairs": 3,
+      "history": [
+        {
+          "seq": [
+            [
+              6,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              8,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.011638
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.009444
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              6
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              8,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007791
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007492
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              7,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007621
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007231
+          }
+        },
+        {
+          "seq": [
+            [
+              6,
+              6
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              7,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00681
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.008143
+          }
+        },
+        {
+          "seq": [
+            [
+              7,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              8,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007762
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00711
+          }
+        },
+        {
+          "seq": [
+            [
+              7,
+              6
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              8,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00721
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007011
+          }
+        },
+        {
+          "seq": [
+            [
+              7,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00692
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.006941
+          }
+        },
+        {
+          "seq": [
+            [
+              7,
+              6
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00656
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.006811
+          }
+        },
+        {
+          "seq": [
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              7,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.0068
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.036585
+          }
+        },
+        {
+          "seq": [
+            [
+              8,
+              6
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              7,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.007312
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00673
+          }
+        },
+        {
+          "seq": [
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00651
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00668
+          }
+        },
+        {
+          "seq": [
+            [
+              8,
+              6
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "stock": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.006891
+          },
+          "fix": {
+            "action": "SWAP",
+            "actor": "proposer",
+            "role": "Black",
+            "black": "proposer",
+            "white": "responder",
+            "ms": 0.00698
+          }
+        }
+      ]
+    }
+  ],
+  "note": "500ms harness wall (40ms nominal). This is a deterministic-role test, NOT a 40ms timing qualification."
+}
