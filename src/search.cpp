@@ -1,7 +1,7 @@
 // Deterministic selective alpha-beta search. Pattern scores guide ordering, never
 // substitute for the rule referee when declaring a win or playing a move.
 #include "gomoku.hpp"
-#include "forced_reply.hpp"
+#include "offensive_vcf.hpp"
 #include "ray_codes.hpp"
 #include <algorithm>
 #include <array>
@@ -172,6 +172,13 @@ struct Search {
             Bits ours,theirs;
             for(int y=0;y<15;++y)for(int x=0;x<15;++x){int side=b.at(x,y);
                 if(side==c)ours.set(20*y+x);else if(side)theirs.set(20*y+x);}
+            // Both tactical probes share this existing absolute window. Give
+            // the own-turn proof only a small slice before defensive screening.
+            const auto t0=Clock::now();
+            const auto end=std::min(until,t0+std::chrono::milliseconds(std::min<long long>(350,left/4)));
+            const auto own_end=std::min(end,t0+std::chrono::milliseconds(std::min<long long>(24,left/20)));
+            Move attack=own_attack(b,c,ours,theirs,Probe{own_end});
+            if(attack.x>=0)return attack;
             std::vector<Candidate> pool;
             for(auto a:v){if(block&&!a.block)break;if(b.legal(a.m,c))pool.push_back(a);}
             const int n=static_cast<int>(pool.size());
@@ -186,7 +193,6 @@ struct Search {
                 if(force.count()==1)for(int k=0;k<300;++k)if(force[k]){add(loc[k]);break;}
             }
             for(int i=0;i<n;++i)add(i);
-            auto end=Clock::now()+std::chrono::milliseconds(std::min<long long>(350,left/4));
             bool any_refuted=false;
             for(int i:queue){
                 if(mark[i]||Clock::now()>=end)continue;

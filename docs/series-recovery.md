@@ -1,3 +1,5 @@
+For the current refusal rules and read-only old-scope inspection, see [recovery protocol 2](series-recovery-v2.md).
+
 # Reproducible recovery of a dropped match manager
 
 This Linux tool (Python 3.11+, POSIX process support) recovers a *specified* 15×15 Standard series, not its

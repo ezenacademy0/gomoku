@@ -52,3 +52,5 @@ RIF·Yamaguchi·Soosõrv-8·Taraguchi-10의 개국 선택과 Pro/Long Pro 착수
 [방향별 패턴 캐시와 동등성 확인](docs/ray-cache.md) · [고급 렌주 개국의 상대 엔진 지원 한계](docs/renju-offer-support.md)
 
 [더 깊은 전술 탐색의 실제 효과와 한계](docs/deeper-threats.md) · [미리 고정한 합성 국면 17개](analysis/standard_synthetic_holdout.md)
+
+[공격하는 쪽의 강제승 수읽기와 별도 대조 실험](docs/offensive-vcf.md) · [시간초과 대국을 자동 재개하지 않는 복구 절차](docs/series-recovery-v2.md)

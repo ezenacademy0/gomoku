@@ -6,7 +6,7 @@ game at a saved ply. Never schedules itself. Linux live worker; inspect/import
 do not start an engine. Use an independently recorded scope ID when resuming.
 """
 import argparse, collections, contextlib, ctypes, datetime, fcntl, hashlib, importlib.util
-import json, os, platform, shutil, signal, subprocess, sys, tempfile, time, uuid
+import json, os, platform, re, shutil, signal, subprocess, sys, tempfile, time, uuid
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -157,7 +157,8 @@ def stage(a):
     files={str(p.relative_to(s)):h(p) for d in ["legacy","assets","rapfi"] for p in sorted((s/d).iterdir())}
     scope=dict(schema=1,manifest=mfest,openings=m.OPENINGS,files=files,opponent_name=name,
                source_games=len(gs),void_legacy=interrupted,clock="original per-move hard wall; abandon and replay incomplete fixture from its opening")
-    if a.cmd=="init": scope.update(kind=a.kind,prior_scope=a.prior_scope,controller_sha256=h(Path(__file__)),host_cpu=host_cpu())
+    scope.update(recovery_protocol=2,controller_sha256=h(Path(__file__)),host_cpu=host_cpu())
+    if a.cmd=="init": scope.update(kind=a.kind,prior_scope=a.prior_scope)
     save(s/"scope.json",scope);syncdir(s); print(h(s/"scope.json"));return 0
 
 def ledger(s,scope,m):
@@ -218,6 +219,7 @@ def child(s,sid,i,att,fd):
     check((st.st_dev,st.st_ino)==(other.st_dev,other.st_ino),"no writer lock fd")
     fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
     scope,m=verified_core(s,sid)
+    check(not identity_blocks(scope),"controller identity mismatch; old scope is read-only")
     check(ledger(s,scope,m)[0]==i,"wrong next fixture")
     conf=scope["manifest"]
     argv1=[str(s/"assets/candidate")];argv2=[str(s/"rapfi"/scope["opponent_name"])]
@@ -256,75 +258,169 @@ def child(s,sid,i,att,fd):
             orig=m.jsonline
             def durable(f,obj):orig(f,obj);os.fsync(f.fileno())
             m.jsonline=durable;durable(journal,{"fixture":i+1,"opening":scope["openings"][i//2],"candidate_color":1+i%2})
-            g=m.play(a,i,argv1,argv2,journal);durable(journal,{"status":g["status"],"winner":g["winner"]})
+            g=m.play(a,i,argv1,argv2,journal)
+            marker={"status":g["status"],"winner":g["winner"]}
+            if "error" in g:marker["error"]=g["error"]
+            durable(journal,marker)
         save(att/"engine-exits.json",{side:p.poll() for p,side in pids.values()})
         save(att/"record.json",g)
         return 0 if m.validate_game(load(att/"record.json"),conf,i)!="incomplete" else 2
 
-def reconcile(s,scope,m,i):
-    # A fully validated record with a clean exit wins over restarting. A
-    # complete record with missing exit is ambiguous; it is NEVER discarded.
-    complete=[]
-    for att in sorted((s/"attempts").glob(f"g{i+1:02}-*")):
-        if (att/"VOID.json").exists():continue
-        raw=att/"record.json"
-        if raw.exists() and load(raw).get("status") in ("won","draw"):
-            g=load(raw);m.validate_game(g,scope["manifest"],i)
-            check((att/"exit.json").exists() and load(att/"exit.json")["code"]==0,"terminal attempt lacks clean exit: human reconciliation required")
-            complete.append(g)
-        else:
-            jp=att/"moves.jsonl"
-            if jp.exists():
-                entries=lines(jp)
-                if any(e.get("status") in ("won","draw") for e in entries):
-                    raise Invalid("terminal journal lacks full record: manual reconciliation")
-                # A crash can fall AFTER a winning move and BEFORE the terminal
-                # marker. Independently replay that prefix rather than voiding it.
-                if entries:
-                    opening=scope["openings"][i//2]; color=1+i%2
-                    check(entries[0]=={"fixture":i+1,"opening":opening,"candidate_color":color},"wrong attempt header")
-                    moves=[]
-                    for e in entries[1:]:
-                        if e.get("status")=="incomplete":continue
-                        ply=len(opening)+len(moves)+1
-                        check(e["ply"]==ply and e["color"]==1+(ply-1)%2,"bad interrupted journal")
-                        moves.append([*e["xy"],e["ns"]])
-                    partial=dict(type="game",id=i+1,pair=i//2+1,candidate_color=color,opening=opening,
-                                 status="incomplete",winner=0,moves=moves)
-                    m.validate_game(partial,scope["manifest"],i) # raises if already terminal
-            save(att/"VOID.json",{"scored":False,"reason":"incomplete attempt; restart whole fixture"})
-    check(len(complete)<=1,"multiple completed attempts; manual reconciliation")
-    if complete:save(s/"games"/f"{i+1:02}.json",complete[0]);return True
-    return False
+def identity_blocks(scope):
+    blocks=[]
+    if scope.get("recovery_protocol")!=2 or scope.get("controller_sha256")!=h(Path(__file__)):
+        blocks.append("controller identity mismatch or unpinned legacy scope: read-only")
+    if platform.system()!="Linux" or scope["manifest"]["cpu_affinity"]!=sorted(os.sched_getaffinity(0)) or scope["manifest"]["platform"]!=platform.platform():
+        blocks.append("platform or CPU affinity differs")
+    if scope.get("host_cpu")!=host_cpu(): blocks.append("CPU fingerprint differs or is unpinned")
+    return blocks
+
+def verified_prefix(entries,scope,m,i,done=None):
+    opening=scope["openings"][i//2]; color=1+i%2
+    check(entries and entries[0]=={"fixture":i+1,"opening":opening,"candidate_color":color},"missing or wrong attempt header")
+    moves=[]
+    for e in entries[1:]:
+        ply=len(opening)+len(moves)+1
+        check(e.get("ply")==ply and e.get("color")==1+(ply-1)%2,"bad interrupted journal")
+        moves.append([*e["xy"],e["ns"]])
+    g=dict(type="game",id=i+1,pair=i//2+1,candidate_color=color,opening=opening,
+           status="incomplete",winner=0,moves=moves)
+    if done:
+        check(done["moves"]==moves,"terminal record and journal moves differ")
+        g=done
+    m.validate_game(g,scope["manifest"],i) # rejects terminal moves in an alleged nonterminal prefix
+    return moves
+
+def corroborate_interruption(att,scope,i,moves):
+    # File existence alone or a legacy VOID is not evidence of a host loss.
+    # Read only while holding the series lock. Ambiguous setup/extra replies
+    # never get retried automatically; a true loss early in setup may need review.
+    req=load(att/"request.json")
+    check(req.get("scope")==h(att.parent.parent/"scope.json") and req.get("fixture")==i+1
+          and req.get("color")==1+i%2 and req.get("pair")==i//2+1
+          and req.get("opening")==scope["openings"][i//2],"interruption request differs from scope")
+    beat=lines(att/"heartbeat.jsonl")
+    check(beat and all(type(e.get("controller_pid")) is int and type(e.get("worker_pid")) is int for e in beat),"no verified process heartbeat")
+    for role in ("candidate","opponent"):
+        cmds=(att/(role+".stdin")).read_bytes().splitlines()
+        check(b"RESTART" in cmds and b"END" not in cmds,"interruption during setup or after normal shutdown")
+        data=(att/(role+".stdout")).read_bytes()
+        check(data.endswith(b"\n"),"torn engine response")
+        replies=[]
+        for ln in data.decode("utf-8","strict").splitlines():
+            t=ln.strip()
+            if not t:continue
+            if t.split(None,1)[0].upper() in ("MESSAGE","DEBUG","SUGGEST"):
+                check(not any(w in t.lower() for w in ("failed","fallback","cannot load","unable to load")),"engine reported configuration failure")
+            else:replies.append(t)
+        check(len(replies)>=3 and replies[0].upper()=="OK" and replies[1] in ("11,7","6,7") and replies[2].upper()=="OK","unverified setup responses")
+        c=1+i%2 if role=="candidate" else 2-i%2
+        got=[]
+        for reply in replies[3:]:
+            check(re.fullmatch(r"(\d{1,3}),(\d{1,3})",reply),"unresolved engine protocol response")
+            got.append(list(map(int,reply.split(","))))
+        expected=[q[:2] for n,q in enumerate(moves) if 1+(len(scope["openings"][i//2])+n)%2==c]
+        check(got==expected,"raw moves differ from acknowledged journal: manual review")
+
+def inspect_attempt(att,scope,m,i):
+    """Return 'complete' or verified 'interrupted'; all other cases raise. Never writes."""
+    raw=att/"record.json"; x=att/"exit.json"; jp=att/"moves.jsonl"; void=(att/"VOID.json").exists()
+    g=load(raw) if raw.is_file() else None
+    ex=load(x)["code"] if x.is_file() else None
+    # A generated partial record/marker is conclusive evidence the play routine
+    # returned, even if its exit/other evidence was lost. Never convert to a replay.
+    if g is not None:
+        check(g.get("status") in ("won","draw") and "error" not in g,
+              "concluded "+str(g.get("status","invalid"))+" attempt: "+str(g.get("error","no accepted adjudication")))
+    if x.exists():check(type(ex) is int and ex==0,"worker exited with code "+str(ex)+"; no automatic retry")
+    entries=lines(jp) if jp.exists() else []
+    if g is not None:
+        check(not void and ex==0,"terminal attempt lacks clean exit or already void: manual reconciliation")
+        check(entries and entries[-1].get("status")==g["status"] and entries[-1].get("winner")==g["winner"],"terminal journal missing or inconsistent")
+        verified_prefix(entries[:-1],scope,m,i,g)
+        return "complete",g
+    for e in entries[1:]:
+        if "status" in e or "error" in e:
+            raise Invalid(str(e.get("status","protocol"))+" journal marker without full accepted result: "+str(e.get("error","manual reconciliation")))
+    check(not x.exists() and not (att/"engine-exits.json").exists(),"exit recorded without clean result: manual reconciliation")
+    moves=verified_prefix(entries,scope,m,i)
+    corroborate_interruption(att,scope,i,moves)
+    return "interrupted",None
+
+def survey(s,scope,m,n):
+    """Inspect every attempt including old VOID and earlier scored fixtures."""
+    complete={}; interrupted=[]; problems=[]; limit=scope["manifest"]["games"]
+    for att in sorted((s/"attempts").iterdir()):
+        try:
+            mt=re.fullmatch(r"g([0-9]{2})-.+",att.name)
+            check(mt and att.is_dir() and not att.is_symlink(),"unexpected attempt path")
+            i=int(mt[1])-1
+            check(0<=i<limit and i<=n,"fixture ahead of ledger")
+            how,g=inspect_attempt(att,scope,m,i)
+            if how=="interrupted":
+                if i==n:interrupted.append(att)
+                else:check((att/"VOID.json").exists(),"unreconciled interruption on scored fixture")
+            else:
+                check(i not in complete,"multiple completed attempts; manual reconciliation")
+                complete[i]=g
+                if i<n:check(load(s/"games"/f"{i+1:02}.json")==g,"scored record disagrees with attempt")
+        except (OSError,ValueError,IndexError,KeyError,TypeError,AttributeError) as e:
+            problems.append(att.name+": "+str(e))
+    return complete.get(n),interrupted,problems
+
+def status_row(s,scope,m,sid,n,c,kind,busy=False):
+    limit=scope["manifest"]["games"];cursor=n+1 if n<limit else None
+    blocks=identity_blocks(scope)
+    if busy: disposition="BUSY"; reason=["another controller/child holds scope lock"]
+    else:
+        _,_,reason=survey(s,scope,m,n)
+        if reason: disposition="QUARANTINED"
+        elif cursor is None:disposition="COMPLETE";reason=["all fixtures scored"]
+        elif blocks:disposition="IDENTITY_READ_ONLY";reason=blocks[:]
+        elif kind!="diagnostic" and c["win"]+limit-n<9:
+            disposition="TARGET_IMPOSSIBLE";reason=["9/10 already impossible; archival completion requires explicit authorization"]
+        else:disposition="READY";reason=[]
+    may=disposition=="READY"
+    return {"scope":sid,"finished":n,"counts":dict(c),"profile":kind,"games":limit,
+            "next_fixture":cursor,"ledger_cursor":cursor,"may_resume":may,
+            "next_permitted_fixture":cursor if may else None,"disposition":disposition,
+            "reasons":reason,"identity_blocks":blocks,
+            "max_possible_wins":c["win"]+limit-n,"legacy_void":scope["void_legacy"]}
 
 def inspect_or_resume(a):
-    s=a.state; scope,m=verified_core(s,a.scope)
-    n,c=ledger(s,scope,m); limit=scope["manifest"]["games"]; kind=scope.get("kind","acceptance")
+    s=a.state;scope,m=verified_core(s,a.scope);kind=scope.get("kind","acceptance");limit=scope["manifest"]["games"]
     if a.cmd=="status":
-        print(json.dumps({"scope":a.scope,"finished":n,"counts":dict(c),"profile":kind,"games":limit,"next_fixture":n+1 if n<limit else None,
-            "max_possible_wins":c["win"]+limit-n,"legacy_void":scope["void_legacy"]},indent=2));return 0
-    check(platform.system()=="Linux","live recovery needs Linux parent-death/process locking")
-    check(scope["manifest"]["cpu_affinity"]==sorted(os.sched_getaffinity(0)) and scope["manifest"]["platform"]==platform.platform(),
-          "hardware affinity/platform differs: use a new series instead")
-    if "controller_sha256" in scope:
-        check(scope["controller_sha256"]==h(Path(__file__)) and scope["host_cpu"]==host_cpu(),
-              "controller build or CPU fingerprint changed; use an independent scope")
+        try:
+            with lock(s):
+                n,c=ledger(s,scope,m); report=status_row(s,scope,m,a.scope,n,c,kind)
+        except Invalid as e:
+            if str(e)!="another controller/child holds scope lock":raise
+            n,c=ledger(s,scope,m);report=status_row(s,scope,m,a.scope,n,c,kind,busy=True)
+        print(json.dumps(report,indent=2));return 0
+    blocks=identity_blocks(scope)
+    check(not blocks,"; ".join(blocks))
     with lock(s) as fd:
         started=0
         while True:
             n,c=ledger(s,scope,m)
-            if n==limit: return 0
-            if reconcile(s,scope,m,n): continue
+            result,interrupted,problems=survey(s,scope,m,n)
+            check(not problems,"QUARANTINED: "+"; ".join(problems))
+            if n==limit:return 0
+            if result:
+                save(s/"games"/f"{n+1:02}.json",result)
+                print("Committed fixture",n+1,flush=True);continue
             check(kind=="diagnostic" or c["win"]+limit-n>=9 or a.finish_failed_series,"9/10 already impossible: refusing unnecessary matches")
             if started>=a.max_games:return 0
+            for att in interrupted:
+                if not (att/"VOID.json").exists():
+                    save(att/"VOID.json",{"scored":False,"reason":"verified nonterminal process interruption; restart whole fixture"})
             att=s/"attempts"/f"g{n+1:02}-{uuid.uuid4().hex}";att.mkdir()
             save(att/"request.json",{"scope":a.scope,"controller_sha256":h(Path(__file__)),"host_cpu":host_cpu(),"fixture":n+1,"pair":n//2+1,"color":1+n%2,"opening":scope["openings"][n//2],"started":now()})
             code=launch_fixture(s,a.scope,n,att,fd);started+=1
             if code:
-                reconcile(s,scope,m,n)
-                raise Invalid("fixture incomplete; no score; inspect "+att.name)
-            check(reconcile(s,scope,m,n),"clean exit lacked complete game")
-            print("Committed fixture",n+1,flush=True)
+                # No VOID marker and no ledger mutation on a nonscoring exit.
+                _,_,problems=survey(s,scope,m,n)
+                raise Invalid("QUARANTINED: "+("; ".join(problems) or "nonzero worker exit; manual reconciliation"))
 
 def main():
     if len(sys.argv)>1 and sys.argv[1]=="_child":

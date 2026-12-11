@@ -3,3 +3,5 @@
 /match-runs/
 __pycache__/
 *.py[cod]
+
+/analysis/offensive-vcf-hard/hard-oracle

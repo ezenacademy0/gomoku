@@ -1,0 +1,410 @@
+{
+  "fixture_sha256": "dea64b6afffee1dd435edfc9bb39d9bf67a0925c45856c1d426f4e41fff6731e",
+  "nominal_ms": 150,
+  "scope": "Three synthetic exact-five attacks and one negative control; no match evidence.",
+  "results": [
+    {
+      "sha256": "3d14ce1f76173a170e16fed0acc31d66e7d854334bd21de6bbb888e04f3b3f47",
+      "cases": [
+        {
+          "fixture": "F1",
+          "minimal_attacking_turns": 4,
+          "root": [
+            8,
+            8
+          ],
+          "first_wall_ms": 2.419,
+          "actual_root_classification": "proven",
+          "verified_root_witness": [
+            [
+              8,
+              8
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              6,
+              3
+            ]
+          ],
+          "actual_attack_trace": [
+            [
+              8,
+              8
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "actual_continuation": "chose a quiet move, no continuation proof"
+        },
+        {
+          "fixture": "F2",
+          "minimal_attacking_turns": 5,
+          "root": [
+            3,
+            6
+          ],
+          "first_wall_ms": 4.634,
+          "actual_root_classification": "no-VCF-within-bound",
+          "verified_root_witness": [],
+          "actual_attack_trace": [
+            [
+              3,
+              6
+            ]
+          ],
+          "actual_continuation": "chose a quiet move, no continuation proof"
+        },
+        {
+          "fixture": "F3",
+          "minimal_attacking_turns": 6,
+          "root": [
+            8,
+            8
+          ],
+          "first_wall_ms": 8.105,
+          "actual_root_classification": "proven",
+          "verified_root_witness": [
+            [
+              8,
+              8
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "winning_replies_after_endpoint_block": {
+            "(5, 1)": [
+              5,
+              6
+            ],
+            "(5, 6)": [
+              5,
+              1
+            ]
+          },
+          "actual_attack_trace": [
+            [
+              8,
+              8
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "actual_continuation": "fork with actual winning finishes"
+        },
+        {
+          "fixture": "C1",
+          "minimal_attacking_turns": -1,
+          "root": [
+            5,
+            0
+          ],
+          "first_wall_ms": 0.205,
+          "actual_root_classification": "no-VCF-within-bound",
+          "verified_root_witness": [],
+          "actual_attack_trace": [
+            [
+              5,
+              0
+            ]
+          ],
+          "actual_continuation": "defender wins immediately"
+        }
+      ]
+    },
+    {
+      "sha256": "46f8911edc4804fb0675c7cb26b93d6628e1cc796ee2c81f9a019976f4c2e548",
+      "cases": [
+        {
+          "fixture": "F1",
+          "minimal_attacking_turns": 4,
+          "root": [
+            8,
+            8
+          ],
+          "first_wall_ms": 0.813,
+          "actual_root_classification": "proven",
+          "verified_root_witness": [
+            [
+              8,
+              8
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              6,
+              3
+            ]
+          ],
+          "winning_replies_after_endpoint_block": {
+            "(4, 6)": [
+              9,
+              1
+            ],
+            "(9, 1)": [
+              4,
+              6
+            ]
+          },
+          "actual_attack_trace": [
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              7,
+              3
+            ]
+          ],
+          "actual_continuation": "fork with actual winning finishes"
+        },
+        {
+          "fixture": "F2",
+          "minimal_attacking_turns": 5,
+          "root": [
+            10,
+            5
+          ],
+          "first_wall_ms": 0.472,
+          "actual_root_classification": "proven",
+          "verified_root_witness": [
+            [
+              10,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "winning_replies_after_endpoint_block": {
+            "(0, 9)": [
+              5,
+              4
+            ],
+            "(5, 4)": [
+              0,
+              9
+            ]
+          },
+          "actual_attack_trace": [
+            [
+              10,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "actual_continuation": "fork with actual winning finishes"
+        },
+        {
+          "fixture": "F3",
+          "minimal_attacking_turns": 6,
+          "root": [
+            8,
+            8
+          ],
+          "first_wall_ms": 0.349,
+          "actual_root_classification": "proven",
+          "verified_root_witness": [
+            [
+              8,
+              8
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "winning_replies_after_endpoint_block": {
+            "(5, 0)": [
+              5,
+              5
+            ],
+            "(5, 5)": [
+              5,
+              0
+            ]
+          },
+          "actual_attack_trace": [
+            [
+              8,
+              8
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "actual_continuation": "fork with actual winning finishes"
+        },
+        {
+          "fixture": "C1",
+          "minimal_attacking_turns": -1,
+          "root": [
+            5,
+            0
+          ],
+          "first_wall_ms": 0.215,
+          "actual_root_classification": "no-VCF-within-bound",
+          "verified_root_witness": [],
+          "actual_attack_trace": [
+            [
+              5,
+              0
+            ]
+          ],
+          "actual_continuation": "defender wins immediately"
+        }
+      ]
+    }
+  ]
+}
