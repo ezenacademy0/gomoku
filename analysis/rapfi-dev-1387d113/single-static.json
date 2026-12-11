@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "scope": "single static standard evaluation, no games",
+  "binary_sha256": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468",
+  "commands": [
+    "ABOUT",
+    "START 15",
+    "INFO rule 1",
+    "YXBOARD",
+    "7,7,1",
+    "8,7,2",
+    "DONE",
+    "TRACESEARCH",
+    "END"
+  ],
+  "stdout": [
+    "MESSAGE Load config from <fixture>/config.toml",
+    "MESSAGE Evaluator set to mix9svq.",
+    "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI)\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+    "OK",
+    "MESSAGE mix9svq nnue: load weight from <fixture>/mix9svqstandard_bs15.bin.lz4",
+    "MESSAGE mix9svq nnue: weight loaded in 31ms",
+    "MESSAGE Legal Moves[54]: E5 F5 G5 H5 I5 J5 K5 L5 E6 F6 G6 H6 I6 J6 K6 L6 E7 F7 G7 H7 I7 J7 K7 L7 E8 F8 G8 J8 K8 L8 E9 F9 G9 H9 I9 J9 K9 L9 E10 F10 G10 H10 I10 J10 K10 L10 E11 F11 G11 H11 I11 J11 K11 L11",
+    "MESSAGE Root Moves(exclude symmetry)[30]: E5 F5 G5 H5 I5 J5 K5 L5 E6 F6 G6 H6 I6 J6 K6 L6 E7 F7 G7 H7 I7 J7 K7 L7 E8 F8 G8 J8 K8 L8",
+    "MESSAGE Static Eval[Black]: 658 (WDL 96.41, SF 200.00)",
+    "MESSAGE Evaluator Eval[Black]: 658 WR: 0.9405 LR: 0.0120 DR: 0.0476",
+    "MESSAGE No TTEntry found."
+  ],
+  "stderr": [],
+  "exit": 0,
+  "redaction": "Only absolute fixture directory replaced. Original raw SHA-256 f650423dc0e95fa44802aa19b857cd781d7c494c5547dd3b397877d6b26edb48"
+}

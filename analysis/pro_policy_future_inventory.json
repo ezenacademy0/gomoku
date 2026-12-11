@@ -1,0 +1,62 @@
+{
+  "status": "unscored future pointers, explicitly OUTSIDE the closed gate; no model queried",
+  "important": "Unknown within one forcing family is not a neutral/drawn minimax value or confirmed save. No selection or A/B is authorized from this inventory.",
+  "slots": [
+    {
+      "slot": 1,
+      "variant": "pro",
+      "candidate_color": 1,
+      "ply": 19,
+      "next_all_legal_loss_ply": 21,
+      "recorded_grade": "U",
+      "all_legal_counts": {
+        "W": 0,
+        "L": 205,
+        "U": 2
+      },
+      "scalar_baseline_grade": "U"
+    },
+    {
+      "slot": 2,
+      "variant": "pro",
+      "candidate_color": 2,
+      "ply": 18,
+      "next_all_legal_loss_ply": 20,
+      "recorded_grade": "U",
+      "all_legal_counts": {
+        "W": 0,
+        "L": 207,
+        "U": 1
+      },
+      "scalar_baseline_grade": "U"
+    },
+    {
+      "slot": 3,
+      "variant": "long-pro",
+      "candidate_color": 1,
+      "ply": 23,
+      "next_all_legal_loss_ply": 25,
+      "recorded_grade": "U",
+      "all_legal_counts": {
+        "W": 0,
+        "L": 201,
+        "U": 2
+      },
+      "scalar_baseline_grade": "U"
+    },
+    {
+      "slot": 4,
+      "variant": "long-pro",
+      "candidate_color": 2,
+      "ply": 46,
+      "next_all_legal_loss_ply": 48,
+      "recorded_grade": "U",
+      "all_legal_counts": {
+        "W": 0,
+        "L": 176,
+        "U": 4
+      },
+      "scalar_baseline_grade": "L"
+    }
+  ]
+}
