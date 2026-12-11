@@ -10,7 +10,7 @@ python3 -B tools/verify_scorecard.py   # 엔진 실행·파일 수정·네트워
 
 ## 빌드 및 실행
 
-필수: GNU Make, C++17 컴파일러. 일반 대국 심판은 POSIX와 Python 3.9+를 사용합니다. 전체 테스트(중단 복구 포함)는 Linux와 Python 3.11+로 실행하세요.
+아래 Linux 빌드 예시는 GNU Make와 C++17 컴파일러를 사용합니다. Windows 사용자는 [소스에서 실행 파일을 만드는 방법](docs/windows-engine.md)을 보세요. Windows 자체에서 실행한 결과는 아직 확인하지 않았습니다. 일반 대국 심판은 POSIX와 Python 3.9+를 사용합니다. 전체 테스트(중단 복구 포함)는 Linux와 Python 3.11+로 실행하세요.
 
 ```sh
 make -j

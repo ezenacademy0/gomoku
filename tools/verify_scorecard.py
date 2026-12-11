@@ -42,7 +42,8 @@ SEALED = {
     'pro-longpro-811c02dc-v2-500ms': ('17e47ed0f8d2bc0fd7999096b3226b312a66646f2b3457abd640925f6a3df753','4838d4535a635a95727fe947aef5857c5a1160f81be2a9664df19414766dfc5e'),
 }
 EXCLUDED = {'ladder-own-vcf-vs-m1-standard-200ms':'candidate vs candidate, no Rapfi',
-            'value-only-85a23307-vs-control-200ms-stopped':'candidate vs candidate, no scored move'}
+            'value-only-85a23307-vs-control-200ms-stopped':'candidate vs candidate, no scored move',
+            'policy-only-24680073-vs-control-200ms-stopped':'candidate vs candidate; stopped, no complete pair'}
 UNSUPPORTED = ['Taraguchi-10','Soosõrv-8','Yamaguchi','RIF championship opening','Caro / Gomoku+']
 NO_20S = ['Freestyle','Swap2','ordinary Renju placement','Pro','Long Pro',*UNSUPPORTED]
 
@@ -266,7 +267,7 @@ def human(d):
     print('20초: Standard 최초 후보만 8국 완료. 그 외 완료 기보 없음. 10판을 모두 마친 규칙도 없음.')
     print('공식 상대에 해당 규칙/개국 협상 미지원: '+', '.join(UNSUPPORTED))
     print('Pro·Long Pro는 상대 전용 모드가 아니라 첫 세 착수의 제한을 적용한 별도 어댑터로 검증.')
-    print('후보 간 비교 두 자료는 Rapfi 전적에서 제외. Swap2 150ms는 지시 시간이며 두 판 모두 후보의 최종 색은 백.')
+    print(f"후보 간 비교 {len(d['excluded_from_rapfi'])}개 자료는 Rapfi 전적에서 제외. Swap2 150ms는 지시 시간이며 두 판 모두 후보의 최종 색은 백.")
     print('검증 범위: 고정된 공개 기보와 규칙·시계의 재생. 당시 프로세스 자체나 최신 외부 배포판을 재검증하지 않음.')
 
 

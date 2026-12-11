@@ -1,0 +1,81 @@
+{
+  "source_commit": "e22463c3eda72a584ab52530c0c0509887e10b8b",
+  "source_blob_comparison": "all 13 src files matched pinned GitHub blob IDs",
+  "system": "x86_64 Linux, GCC 14.2.0, GNU Make 4.4.1, glibc 2.41",
+  "available_compiler_frontends": [
+    "GCC 14.2.0"
+  ],
+  "not_found": [
+    "clang/clang++ frontend",
+    "MinGW-w64 cross compiler/sysroot",
+    "MSVC/Windows SDK",
+    "CMake",
+    "Wine",
+    "Zig"
+  ],
+  "same_unmodified_source": true,
+  "compile_flags": "-Isrc -O2 -std=c++17 -pthread -Wall -Wextra -pedantic-errors",
+  "native": {
+    "binary_format": "Linux x86-64 ELF",
+    "resource_probe_affinity_quota_team": [
+      2,
+      -1,
+      2
+    ],
+    "original_protocol_tests": 11,
+    "pro_candidate_tests": 9,
+    "crlf_smoke": {
+      "sha256": "d9e276691d41379313e029ab1c0f04c7abd448688b1321eb3994a92135ed48ea",
+      "handshake": true,
+      "turn": "legal",
+      "restart_center": [
+        7,
+        7
+      ],
+      "forced_win_by_rule": {
+        "0": "11,7",
+        "1": "11,7",
+        "4": "11,7",
+        "9": "11,7"
+      },
+      "wire": "ASCII CRLF stdin/stdout"
+    }
+  },
+  "fallback": {
+    "binary_format": "Linux x86-64 ELF",
+    "extra_flag": "-U__linux__",
+    "resource_probe_affinity_quota_team": [
+      1,
+      -1,
+      1
+    ],
+    "original_protocol_tests": 11,
+    "pro_candidate_tests": 9,
+    "crlf_smoke": {
+      "sha256": "077795e06a4465fb98ed7aa19081bdeab4318bff58d2d84e07a082fc0b65c4ee",
+      "handshake": true,
+      "turn": "legal",
+      "restart_center": [
+        7,
+        7
+      ],
+      "forced_win_by_rule": {
+        "0": "11,7",
+        "1": "11,7",
+        "4": "11,7",
+        "9": "11,7"
+      },
+      "wire": "ASCII CRLF stdin/stdout"
+    }
+  },
+  "windows_binary_produced": false,
+  "windows_native_tested": false,
+  "cross_compilation_performed": false,
+  "packages_installed": false,
+  "owner_pc_used": false,
+  "notes": [
+    "fallback compiles the existing non-Linux resource path under Linux GCC; it is not a Windows ABI, compiler or runtime test",
+    "no CMake migration, engine changes, model dependencies or mandatory CPU-specific intrinsics",
+    "test subprocesses used local byte streams, no matches or CI"
+  ]
+}

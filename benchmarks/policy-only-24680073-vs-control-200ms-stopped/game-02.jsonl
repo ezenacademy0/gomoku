@@ -1,0 +1,65 @@
+{"A_color":2,"id":2,"opening":[[7,7],[6,8],[9,7],[5,6],[8,9],[8,5]],"t":"fixture"}
+{"cmd":"START 15","limit_ms":15000,"side":"B","t":"request"}
+{"ns":1469655,"reply":"OK","side":"B","t":"reply"}
+{"loaded":false,"maps":["30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af","6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3","8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21","915a3e3adbc5865287a0c0a690c581fca1435d4eaeb0d53ce03816faa25b6cc6","972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00","cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"],"side":"B","t":"policy_init"}
+{"line":"INFO rule 1","side":"B","t":"info"}
+{"line":"INFO timeout_turn 200","side":"B","t":"info"}
+{"line":"INFO timeout_match 0","side":"B","t":"info"}
+{"line":"INFO thread_num 1","side":"B","t":"info"}
+{"line":"INFO pondering 0","side":"B","t":"info"}
+{"cmd":"BOARD\n7,7,1\n1,1,2\n8,7,1\n3,1,2\n9,7,1\n1,3,2\n10,7,1\n3,3,2\nDONE","limit_ms":15000,"side":"B","t":"request"}
+{"ns":1619386,"reply":"6,7","side":"B","t":"reply"}
+{"opponent_immediate_five":false,"scored":false,"side":"B","stats":[0,0,0,0,0,0,0,0,0],"t":"policy_decision"}
+{"cmd":"RESTART","limit_ms":15000,"side":"B","t":"request"}
+{"ns":23444,"reply":"OK","side":"B","t":"reply"}
+{"ns":167140100,"reply":"7,8","reset_ns":34460,"side":"B","stats":[0,0,0,0,66821,0,7,550587,0],"t":"policy_calibration"}
+{"cmd":"START 15","limit_ms":15000,"side":"A","t":"request"}
+{"ns":28671240,"reply":"OK","side":"A","t":"reply"}
+{"loaded":true,"maps":["24680073922049be5b5733e3146ef7350c75484639537b428a05c881bf74afad","30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af","4bdaeb593f0cbe7bdc18ba007a1fff5e4bb574a6f39b5ccc847aec474013a567","67bf8b84af77e962e09be661944f7c61393c4806746734e36db9fbdaebc1de36","6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3","7dd49b353facbee50c371d0559ce29db5afee5ac33249ca5c7068420fb642762","8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21","972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00","cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"],"side":"A","t":"policy_init"}
+{"line":"INFO rule 1","side":"A","t":"info"}
+{"line":"INFO timeout_turn 200","side":"A","t":"info"}
+{"line":"INFO timeout_match 0","side":"A","t":"info"}
+{"line":"INFO thread_num 1","side":"A","t":"info"}
+{"line":"INFO pondering 0","side":"A","t":"info"}
+{"cmd":"BOARD\n7,7,1\n1,1,2\n8,7,1\n3,1,2\n9,7,1\n1,3,2\n10,7,1\n3,3,2\nDONE","limit_ms":15000,"side":"A","t":"request"}
+{"ns":1726924,"reply":"6,7","side":"A","t":"reply"}
+{"opponent_immediate_five":false,"scored":false,"side":"A","stats":[0,0,0,0,0,0,0,0,0],"t":"policy_decision"}
+{"cmd":"RESTART","limit_ms":15000,"side":"A","t":"request"}
+{"ns":28512,"reply":"OK","side":"A","t":"reply"}
+{"ns":167222090,"reply":"7,8","reset_ns":34551,"side":"A","stats":[1,28,4,372,67829,0,7,550587,1],"t":"policy_calibration"}
+{"cmd":"BOARD\n7,7,1\n6,8,2\n9,7,1\n5,6,2\n8,9,1\n8,5,2\nDONE","limit_ms":200,"side":"B","t":"request"}
+{"ns":170471648,"reply":"8,8","side":"B","t":"reply"}
+{"opponent_immediate_five":false,"scored":true,"side":"B","stats":[0,0,0,0,55630,0,7,559498,0],"t":"policy_decision"}
+{"color":1,"ns":170471648,"ply":7,"t":"move","xy":[8,8]}
+{"cmd":"BOARD\n7,7,2\n6,8,1\n9,7,2\n5,6,1\n8,9,2\n8,5,1\n8,8,2\nDONE","limit_ms":200,"side":"A","t":"request"}
+{"ns":167483475,"reply":"6,7","side":"A","t":"reply"}
+{"opponent_immediate_five":false,"scored":true,"side":"A","stats":[1,28,4,450,49758,0,9,-187482,1],"t":"policy_decision"}
+{"color":2,"ns":167483475,"ply":8,"t":"move","xy":[6,7]}
+{"cmd":"TURN 6,7","limit_ms":200,"side":"B","t":"request"}
+{"ns":24445996,"reply":"10,7","side":"B","t":"reply"}
+{"opponent_immediate_five":false,"scored":true,"side":"B","stats":[0,0,0,0,8220,0,7,99999992,0],"t":"policy_decision"}
+{"color":1,"ns":24445996,"ply":9,"t":"move","xy":[10,7]}
+{"cmd":"TURN 10,7","limit_ms":200,"side":"A","t":"request"}
+{"ns":167475319,"reply":"8,6","side":"A","t":"reply"}
+{"opponent_immediate_five":false,"scored":true,"side":"A","stats":[1,5,0,82,54835,0,9,-99999993,1],"t":"policy_decision"}
+{"color":2,"ns":167475319,"ply":10,"t":"move","xy":[8,6]}
+{"cmd":"TURN 8,6","limit_ms":200,"side":"B","t":"request"}
+{"ns":5462522,"reply":"9,8","side":"B","t":"reply"}
+{"opponent_immediate_five":false,"scored":true,"side":"B","stats":[0,0,0,0,1288,0,5,99999994,0],"t":"policy_decision"}
+{"color":1,"ns":5462522,"ply":11,"t":"move","xy":[9,8]}
+{"cmd":"TURN 9,8","limit_ms":200,"side":"A","t":"request"}
+{"ns":167229761,"reply":"7,10","side":"A","t":"reply"}
+{"opponent_immediate_five":false,"scored":true,"side":"A","stats":[1,2,0,34,44792,0,9,-99999995,1],"t":"policy_decision"}
+{"color":2,"ns":167229761,"ply":12,"t":"move","xy":[7,10]}
+{"cmd":"TURN 7,10","limit_ms":200,"side":"B","t":"request"}
+{"ns":3190661,"reply":"9,9","side":"B","t":"reply"}
+{"opponent_immediate_five":false,"scored":true,"side":"B","stats":[0,0,0,0,145,0,3,99999996,0],"t":"policy_decision"}
+{"color":1,"ns":3190661,"ply":13,"t":"move","xy":[9,9]}
+{"cmd":"TURN 9,9","limit_ms":200,"side":"A","t":"request"}
+{"ns":18331746,"reply":"6,6","side":"A","t":"reply"}
+{"reason":"unexplained inactive policy on searched move","side":"A","t":"policy_failure"}
+{"code":0,"side":"A","t":"exit"}
+{"code":0,"side":"B","t":"exit"}
+{"sha256":"fb93964efe9d33e9d9f6c2eee911918c159b726394f16d86c8970755b1119e19","side":"B","t":"stderr_seal","unconsumed":0}
+{"sha256":"a03c1cb53713cf6669f824f718dc5b1cedf69fecf90f7b41f2eb83e548d0e74c","side":"A","t":"stderr_seal","unconsumed":0}
+{"game":{"candidate_color":2,"diagnostics":{"candidate":[],"opponent":[]},"error":"unexplained inactive policy on searched move","id":2,"moves":[[8,8,170471648],[6,7,167483475],[10,7,24445996],[8,6,167475319],[9,8,5462522],[7,10,167229761],[9,9,3190661]],"opening":[[7,7],[6,8],[9,7],[5,6],[8,9],[8,5]],"pair":1,"status":"incomplete","to_move":2,"type":"game","winner":0},"t":"record"}

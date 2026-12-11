@@ -3,6 +3,7 @@ import contextlib,hashlib,json,os,sys,tempfile,unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
+from fixture_affinity import synthetic_cpu3
 T=Path(__file__).resolve().parents[1]/'tools';sys.path.insert(0,str(T))
 import value_only_screen as v
 FAKE='''#!/usr/bin/env python3
@@ -40,13 +41,7 @@ class Test(unittest.TestCase):
   so=d/'native'/'value-private.so';so.write_text('inert helper fixture')
   wk='dummy-model';(w/wk).write_text('inert bytes')
   self.ctx=contextlib.ExitStack();self.addCleanup(self.ctx.close);self.ctx.enter_context(patch.multiple(v,A=v.sha(d/'host/pbrain-1'),B=v.sha(d/'host/pbrain-0'),HELPER=v.sha(so),WEIGHTS={wk:v.sha(w/wk)},SYSTEM={'liblz4.so.1':'1'*64},mapped=lambda pid,role:v.expected_maps(role),bundle_proof=lambda d:None,verify_system=lambda:None));self.ctx.enter_context(v.profile())
-  orig=os.sched_getaffinity(0);self.addCleanup(os.sched_setaffinity,0,orig)
-  # Synthetic processes do not depend on historical logical CPU ID 3. If it is
-  # absent, map that fixture label to one real allowed core, never widen affinity.
-  if 3 not in orig:
-   actual=min(orig);get=os.sched_getaffinity;set_cpu=os.sched_setaffinity
-   self.ctx.enter_context(patch.object(os,'sched_getaffinity',lambda pid:{3 if n==actual else n for n in get(pid)}))
-   self.ctx.enter_context(patch.object(os,'sched_setaffinity',lambda pid,cpus:set_cpu(pid,{actual if n==3 else n for n in cpus})))
+  synthetic_cpu3(self,self.ctx)
   self.a=SimpleNamespace(state=self.p/'trial',bundle=d,weights=w);self.a.scope=v.stage(self.a);self.e=self.a.state/'evidence'
  def test_complete_and_replay_and_no_runtime_in_evidence(self):
   self.init();self.assertEqual(v.go(self.a),0);a=v.base.audit(self.e,self.a.scope);self.assertEqual((a['scored'],a['gate']),(8,'PASS'))
