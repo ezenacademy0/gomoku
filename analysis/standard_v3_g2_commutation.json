@@ -1,0 +1,73 @@
+{
+  "source": "canonical game 2",
+  "attacker_turn_bound": 7,
+  "white12_legal": 214,
+  "white12_direct_loss": 209,
+  "white12_quiet_compound_verified": [
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      7
+    ]
+  ],
+  "white12_checking_alternatives": [
+    {
+      "white12": [
+        4,
+        9
+      ],
+      "black13": [
+        3,
+        10
+      ],
+      "white14_direct_losses": 209,
+      "white14_reaching_identical_verified_subtree_after_B15_8_6": [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          7
+        ]
+      ]
+    },
+    {
+      "white12": [
+        3,
+        10
+      ],
+      "black13": [
+        4,
+        9
+      ],
+      "white14_direct_losses": 209,
+      "white14_reaching_identical_verified_subtree_after_B15_8_6": [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          7
+        ]
+      ]
+    }
+  ],
+  "earlier": "Recorded W10 [4,5], B11 [5,3] leads to W12 with every legal move proved losing."
+}

@@ -68,3 +68,10 @@ started trial. Do not evade that rule by creating another state directory.
 Tests use trivial scripted actors only. They cover color reversal, input and
 trace hashes, timeout under the actual hard clock, protocol errors, overlines,
 D4 opening separation, and threshold edge cases.
+
+## Recorded initial comparison
+
+Proposed A (own-VCF, SHA-256 46f8911e…) versus original B (M1, ce1c0f79…): all eight scored, 4–4, no draws or timeouts, 1:1 in all four pairs, Black won all games. The gate was not met. On a shared host both engines were limited to logical CPU 3; no exclusive-host claim. The receipt and all evidence are portable (no binaries):
+```sh
+python3 -B tools/development_ladder.py audit --evidence benchmarks/ladder-own-vcf-vs-m1-standard-200ms --scope 792044116bf7669e0547c08305b9edcd68ed270840041f9bdf2fa5fb580fa86f
+```

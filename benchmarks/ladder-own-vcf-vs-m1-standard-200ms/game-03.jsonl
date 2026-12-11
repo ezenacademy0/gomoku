@@ -1,0 +1,83 @@
+{"A_color":1,"id":3,"opening":[[7,7],[9,7],[6,9],[8,5]],"t":"fixture"}
+{"cmd":"START 15","limit_ms":15000,"side":"A","t":"request"}
+{"ns":1135997,"reply":"OK","side":"A","t":"reply"}
+{"line":"INFO rule 1","side":"A","t":"info"}
+{"line":"INFO timeout_turn 200","side":"A","t":"info"}
+{"line":"INFO timeout_match 0","side":"A","t":"info"}
+{"line":"INFO thread_num 1","side":"A","t":"info"}
+{"line":"INFO pondering 0","side":"A","t":"info"}
+{"cmd":"BOARD\n7,7,1\n1,1,2\n8,7,1\n3,1,2\n9,7,1\n1,3,2\n10,7,1\n3,3,2\nDONE","limit_ms":15000,"side":"A","t":"request"}
+{"ns":1629449,"reply":"6,7","side":"A","t":"reply"}
+{"cmd":"RESTART","limit_ms":15000,"side":"A","t":"request"}
+{"ns":29154,"reply":"OK","side":"A","t":"reply"}
+{"cmd":"START 15","limit_ms":15000,"side":"B","t":"request"}
+{"ns":1452894,"reply":"OK","side":"B","t":"reply"}
+{"line":"INFO rule 1","side":"B","t":"info"}
+{"line":"INFO timeout_turn 200","side":"B","t":"info"}
+{"line":"INFO timeout_match 0","side":"B","t":"info"}
+{"line":"INFO thread_num 1","side":"B","t":"info"}
+{"line":"INFO pondering 0","side":"B","t":"info"}
+{"cmd":"BOARD\n7,7,1\n1,1,2\n8,7,1\n3,1,2\n9,7,1\n1,3,2\n10,7,1\n3,3,2\nDONE","limit_ms":15000,"side":"B","t":"request"}
+{"ns":2077273,"reply":"6,7","side":"B","t":"reply"}
+{"cmd":"RESTART","limit_ms":15000,"side":"B","t":"request"}
+{"ns":23405,"reply":"OK","side":"B","t":"reply"}
+{"cmd":"BOARD\n7,7,1\n9,7,2\n6,9,1\n8,5,2\nDONE","limit_ms":200,"side":"A","t":"request"}
+{"ns":167124184,"reply":"5,8","side":"A","t":"reply"}
+{"color":1,"ns":167124184,"ply":5,"t":"move","xy":[5,8]}
+{"cmd":"BOARD\n7,7,2\n9,7,1\n6,9,2\n8,5,1\n5,8,2\nDONE","limit_ms":200,"side":"B","t":"request"}
+{"ns":167151334,"reply":"8,8","side":"B","t":"reply"}
+{"color":2,"ns":167151334,"ply":6,"t":"move","xy":[8,8]}
+{"cmd":"TURN 8,8","limit_ms":200,"side":"A","t":"request"}
+{"ns":167120479,"reply":"7,10","side":"A","t":"reply"}
+{"color":1,"ns":167120479,"ply":7,"t":"move","xy":[7,10]}
+{"cmd":"TURN 7,10","limit_ms":200,"side":"B","t":"request"}
+{"ns":167153718,"reply":"8,11","side":"B","t":"reply"}
+{"color":2,"ns":167153718,"ply":8,"t":"move","xy":[8,11]}
+{"cmd":"TURN 8,11","limit_ms":200,"side":"A","t":"request"}
+{"ns":167139066,"reply":"7,9","side":"A","t":"reply"}
+{"color":1,"ns":167139066,"ply":9,"t":"move","xy":[7,9]}
+{"cmd":"TURN 7,9","limit_ms":200,"side":"B","t":"request"}
+{"ns":167141480,"reply":"7,8","side":"B","t":"reply"}
+{"color":2,"ns":167141480,"ply":10,"t":"move","xy":[7,8]}
+{"cmd":"TURN 7,8","limit_ms":200,"side":"A","t":"request"}
+{"ns":167123041,"reply":"6,8","side":"A","t":"reply"}
+{"color":1,"ns":167123041,"ply":11,"t":"move","xy":[6,8]}
+{"cmd":"TURN 6,8","limit_ms":200,"side":"B","t":"request"}
+{"ns":164276783,"reply":"8,6","side":"B","t":"reply"}
+{"color":2,"ns":164276783,"ply":12,"t":"move","xy":[8,6]}
+{"cmd":"TURN 8,6","limit_ms":200,"side":"A","t":"request"}
+{"ns":46906764,"reply":"8,7","side":"A","t":"reply"}
+{"color":1,"ns":46906764,"ply":13,"t":"move","xy":[8,7]}
+{"cmd":"TURN 8,7","limit_ms":200,"side":"B","t":"request"}
+{"ns":167152326,"reply":"6,7","side":"B","t":"reply"}
+{"color":2,"ns":167152326,"ply":14,"t":"move","xy":[6,7]}
+{"cmd":"TURN 6,7","limit_ms":200,"side":"A","t":"request"}
+{"ns":22915726,"reply":"8,9","side":"A","t":"reply"}
+{"color":1,"ns":22915726,"ply":15,"t":"move","xy":[8,9]}
+{"cmd":"TURN 8,9","limit_ms":200,"side":"B","t":"request"}
+{"ns":167124344,"reply":"9,9","side":"B","t":"reply"}
+{"color":2,"ns":167124344,"ply":16,"t":"move","xy":[9,9]}
+{"cmd":"TURN 9,9","limit_ms":200,"side":"A","t":"request"}
+{"ns":5700848,"reply":"5,7","side":"A","t":"reply"}
+{"color":1,"ns":5700848,"ply":17,"t":"move","xy":[5,7]}
+{"cmd":"TURN 5,7","limit_ms":200,"side":"B","t":"request"}
+{"ns":167193384,"reply":"8,10","side":"B","t":"reply"}
+{"color":2,"ns":167193384,"ply":18,"t":"move","xy":[8,10]}
+{"cmd":"TURN 8,10","limit_ms":200,"side":"A","t":"request"}
+{"ns":561484,"reply":"5,9","side":"A","t":"reply"}
+{"color":1,"ns":561484,"ply":19,"t":"move","xy":[5,9]}
+{"cmd":"TURN 5,9","limit_ms":200,"side":"B","t":"request"}
+{"ns":163826,"reply":"4,9","side":"B","t":"reply"}
+{"color":2,"ns":163826,"ply":20,"t":"move","xy":[4,9]}
+{"cmd":"TURN 4,9","limit_ms":200,"side":"A","t":"request"}
+{"ns":153500,"reply":"5,6","side":"A","t":"reply"}
+{"color":1,"ns":153500,"ply":21,"t":"move","xy":[5,6]}
+{"cmd":"TURN 5,6","limit_ms":200,"side":"B","t":"request"}
+{"ns":350657,"reply":"5,10","side":"B","t":"reply"}
+{"color":2,"ns":350657,"ply":22,"t":"move","xy":[5,10]}
+{"cmd":"TURN 5,10","limit_ms":200,"side":"A","t":"request"}
+{"ns":126670,"reply":"5,5","side":"A","t":"reply"}
+{"color":1,"ns":126670,"ply":23,"t":"move","xy":[5,5]}
+{"code":0,"side":"B","t":"exit"}
+{"code":0,"side":"A","t":"exit"}
+{"game":{"candidate_color":1,"diagnostics":{"candidate":[],"opponent":[]},"id":3,"moves":[[5,8,167124184],[8,8,167151334],[7,10,167120479],[8,11,167153718],[7,9,167139066],[7,8,167141480],[6,8,167123041],[8,6,164276783],[8,7,46906764],[6,7,167152326],[8,9,22915726],[9,9,167124344],[5,7,5700848],[8,10,167193384],[5,9,561484],[4,9,163826],[5,6,153500],[5,10,350657],[5,5,126670]],"opening":[[7,7],[9,7],[6,9],[8,5]],"pair":2,"status":"won","type":"game","winner":1},"t":"record"}

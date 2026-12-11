@@ -16,3 +16,5 @@ cmp /tmp/standard_v3_fresh_audit.json analysis/standard_v3_fresh_audit.json
 ```
 
 Each positive direct certificate is independently replayed by the [geometric exact-five checker](../tools/audit_standard_vcf.py). A compound cover permits only selected opponent setup moves but expands **every** legal candidate reply, including counterwins. Setup proposals restrict discovery, not validity. A proof found earlier is not necessarily the earliest game-theoretic mistake. Negative results mean unknown. See the [separate bounded quiet-attack prototype](quiet-vct/README.md): it cannot yet discover the above multi-layer proofs live.
+
+[Subsequent independently verified transpositions](standard_v3_g2_commutation.md) extend the second-game certificate earlier to the actual White 10th ply. This supersedes the narrower unknown for that move, not the unknown values of alternatives.

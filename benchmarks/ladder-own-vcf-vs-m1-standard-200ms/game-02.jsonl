@@ -1,0 +1,65 @@
+{"A_color":2,"id":2,"opening":[[7,7],[9,8],[6,8],[7,5]],"t":"fixture"}
+{"cmd":"START 15","limit_ms":15000,"side":"B","t":"request"}
+{"ns":1444792,"reply":"OK","side":"B","t":"reply"}
+{"line":"INFO rule 1","side":"B","t":"info"}
+{"line":"INFO timeout_turn 200","side":"B","t":"info"}
+{"line":"INFO timeout_match 0","side":"B","t":"info"}
+{"line":"INFO thread_num 1","side":"B","t":"info"}
+{"line":"INFO pondering 0","side":"B","t":"info"}
+{"cmd":"BOARD\n7,7,1\n1,1,2\n8,7,1\n3,1,2\n9,7,1\n1,3,2\n10,7,1\n3,3,2\nDONE","limit_ms":15000,"side":"B","t":"request"}
+{"ns":2058975,"reply":"6,7","side":"B","t":"reply"}
+{"cmd":"RESTART","limit_ms":15000,"side":"B","t":"request"}
+{"ns":61272,"reply":"OK","side":"B","t":"reply"}
+{"cmd":"START 15","limit_ms":15000,"side":"A","t":"request"}
+{"ns":148854,"reply":"OK","side":"A","t":"reply"}
+{"line":"INFO rule 1","side":"A","t":"info"}
+{"line":"INFO timeout_turn 200","side":"A","t":"info"}
+{"line":"INFO timeout_match 0","side":"A","t":"info"}
+{"line":"INFO thread_num 1","side":"A","t":"info"}
+{"line":"INFO pondering 0","side":"A","t":"info"}
+{"cmd":"BOARD\n7,7,1\n1,1,2\n8,7,1\n3,1,2\n9,7,1\n1,3,2\n10,7,1\n3,3,2\nDONE","limit_ms":15000,"side":"A","t":"request"}
+{"ns":2119216,"reply":"6,7","side":"A","t":"reply"}
+{"cmd":"RESTART","limit_ms":15000,"side":"A","t":"request"}
+{"ns":31487,"reply":"OK","side":"A","t":"reply"}
+{"cmd":"BOARD\n7,7,1\n9,8,2\n6,8,1\n7,5,2\nDONE","limit_ms":200,"side":"B","t":"request"}
+{"ns":167109562,"reply":"5,7","side":"B","t":"reply"}
+{"color":1,"ns":167109562,"ply":5,"t":"move","xy":[5,7]}
+{"cmd":"BOARD\n7,7,2\n9,8,1\n6,8,2\n7,5,1\n5,7,2\nDONE","limit_ms":200,"side":"A","t":"request"}
+{"ns":167120508,"reply":"6,5","side":"A","t":"reply"}
+{"color":2,"ns":167120508,"ply":6,"t":"move","xy":[6,5]}
+{"cmd":"TURN 6,5","limit_ms":200,"side":"B","t":"request"}
+{"ns":167149306,"reply":"7,9","side":"B","t":"reply"}
+{"color":1,"ns":167149306,"ply":7,"t":"move","xy":[7,9]}
+{"cmd":"TURN 7,9","limit_ms":200,"side":"A","t":"request"}
+{"ns":167137234,"reply":"4,6","side":"A","t":"reply"}
+{"color":2,"ns":167137234,"ply":8,"t":"move","xy":[4,6]}
+{"cmd":"TURN 4,6","limit_ms":200,"side":"B","t":"request"}
+{"ns":39791623,"reply":"5,9","side":"B","t":"reply"}
+{"color":1,"ns":39791623,"ply":9,"t":"move","xy":[5,9]}
+{"cmd":"TURN 5,9","limit_ms":200,"side":"A","t":"request"}
+{"ns":167151865,"reply":"8,6","side":"A","t":"reply"}
+{"color":2,"ns":167151865,"ply":10,"t":"move","xy":[8,6]}
+{"cmd":"TURN 8,6","limit_ms":200,"side":"B","t":"request"}
+{"ns":6350886,"reply":"6,9","side":"B","t":"reply"}
+{"color":1,"ns":6350886,"ply":11,"t":"move","xy":[6,9]}
+{"cmd":"TURN 6,9","limit_ms":200,"side":"A","t":"request"}
+{"ns":167993000,"reply":"4,9","side":"A","t":"reply"}
+{"color":2,"ns":167993000,"ply":12,"t":"move","xy":[4,9]}
+{"cmd":"TURN 4,9","limit_ms":200,"side":"B","t":"request"}
+{"ns":1525623,"reply":"6,7","side":"B","t":"reply"}
+{"color":1,"ns":1525623,"ply":13,"t":"move","xy":[6,7]}
+{"cmd":"TURN 6,7","limit_ms":200,"side":"A","t":"request"}
+{"ns":95075423,"reply":"8,7","side":"A","t":"reply"}
+{"color":2,"ns":95075423,"ply":14,"t":"move","xy":[8,7]}
+{"cmd":"TURN 8,7","limit_ms":200,"side":"B","t":"request"}
+{"ns":204738,"reply":"6,10","side":"B","t":"reply"}
+{"color":1,"ns":204738,"ply":15,"t":"move","xy":[6,10]}
+{"cmd":"TURN 6,10","limit_ms":200,"side":"A","t":"request"}
+{"ns":206771,"reply":"6,6","side":"A","t":"reply"}
+{"color":2,"ns":206771,"ply":16,"t":"move","xy":[6,6]}
+{"cmd":"TURN 6,6","limit_ms":200,"side":"B","t":"request"}
+{"ns":110246,"reply":"6,11","side":"B","t":"reply"}
+{"color":1,"ns":110246,"ply":17,"t":"move","xy":[6,11]}
+{"code":0,"side":"A","t":"exit"}
+{"code":0,"side":"B","t":"exit"}
+{"game":{"candidate_color":2,"diagnostics":{"candidate":[],"opponent":[]},"id":2,"moves":[[5,7,167109562],[6,5,167120508],[7,9,167149306],[4,6,167137234],[5,9,39791623],[8,6,167151865],[6,9,6350886],[4,9,167993000],[6,7,1525623],[8,7,95075423],[6,10,204738],[6,6,206771],[6,11,110246]],"opening":[[7,7],[9,8],[6,8],[7,5]],"pair":1,"status":"won","type":"game","winner":1},"t":"record"}
