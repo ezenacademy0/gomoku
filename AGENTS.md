@@ -1,10 +1,14 @@
 AGENTS.md
 
-목표 : 
+최종 목표 : 
 오목 rapfi 상대로 90% 이상 승률을 기록하는 새로운 오목 봇(엔진)을 만드세요
-rapfi 저장소 = https://github.com/dotb1ue/rapfi
 
-각 룰에서 흑백 색상 상관없이 최고 설정의 rapfi 상대로 10판씩 90% 승률을 넘기는 것이 목표입니다
+rapfi 저장소 = https://github.com/dotb1ue/rapfi
+버전 : 최신 버전
+설정 : 최고 설정
+시간 : 착수 제한 시간 20초
+
+룰당 흑 5판·백 5판, 9승 이상, 무승부는 승리로 세지 않기
 1. 타라구치-10 (Taraguchi-10)
 2. 스왑2 (Swap2)
 3. 소소르브-8 (Soosõrv-8)
