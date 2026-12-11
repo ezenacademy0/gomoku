@@ -1,0 +1,28 @@
+{
+ "aug": {
+  "freestyle": 11,
+  "admitted_games": 11,
+  "immediate": 41,
+  "eligible_games": 11,
+  "rows": 130
+ },
+ "sep": {
+  "freestyle": 292,
+  "admitted_games": 272,
+  "eligible_games": 260,
+  "rows": 3132,
+  "immediate": 621,
+  "family_duplicate": 20,
+  "position_duplicate": 3
+ },
+ "oct": {
+  "freestyle": 265,
+  "invalid": 6,
+  "admitted_games": 222,
+  "eligible_games": 220,
+  "rows": 2471,
+  "family_duplicate": 37,
+  "immediate": 608,
+  "position_duplicate": 7
+ }
+}
