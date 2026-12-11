@@ -53,7 +53,7 @@ python3 tools/match.py audit match-runs/standard.jsonl
 
 일부 항목은 착수 규칙이 아니라 제안·선택·색 교환까지 포함하는 개국 절차입니다. 양 엔진이 실제 선택을 하지 않은 초기 배치에서 시작한 대국을 Taraguchi‑10, Soosõrv‑8, Yamaguchi, RIF 등 공식 개국 대국으로 대신하지 않습니다. Pro와 Long Pro 및 여러 Caro 변형도 구분합니다. [상대 엔진의 규칙별 범위](docs/rapfi.md#native-support-is-not-referee-support).
 
-**새 20초 심화 프로필은 대국 시작 전 검사에서 멈췄습니다.** 후보 설정은 확인했지만 공식 Rapfi의 대기 스레드 수가 감독기의 예상과 달랐습니다. 이 범위의 정식 대국은 0판입니다. [원본과 재현 명령](analysis/formal-preflight/README.md) · [별도 대국 감독기](docs/formal-standard-supervisor.md)
+**새 20초 심화 프로필은 공유 CPU 3개에서 설정을 확인했지만, 이 점검으로 치른 정식 대국은 0판입니다.** 처음에는 Rapfi의 유휴 OS 작업 수를 잘못 가정해 중단했습니다. [별도 설정 검사](analysis/formal-setup-v2/README.md)에서는 후보의 심화 설정, 상대의 표준 가중치 로딩, 스레드 요청을 바꿨을 때 실제 작업 교체를 확인했습니다. [처음 중단된 기록](analysis/formal-preflight/README.md) · [최고 설정이라고 단정하지 않는 이유](docs/rapfi-thread-evidence.md)
 
 [실제 진단 대국 기보](benchmarks/README.md) · [오프닝 규칙 및 지원 범위](docs/openings.md) · [대국 심판과 감사](docs/match-harness.md)
 

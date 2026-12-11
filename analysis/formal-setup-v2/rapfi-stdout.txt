@@ -1,0 +1,25 @@
+MESSAGE Load config from "config.toml"
+MESSAGE Evaluator set to mix9svq.
+OK
+name="Rapfi", version="0.43.01 (clang++ 19.1.7 on Linux SSE41 AVX2 AVX512 BMI2 VNNI)", author="Rapfi developers (see AUTHORS file)", country="China"
+MESSAGE Transposition table full: 0.0%
+name="Rapfi", version="0.43.01 (clang++ 19.1.7 on Linux SSE41 AVX2 AVX512 BMI2 VNNI)", author="Rapfi developers (see AUTHORS file)", country="China"
+MESSAGE Transposition table full: 0.0%
+MESSAGE mix9svq nnue: load weight from mix9svqstandard_bs15.bin.lz4
+6,7
+name="Rapfi", version="0.43.01 (clang++ 19.1.7 on Linux SSE41 AVX2 AVX512 BMI2 VNNI)", author="Rapfi developers (see AUTHORS file)", country="China"
+MESSAGE Transposition table full: 0.0%
+MESSAGE Transposition table cleared.
+name="Rapfi", version="0.43.01 (clang++ 19.1.7 on Linux SSE41 AVX2 AVX512 BMI2 VNNI)", author="Rapfi developers (see AUTHORS file)", country="China"
+MESSAGE Transposition table full: 0.0%
+OK
+name="Rapfi", version="0.43.01 (clang++ 19.1.7 on Linux SSE41 AVX2 AVX512 BMI2 VNNI)", author="Rapfi developers (see AUTHORS file)", country="China"
+MESSAGE Transposition table full: 0.0%
+name="Rapfi", version="0.43.01 (clang++ 19.1.7 on Linux SSE41 AVX2 AVX512 BMI2 VNNI)", author="Rapfi developers (see AUTHORS file)", country="China"
+MESSAGE Transposition table full: 0.0%
+name="Rapfi", version="0.43.01 (clang++ 19.1.7 on Linux SSE41 AVX2 AVX512 BMI2 VNNI)", author="Rapfi developers (see AUTHORS file)", country="China"
+MESSAGE Transposition table full: 0.0%
+name="Rapfi", version="0.43.01 (clang++ 19.1.7 on Linux SSE41 AVX2 AVX512 BMI2 VNNI)", author="Rapfi developers (see AUTHORS file)", country="China"
+MESSAGE Transposition table full: 0.0%
+name="Rapfi", version="0.43.01 (clang++ 19.1.7 on Linux SSE41 AVX2 AVX512 BMI2 VNNI)", author="Rapfi developers (see AUTHORS file)", country="China"
+MESSAGE Transposition table full: 0.0%

@@ -1,0 +1,4 @@
+Observed synthetic controls (not scaling or public 9-worker availability):
+admission_cases=35 synthetic root hierarchy and work/memory limits OK
+logical_team_cases=12 maps=full+scout ties=3 successful_thread_starts=321 injected_creation_failures=3 post_tasks=1 search_test_cpu_ms=53.358 (NOT scaling)
+The old and final glibc-support preprocessor guard built byte-identical native binaries on this host.

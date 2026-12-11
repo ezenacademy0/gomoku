@@ -1,0 +1,12 @@
+# Rapfi 250615: 탐색 스레드 수를 어디까지 확인할 수 있나
+
+**결론:** 공식 안정판 250615에는 일반 대국 중 **현재 탐색 스레드 수나 각 스레드의 탐색 노드 수를 그대로 돌려주는 명령이 없다.** 설정을 보냈다는 기록, 운영체제에서 발견한 스레드 수, 보조 스레드가 특정 수의 탐색에 기여했다는 근거는 서로 다르다. 아래 내용은 [안정판 소스 1be1551](https://github.com/dotb1ue/rapfi/tree/1be1551ced57e38d53ed58f6d74bf6f8b4bdc230)에만 해당한다.
+
+| 관찰 | 확인할 수 있는 것 | 확인할 수 없는 것 |
+|---|---|---|
+| `INFO thread_num N`을 보내고 대기 상태의 응답을 받음 | [설정 처리부](https://github.com/dotb1ue/rapfi/blob/1be1551ced57e38d53ed58f6d74bf6f8b4bdc230/Rapfi/command/gomocup.cpp#L342-L348)는 기존 크기와 요청값이 다르면 탐색 풀의 크기를 바꾼다. | 숫자를 되돌려주지는 않는다. [명령 목록](https://github.com/dotb1ue/rapfi/blob/1be1551ced57e38d53ed58f6d74bf6f8b4bdc230/Rapfi/command/gomocup.cpp#L1262-L1326)에 현재 개수를 조회하는 명령은 없다. [YXSHOWINFO의 256](https://github.com/dotb1ue/rapfi/blob/1be1551ced57e38d53ed58f6d74bf6f8b4bdc230/Rapfi/command/gomocup.cpp#L185-L193)은 고정된 안내값이지 현재값이 아니다. |
+| 출력 모드가 `normal`이고 **강도 100으로 최선 수순 한 개를 찾는 일반 알파베타 탐색**에서, 최종 속도 요약 직후 별도 `MESSAGE Bestline`이 나옴 | [결과를 고르는 부분](https://github.com/dotb1ue/rapfi/blob/1be1551ced57e38d53ed58f6d74bf6f8b4bdc230/Rapfi/search/ab/search.cpp#L182-L189)과 [출력 조건](https://github.com/dotb1ue/rapfi/blob/1be1551ced57e38d53ed58f6d74bf6f8b4bdc230/Rapfi/search/searchoutput.cpp#L222-L245)을 함께 보면, 그 수에서는 메인 탐색 스레드가 아닌 스레드의 결과가 선택됐다. | 3개나 9개가 모두 일했다는 뜻은 아니다. 이 줄이 없다고 단일 스레드였다고 판단할 수도 없다. `brief` 모드나 상세 출력의 `INFO BESTLINE`에는 이 판별법을 적용할 수 없다. [상세 노드 수](https://github.com/dotb1ue/rapfi/blob/1be1551ced57e38d53ed58f6d74bf6f8b4bdc230/Rapfi/search/searchoutput.cpp#L106-L123)는 후보 수 또는 전체 탐색에 대한 값이지 스레드별 값이 아니다. |
+
+**대기 상태에서 관찰한 11→13은 착수 증거가 아니다.** 실제 탐색 없이 요청을 1개에서 3개로 바꿨을 때 프로세스 전체의 운영체제 스레드 수가 두 개 늘었다. 다중 스레드 빌드는 [기존 탐색 풀을 없애고 요청한 크기로 다시 만든다](https://github.com/dotb1ue/rapfi/blob/1be1551ced57e38d53ed58f6d74bf6f8b4bdc230/Rapfi/search/searchthread.cpp#L249-L266). 한편 별도 [튜닝용 풀](https://github.com/dotb1ue/rapfi/blob/1be1551ced57e38d53ed58f6d74bf6f8b4bdc230/Rapfi/tuning/tuner.cpp#L142-L145)의 [기본 스레드 수](https://github.com/dotb1ue/rapfi/blob/1be1551ced57e38d53ed58f6d74bf6f8b4bdc230/Rapfi/external/thread-pool/include/BS_thread_pool.hpp#L889-L898)는 하드웨어 동시 실행 수에서 정해진다. 이 풀이 큰 대기 스레드 수를 설명할 수는 있지만, 스냅샷만으로 11개 각각의 역할을 확인한 것은 아니다. **이 진단으로 과거 V1 대국에 실제로 투입된 스레드 수를 소급하지 않는다.**
+
+**경기 조건 표기:** 두 엔진에 같은 CPU 집합을 허용한 것과 두 엔진이 같은 수의 탐색 스레드를 쓴 것은 다르다. CPU 할당량까지 확인해 공유 논리 CPU 9개를 사용할 수 있다면, ‘이 환경의 상대 최대 설정’은 Rapfi에 9개를 요청하고 후보의 자체 상한 3개를 따로 밝히는 조건이다. 3 대 3은 자원을 맞춘 별도 비교이며 이때의 Rapfi를 9개 CPU 환경의 최고 설정이라고 부르지 않는다. 새 기록에서는 CPU 허용 범위·할당량, 요청값, 실제 대국에서 얻은 관측을 구분해 남긴다.

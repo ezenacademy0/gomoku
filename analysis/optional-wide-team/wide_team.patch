@@ -1,0 +1,210 @@
+--- a/Makefile
++++ b/Makefile
+@@ -51,7 +51,7 @@
+ 	$(BUILD)/renju_proof_guards
+ 	python3 tests/test_renju_proof.py $(BUILD)/renju_proof_probe
+ 
+-ROOT_SPLIT_HEADERS := src/root_split_resource.hpp src/root_split_probe.hpp
++ROOT_SPLIT_HEADERS := src/root_split_resource.hpp src/root_split_probe.hpp src/wide_team.hpp
+ $(ENGINE) $(BUILD)/search_test $(BUILD)/replay_trap_probe $(BUILD)/offensive_vcf_test: $(ROOT_SPLIT_HEADERS)
+ 
+ $(BUILD)/forced_reply_test $(BUILD)/caro_parry_test: $(ROOT_SPLIT_HEADERS)
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -3,6 +3,7 @@
+ #include "pro_policy.hpp"
+ #include "root_split_probe.hpp"
+ #include "root_split_resource.hpp"
++#include "wide_team.hpp"
+ #include <algorithm>
+ #include <charconv>
+ #include <cctype>
+@@ -254,7 +255,7 @@
+                 if (!args.empty() || !board || !r || !pro::compatible(opening,n,*r))
+                     say("ERROR invalid search profile query or context");
+                 else {
+-                    int team=team_requested()?root_split::resources(std::min(requested_threads,3)).team:1;
++                    int team=team_requested()?root_split::wide::potential(requested_threads,budget()):1;
+                     say("SEARCH_PROFILE v1 deep_search="+std::to_string(deep_search)+
+                         " ceiling="+std::to_string(ceiling())+" thread_num="+std::to_string(requested_threads)+
+                         " team_limit="+std::to_string(team));
+--- a/src/search.cpp
++++ b/src/search.cpp
+@@ -10,6 +10,7 @@
+ #include "ray_codes.hpp"
+ #include "root_split_probe.hpp"
+ #include "root_split_resource.hpp"
++#include "wide_team.hpp"
+ #include <atomic>
+ #include <memory>
+ #include <thread>
+@@ -202,7 +203,8 @@
+     // All trials/epochs are owned by exactly one worker. A stable initial
+     // bound avoids racy shared alpha, and is honest about fail-low bounds.
+     Move split(int c,std::vector<Candidate> legal,Move best,int team,int fixed,RootProbe* log){
+-        team=std::min(team,static_cast<int>(legal.size()));
++        team=root_split::wide::fanout(team,static_cast<int>(legal.size()),
++            std::chrono::duration_cast<std::chrono::milliseconds>(until-Clock::now()).count());
+         // A fixed storage budget, independent of requested team size. A table
+         // follows its root between depths, never two workers at the same time.
+         std::vector<std::vector<TT>> per_root(b.cells.size());
+@@ -378,9 +380,9 @@
+     if((request<=1 && !deep) || ms<175 || b.rule!=Rule::Standard||b.n!=15)return choose_move(b,c,ms);
+     if((c!=1&&c!=2)||b.cells.size()!=225)return {-1,-1};
+     if(request<=1){Search s(b,ms);s.iteration_ceiling=cap;return s.run(c);}
+-    auto deadline=budget_stop(Clock::now(),ms);auto r=root_split::resources(std::min(request,3));Search s(b,ms,r.team<=1);s.until=deadline;
++    auto deadline=budget_stop(Clock::now(),ms);int team=root_split::wide::potential(request,ms);Search s(b,ms,team<=1);s.until=deadline;
+     s.iteration_ceiling=cap;
+-    return s.run(c,false,r.team>1?r.team:0);
++    return s.run(c,false,team>1?team:0);
+ }
+ Move choose_ordinary_renju_move(const Board& b,int color,int millis){
+     if(b.rule!=Rule::Renju||b.n!=15||b.cells.size()!=225||(color!=1&&color!=2))return {-1,-1};
+--- /dev/null
++++ b/src/wide_team.hpp
+@@ -0,0 +1,145 @@
++// Extended root-team admission only. The existing 1..3-worker branch does not
++// read any new files. No CPU affinity, cgroup, memory-limit or stack changes.
++#pragma once
++#include "root_split_resource.hpp"
++#include <cstdint>
++#include <limits>
++#include <utility>
++#if defined(__linux__) && defined(__GLIBC_PREREQ)
++#if __GLIBC_PREREQ(2,18)
++#define GOMOKU_HAS_PTHREAD_DEFAULTS 1
++#endif
++#endif
++#if defined(GOMOKU_HAS_PTHREAD_DEFAULTS)
++#include <pthread.h>
++#include <sys/resource.h>
++#endif
++namespace gomoku::root_split::wide {
++using LL=std::int64_t;
++constexpr LL MiB=1ll<<20,unbounded=std::numeric_limits<LL>::max();
++struct Bounds {int cpu=-1; LL cgmem=-1;}; // cpu 0=explicitly unlimited, -1=unknown
++inline bool token(const std::string& s,LL& value){
++    if(s=="max"){value=unbounded;return true;}
++    if(s.empty())return false;
++    value=0;
++    for(char c:s){if(c<'0'||c>'9'||value>(unbounded-(c-'0'))/10)return false;value=value*10+(c-'0');}
++    return true;
++}
++inline bool one(const std::filesystem::path& path,LL& value){
++    std::ifstream in(path);std::string s,x;return bool(in>>s)&&!(in>>x)&&token(s,value);
++}
++inline bool cpu_at(const std::filesystem::path& path,int& quota){
++    std::ifstream in(path);std::string a,b,x;LL n,p;
++    if(!(in>>a>>b)||in>>x||!token(a,n)||!token(b,p)||n==0||p==0||p==unbounded)return false;
++    quota=n==unbounded?0:int(std::min<LL>(INT_MAX,std::max<LL>(1,n/p)));return true;
++}
++// Full visible cgroup-v2 mount only; no v1/bind-subtree shortcut. Interface
++// files absent at the true hierarchy root are normal. Require at least one
++// readable bound at a visible level; unknown is NOT "unlimited".
++inline Bounds hierarchy(const std::filesystem::path& mount,const std::filesystem::path& group){
++    namespace fs=std::filesystem;
++    if(!mount.is_absolute()||!group.is_absolute())return {};
++    for(auto& part:group)if(part=="."||part=="..")return {};
++    auto dir=group=="/"?mount:(mount/group.relative_path()).lexically_normal();
++    int cpu=0,levels=0;LL mem=unbounded;
++    for(;;){
++        if(dir!=mount && dir==dir.root_path())return {};
++        bool root=dir==mount;std::error_code aerr,berr;
++        bool cf=fs::exists(dir/"cpu.max",aerr),mf=fs::exists(dir/"memory.max",berr);
++        if(aerr||berr)return {};
++        if(root&&!cf&&!mf){
++            // v2 root normally has no non-root cpu.max/memory.max. Only allow
++            // this case after a visible non-root layer and positive controller
++            // identification, not for a namespace with no readable limits.
++            std::ifstream ctr(dir/"cgroup.controllers");std::string s;bool c=false,m=false;
++            while(ctr>>s){c|=s=="cpu";m|=s=="memory";}if(!levels||!c||!m)return {};
++        }else{
++            int q=-1;LL mx=-1,cur=-1;
++            if(!cf||!mf||!cpu_at(dir/"cpu.max",q)||!one(dir/"memory.max",mx)||
++                    !one(dir/"memory.current",cur)||cur==unbounded)return {};
++            if(q>0)cpu=cpu?std::min(cpu,q):q;
++            if(mx!=unbounded)mem=std::min(mem,std::max<LL>(0,mx-cur));
++            ++levels;
++        }
++        if(root)break;
++        dir=dir.parent_path();
++    }return {cpu,mem};
++}
++inline Bounds discover(){
++#ifdef __linux__
++    namespace fs=std::filesystem;
++    std::ifstream groups("/proc/self/cgroup"),mounts("/proc/self/mountinfo");std::string l,path;
++    while(std::getline(groups,l))if(l.rfind("0::/",0)==0){path=l.substr(3);break;}
++    if(path.empty())return {};
++    while(std::getline(mounts,l)){
++        auto sep=l.find(" - ");if(sep==l.npos)continue;
++        std::istringstream left(l.substr(0,sep)),right(l.substr(sep+3));std::string id,par,dev,rt,mp,kind;
++        if(!(left>>id>>par>>dev>>rt>>mp)||!(right>>kind)||kind!="cgroup2"||rt!="/"||
++           mp.find('\\')!=mp.npos)continue;
++        return hierarchy(fs::path(mp),fs::path(path));
++    }
++#endif
++    return {};
++}
++inline LL proc_kib(const char* file,const char* key){
++    std::ifstream f(file);std::string l,s,v,unit,x;
++    while(std::getline(f,l)){
++        std::istringstream p(l);if(!(p>>s)||s!=key)continue;
++        LL n;if(!(p>>v>>unit)||unit!="kB"||p>>x||!token(v,n)||n>unbounded/1024)return -1;
++        return n*1024;
++    }return -1;
++}
++struct Memory {LL physical=-1,address=-1,thread_stack=-1;};
++inline Memory memory(LL cg){
++#if defined(GOMOKU_HAS_PTHREAD_DEFAULTS)
++    if(cg<0)return {};
++    LL host=proc_kib("/proc/meminfo","MemAvailable:");if(host<0)return {};
++    struct rlimit r{};if(getrlimit(RLIMIT_AS,&r)!=0)return {};
++    LL address=unbounded;
++    if(r.rlim_cur!=RLIM_INFINITY){
++        LL vs=proc_kib("/proc/self/status","VmSize:");if(vs<0)return {};
++        address=std::max<LL>(0,LL(std::min<std::uint64_t>(r.rlim_cur,unbounded))-vs);
++    }
++    pthread_attr_t attr;
++    if(pthread_getattr_default_np(&attr)!=0)return {};
++    std::size_t stack=0,guard=0;
++    int a=pthread_attr_getstacksize(&attr,&stack),b=pthread_attr_getguardsize(&attr,&guard);
++    pthread_attr_destroy(&attr);
++    if(a||b||stack==0||stack>1024*MiB||guard>1024*MiB)return {};
++    return {std::min(host,cg),address,LL(stack+guard)};
++#else
++    (void)cg;return {};
++#endif
++}
++inline int admit(int request,int ms,int affinity,Bounds b,Memory m,int legacy){
++    legacy=std::max(1,std::min(3,legacy));
++    if(request<4||request>9||ms<1000||affinity<4||b.cpu<0||b.cgmem<0||
++       m.physical<0||m.address<0||m.thread_stack<=0||m.thread_stack>2*1024*MiB)return legacy;
++    const int cpus=std::min({request,affinity,b.cpu?b.cpu:9});
++    // Conservative admission estimates, NOT reservations. Charge full stacks
++    // and private search heap plus slack, including a potential glibc malloc
++    // arena for each additional thread's virtual address space.
++    const LL physical=std::min(b.cgmem,m.physical),address=m.address;
++    const LL a=1+std::max<LL>(0,physical-32*MiB)/(m.thread_stack+2*MiB);
++    const LL z=1+std::max<LL>(0,address-32*MiB)/(m.thread_stack+66*MiB);
++    return int(std::max<LL>(1,std::min<LL>({cpus,a,z})));
++}
++inline int potential(int request,int ms){
++    const auto old=resources(std::min(3,request));
++    if(request<4||request>9||ms<1000||old.affinity<4||(old.quota>0&&old.quota<4))return old.team;
++    try{
++        auto b=discover();if(old.quota>0&&b.cpu>=0)b.cpu=b.cpu>0?std::min(b.cpu,old.quota):old.quota;
++        return admit(request,ms,old.affinity,b,memory(b.cgmem),old.team);
++    }catch(const std::filesystem::filesystem_error&){return old.team;}
++    catch(const std::bad_alloc&){return old.team;}
++}
++inline int fanout(int team,int nroots,long long ms_left){
++    if(team<=3)return std::min(team,nroots); // preserve existing behavior
++    int work=(nroots-1)/2; // incumbent first, then at least two siblings per worker
++    return std::min({team,nroots,std::max(std::min(3,nroots),ms_left>=500?work:0)});
++}
++}
++
++#ifdef GOMOKU_HAS_PTHREAD_DEFAULTS
++#undef GOMOKU_HAS_PTHREAD_DEFAULTS
++#endif
