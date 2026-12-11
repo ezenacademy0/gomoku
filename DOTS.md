@@ -14,9 +14,9 @@ Dot :
 1번 서브 에이전트의 안내를 받아 작업을 진행하세요.
 
 Dot (Reporter)
-├── Sub Agent 1 (Orchestrator)
-├── Sub Agent 2
-├── Sub Agent 3
-├── Sub Agent 4
-├── Sub Agent 5
-└── Sub Agent 6
+├── Sub Agent GPT‑6.2 Astra + Ultra 1 (Orchestrator)
+├── Sub Agent GPT‑6.2 Astra + Ultra 2
+├── Sub Agent GPT‑6.2 Astra + Ultra 3
+├── Sub Agent GPT‑6.2 Astra + Ultra 4
+├── Sub Agent GPT‑6.2 Astra + Ultra 5
+└── Sub Agent GPT‑6.2 Astra + Ultra 6
