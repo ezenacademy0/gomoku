@@ -1,0 +1,194 @@
+{
+  "fixture_sha256": "50ce491c9b5f05614e3234c1c8e00b8abcf7e20da953e464bf2e2e17f2809a39",
+  "oracle": [
+    {
+      "id": "Q01",
+      "goal": "attack",
+      "anchor": [
+        7,
+        7
+      ],
+      "anchor_check": {
+        "label": "proves_win",
+        "all_defender_replies": 216
+      }
+    },
+    {
+      "id": "Q02",
+      "goal": "attack",
+      "anchor": [
+        4,
+        4
+      ],
+      "anchor_check": {
+        "label": "proves_win",
+        "all_defender_replies": 216
+      }
+    },
+    {
+      "id": "Q03",
+      "goal": "attack",
+      "anchor": [
+        10,
+        10
+      ],
+      "anchor_check": {
+        "label": "proves_win",
+        "all_defender_replies": 215
+      }
+    },
+    {
+      "id": "D01",
+      "goal": "defense",
+      "anchor": [
+        5,
+        8
+      ],
+      "anchor_check": {
+        "label": "evades_short_loss"
+      },
+      "decoy": [
+        9,
+        9
+      ],
+      "decoy_check": {
+        "label": "proves_opponent_win",
+        "opponent_witness": [
+          {
+            "play": [
+              5,
+              8
+            ],
+            "win_cells": [
+              [
+                3,
+                8
+              ],
+              [
+                8,
+                8
+              ]
+            ],
+            "type": "fork"
+          }
+        ]
+      },
+      "bounded_evasions": [
+        [
+          3,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "all_legal": 215
+    },
+    {
+      "id": "D02",
+      "goal": "defense",
+      "anchor": [
+        7,
+        7
+      ],
+      "anchor_check": {
+        "label": "evades_short_loss"
+      },
+      "decoy": [
+        3,
+        3
+      ],
+      "decoy_check": {
+        "label": "proves_opponent_win",
+        "opponent_witness": [
+          {
+            "play": [
+              7,
+              7
+            ],
+            "win_cells": [
+              [
+                4,
+                7
+              ],
+              [
+                9,
+                7
+              ],
+              [
+                8,
+                8
+              ]
+            ],
+            "type": "fork"
+          }
+        ]
+      },
+      "bounded_evasions": [
+        [
+          7,
+          7
+        ]
+      ],
+      "all_legal": 214
+    },
+    {
+      "id": "D03",
+      "goal": "defense",
+      "anchor": [
+        10,
+        9
+      ],
+      "anchor_check": {
+        "label": "evades_short_loss"
+      },
+      "decoy": [
+        6,
+        4
+      ],
+      "decoy_check": {
+        "label": "proves_opponent_win",
+        "opponent_witness": [
+          {
+            "play": [
+              10,
+              9
+            ],
+            "win_cells": [
+              [
+                10,
+                6
+              ],
+              [
+                10,
+                11
+              ]
+            ],
+            "type": "fork"
+          }
+        ]
+      },
+      "bounded_evasions": [
+        [
+          10,
+          6
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "all_legal": 209
+    }
+  ],
+  "note": "evades_short_loss is not game-theoretic safety; unknown is not a loss."
+}

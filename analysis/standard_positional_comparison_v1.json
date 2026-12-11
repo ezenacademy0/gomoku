@@ -1,0 +1,316 @@
+{
+  "fixture_sha256": "50ce491c9b5f05614e3234c1c8e00b8abcf7e20da953e464bf2e2e17f2809a39",
+  "binary_sha256": {
+    "base": "d6d046d83c9b2f31a2cc01ca85e599daece73d222d4dd4309b6ce347e9bf97db",
+    "candidate": "37a384c37320a7f70ef86c94e6b14793996e1863811245a712ac1a6ae38ec376",
+    "base_depth": "56453659783c54b8f35d6f307109acdb6f4a02ecd761fac3e9bf50c28a846788",
+    "candidate_depth": "f0402e5265377690a2331eeece33073c1d3f4aaaae821ecc01407e26bba0c0e1"
+  },
+  "modes": {
+    "timed_100ms": [
+      {
+        "id": "Q01",
+        "goal": "attack",
+        "base": {
+          "move": [
+            7,
+            7
+          ],
+          "grade": {
+            "label": "proves_win",
+            "all_defender_replies": 216
+          }
+        },
+        "candidate": {
+          "move": [
+            7,
+            7
+          ],
+          "grade": {
+            "label": "proves_win",
+            "all_defender_replies": 216
+          }
+        }
+      },
+      {
+        "id": "Q02",
+        "goal": "attack",
+        "candidate": {
+          "move": [
+            4,
+            4
+          ],
+          "grade": {
+            "label": "proves_win",
+            "all_defender_replies": 216
+          }
+        },
+        "base": {
+          "move": [
+            4,
+            4
+          ],
+          "grade": {
+            "label": "proves_win",
+            "all_defender_replies": 216
+          }
+        }
+      },
+      {
+        "id": "Q03",
+        "goal": "attack",
+        "base": {
+          "move": [
+            10,
+            10
+          ],
+          "grade": {
+            "label": "proves_win",
+            "all_defender_replies": 215
+          }
+        },
+        "candidate": {
+          "move": [
+            10,
+            10
+          ],
+          "grade": {
+            "label": "proves_win",
+            "all_defender_replies": 215
+          }
+        }
+      },
+      {
+        "id": "D01",
+        "goal": "defense",
+        "candidate": {
+          "move": [
+            5,
+            8
+          ],
+          "grade": {
+            "label": "evades_short_loss"
+          }
+        },
+        "base": {
+          "move": [
+            5,
+            8
+          ],
+          "grade": {
+            "label": "evades_short_loss"
+          }
+        }
+      },
+      {
+        "id": "D02",
+        "goal": "defense",
+        "base": {
+          "move": [
+            7,
+            7
+          ],
+          "grade": {
+            "label": "evades_short_loss"
+          }
+        },
+        "candidate": {
+          "move": [
+            7,
+            7
+          ],
+          "grade": {
+            "label": "evades_short_loss"
+          }
+        }
+      },
+      {
+        "id": "D03",
+        "goal": "defense",
+        "candidate": {
+          "move": [
+            10,
+            9
+          ],
+          "grade": {
+            "label": "evades_short_loss"
+          }
+        },
+        "base": {
+          "move": [
+            10,
+            9
+          ],
+          "grade": {
+            "label": "evades_short_loss"
+          }
+        }
+      }
+    ],
+    "fixed_depth_3": [
+      {
+        "id": "Q01",
+        "goal": "attack",
+        "base": {
+          "move": [
+            7,
+            7
+          ],
+          "nodes": 142,
+          "measured_us": 2126,
+          "grade": {
+            "label": "proves_win",
+            "all_defender_replies": 216
+          }
+        },
+        "candidate": {
+          "move": [
+            7,
+            7
+          ],
+          "nodes": 126,
+          "measured_us": 2220,
+          "grade": {
+            "label": "proves_win",
+            "all_defender_replies": 216
+          }
+        }
+      },
+      {
+        "id": "Q02",
+        "goal": "attack",
+        "candidate": {
+          "move": [
+            4,
+            4
+          ],
+          "nodes": 126,
+          "measured_us": 2796,
+          "grade": {
+            "label": "proves_win",
+            "all_defender_replies": 216
+          }
+        },
+        "base": {
+          "move": [
+            4,
+            4
+          ],
+          "nodes": 142,
+          "measured_us": 2099,
+          "grade": {
+            "label": "proves_win",
+            "all_defender_replies": 216
+          }
+        }
+      },
+      {
+        "id": "Q03",
+        "goal": "attack",
+        "base": {
+          "move": [
+            10,
+            10
+          ],
+          "nodes": 142,
+          "measured_us": 2822,
+          "grade": {
+            "label": "proves_win",
+            "all_defender_replies": 215
+          }
+        },
+        "candidate": {
+          "move": [
+            10,
+            10
+          ],
+          "nodes": 128,
+          "measured_us": 2237,
+          "grade": {
+            "label": "proves_win",
+            "all_defender_replies": 215
+          }
+        }
+      },
+      {
+        "id": "D01",
+        "goal": "defense",
+        "candidate": {
+          "move": [
+            5,
+            8
+          ],
+          "nodes": 174,
+          "measured_us": 3041,
+          "grade": {
+            "label": "evades_short_loss"
+          }
+        },
+        "base": {
+          "move": [
+            5,
+            8
+          ],
+          "nodes": 174,
+          "measured_us": 7023,
+          "grade": {
+            "label": "evades_short_loss"
+          }
+        }
+      },
+      {
+        "id": "D02",
+        "goal": "defense",
+        "base": {
+          "move": [
+            7,
+            7
+          ],
+          "nodes": 179,
+          "measured_us": 4757,
+          "grade": {
+            "label": "evades_short_loss"
+          }
+        },
+        "candidate": {
+          "move": [
+            7,
+            7
+          ],
+          "nodes": 172,
+          "measured_us": 4903,
+          "grade": {
+            "label": "evades_short_loss"
+          }
+        }
+      },
+      {
+        "id": "D03",
+        "goal": "defense",
+        "candidate": {
+          "move": [
+            10,
+            9
+          ],
+          "nodes": 244,
+          "measured_us": 3556,
+          "grade": {
+            "label": "evades_short_loss"
+          }
+        },
+        "base": {
+          "move": [
+            10,
+            9
+          ],
+          "nodes": 256,
+          "measured_us": 3145,
+          "grade": {
+            "label": "evades_short_loss"
+          }
+        }
+      }
+    ]
+  },
+  "note": "Independent hand-designed six-board gate, one call per binary per board, alternating A/B order across fixtures. A successful short defense is not a global save."
+}

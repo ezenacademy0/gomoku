@@ -1,0 +1,14 @@
+{
+  "version": "positional-1",
+  "rule": "Standard exact-five, 15x15; zero-based x,y",
+  "frozen_protocol": {"fixed_depth": 3, "clock_ms": 100, "draw_or_strength_claim": false, "proof_horizon_attacker_turns_after_setup": 2},
+  "scoring": {"attack":"Any returned move wins this metric if it wins immediately or after every legal opponent reply the mover has a verified direct win or a move making two distinct immediate winning ends, with no prior defender counterwin. A failed certificate is unknown.","defense":"Any returned move passes the short defense metric if it wins immediately or avoids all opponent one- or two-attacker-turn forcing-win certificates. Passing is not a forced save. A failing move is proved to lose."},
+  "fixtures":[
+    {"id":"Q01","goal":"attack","motif":"two broken horizontal/vertical threats","candidate":1,"black":[[6,7],[9,7],[7,6],[7,9]],"white":[[1,1],[12,2],[2,11],[12,12]],"anchor":[7,7],"anchor_expected":"proves_win"},
+    {"id":"Q02","goal":"attack","motif":"two oblique threats near corner","candidate":1,"black":[[3,5],[5,3],[2,2],[5,5]],"white":[[10,0],[12,12],[8,10],[0,10]],"anchor":[4,4],"anchor_expected":"proves_win"},
+    {"id":"Q03","goal":"attack","motif":"white crossover away from center","candidate":2,"black":[[1,1],[12,3],[3,10],[13,13],[5,5]],"white":[[10,8],[10,9],[8,12],[11,9]],"anchor":[10,10],"anchor_expected":"proves_win"},
+    {"id":"D01","goal":"defense","motif":"broken push with an orthogonal continuation","candidate":1,"black":[[0,1],[12,1],[2,12],[13,13],[10,3]],"white":[[4,8],[6,8],[7,8],[5,6],[5,7]],"anchor":[5,8],"anchor_expected":"evades_short_loss","decoy":[9,9],"decoy_expected":"proves_opponent_win"},
+    {"id":"D02","goal":"defense","motif":"one square defuses separate diagonal and horizontal threats","candidate":2,"black":[[4,4],[5,5],[6,6],[5,7],[6,7],[8,7]],"white":[[1,1],[10,1],[12,11],[2,11],[10,4]],"anchor":[7,7],"anchor_expected":"evades_short_loss","decoy":[3,3],"decoy_expected":"proves_opponent_win"},
+    {"id":"D03","goal":"defense","motif":"defend actual bent four rather than visually dominant overline gap","candidate":1,"black":[[1,1],[12,1],[2,13],[12,13],[1,8],[4,10],[7,12],[8,1]],"white":[[4,4],[5,4],[7,4],[8,4],[9,4],[10,7],[10,8],[10,10]],"anchor":[10,9],"anchor_expected":"evades_short_loss","decoy":[6,4],"decoy_expected":"proves_opponent_win"}
+  ]
+}
