@@ -1,0 +1,397 @@
+{
+  "tests": [
+    {
+      "id": "cross",
+      "budget_ms": 100,
+      "elapsed_us": 375,
+      "proved": true,
+      "setup": [
+        8,
+        6
+      ],
+      "covered": 215,
+      "coverage_sha": "bad3c0d902d82c2487bf3826e7de21c7c9ee6997edcdf1a06132749d79d164ef"
+    },
+    {
+      "id": "rotated",
+      "budget_ms": 100,
+      "elapsed_us": 360,
+      "proved": true,
+      "setup": [
+        8,
+        8
+      ],
+      "covered": 215,
+      "coverage_sha": "b7f5353516ebde2df9924a1eb23d1b43d8eed563355f6d079e66c9774cfed685"
+    },
+    {
+      "id": "preempt",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "counterwin",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "overline_guards",
+      "budget_ms": 100,
+      "elapsed_us": 413,
+      "proved": false
+    },
+    {
+      "id": "cross",
+      "budget_ms": 200,
+      "elapsed_us": 360,
+      "proved": true,
+      "setup": [
+        8,
+        6
+      ],
+      "covered": 215,
+      "coverage_sha": "bad3c0d902d82c2487bf3826e7de21c7c9ee6997edcdf1a06132749d79d164ef"
+    },
+    {
+      "id": "rotated",
+      "budget_ms": 200,
+      "elapsed_us": 338,
+      "proved": true,
+      "setup": [
+        8,
+        8
+      ],
+      "covered": 215,
+      "coverage_sha": "b7f5353516ebde2df9924a1eb23d1b43d8eed563355f6d079e66c9774cfed685"
+    },
+    {
+      "id": "preempt",
+      "budget_ms": 200,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "counterwin",
+      "budget_ms": 200,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "overline_guards",
+      "budget_ms": 200,
+      "elapsed_us": 403,
+      "proved": false
+    },
+    {
+      "id": "cross",
+      "budget_ms": 500,
+      "elapsed_us": 361,
+      "proved": true,
+      "setup": [
+        8,
+        6
+      ],
+      "covered": 215,
+      "coverage_sha": "bad3c0d902d82c2487bf3826e7de21c7c9ee6997edcdf1a06132749d79d164ef"
+    },
+    {
+      "id": "rotated",
+      "budget_ms": 500,
+      "elapsed_us": 352,
+      "proved": true,
+      "setup": [
+        8,
+        8
+      ],
+      "covered": 215,
+      "coverage_sha": "b7f5353516ebde2df9924a1eb23d1b43d8eed563355f6d079e66c9774cfed685"
+    },
+    {
+      "id": "preempt",
+      "budget_ms": 500,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "counterwin",
+      "budget_ms": 500,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "overline_guards",
+      "budget_ms": 500,
+      "elapsed_us": 421,
+      "proved": false
+    }
+  ],
+  "historical": [
+    {
+      "id": "G1P1",
+      "budget_ms": 100,
+      "elapsed_us": 79,
+      "proved": false
+    },
+    {
+      "id": "G1P3",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "G1P5",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "G1P7",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "G1P9",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "G1P11",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "G1P13",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "G1P15",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "G1P17",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "G1P19",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "G1P21",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "G1P23",
+      "budget_ms": 100,
+      "elapsed_us": 369,
+      "proved": false
+    },
+    {
+      "id": "G1P25",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "G1P27",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "G1P29",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "G1P31",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "G1P33",
+      "budget_ms": 100,
+      "elapsed_us": 422,
+      "proved": false
+    },
+    {
+      "id": "G1P35",
+      "budget_ms": 100,
+      "elapsed_us": 664,
+      "proved": false
+    },
+    {
+      "id": "G1P37",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "G1P39",
+      "budget_ms": 100,
+      "elapsed_us": 2214,
+      "proved": false
+    },
+    {
+      "id": "G1P41",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "G1P43",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "G1P45",
+      "budget_ms": 100,
+      "elapsed_us": 11594,
+      "proved": false
+    },
+    {
+      "id": "G1P47",
+      "budget_ms": 100,
+      "elapsed_us": 28263,
+      "proved": false
+    },
+    {
+      "id": "G1P49",
+      "budget_ms": 100,
+      "elapsed_us": 5305,
+      "proved": false
+    },
+    {
+      "id": "G1P51",
+      "budget_ms": 100,
+      "elapsed_us": 2,
+      "proved": false
+    },
+    {
+      "id": "G1P53",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "G1P55",
+      "budget_ms": 100,
+      "elapsed_us": 17746,
+      "proved": true,
+      "setup": [
+        3,
+        10
+      ],
+      "covered": 169,
+      "coverage_sha": "d996907a23c2b9c956eece355e0d9e1f65d37071257aed1719c32c176eadbe04"
+    },
+    {
+      "id": "G1P57",
+      "budget_ms": 100,
+      "elapsed_us": 3640,
+      "proved": true,
+      "setup": [
+        3,
+        10
+      ],
+      "covered": 167,
+      "coverage_sha": "9d3ee97c94fa3846efad057d392a8d2f28aa2b7d396c1aa7764676b158f9c8ce"
+    },
+    {
+      "id": "G1P59",
+      "budget_ms": 100,
+      "elapsed_us": 949,
+      "proved": false
+    },
+    {
+      "id": "G1P61",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "G2P2",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "G2P4",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "G2P6",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "G2P8",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "G2P10",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "G2P12",
+      "budget_ms": 100,
+      "elapsed_us": 4,
+      "proved": false
+    },
+    {
+      "id": "G2P14",
+      "budget_ms": 100,
+      "elapsed_us": 1,
+      "proved": false
+    },
+    {
+      "id": "G2P16",
+      "budget_ms": 100,
+      "elapsed_us": 371,
+      "proved": true,
+      "setup": [
+        8,
+        3
+      ],
+      "covered": 208,
+      "coverage_sha": "b75b698708586d3d22d8cb23fb10639dcee79675389e151de2b1a64d4c9dd93e"
+    },
+    {
+      "id": "G2P18",
+      "budget_ms": 100,
+      "elapsed_us": 223,
+      "proved": false
+    },
+    {
+      "id": "G2P20",
+      "budget_ms": 100,
+      "elapsed_us": 0,
+      "proved": false
+    }
+  ],
+  "scope": "Proof positive only. Proposals limited to 12 intersections on two axes. Under 7 attacker-turn (6 setup) horizon. Ordinary checking moves and direct VCF are out of scope; no nested quiet proof."
+}

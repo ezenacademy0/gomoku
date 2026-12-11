@@ -1,0 +1,171 @@
+[
+  {
+    "fixture": "diag-X",
+    "results": [
+      {
+        "sha": "3d14ce1f76173a170e16fed0acc31d66e7d854334bd21de6bbb888e04f3b3f47",
+        "choice": [
+          4,
+          4
+        ],
+        "ns": 11550353,
+        "label": "unrefuted_in_tested_family",
+        "evidence": null
+      },
+      {
+        "sha": "46f8911edc4804fb0675c7cb26b93d6628e1cc796ee2c81f9a019976f4c2e548",
+        "choice": [
+          4,
+          4
+        ],
+        "ns": 8204250,
+        "label": "unrefuted_in_tested_family",
+        "evidence": null
+      }
+    ],
+    "tempo_control": [
+      "quiet_refutation",
+      {
+        "setup": [
+          9,
+          6
+        ],
+        "all_defenses": 215
+      }
+    ]
+  },
+  {
+    "fixture": "gapped-two-axis",
+    "results": [
+      {
+        "sha": "3d14ce1f76173a170e16fed0acc31d66e7d854334bd21de6bbb888e04f3b3f47",
+        "choice": [
+          2,
+          4
+        ],
+        "ns": 130754835,
+        "label": "unrefuted_in_tested_family",
+        "evidence": null
+      },
+      {
+        "sha": "46f8911edc4804fb0675c7cb26b93d6628e1cc796ee2c81f9a019976f4c2e548",
+        "choice": [
+          2,
+          4
+        ],
+        "ns": 126180565,
+        "label": "unrefuted_in_tested_family",
+        "evidence": null
+      }
+    ],
+    "tempo_control": [
+      "quiet_refutation",
+      {
+        "setup": [
+          7,
+          8
+        ],
+        "all_defenses": 215
+      }
+    ]
+  },
+  {
+    "fixture": "edge",
+    "results": [
+      {
+        "sha": "3d14ce1f76173a170e16fed0acc31d66e7d854334bd21de6bbb888e04f3b3f47",
+        "choice": [
+          9,
+          10
+        ],
+        "ns": 7641531,
+        "label": "unrefuted_in_tested_family",
+        "evidence": null
+      },
+      {
+        "sha": "46f8911edc4804fb0675c7cb26b93d6628e1cc796ee2c81f9a019976f4c2e548",
+        "choice": [
+          9,
+          10
+        ],
+        "ns": 9977249,
+        "label": "unrefuted_in_tested_family",
+        "evidence": null
+      }
+    ],
+    "tempo_control": [
+      "quiet_refutation",
+      {
+        "setup": [
+          3,
+          4
+        ],
+        "all_defenses": 215
+      }
+    ]
+  },
+  {
+    "fixture": "white-odd-parity-cross",
+    "results": [
+      {
+        "sha": "3d14ce1f76173a170e16fed0acc31d66e7d854334bd21de6bbb888e04f3b3f47",
+        "choice": [
+          1,
+          10
+        ],
+        "ns": 9820141,
+        "label": "unrefuted_in_tested_family",
+        "evidence": null
+      },
+      {
+        "sha": "46f8911edc4804fb0675c7cb26b93d6628e1cc796ee2c81f9a019976f4c2e548",
+        "choice": [
+          1,
+          10
+        ],
+        "ns": 10397448,
+        "label": "unrefuted_in_tested_family",
+        "evidence": null
+      }
+    ],
+    "tempo_control": [
+      "quiet_refutation",
+      {
+        "setup": [
+          9,
+          6
+        ],
+        "all_defenses": 214
+      }
+    ]
+  },
+  {
+    "fixture": "counterwin-control",
+    "results": [
+      {
+        "sha": "3d14ce1f76173a170e16fed0acc31d66e7d854334bd21de6bbb888e04f3b3f47",
+        "choice": [
+          6,
+          12
+        ],
+        "ns": 1723332,
+        "label": "own_exact_five",
+        "evidence": null
+      },
+      {
+        "sha": "46f8911edc4804fb0675c7cb26b93d6628e1cc796ee2c81f9a019976f4c2e548",
+        "choice": [
+          6,
+          12
+        ],
+        "ns": 3095875,
+        "label": "own_exact_five",
+        "evidence": null
+      }
+    ],
+    "tempo_control": [
+      "unrefuted_in_tested_family",
+      null
+    ]
+  }
+]

@@ -1,0 +1,856 @@
+{
+  "attacker_turn_bound": 7,
+  "scope": "Only opponent setup choices restricted. Verified ray/counterwin after every direct positive; all legal replies covered before a universal positive. Unknown does not mean viable, and earlier positive need not be first possible error.",
+  "games": [
+    {
+      "id": 1,
+      "candidate_color": 1,
+      "final_ply": 62,
+      "raw_sha": "7cf846d1ca6685ad5c19d1a4cb2c62696708058e667ae8f000706992257bf96e",
+      "positions": 31,
+      "offensive_vcf": [],
+      "actual_opponent_direct": [
+        {
+          "ply": 55,
+          "move": [
+            9,
+            6
+          ],
+          "ms": 189.69,
+          "witness": [
+            {
+              "play": [
+                8,
+                3
+              ],
+              "win_cells": [
+                [
+                  9,
+                  2
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                8,
+                4
+              ],
+              "win_cells": [
+                [
+                  8,
+                  2
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                9,
+                5
+              ],
+              "win_cells": [
+                [
+                  10,
+                  5
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                6,
+                2
+              ],
+              "win_cells": [
+                [
+                  5,
+                  1
+                ],
+                [
+                  10,
+                  6
+                ]
+              ],
+              "type": "fork"
+            }
+          ]
+        },
+        {
+          "ply": 57,
+          "move": [
+            8,
+            3
+          ],
+          "ms": 60.77,
+          "witness": [
+            {
+              "play": [
+                9,
+                5
+              ],
+              "win_cells": [
+                [
+                  10,
+                  5
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                6,
+                2
+              ],
+              "win_cells": [
+                [
+                  5,
+                  1
+                ],
+                [
+                  10,
+                  6
+                ]
+              ],
+              "type": "fork"
+            }
+          ]
+        },
+        {
+          "ply": 59,
+          "move": [
+            10,
+            5
+          ],
+          "ms": 0.37,
+          "witness": [
+            {
+              "play": [
+                6,
+                2
+              ],
+              "win_cells": [
+                [
+                  5,
+                  1
+                ],
+                [
+                  10,
+                  6
+                ]
+              ],
+              "type": "fork"
+            }
+          ]
+        },
+        {
+          "ply": 61,
+          "move": [
+            5,
+            1
+          ],
+          "ms": 0.32,
+          "witness": [
+            {
+              "play": [
+                10,
+                6
+              ],
+              "win_cells": [],
+              "type": "exact_five"
+            }
+          ]
+        }
+      ],
+      "reply_sweeps": [
+        {
+          "ply": 51,
+          "played": [
+            1,
+            7
+          ],
+          "responses": 175,
+          "direct": 171,
+          "compound": [
+            [
+              [
+                4,
+                5
+              ],
+              [
+                "all_replies",
+                [
+                  1,
+                  8
+                ],
+                173,
+                "f49e108152350fcf6586b36431cce1984544a638ca138762c2377d31585b8829"
+              ]
+            ],
+            [
+              [
+                0,
+                7
+              ],
+              [
+                "all_replies",
+                [
+                  1,
+                  7
+                ],
+                173,
+                "d0cb2ac5e7fa53282380693f8067653d0cf7836cea5246073d0b3166fae9fd22"
+              ]
+            ],
+            [
+              [
+                1,
+                7
+              ],
+              [
+                "all_replies",
+                [
+                  0,
+                  7
+                ],
+                173,
+                "9ed994b112ae2a2c5b5be69cf2a987656d60f016ef8d107ceeb815ed907c2950"
+              ]
+            ],
+            [
+              [
+                1,
+                8
+              ],
+              [
+                "all_replies",
+                [
+                  4,
+                  5
+                ],
+                173,
+                "67d7bc89ce90be2d8a25097edb0c5945386307c089f2e4d9caf933e246742d41"
+              ]
+            ]
+          ],
+          "unknown": [],
+          "matrix_sha": "1bde5c9539902f14f7dd42c80e78b5b79d4e33c79262e36333a1b9ebe8adf83a"
+        },
+        {
+          "ply": 53,
+          "played": [
+            4,
+            5
+          ],
+          "responses": 173,
+          "direct": 171,
+          "compound": [
+            [
+              [
+                4,
+                5
+              ],
+              [
+                "all_replies",
+                [
+                  1,
+                  8
+                ],
+                171,
+                "34982c2d277f906130bf8d6431e0e7cd9a6ba032321048a82edb8ad10de3f6c8"
+              ]
+            ],
+            [
+              [
+                1,
+                8
+              ],
+              [
+                "all_replies",
+                [
+                  4,
+                  5
+                ],
+                171,
+                "34982c2d277f906130bf8d6431e0e7cd9a6ba032321048a82edb8ad10de3f6c8"
+              ]
+            ]
+          ],
+          "unknown": [],
+          "matrix_sha": "9ed994b112ae2a2c5b5be69cf2a987656d60f016ef8d107ceeb815ed907c2950"
+        },
+        {
+          "ply": 55,
+          "played": [
+            9,
+            6
+          ],
+          "responses": 171,
+          "direct": 171,
+          "compound": [],
+          "unknown": [],
+          "matrix_sha": "34982c2d277f906130bf8d6431e0e7cd9a6ba032321048a82edb8ad10de3f6c8"
+        }
+      ],
+      "earlier_selected_positions": [
+        {
+          "ply": 47,
+          "cell": [
+            5,
+            4
+          ],
+          "selected": true,
+          "elapsed_ms_if_selected": 428.23,
+          "root_proof": [
+            "all_replies",
+            [
+              7,
+              5
+            ],
+            177,
+            "62e1498b442e7937320a0433d7ae0c874c590d4c274aad85362d5c670dca2f56"
+          ],
+          "first_restricted_quiet": [
+            7,
+            5
+          ],
+          "result": "verified loss"
+        },
+        {
+          "ply": 47,
+          "cell": [
+            7,
+            5
+          ],
+          "selected": false,
+          "elapsed_ms_if_selected": null,
+          "root_proof": null,
+          "first_restricted_quiet": [
+            7,
+            5
+          ],
+          "result": "unknown"
+        },
+        {
+          "ply": 47,
+          "cell": [
+            8,
+            5
+          ],
+          "selected": false,
+          "elapsed_ms_if_selected": null,
+          "root_proof": null,
+          "first_restricted_quiet": [
+            7,
+            5
+          ],
+          "result": "unknown"
+        },
+        {
+          "ply": 49,
+          "cell": [
+            7,
+            2
+          ],
+          "selected": true,
+          "elapsed_ms_if_selected": 0.56,
+          "root_proof": [
+            "all_replies",
+            [
+              8,
+              5
+            ],
+            175,
+            "1bde5c9539902f14f7dd42c80e78b5b79d4e33c79262e36333a1b9ebe8adf83a"
+          ],
+          "first_restricted_quiet": [
+            8,
+            5
+          ],
+          "result": "verified loss"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "candidate_color": 2,
+      "final_ply": 21,
+      "raw_sha": "7d0bfd368d4fd6ee22a3398b5d3c3a938d3dc3a835bf6e68286c90c82f60446c",
+      "positions": 10,
+      "offensive_vcf": [],
+      "actual_opponent_direct": [
+        {
+          "ply": 18,
+          "move": [
+            3,
+            8
+          ],
+          "ms": 58.47,
+          "witness": [
+            {
+              "play": [
+                6,
+                6
+              ],
+              "win_cells": [
+                [
+                  4,
+                  4
+                ],
+                [
+                  9,
+                  9
+                ]
+              ],
+              "type": "fork"
+            }
+          ]
+        },
+        {
+          "ply": 20,
+          "move": [
+            4,
+            4
+          ],
+          "ms": 0.36,
+          "witness": [
+            {
+              "play": [
+                9,
+                9
+              ],
+              "win_cells": [],
+              "type": "exact_five"
+            }
+          ]
+        }
+      ],
+      "reply_sweeps": [
+        {
+          "ply": 14,
+          "played": [
+            4,
+            9
+          ],
+          "responses": 212,
+          "direct": 205,
+          "compound": [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                "all_replies",
+                [
+                  8,
+                  8
+                ],
+                210,
+                "7e2bc7f34a83d7e5358f853f089ca5e29e03f6d07f7ce3b0ac764a1b1f65e4e6"
+              ]
+            ],
+            [
+              [
+                6,
+                4
+              ],
+              [
+                "all_replies",
+                [
+                  8,
+                  8
+                ],
+                210,
+                "e24920801ab46bee5d026a6897fe718293aeb2d1a39a0b0682e6c436cf0e897a"
+              ]
+            ],
+            [
+              [
+                7,
+                5
+              ],
+              [
+                "all_replies",
+                [
+                  8,
+                  8
+                ],
+                210,
+                "13ca35c8c24ba935e2ab63c5239f4410d1cbcfdb53cbe091d8369fa0595d2364"
+              ]
+            ],
+            [
+              [
+                9,
+                5
+              ],
+              [
+                "all_replies",
+                [
+                  8,
+                  8
+                ],
+                210,
+                "2a58f93139cb8e28ef40fb98537d8984ff3d25734f15eef56a4722bcdbb22d51"
+              ]
+            ],
+            [
+              [
+                9,
+                7
+              ],
+              [
+                "all_replies",
+                [
+                  8,
+                  8
+                ],
+                210,
+                "a6834a6bab85f3680c317e7a7c5e44b75dbb44218460eccf023fa5651d31d5c1"
+              ]
+            ],
+            [
+              [
+                4,
+                9
+              ],
+              [
+                "all_replies",
+                [
+                  3,
+                  10
+                ],
+                210,
+                "d54645d003d0e653a3a30c6f8453abc1282580ee33cbae082b693928f75a1b49"
+              ]
+            ],
+            [
+              [
+                3,
+                10
+              ],
+              [
+                "all_replies",
+                [
+                  4,
+                  9
+                ],
+                210,
+                "d54645d003d0e653a3a30c6f8453abc1282580ee33cbae082b693928f75a1b49"
+              ]
+            ]
+          ],
+          "unknown": [],
+          "matrix_sha": "63fc12af57f1cdcb6077395e2dd03d01ca91f688e453b8f9954df89a366fe6bc"
+        },
+        {
+          "ply": 16,
+          "played": [
+            7,
+            5
+          ],
+          "responses": 210,
+          "direct": 205,
+          "compound": [
+            [
+              [
+                4,
+                2
+              ],
+              [
+                "all_replies",
+                [
+                  8,
+                  8
+                ],
+                208,
+                "af0b925020a0760b04cc2348702054225bffde02689d73d71c9075ea34ac17ee"
+              ]
+            ],
+            [
+              [
+                6,
+                4
+              ],
+              [
+                "all_replies",
+                [
+                  8,
+                  8
+                ],
+                208,
+                "77410c24d8f3fcf3166fce3aa959f724ee4cf5605a48a4460efb1a676304fe4c"
+              ]
+            ],
+            [
+              [
+                7,
+                5
+              ],
+              [
+                "all_replies",
+                [
+                  8,
+                  8
+                ],
+                208,
+                "573a29021e04e002730e885f3bb3fa0e5f0be49b2616f423d24c856ca25fd15a"
+              ]
+            ],
+            [
+              [
+                9,
+                5
+              ],
+              [
+                "all_replies",
+                [
+                  8,
+                  8
+                ],
+                208,
+                "4299240d67dcd2752b2f290f02ca3fed0b8c1796b9d4cfa37052e843ca36c141"
+              ]
+            ],
+            [
+              [
+                9,
+                7
+              ],
+              [
+                "all_replies",
+                [
+                  8,
+                  8
+                ],
+                208,
+                "7ff8bd52be45ad1c5adc10b739d89b229bd6682b2b7c27b5233c7c6ff4d0c4c8"
+              ]
+            ]
+          ],
+          "unknown": [],
+          "matrix_sha": "d54645d003d0e653a3a30c6f8453abc1282580ee33cbae082b693928f75a1b49"
+        },
+        {
+          "ply": 18,
+          "played": [
+            3,
+            8
+          ],
+          "responses": 208,
+          "direct": 208,
+          "compound": [],
+          "unknown": [],
+          "matrix_sha": "573a29021e04e002730e885f3bb3fa0e5f0be49b2616f423d24c856ca25fd15a"
+        }
+      ],
+      "earlier_selected_positions": [
+        {
+          "ply": 8,
+          "cell": [
+            5,
+            8
+          ],
+          "selected": true,
+          "elapsed_ms_if_selected": 323.27,
+          "root_proof": null,
+          "first_restricted_quiet": [
+            8,
+            5
+          ],
+          "result": "unknown"
+        },
+        {
+          "ply": 8,
+          "cell": [
+            8,
+            5
+          ],
+          "selected": false,
+          "elapsed_ms_if_selected": null,
+          "root_proof": null,
+          "first_restricted_quiet": [
+            8,
+            5
+          ],
+          "result": "unknown"
+        },
+        {
+          "ply": 8,
+          "cell": [
+            6,
+            6
+          ],
+          "selected": false,
+          "elapsed_ms_if_selected": null,
+          "root_proof": null,
+          "first_restricted_quiet": [
+            8,
+            5
+          ],
+          "result": "unknown"
+        },
+        {
+          "ply": 10,
+          "cell": [
+            4,
+            5
+          ],
+          "selected": true,
+          "elapsed_ms_if_selected": 277.97,
+          "root_proof": null,
+          "first_restricted_quiet": [
+            5,
+            3
+          ],
+          "result": "unknown"
+        },
+        {
+          "ply": 10,
+          "cell": [
+            7,
+            5
+          ],
+          "selected": false,
+          "elapsed_ms_if_selected": null,
+          "root_proof": null,
+          "first_restricted_quiet": [
+            5,
+            3
+          ],
+          "result": "unknown"
+        },
+        {
+          "ply": 10,
+          "cell": [
+            9,
+            5
+          ],
+          "selected": false,
+          "elapsed_ms_if_selected": null,
+          "root_proof": null,
+          "first_restricted_quiet": [
+            5,
+            3
+          ],
+          "result": "unknown"
+        },
+        {
+          "ply": 12,
+          "cell": [
+            5,
+            2
+          ],
+          "selected": false,
+          "elapsed_ms_if_selected": null,
+          "root_proof": [
+            "all_replies",
+            [
+              8,
+              6
+            ],
+            212,
+            "6e7ead2842f5a7cf754a02d9b8362d264b35d4ef810b6cbfdf25bf38661bad4f"
+          ],
+          "first_restricted_quiet": [
+            8,
+            6
+          ],
+          "result": "verified loss"
+        },
+        {
+          "ply": 12,
+          "cell": [
+            5,
+            4
+          ],
+          "selected": true,
+          "elapsed_ms_if_selected": 119.9,
+          "root_proof": [
+            "all_replies",
+            [
+              8,
+              6
+            ],
+            212,
+            "63fc12af57f1cdcb6077395e2dd03d01ca91f688e453b8f9954df89a366fe6bc"
+          ],
+          "first_restricted_quiet": [
+            8,
+            6
+          ],
+          "result": "verified loss"
+        },
+        {
+          "ply": 12,
+          "cell": [
+            5,
+            7
+          ],
+          "selected": false,
+          "elapsed_ms_if_selected": null,
+          "root_proof": [
+            "all_replies",
+            [
+              8,
+              6
+            ],
+            212,
+            "60850d1bb9e57e1b71ef8ccb81ebe6c3b0124462685f43596fb19db5d900a4cb"
+          ],
+          "first_restricted_quiet": [
+            8,
+            6
+          ],
+          "result": "verified loss"
+        },
+        {
+          "ply": 18,
+          "cell": [
+            6,
+            6
+          ],
+          "selected": false,
+          "elapsed_ms_if_selected": null,
+          "root_proof": [
+            "direct",
+            "b4ec22ce1a85524bf9ab247a6cc6f8b3a3c3d0ba46f4df52b67a3bc8c77ff9d6"
+          ],
+          "first_restricted_quiet": null,
+          "result": "verified loss"
+        },
+        {
+          "ply": 18,
+          "cell": [
+            8,
+            7
+          ],
+          "selected": false,
+          "elapsed_ms_if_selected": null,
+          "root_proof": [
+            "direct",
+            "5c8134aa68557670a9e75c9a4be364a91cf6642fd0c544fbc583c2f5ddc834c2"
+          ],
+          "first_restricted_quiet": null,
+          "result": "verified loss"
+        },
+        {
+          "ply": 18,
+          "cell": [
+            3,
+            8
+          ],
+          "selected": true,
+          "elapsed_ms_if_selected": 58.47,
+          "root_proof": [
+            "direct",
+            "5c8134aa68557670a9e75c9a4be364a91cf6642fd0c544fbc583c2f5ddc834c2"
+          ],
+          "first_restricted_quiet": null,
+          "result": "verified loss"
+        }
+      ]
+    }
+  ]
+}
