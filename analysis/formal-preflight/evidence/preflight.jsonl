@@ -1,0 +1,13 @@
+{"scope":"ac058bbdddb164b2b88b1657236599eeba80371b64fadebda31aaa5e24988f05","slot":null,"t":"start"}
+{"cmd":"START 15","reply":"OK","side":"candidate","t":"setup_reply"}
+{"commands":["INFO rule 1","INFO timeout_match 0","INFO timeout_turn 20000","INFO time_left 2147483647","INFO thread_num 3","INFO deep_search 1","INFO pondering 0"],"side":"candidate","t":"sent_options"}
+{"cmd":"YXSEARCHPROFILE","reply":"SEARCH_PROFILE v1 deep_search=1 ceiling=16 thread_num=3 team_limit=3","side":"candidate","t":"setup_reply"}
+{"cmd":"BOARD\n7,7,1\n1,1,2\n8,7,1\n3,1,2\n9,7,1\n1,3,2\n10,7,1\n3,3,2\nDONE","reply":"6,7","side":"candidate","t":"setup_reply"}
+{"cmd":"RESTART","reply":"OK","side":"candidate","t":"setup_reply"}
+{"cmd":"YXSEARCHPROFILE","reply":"SEARCH_PROFILE v1 deep_search=1 ceiling=16 thread_num=3 team_limit=3","side":"candidate","t":"setup_reply"}
+{"checked_os":{"cpus":[4,5,6],"idle_linux_tasks":1,"os_as":[1073741824,1073741824]},"diagnostics":[],"identity":"name=\"Gomoku baseline\", version=\"0.1\"","options":["INFO rule 1","INFO timeout_match 0","INFO timeout_turn 20000","INFO time_left 2147483647","INFO thread_num 3","INFO deep_search 1","INFO pondering 0"],"post_profile":"SEARCH_PROFILE v1 deep_search=1 ceiling=16 thread_num=3 team_limit=3","pre_profile":"SEARCH_PROFILE v1 deep_search=1 ceiling=16 thread_num=3 team_limit=3","side":"candidate","t":"setup_ok","warm_reply":"6,7"}
+{"cmd":"START 15","reply":"OK","side":"rapfi","t":"setup_reply"}
+{"commands":["INFO rule 1","INFO timeout_match 0","INFO timeout_turn 20000","INFO time_left 2147483647","INFO strength 100","INFO thread_num 3","INFO pondering 0","INFO max_memory 134217728"],"side":"rapfi","t":"sent_options"}
+{"cmd":"BOARD\n7,7,1\n1,1,2\n8,7,1\n3,1,2\n9,7,1\n1,3,2\n10,7,1\n3,3,2\nDONE","reply":"6,7","side":"rapfi","t":"setup_reply"}
+{"cmd":"RESTART","reply":"OK","side":"rapfi","t":"setup_reply"}
+{"exits":{"candidate":0,"rapfi":0},"reason":"idle worker footprint differs from pinned implementation","result":"technical_or_unknown","stderr_sha":{"candidate":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rapfi":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"t":"finish"}

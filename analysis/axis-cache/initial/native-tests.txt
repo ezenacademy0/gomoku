@@ -1,0 +1,19 @@
+mkdir -p build
+g++ -Isrc -O3 -std=c++17 -Wall -Wextra -Wpedantic -pthread tests/ray_codes_test.cpp -o build/ray_codes_test
+g++ -Isrc -O3 -std=c++17 -Wall -Wextra -Wpedantic -pthread tests/search_test.cpp src/search.cpp src/board.cpp -o build/search_test
+g++ -Isrc -O3 -std=c++17 -Wall -Wextra -Wpedantic -pthread tests/forced_reply_test.cpp src/search.cpp src/board.cpp -o build/forced_reply_test
+g++ -Isrc -O3 -std=c++17 -Wall -Wextra -Wpedantic -pthread tests/caro_parry_test.cpp src/board.cpp -o build/caro_parry_test
+g++ -Isrc -O3 -std=c++17 -Wall -Wextra -Wpedantic -pthread tests/threaded_vcf_guards.cpp src/search.cpp src/board.cpp -o build/threaded_vcf_guards
+320360 scalar lookup values matched
+search checks passed: 33
+game 1 proof_us=639
+game 1 transform=0 choice=6,5
+game 1 transform=3 choice=5,8
+game 2 proof_us=251
+game 2 transform=0 choice=5,6
+game 2 transform=3 choice=6,9
+passed: 16 rotated loss certificates + controls + 21600 win-mask comparisons
+80 controlled D4/side cases + 32 seeded exhaustive comparisons; 16 internal non-mate corrections and immediate counterwins passed
+fixture 1 attack: 6,7 6,6 attacked-turns=2
+fixture 2 attack: 6,7 6,6 7,5 attacked-turns=3
+passed 64 independently replayed D4/color/rule proofs, 16 engine choices, and overline, immediate-defender and expiry controls

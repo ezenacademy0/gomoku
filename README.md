@@ -53,6 +53,8 @@ python3 tools/match.py audit match-runs/standard.jsonl
 
 일부 항목은 착수 규칙이 아니라 제안·선택·색 교환까지 포함하는 개국 절차입니다. 양 엔진이 실제 선택을 하지 않은 초기 배치에서 시작한 대국을 Taraguchi‑10, Soosõrv‑8, Yamaguchi, RIF 등 공식 개국 대국으로 대신하지 않습니다. Pro와 Long Pro 및 여러 Caro 변형도 구분합니다. [상대 엔진의 규칙별 범위](docs/rapfi.md#native-support-is-not-referee-support).
 
+**새 20초 심화 프로필은 대국 시작 전 검사에서 멈췄습니다.** 후보 설정은 확인했지만 공식 Rapfi의 대기 스레드 수가 감독기의 예상과 달랐습니다. 이 범위의 정식 대국은 0판입니다. [원본과 재현 명령](analysis/formal-preflight/README.md) · [별도 대국 감독기](docs/formal-standard-supervisor.md)
+
 [실제 진단 대국 기보](benchmarks/README.md) · [오프닝 규칙 및 지원 범위](docs/openings.md) · [대국 심판과 감사](docs/match-harness.md)
 
 RIF·Yamaguchi·Soosõrv-8·Taraguchi-10의 개국 선택과 Pro/Long Pro 착수는 별도 심판으로 검증할 수 있습니다. 이 심판들이 stock Rapfi를 대신해 개국을 결정하지는 않습니다. Pro·Long Pro 전용 심판은 합법적인 후보만 전달하고 실제 착수는 각 엔진이 고릅니다.

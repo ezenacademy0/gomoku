@@ -1,0 +1,104 @@
+--- a/src/ray_codes.hpp
++++ b/src/ray_codes.hpp
+@@ -36,14 +36,19 @@
+     }
+     int black(int i,int d) const {return codes[4*i+d].black;}
+     int white(int i,int d) const {return codes[4*i+d].white;}
+-    void change(int i,int color,int sign) {
++    template<class Observe> void change_observed(int i,int color,int sign,Observe&& observe) {
+         assert((color==1||color==2)&&(sign==1||sign==-1));
+         int db=color*sign,dw=(3-color)*sign;
+         const auto& inv=impact[i];
+         for(int k=0;k<inv.count;++k) {
+             const auto edit=inv.items[k]; auto& v=codes[edit.dest];
++            const auto ob=v.black,ow=v.white;
+             v.black+=db*edit.weight; v.white+=dw*edit.weight;
++            observe(edit.dest/4,ob,ow,v.black,v.white);
+         }
++    }
++    void change(int i,int color,int sign){
++        change_observed(i,color,sign,[](int,Word,Word,Word,Word){});
+     }
+ };
+ }
+--- a/src/search.cpp
++++ b/src/search.cpp
+@@ -57,6 +57,27 @@
+     return t;
+ }
+ struct Threat {int score=0;bool five=false;};
++// Low 24 bits: additive directional score (4 * 4,000,000 < 2^24).
++// Separate three-bit lanes allow up to four ranks 2, 3, 5 respectively.
++// Other ranks do not enter cross-axis bonuses. Packed addition/subtraction
++// exactly matches eight scalar lookups and histograms, without approximation.
++using Packed=std::uint64_t;
++const std::array<Packed,6561>& pack_table(){
++    static const auto packed=[]{
++        std::array<Packed,6561> t{};const auto& source=table();
++        for(std::size_t i=0;i<t.size();++i){
++            const auto v=source[i];
++            t[i]=Packed(v.score)+(v.rank==2?(1ull<<24):v.rank==3?(1ull<<27):v.rank==5?(1ull<<30):0);
++        }return t;
++    }();return packed;
++}
++inline Threat unpack(Packed p){
++    int s=int(p&0xffffff),threes=int((p>>24)&7),fours=int((p>>27)&7);
++    if(fours>=2)s+=570000;
++    else if(fours&&threes)s+=155000;
++    else if(threes>=2)s+=76000;
++    return {s,(p>>30)!=0};
++}
+ struct Candidate {Move m; int own=0,opp=0,order=0; bool win=false,block=false;};
+ struct TT {std::uint64_t key=0;int depth=-1,score=0,flag=0,move=-1;};
+ std::uint64_t scramble(std::uint64_t z){
+@@ -68,14 +89,19 @@
+     const std::array<Pattern,6561>& patterns;std::vector<TT> tt;
+     std::vector<std::array<std::uint64_t,3>> keys; std::uint64_t hash=0;
+     RayCodes rays;
++    const std::array<Packed,6561>& packed;
++    std::vector<std::array<Packed,2>> totals;
+     int iteration_ceiling=10;
+     bool fixed_membership=false;
+     bool count_nodes=false;std::uint64_t evaluated=0;
+     std::vector<int> near; int stones=0;
+     Search(const Board& original,int millis,bool stock_tt=true):b(original),
+         until(budget_stop(Clock::now(),millis)),
+-        patterns(table()),tt(stock_tt?(1u<<16):0),keys(b.n*b.n),rays(b),near(b.n*b.n,0){
++        patterns(table()),tt(stock_tt?(1u<<16):0),keys(b.n*b.n),rays(b),packed(pack_table()),totals(b.cells.size()),near(b.n*b.n,0){
+         for(int i=0;i<b.n*b.n;++i){int x=i%b.n,y=i/b.n;
++            for(int d=0;d<4;++d){
++                totals[i][0]+=packed[rays.black(i,d)];totals[i][1]+=packed[rays.white(i,d)];
++            }
+             for(int c=1;c<=2;++c)keys[i][c]=scramble(i*2+c);
+             if(b.cells[i]){hash^=keys[i][b.cells[i]];change_near({x,y},1);++stones;}
+         }
+@@ -86,21 +112,15 @@
+         for(int y=std::max(0,m.y-2);y<=std::min(b.n-1,m.y+2);++y)
+             for(int x=std::max(0,m.x-2);x<=std::min(b.n-1,m.x+2);++x)near[y*b.n+x]+=delta;
+     }
+-    void put(Move m,int c){const int i=idx(m);b.set(m,c);rays.change(i,c,+1);hash^=keys[i][c];change_near(m,1);++stones;}
+-    void pop(Move m,int c){const int i=idx(m);b.set(m,0);rays.change(i,c,-1);hash^=keys[i][c];change_near(m,-1);--stones;}
++    void update_rays(int i,int c,int sign){
++        rays.change_observed(i,c,sign,[this](int j,int ob,int ow,int nb,int nw){
++            auto& a=totals[j];a[0]+=packed[nb]-packed[ob];a[1]+=packed[nw]-packed[ow];
++        });
++    }
++    void put(Move m,int c){const int i=idx(m);b.set(m,c);update_rays(i,c,+1);hash^=keys[i][c];change_near(m,1);++stones;}
++    void pop(Move m,int c){const int i=idx(m);b.set(m,0);update_rays(i,c,-1);hash^=keys[i][c];change_near(m,-1);--stones;}
+     void threats(int i,Threat& bl,Threat& wh)const{
+-        int ct[2][6]{};
+-        int scores[2]{};
+-        for(int d=0;d<4;++d){
+-            const Pattern p[]={patterns[rays.black(i,d)],patterns[rays.white(i,d)]};
+-            for(int c=0;c<2;++c){scores[c]+=p[c].score;++ct[c][p[c].rank];}
+-        }
+-        for(int c=0;c<2;++c){
+-            if(ct[c][3]>=2)scores[c]+=570000;
+-            else if(ct[c][3]&&ct[c][2])scores[c]+=155000;
+-            else if(ct[c][2]>=2)scores[c]+=76000;
+-        }
+-        bl={scores[0],ct[0][5]!=0};wh={scores[1],ct[1][5]!=0};
++        bl=unpack(totals[i][0]);wh=unpack(totals[i][1]);
+     }
+     std::vector<Candidate> generate(int color){
+         std::vector<Candidate> v;v.reserve(b.cells.size()/2);
