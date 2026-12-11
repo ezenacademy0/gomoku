@@ -1,0 +1,428 @@
+[
+  {
+    "sha256": "46f8911edc4804fb0675c7cb26b93d6628e1cc796ee2c81f9a019976f4c2e548",
+    "cases": [
+      {
+        "side": 1,
+        "transform": 0,
+        "chosen": [
+          5,
+          7
+        ],
+        "unique_immediate_parry": [
+          8,
+          7
+        ],
+        "saved": false
+      },
+      {
+        "side": 1,
+        "transform": 1,
+        "chosen": [
+          9,
+          7
+        ],
+        "unique_immediate_parry": [
+          6,
+          7
+        ],
+        "saved": false
+      },
+      {
+        "side": 1,
+        "transform": 2,
+        "chosen": [
+          7,
+          5
+        ],
+        "unique_immediate_parry": [
+          7,
+          8
+        ],
+        "saved": false
+      },
+      {
+        "side": 1,
+        "transform": 3,
+        "chosen": [
+          7,
+          9
+        ],
+        "unique_immediate_parry": [
+          7,
+          6
+        ],
+        "saved": false
+      },
+      {
+        "side": 1,
+        "transform": 4,
+        "chosen": [
+          5,
+          7
+        ],
+        "unique_immediate_parry": [
+          8,
+          7
+        ],
+        "saved": false
+      },
+      {
+        "side": 1,
+        "transform": 5,
+        "chosen": [
+          9,
+          7
+        ],
+        "unique_immediate_parry": [
+          6,
+          7
+        ],
+        "saved": false
+      },
+      {
+        "side": 1,
+        "transform": 6,
+        "chosen": [
+          7,
+          9
+        ],
+        "unique_immediate_parry": [
+          7,
+          6
+        ],
+        "saved": false
+      },
+      {
+        "side": 1,
+        "transform": 7,
+        "chosen": [
+          7,
+          5
+        ],
+        "unique_immediate_parry": [
+          7,
+          8
+        ],
+        "saved": false
+      },
+      {
+        "side": 2,
+        "transform": 0,
+        "chosen": [
+          5,
+          7
+        ],
+        "unique_immediate_parry": [
+          8,
+          7
+        ],
+        "saved": false
+      },
+      {
+        "side": 2,
+        "transform": 1,
+        "chosen": [
+          9,
+          7
+        ],
+        "unique_immediate_parry": [
+          6,
+          7
+        ],
+        "saved": false
+      },
+      {
+        "side": 2,
+        "transform": 2,
+        "chosen": [
+          7,
+          5
+        ],
+        "unique_immediate_parry": [
+          7,
+          8
+        ],
+        "saved": false
+      },
+      {
+        "side": 2,
+        "transform": 3,
+        "chosen": [
+          7,
+          9
+        ],
+        "unique_immediate_parry": [
+          7,
+          6
+        ],
+        "saved": false
+      },
+      {
+        "side": 2,
+        "transform": 4,
+        "chosen": [
+          5,
+          7
+        ],
+        "unique_immediate_parry": [
+          8,
+          7
+        ],
+        "saved": false
+      },
+      {
+        "side": 2,
+        "transform": 5,
+        "chosen": [
+          9,
+          7
+        ],
+        "unique_immediate_parry": [
+          6,
+          7
+        ],
+        "saved": false
+      },
+      {
+        "side": 2,
+        "transform": 6,
+        "chosen": [
+          7,
+          9
+        ],
+        "unique_immediate_parry": [
+          7,
+          6
+        ],
+        "saved": false
+      },
+      {
+        "side": 2,
+        "transform": 7,
+        "chosen": [
+          7,
+          5
+        ],
+        "unique_immediate_parry": [
+          7,
+          8
+        ],
+        "saved": false
+      }
+    ]
+  },
+  {
+    "sha256": "7517db830d2eb3889c9a19a22ec77d2cc167b5674959d2cdc3ccd7aa798c679b",
+    "cases": [
+      {
+        "side": 1,
+        "transform": 0,
+        "chosen": [
+          8,
+          7
+        ],
+        "unique_immediate_parry": [
+          8,
+          7
+        ],
+        "saved": true
+      },
+      {
+        "side": 1,
+        "transform": 1,
+        "chosen": [
+          6,
+          7
+        ],
+        "unique_immediate_parry": [
+          6,
+          7
+        ],
+        "saved": true
+      },
+      {
+        "side": 1,
+        "transform": 2,
+        "chosen": [
+          7,
+          8
+        ],
+        "unique_immediate_parry": [
+          7,
+          8
+        ],
+        "saved": true
+      },
+      {
+        "side": 1,
+        "transform": 3,
+        "chosen": [
+          7,
+          6
+        ],
+        "unique_immediate_parry": [
+          7,
+          6
+        ],
+        "saved": true
+      },
+      {
+        "side": 1,
+        "transform": 4,
+        "chosen": [
+          8,
+          7
+        ],
+        "unique_immediate_parry": [
+          8,
+          7
+        ],
+        "saved": true
+      },
+      {
+        "side": 1,
+        "transform": 5,
+        "chosen": [
+          6,
+          7
+        ],
+        "unique_immediate_parry": [
+          6,
+          7
+        ],
+        "saved": true
+      },
+      {
+        "side": 1,
+        "transform": 6,
+        "chosen": [
+          7,
+          6
+        ],
+        "unique_immediate_parry": [
+          7,
+          6
+        ],
+        "saved": true
+      },
+      {
+        "side": 1,
+        "transform": 7,
+        "chosen": [
+          7,
+          8
+        ],
+        "unique_immediate_parry": [
+          7,
+          8
+        ],
+        "saved": true
+      },
+      {
+        "side": 2,
+        "transform": 0,
+        "chosen": [
+          8,
+          7
+        ],
+        "unique_immediate_parry": [
+          8,
+          7
+        ],
+        "saved": true
+      },
+      {
+        "side": 2,
+        "transform": 1,
+        "chosen": [
+          6,
+          7
+        ],
+        "unique_immediate_parry": [
+          6,
+          7
+        ],
+        "saved": true
+      },
+      {
+        "side": 2,
+        "transform": 2,
+        "chosen": [
+          7,
+          8
+        ],
+        "unique_immediate_parry": [
+          7,
+          8
+        ],
+        "saved": true
+      },
+      {
+        "side": 2,
+        "transform": 3,
+        "chosen": [
+          7,
+          6
+        ],
+        "unique_immediate_parry": [
+          7,
+          6
+        ],
+        "saved": true
+      },
+      {
+        "side": 2,
+        "transform": 4,
+        "chosen": [
+          8,
+          7
+        ],
+        "unique_immediate_parry": [
+          8,
+          7
+        ],
+        "saved": true
+      },
+      {
+        "side": 2,
+        "transform": 5,
+        "chosen": [
+          6,
+          7
+        ],
+        "unique_immediate_parry": [
+          6,
+          7
+        ],
+        "saved": true
+      },
+      {
+        "side": 2,
+        "transform": 6,
+        "chosen": [
+          7,
+          6
+        ],
+        "unique_immediate_parry": [
+          7,
+          6
+        ],
+        "saved": true
+      },
+      {
+        "side": 2,
+        "transform": 7,
+        "chosen": [
+          7,
+          8
+        ],
+        "unique_immediate_parry": [
+          7,
+          8
+        ],
+        "saved": true
+      }
+    ]
+  }
+]

@@ -1,6 +1,7 @@
 // Deterministic selective alpha-beta search. Pattern scores guide ordering, never
 // substitute for the rule referee when declaring a win or playing a move.
 #include "gomoku.hpp"
+#include "caro_parry.hpp"
 #include "offensive_vcf.hpp"
 #include "ray_codes.hpp"
 #include <algorithm>
@@ -122,6 +123,19 @@ struct Search {
         }
         return own-other*3/4;
     }
+    // Only called when there is a verified Caro threat and no immediate own win.
+    bool caro_blocks(std::vector<Candidate>& v,int c){
+        std::vector<Move> threats;
+        for(const auto& a:v)if(a.block)threats.push_back(a.m);
+        auto safe=caro::parries(b,c,threats);
+        if(safe.empty())return false;
+        for(auto& a:v)a.block=false;
+        for(Move m:safe){
+            auto i=std::find_if(v.begin(),v.end(),[&](const Candidate& a){return a.m.x==m.x&&a.m.y==m.y;});
+            if(i!=v.end())i->block=true;
+            else { Candidate extra;extra.m=m;extra.block=true;v.push_back(extra); }
+        }return true;
+    }
     int search(int c,int depth,int ply,int alpha,int beta) {
         if(time_up())return 0;
         if(stones>=b.n*b.n)return 0;
@@ -135,8 +149,12 @@ struct Search {
         auto v=generate(c);bool block=false;
         for(const auto& a:v){if(a.win)return MATE-ply;block|=a.block;}
         if(!block&&depth<=0)return static_value(v,c);
-        int nblock=0;for(const auto& a:v)nblock+=a.block;
-        if(nblock>=2)return -MATE+ply+1;
+        if(block && b.rule==Rule::Caro){
+            if(!caro_blocks(v,c))return -MATE+ply+1; // all legal single-turn parries excluded
+        }else{
+            int nblock=0;for(const auto& a:v)nblock+=a.block;
+            if(nblock>=2)return -MATE+ply+1;
+        }
         if(block&&depth<=-3)return static_value(v,c); // bound forced-block extensions
         if(hint>=0)for(auto& a:v)if(idx(a.m)==hint)a.order+=12000000;
         std::sort(v.begin(),v.end(),better);
@@ -157,6 +175,10 @@ struct Search {
         if(stones==0){Move m{b.n/2,b.n/2};return b.legal(m,c)?m:fallback(c);}
         auto v=generate(c);std::sort(v.begin(),v.end(),better);
         bool block=false;for(const auto& a:v){if(a.win)return a.m;block|=a.block;}
+        if(block && b.rule==Rule::Caro){
+            if(!caro_blocks(v,c))return v.front().m; // cannot stop immediate win; keep legal threat block
+            std::sort(v.begin(),v.end(),better);
+        }
         std::vector<Candidate> legal;
         for(auto a:v){if(block&&!a.block)break;if(b.legal(a.m,c))legal.push_back(a);if(legal.size()>=24)break;}
         if(legal.empty())return fallback(c);
