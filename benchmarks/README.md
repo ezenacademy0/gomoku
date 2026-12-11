@@ -24,3 +24,5 @@ The two short games expose an actual strength gap under that clock; they do not 
 [First Pro/Long Pro four-slot diagnostic](../docs/pro-pair-diagnostic.md): three legal Pro moves; Rapfi returned a protocol error on the fourth. The first game is unscored and the other three did not start. No result was replaced.
 
 [Pro/Long Pro v2 with native Rapfi restricted-root moves](pro-longpro-811c02dc-v2-500ms/receipt.json): distinct four-slot profile; up to 420ms nominal and 500ms hard whole transaction, per side. All four completed by exact five: Pro losses as Black (26 plies) and White (25); Long Pro losses as Black (28) and White (51). [Independent replay and controls](../docs/pro-game-v2.md). The previous stopped scope has not been continued, rescored or pooled.
+
+**Not Rapfi, not a played game:** [value-only vs classical development attempt](../docs/value-only-development-screen.md) halted in its initial binary verification before any scored move; no outcome or gate decision.

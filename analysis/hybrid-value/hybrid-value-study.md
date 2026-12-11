@@ -23,3 +23,5 @@ No loss rescue should be credited at historical Standard G7 ply 49: the deeper i
 Frozen control/hybrid SHA-256: `38f7a6c9e55388c5263b676d0a9b2fb1a7040b37fee25218aa23ac20f269b919` / `85a23307a29ad16ed7a93b61f8e00bbc547f54005420ee016621769130f7643b`. A separately approved, color-balanced candidate-vs-control diagnostic would answer a different question. None of the results above is a match, a win rate, or a qualification result.
 
 The four dense exact boards and all recorded choices are [available here](exact-four-inputs.json), with [per-binary responses](exact-four-choices.json); run `python3 -B analysis/hybrid-value/verify_exact_four.py` to independently recompute all 38 exact root outcomes without loading the neural model.
+
+The separately authorized [development comparison](../../docs/value-only-development-screen.md) subsequently stopped before move one: no games scored and no playing-strength result.

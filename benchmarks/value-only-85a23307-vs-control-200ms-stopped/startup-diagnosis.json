@@ -1,0 +1,63 @@
+{
+  "artifact_role": "normalized numeric evidence only; no runtime, source, weights or private paths",
+  "check": "sha256 of each distinct executable-backed real path in own child /proc maps after ABOUT",
+  "commands": [
+    "START 15",
+    "ABOUT",
+    "END"
+  ],
+  "cpu": 3,
+  "historical_limit": "Original V1 receipt proves mismatch but retained no unexpected identity; independent same-build preflight establishes the reproducible explanation, not retrospective direct attestation of the former PID.",
+  "historical_scope_sha256": "f8d79fa2e48f56f44c5ab30398a8389356354bd505a4954e83abb1ffbc99e5fe",
+  "observed": [
+    {
+      "about": "name=\"Gomoku baseline\", version=\"0.1\"",
+      "anonymous_executable_maps": [
+        "[vdso]"
+      ],
+      "exit_code": 0,
+      "extra_relative_to_v1": [
+        "7dd49b353facbee50c371d0559ce29db5afee5ac33249ca5c7068420fb642762"
+      ],
+      "loader": "all three variant backends loaded",
+      "mapped_file_sha256": [
+        "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+        "67bf8b84af77e962e09be661944f7c61393c4806746734e36db9fbdaebc1de36",
+        "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+        "7dd49b353facbee50c371d0559ce29db5afee5ac33249ca5c7068420fb642762",
+        "85a23307a29ad16ed7a93b61f8e00bbc547f54005420ee016621769130f7643b",
+        "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+        "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00",
+        "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662",
+        "f27aab091c95e9a72a6400b24c37aed7c615004485517330a3340743b78b68cd"
+      ],
+      "missing_relative_to_v1": [],
+      "role": "A",
+      "start": "OK"
+    },
+    {
+      "about": "name=\"Gomoku baseline\", version=\"0.1\"",
+      "anonymous_executable_maps": [
+        "[vdso]"
+      ],
+      "exit_code": 0,
+      "extra_relative_to_v1": [],
+      "loader": "no neural output",
+      "mapped_file_sha256": [
+        "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+        "38f7a6c9e55388c5263b676d0a9b2fb1a7040b37fee25218aa23ac20f269b919",
+        "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+        "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+        "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00",
+        "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+      ],
+      "missing_relative_to_v1": [],
+      "role": "B",
+      "start": "OK"
+    }
+  ],
+  "sealed_earlier_receipt_sha256": "184733727a298e499ebb4f77d619f78928b53d909d32ee3a0a2e0446bf31ed81",
+  "search_or_moves": false,
+  "static_chain": "value helper DT_NEEDED liblz4.so.1; LZ4 1.10.0 DT_NEEDED libxxhash.so.0; xxHash 0.8.3 DT_NEEDED libc.so.6",
+  "type": "non-playing startup-only forensic preflight, separate from stopped competitive scope"
+}
