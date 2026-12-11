@@ -1,0 +1,438 @@
+[
+ [
+  {
+   "id": 0,
+   "move": [
+    8,
+    3
+   ],
+   "ms": 209.354326
+  },
+  {
+   "id": 1,
+   "move": [
+    8,
+    3
+   ],
+   "ms": 213.05911
+  },
+  {
+   "id": 2,
+   "move": [
+    4,
+    4
+   ],
+   "ms": 33.929537
+  },
+  {
+   "id": 3,
+   "move": [
+    6,
+    10
+   ],
+   "ms": 209.167755
+  },
+  {
+   "id": 4,
+   "move": [
+    3,
+    8
+   ],
+   "ms": 8.447594
+  },
+  {
+   "id": 5,
+   "move": [
+    10,
+    14
+   ],
+   "ms": 209.360505
+  },
+  {
+   "id": 6,
+   "move": [
+    7,
+    12
+   ],
+   "ms": 209.427986
+  },
+  {
+   "id": 7,
+   "move": [
+    9,
+    8
+   ],
+   "ms": 209.144992
+  },
+  {
+   "id": 8,
+   "move": [
+    1,
+    11
+   ],
+   "ms": 194.846696
+  },
+  {
+   "id": 9,
+   "move": [
+    4,
+    9
+   ],
+   "ms": 209.479213
+  },
+  {
+   "id": 10,
+   "move": [
+    13,
+    4
+   ],
+   "ms": 61.835829
+  },
+  {
+   "id": 11,
+   "move": [
+    4,
+    8
+   ],
+   "ms": 0.149355
+  },
+  {
+   "id": 12,
+   "move": [
+    11,
+    4
+   ],
+   "ms": 209.183098
+  },
+  {
+   "id": 13,
+   "move": [
+    8,
+    1
+   ],
+   "ms": 209.157801
+  },
+  {
+   "id": 14,
+   "move": [
+    6,
+    7
+   ],
+   "ms": 214.530867
+  },
+  {
+   "id": 15,
+   "move": [
+    9,
+    10
+   ],
+   "ms": 209.395708
+  },
+  {
+   "id": 16,
+   "move": [
+    4,
+    7
+   ],
+   "ms": 3.855025
+  },
+  {
+   "id": 17,
+   "move": [
+    4,
+    3
+   ],
+   "ms": 209.129077
+  }
+ ],
+ [
+  {
+   "id": 0,
+   "move": [
+    8,
+    3
+   ],
+   "ms": 209.368802,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 100,
+    "core": 24,
+    "promoted": 3,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 1,
+   "move": [
+    10,
+    8
+   ],
+   "ms": 209.130389,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 108,
+    "core": 24,
+    "promoted": 3,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 2,
+   "move": [
+    4,
+    4
+   ],
+   "ms": 30.803638,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 92,
+    "core": 24,
+    "promoted": 3,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 3,
+   "move": [
+    6,
+    10
+   ],
+   "ms": 209.13742,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 106,
+    "core": 24,
+    "promoted": 3,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 4,
+   "move": [
+    3,
+    8
+   ],
+   "ms": 7.288197,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 99,
+    "core": 24,
+    "promoted": 3,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 5,
+   "move": [
+    10,
+    14
+   ],
+   "ms": 209.186203,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 119,
+    "core": 24,
+    "promoted": 3,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 6,
+   "move": [
+    7,
+    12
+   ],
+   "ms": 209.156008,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 125,
+    "core": 24,
+    "promoted": 3,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 7,
+   "move": [
+    9,
+    8
+   ],
+   "ms": 209.141225,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 154,
+    "core": 24,
+    "promoted": 3,
+    "extra": 1,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 8,
+   "move": [
+    1,
+    11
+   ],
+   "ms": 166.3587,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 108,
+    "core": 24,
+    "promoted": 3,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 9,
+   "move": [
+    4,
+    9
+   ],
+   "ms": 214.097627,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 3,
+    "core": 3,
+    "promoted": 0,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 10,
+   "move": [
+    13,
+    4
+   ],
+   "ms": 56.465255,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 121,
+    "core": 24,
+    "promoted": 3,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 11,
+   "move": [
+    4,
+    8
+   ],
+   "ms": 0.14008,
+   "telemetry": {
+    "gate": "own_vcf",
+    "eligible": 0,
+    "core": 0,
+    "promoted": 0,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 12,
+   "move": [
+    11,
+    4
+   ],
+   "ms": 209.139853,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 5,
+    "core": 5,
+    "promoted": 0,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 13,
+   "move": [
+    8,
+    1
+   ],
+   "ms": 209.142828,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 123,
+    "core": 24,
+    "promoted": 3,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 14,
+   "move": [
+    6,
+    7
+   ],
+   "ms": 209.132512,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 3,
+    "core": 3,
+    "promoted": 0,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 15,
+   "move": [
+    9,
+    10
+   ],
+   "ms": 209.144972,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 5,
+    "core": 5,
+    "promoted": 0,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 16,
+   "move": [
+    4,
+    7
+   ],
+   "ms": 4.142799,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 141,
+    "core": 24,
+    "promoted": 3,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  },
+  {
+   "id": 17,
+   "move": [
+    4,
+    3
+   ],
+   "ms": 209.168929,
+   "telemetry": {
+    "gate": "applied",
+    "eligible": 124,
+    "core": 24,
+    "promoted": 3,
+    "extra": 0,
+    "chosen_extra": 0
+   }
+  }
+ ]
+]

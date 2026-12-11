@@ -1,0 +1,185 @@
+{
+  "binary_sha256": "6c756081b4ae91e6a3f24d7e3f516442ed69de25b95bd969ac65d549184dc35c",
+  "config": "same process per board, new START then RESTART; single-thread 250ms elapsed incl chronological packet, no repeats",
+  "data_sha256": "dd67b709fc10a5e1eff001bcf48cbdab6314cd37146722331952232336cd86a2",
+  "independent_oracle": [
+    [
+      "QB",
+      14,
+      "B",
+      {
+        "L": 208,
+        "U": 2,
+        "QW": 1
+      },
+      210
+    ],
+    [
+      "QW",
+      "miss",
+      {
+        "existing_check": 3,
+        "no_refuted_offtarget": 8,
+        "not_proved_quiet": 1
+      }
+    ],
+    [
+      "R1",
+      "miss",
+      {
+        "wrong_attack_type": 16,
+        "already_check": 1
+      }
+    ],
+    [
+      "R2",
+      13,
+      "W",
+      {
+        "L": 209,
+        "U": 3
+      },
+      0
+    ],
+    [
+      "C",
+      10,
+      "B",
+      {
+        "U": 212,
+        "W": 3
+      },
+      0
+    ]
+  ],
+  "slots": [
+    {
+      "id": "QB",
+      "order": [
+        0,
+        1
+      ],
+      "runs": [
+        {
+          "mode": 0,
+          "history_packet_sha256": "cfea34ada17ef3c63d344ccc984c614fbf1b85da83cfc23321389d0f46488eb7",
+          "profile": "HUMAN_ORDER v1 requested=0 trusted=1 stones=0",
+          "response": "6,7",
+          "milliseconds": 6.447798998124199,
+          "stderr": [
+            "HUMANSESSION enabled=0 trusted=1 size=14 active=0"
+          ],
+          "status": "OK",
+          "cell": 111,
+          "grade": "QW"
+        },
+        {
+          "mode": 1,
+          "history_packet_sha256": "cfea34ada17ef3c63d344ccc984c614fbf1b85da83cfc23321389d0f46488eb7",
+          "profile": "HUMAN_ORDER v1 requested=1 trusted=1 stones=0",
+          "response": "6,7",
+          "milliseconds": 1.3658390016644262,
+          "stderr": [
+            "HUMANSESSION enabled=1 trusted=1 size=14 active=1",
+            "HUMAN1 gate=applied eligible=3 core=3 promoted=0 extra=0 chosen_extra=0"
+          ],
+          "gate": "applied",
+          "status": "OK",
+          "cell": 111,
+          "grade": "QW"
+        }
+      ]
+    },
+    {
+      "id": "QW",
+      "status": "INELIGIBLE",
+      "fixed_reasons": {
+        "existing_check": 3,
+        "no_refuted_offtarget": 8,
+        "not_proved_quiet": 1
+      }
+    },
+    {
+      "id": "R1",
+      "status": "INELIGIBLE",
+      "fixed_reasons": {
+        "wrong_attack_type": 16,
+        "already_check": 1
+      }
+    },
+    {
+      "id": "R2",
+      "order": [
+        1,
+        0
+      ],
+      "runs": [
+        {
+          "mode": 1,
+          "history_packet_sha256": "71023ccac666bd7e8ed0b124d9d91bc79a0b8b89f73401726d178996c8c5eda5",
+          "profile": "HUMAN_ORDER v1 requested=1 trusted=1 stones=0",
+          "response": "9,4",
+          "milliseconds": 81.89194200167549,
+          "stderr": [
+            "HUMANSESSION enabled=1 trusted=1 size=13 active=1",
+            "HUMAN1 gate=applied eligible=3 core=3 promoted=0 extra=0 chosen_extra=0"
+          ],
+          "gate": "applied",
+          "status": "OK",
+          "cell": 69,
+          "grade": "U"
+        },
+        {
+          "mode": 0,
+          "history_packet_sha256": "71023ccac666bd7e8ed0b124d9d91bc79a0b8b89f73401726d178996c8c5eda5",
+          "profile": "HUMAN_ORDER v1 requested=0 trusted=1 stones=0",
+          "response": "9,4",
+          "milliseconds": 84.18614299807814,
+          "stderr": [
+            "HUMANSESSION enabled=0 trusted=1 size=13 active=0"
+          ],
+          "status": "OK",
+          "cell": 69,
+          "grade": "U"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "order": [
+        0,
+        1
+      ],
+      "runs": [
+        {
+          "mode": 0,
+          "history_packet_sha256": "5807d0fe65ad9639ad974380f8b2e15286a1528322925315f3119fa4192538d9",
+          "profile": "HUMAN_ORDER v1 requested=0 trusted=1 stones=0",
+          "response": "5,7",
+          "milliseconds": 1.7433639986847993,
+          "stderr": [
+            "HUMANSESSION enabled=0 trusted=1 size=10 active=0"
+          ],
+          "status": "OK",
+          "cell": 110,
+          "grade": "W"
+        },
+        {
+          "mode": 1,
+          "history_packet_sha256": "5807d0fe65ad9639ad974380f8b2e15286a1528322925315f3119fa4192538d9",
+          "profile": "HUMAN_ORDER v1 requested=1 trusted=1 stones=0",
+          "response": "5,7",
+          "milliseconds": 0.5334300003596582,
+          "stderr": [
+            "HUMANSESSION enabled=1 trusted=1 size=10 active=1",
+            "HUMAN1 gate=immediate_win eligible=0 core=0 promoted=0 extra=0 chosen_extra=0"
+          ],
+          "gate": "immediate_win",
+          "status": "OK",
+          "cell": 110,
+          "grade": "W"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "scope": "synthetic protocol/setup-only, no games or blinded positions",
+  "binary": "6c756081b4ae91e6a3f24d7e3f516442ed69de25b95bd969ac65d549184dc35c",
+  "model": "1ae87ade406119bb71f086d57b0f9f7ede9b056204916810fc79340897fd181e",
+  "coefficients": "a342d44c0eb3f32f37e98be9873bfd4029b6a91e19a4558362da10785ba6e3d0",
+  "numeric_coefficients_verified": 49,
+  "cpu_affinity": [
+    0
+  ],
+  "nominal_ms": 250,
+  "scored_games": 0,
+  "decision_probes": 11,
+  "observed_above_nominal": [],
+  "max_observed_wall_ns": 209816725,
+  "recorded_wire_replies": [
+    {
+      "case": "initial",
+      "reply": "OK",
+      "wall_ns": 1621928,
+      "telemetry": []
+    },
+    {
+      "case": "default_before_info",
+      "reply": "HUMAN_ORDER v1 requested=0 trusted=1 stones=0",
+      "wall_ns": 66179,
+      "telemetry": []
+    },
+    {
+      "case": "silent_configuration",
+      "reply": "HUMAN_ORDER v1 requested=0 trusted=1 stones=0",
+      "wall_ns": 56805,
+      "telemetry": []
+    },
+    {
+      "case": "default_history",
+      "reply": "7,6",
+      "wall_ns": 209427310,
+      "telemetry": [
+        "HUMANSESSION enabled=0 trusted=1 size=8 active=0"
+      ]
+    },
+    {
+      "case": "enabled_same_history",
+      "reply": "7,6",
+      "wall_ns": 209816725,
+      "telemetry": [
+        "HUMANSESSION enabled=1 trusted=1 size=8 active=1",
+        "HUMAN1 gate=applied eligible=84 core=24 promoted=3 extra=0 chosen_extra=0"
+      ]
+    },
+    {
+      "case": "disabled_same_history",
+      "reply": "7,6",
+      "wall_ns": 209181591,
+      "telemetry": [
+        "HUMANSESSION enabled=0 trusted=1 size=8 active=0"
+      ]
+    },
+    {
+      "case": "malformed_disarms",
+      "reply": "HUMAN_ORDER v1 requested=0 trusted=1 stones=9",
+      "wall_ns": 61933,
+      "telemetry": []
+    },
+    {
+      "case": "unordered_board",
+      "reply": "7,6",
+      "wall_ns": 209112938,
+      "telemetry": [
+        "HUMANSESSION enabled=1 trusted=0 size=0 active=0"
+      ]
+    },
+    {
+      "case": "opaque_snapshot",
+      "reply": "HUMAN_ORDER v1 requested=1 trusted=0 stones=0",
+      "wall_ns": 66800,
+      "telemetry": []
+    },
+    {
+      "case": "invalid_cannot_restore_trust",
+      "reply": "ERROR invalid chronological history",
+      "wall_ns": 37747,
+      "telemetry": []
+    },
+    {
+      "case": "still_opaque",
+      "reply": "HUMAN_ORDER v1 requested=1 trusted=0 stones=0",
+      "wall_ns": 21983,
+      "telemetry": []
+    },
+    {
+      "case": "incremental_after_untrusted",
+      "reply": "8,6",
+      "wall_ns": 6017424,
+      "telemetry": [
+        "HUMANSESSION enabled=1 trusted=0 size=0 active=0"
+      ]
+    },
+    {
+      "case": "reset",
+      "reply": "OK",
+      "wall_ns": 22864,
+      "telemetry": []
+    },
+    {
+      "case": "fresh_empty_trust",
+      "reply": "HUMAN_ORDER v1 requested=1 trusted=1 stones=0",
+      "wall_ns": 32179,
+      "telemetry": []
+    },
+    {
+      "case": "below_ply_gate",
+      "reply": "7,6",
+      "wall_ns": 209155837,
+      "telemetry": [
+        "HUMANSESSION enabled=1 trusted=1 size=6 active=0"
+      ]
+    },
+    {
+      "case": "incremental_after_known",
+      "reply": "5,9",
+      "wall_ns": 34061031,
+      "telemetry": [
+        "HUMANSESSION enabled=1 trusted=1 size=8 active=1",
+        "HUMAN1 gate=applied eligible=75 core=24 promoted=3 extra=0 chosen_extra=0"
+      ]
+    },
+    {
+      "case": "incremental_history",
+      "reply": "HUMAN_ORDER v1 requested=1 trusted=1 stones=9",
+      "wall_ns": 23065,
+      "telemetry": []
+    },
+    {
+      "case": "reject_duplicate",
+      "reply": "ERROR invalid chronological history",
+      "wall_ns": 36405,
+      "telemetry": []
+    },
+    {
+      "case": "unchanged_duplicate",
+      "reply": "HUMAN_ORDER v1 requested=1 trusted=1 stones=9",
+      "wall_ns": 66099,
+      "telemetry": []
+    },
+    {
+      "case": "reject_outside",
+      "reply": "ERROR invalid chronological history",
+      "wall_ns": 31948,
+      "telemetry": []
+    },
+    {
+      "case": "unchanged_outside",
+      "reply": "HUMAN_ORDER v1 requested=1 trusted=1 stones=9",
+      "wall_ns": 16685,
+      "telemetry": []
+    },
+    {
+      "case": "reject_terminal_history",
+      "reply": "ERROR invalid chronological history",
+      "wall_ns": 18527,
+      "telemetry": []
+    },
+    {
+      "case": "unchanged_terminal_history",
+      "reply": "HUMAN_ORDER v1 requested=1 trusted=1 stones=9",
+      "wall_ns": 17046,
+      "telemetry": []
+    },
+    {
+      "case": "reject_after_win",
+      "reply": "ERROR invalid chronological history",
+      "wall_ns": 17156,
+      "telemetry": []
+    },
+    {
+      "case": "unchanged_after_win",
+      "reply": "HUMAN_ORDER v1 requested=1 trusted=1 stones=9",
+      "wall_ns": 15443,
+      "telemetry": []
+    },
+    {
+      "case": "reject_wrong_counts",
+      "reply": "ERROR impossible chronological counts",
+      "wall_ns": 15814,
+      "telemetry": []
+    },
+    {
+      "case": "unchanged_counts",
+      "reply": "HUMAN_ORDER v1 requested=1 trusted=1 stones=9",
+      "wall_ns": 16365,
+      "telemetry": []
+    },
+    {
+      "case": "reject_wrong_start",
+      "reply": "ERROR invalid chronological history",
+      "wall_ns": 17407,
+      "telemetry": []
+    },
+    {
+      "case": "unchanged_alternation",
+      "reply": "HUMAN_ORDER v1 requested=1 trusted=1 stones=9",
+      "wall_ns": 15513,
+      "telemetry": []
+    },
+    {
+      "case": "old_occupied_stone_still_there",
+      "reply": "ERROR illegal opponent move",
+      "wall_ns": 16495,
+      "telemetry": []
+    },
+    {
+      "case": "unchanged_occupancy",
+      "reply": "HUMAN_ORDER v1 requested=1 trusted=1 stones=9",
+      "wall_ns": 15383,
+      "telemetry": []
+    },
+    {
+      "case": "win",
+      "reply": "7,7",
+      "wall_ns": 121533,
+      "telemetry": [
+        "HUMANSESSION enabled=1 trusted=1 size=8 active=1",
+        "HUMAN1 gate=immediate_win eligible=0 core=0 promoted=0 extra=0 chosen_extra=0"
+      ]
+    },
+    {
+      "case": "block",
+      "reply": "7,7",
+      "wall_ns": 109315,
+      "telemetry": [
+        "HUMANSESSION enabled=1 trusted=1 size=8 active=1",
+        "HUMAN1 gate=forced_block eligible=0 core=0 promoted=0 extra=0 chosen_extra=0"
+      ]
+    },
+    {
+      "case": "odd_white_to_win",
+      "reply": "7,7",
+      "wall_ns": 90105,
+      "telemetry": [
+        "HUMANSESSION enabled=1 trusted=1 size=9 active=1",
+        "HUMAN1 gate=immediate_win eligible=0 core=0 promoted=0 extra=0 chosen_extra=0"
+      ]
+    },
+    {
+      "case": "foreign_rule_1",
+      "reply": "ERROR chronological command requires ordinary Freestyle 15",
+      "wall_ns": 25819,
+      "telemetry": []
+    },
+    {
+      "case": "foreign_rule_4",
+      "reply": "ERROR chronological command requires ordinary Freestyle 15",
+      "wall_ns": 22414,
+      "telemetry": []
+    },
+    {
+      "case": "foreign_rule_9",
+      "reply": "ERROR chronological command requires ordinary Freestyle 15",
+      "wall_ns": 17607,
+      "telemetry": []
+    },
+    {
+      "case": "standard_regular_board",
+      "reply": "7,6",
+      "wall_ns": 209149653,
+      "telemetry": [
+        "HUMANSESSION enabled=1 trusted=0 size=0 active=0"
+      ]
+    },
+    {
+      "case": "wrong_size",
+      "reply": "OK",
+      "wall_ns": 26119,
+      "telemetry": []
+    },
+    {
+      "case": "reject_wrong_size",
+      "reply": "ERROR chronological command requires ordinary Freestyle 15",
+      "wall_ns": 42624,
+      "telemetry": []
+    }
+  ]
+}

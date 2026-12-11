@@ -1,0 +1,272 @@
+--- a/src/gomoku.hpp
++++ b/src/gomoku.hpp
+@@ -11,6 +11,7 @@
+  bool legal(Move m,int color) const;
+  bool wins(Move m,int color) const;
+ };
++Move choose_freestyle_human(const Board&,int,int,const std::vector<int>&);
+ Move choose_move(const Board&,int color,int millis);
+ // Ordinary Renju placements only; opening/offer decisions must use their own path.
+ Move choose_ordinary_renju_move(const Board&,int color,int millis);
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -55,13 +55,19 @@
+ 
+ struct Session {
+     int requested_threads=1; bool deep_search=false;
++    bool human_order=false,history_known=true;std::vector<int> history;
+     bool saw_swap_negotiation=false;
++    void record(Move p,int c){
++        if(!history_known)return;
++        if(c!=1+int(history.size()%2)){history_known=false;history.clear();return;}
++        history.push_back(p.y*n+p.x);
++    }
+     int n=0, self=0, rule_id=0, timeout=1000, time_left=2147483647;
+     std::optional<Board> board;
+     pro::Mode opening=pro::Mode::None, bound_opening=pro::Mode::None;
+     bool finished=false, awaiting_swap_board=false;
+     void reset(int size) {
+-        n=size; self=0; saw_swap_negotiation=false; finished=false; awaiting_swap_board=false;
++        n=size; self=0;history.clear();history_known=true; saw_swap_negotiation=false; finished=false; awaiting_swap_board=false;
+         board.emplace(n,rule_from(rule_id).value_or(Rule::Freestyle));
+     }
+     bool ready(bool replacing=false) {
+@@ -105,19 +111,22 @@
+     void emit_move() {
+         const int ply=stones();
+         const bool restricted=pro::enabled(opening) && self==1;
++        const bool go=human_order&&history_known&&!saw_swap_negotiation&&opening==pro::Mode::None&&rule_id==0&&n==15&&ply>=8&&ply<=24;
++        if(std::getenv("GOMOKU_HUMAN_STATS"))std::fprintf(stderr,"HUMANSESSION enabled=%d trusted=%d size=%zu active=%d\n",int(human_order),int(history_known),history.size(),int(go));
+         Move p;
+         if (restricted && ply==0) p={7,7}; // forced by the opening law
+         else if (restricted && ply==2) p=pro::third_choice(*board,opening,budget());
+         else if(board->rule==Rule::Renju && opening==pro::Mode::None && n==15 && ply>=6)
+             // emit_move requests a stone, not a swap, proposal, selection, or color.
+             p=choose_ordinary_renju_move(*board,self,budget());
++        else if(go)p=choose_freestyle_human(*board,self,budget(),history);
+         else if(team_requested() || ceiling()>10)
+             p=choose_standard_threaded_move(*board,self,budget(),requested_threads,deep_search);
+         else p=choose_move(*board,self,budget());
+         if (board->at(p.x,p.y)!=0 || !board->legal(p,self) || !pro::permitted(opening,p,self,ply)) {
+             say("ERROR no legal move found"); return;
+         }
+-        finished=board->wins(p,self); board->set(p,self); bound_opening=opening;
++        finished=board->wins(p,self); board->set(p,self);record(p,self); bound_opening=opening;
+         say(xy(p));
+     }
+     void info(const std::string& args) {
+@@ -137,6 +146,7 @@
+         }
+         bool ok=single && number(token,v);
+         // INFO has no protocol reply; every malformed setting fails closed to off.
++        if (key=="HUMAN_ORDER") {human_order=single && token=="1";return;}
+         if (key=="DEEP_SEARCH") {deep_search=single && token=="1";return;}
+         if (key=="THREAD_NUM") {requested_threads=(ok&&v>=1)?v:1;return;}
+         if (key=="RULE") rule_id=ok?v:-1;
+@@ -154,24 +164,30 @@
+         if (board->at(p.x,p.y)!=0 || !board->legal(p,3-side) || !pro::permitted(opening,p,3-side,stones())) {
+             say("ERROR illegal opponent move"); return;
+         }
+-        finished=board->wins(p,3-side); board->set(p,3-side); self=side; bound_opening=opening;
++        finished=board->wins(p,3-side); board->set(p,3-side);record(p,3-side); self=side; bound_opening=opening;
+         if (finished) { say("ERROR terminal position"); return; }
+         emit_move();
+     }
+     // Buffer and validate transactionally. For Renju, the protocol requires
+     // chronology. In ordinary Gomoku BOARD records may be in any order.
+-    void load_board(const std::vector<Stone>& in) {
++    void load_board(const std::vector<Stone>& in,bool absolute_history=false) {
++        if(absolute_history && (n!=15||rule_id!=0||saw_swap_negotiation||opening!=pro::Mode::None)){say("ERROR chronological command requires ordinary Freestyle 15");return;}
+         int own=0,other=0;
+         for (auto s:in) {
+             if (s.field==1) ++own;
+             else if (s.field==2) ++other;
+             else { say("ERROR unsupported BOARD field"); return; }
+         }
++        if(absolute_history && !(own==other||own==other+1)){say("ERROR impossible chronological counts");return;}
++        if(absolute_history) { // convert absolute totals into existing relative count convention
++            int black=own,white=other;own=white;other=black;
++        }
+         if (other!=own && other!=own+1) { say("ERROR impossible stone counts"); return; }
+         int side=(other==own)?1:2;
+         Board b(n,*rule_from(rule_id)); int ply=0;
+         for (auto s:in) {
+-            int c = s.field==1 ? side : 3-side;
++            int c = absolute_history?s.field:(s.field==1 ? side : 3-side);
++            if(absolute_history && (c!=1+ply%2 || !b.legal(s.p,c) || b.wins(s.p,c))){say("ERROR invalid chronological history");return;}
+             if (b.at(s.p.x,s.p.y)!=0) { say("ERROR duplicate or out-of-bounds stone"); return; }
+             if (pro::enabled(opening) && (c!=1+ply%2 || !pro::permitted(opening,s.p,c,ply))) {
+                 say("ERROR invalid Pro opening history (chronological BOARD required)"); return;
+@@ -184,6 +200,7 @@
+             b.set(s.p,c); ++ply;
+         }
+         if (terminal(b)) { say("ERROR terminal position"); return; }
++        history.clear();history_known=absolute_history;if(absolute_history)for(auto s:in)history.push_back(n*s.p.y+s.p.x);
+         board=std::move(b); self=side; finished=false; awaiting_swap_board=false; emit_move();
+     }
+ 
+@@ -223,7 +240,7 @@
+         if (b.at(p.x,p.y)!=0 || !b.legal(p,2)) say("ERROR no legal Swap2 choice");
+         else { saw_swap_negotiation=true; awaiting_swap_board=true; say(xy(p)); }
+     }
+-    void block(bool swap) {
++    void block(bool swap,bool absolute_history=false) {
+         std::string line; std::vector<Stone> input;
+         bool malformed=false, done=false;
+         while(std::getline(std::cin,line)) {
+@@ -238,7 +255,7 @@
+         if (!done) return;
+         if (!ready(!swap)) return;
+         if (malformed) { say("ERROR malformed position"); return; }
+-        if (swap) swap2(input); else load_board(input);
++        if (swap) swap2(input); else load_board(input,absolute_history);
+     }
+     void run() {
+         std::string line;
+@@ -249,6 +266,10 @@
+             std::string args=(k==std::string::npos?"":trim(line.substr(k+1)));
+             if (cmd=="END") break;
+             if (cmd=="INFO") { info(args); continue; }
++            if(cmd=="YXHUMANORDERINFO"){
++                say("HUMAN_ORDER v1 requested="+std::to_string(human_order)+" trusted="+std::to_string(history_known)+" stones="+std::to_string(history.size()));continue;
++            }
++            if(cmd=="YXHISTORYBOARD"){block(false,true);continue;}
+             if (cmd=="YXSEARCHPROFILE") {
+                 const auto r=rule_from(rule_id);
+                 if (!args.empty() || !board || !r || !pro::compatible(opening,n,*r))
+--- a/src/search.cpp
++++ b/src/search.cpp
+@@ -1,6 +1,8 @@
+ // Deterministic selective alpha-beta search. Pattern scores guide ordering, never
+ // substitute for the rule referee when declaring a win or playing a move.
+ #include "gomoku.hpp"
++#include "human_model.hpp"
++#include <cstdio>
+ #include "caro_parry.hpp"
+ #include "offensive_vcf.hpp"
+ #include "renju_proof.hpp"
+@@ -69,6 +71,8 @@
+     std::vector<std::array<std::uint64_t,3>> keys; std::uint64_t hash=0;
+     RayCodes rays;
+     int iteration_ceiling=10;
++    const std::vector<int>* human_history=nullptr; const char* human_gate="not_screened";
++    int human_eligible=0,human_extra=0,human_promoted=0,human_core=0;std::array<int,2> extras{{-1,-1}};
+     bool fixed_membership=false;
+     bool count_nodes=false;std::uint64_t evaluated=0;
+     std::vector<int> near; int stones=0;
+@@ -252,13 +256,37 @@
+         if(log)for(auto s:w)log->nodes+=s->evaluated;
+         return best;
+     }
++    void human_mix(int c,const std::vector<Candidate>& pool,const std::vector<int>& mark,std::vector<Candidate>& core){
++        human_gate="no_vetted";human_core=int(core.size());
++        std::vector<int> in(b.cells.size()),seen(b.cells.size());
++        for(const auto& a:core)in[idx(a.m)]=1;
++        std::vector<std::pair<double,int>> scored;
++        for(int i=0;i<int(pool.size());++i)if(mark[i]==1){
++            if(Clock::now()+std::chrono::milliseconds(2)>=until){human_gate="clock";return;}
++            const auto& q=pool[i];scored.push_back({human::score(*this,idx(q.m),c,*human_history,q.own,q.opp),i});}
++        human_eligible=int(scored.size());if(scored.empty())return;
++        std::stable_sort(scored.begin(),scored.end(),[](auto l,auto r){return l.first>r.first;});
++        std::vector<Candidate> expanded;
++        auto insert=[&](const Candidate& a){int i=idx(a.m);if(!seen[i]){seen[i]=1;expanded.push_back(a);}};
++        for(int i=0;i<int(core.size());i++)if(i<4||core[i].own>=100000||core[i].opp>=100000)insert(core[i]);
++        // Protected tactical work stays ahead of the three highest-ranked remaining
++        // sites. New members must have finished the incumbent's bounded checks.
++        for(auto [score,j]:scored){
++            (void)score;const auto&q=pool[j];int k=idx(q.m);if(seen[k])continue;
++            if(!in[k]&&human_extra==2)continue;
++            if(!in[k])extras[human_extra++]=k;
++            insert(q);if(++human_promoted==3)break;
++        }
++        for(auto& a:core)insert(a);
++        core.swap(expanded);human_gate="applied";
++    }
+     Move run(int c,bool ordinary_renju=false,int team=0,int fixed=0,RootProbe* log=nullptr){
+ #ifdef GOMOKU_TRACE_DEPTH_PROFILE
+         std::fprintf(stderr,"DEPTH_PROFILE ceiling=%d team=%d\n",iteration_ceiling,std::max(team,1));
+ #endif
+         if(stones==0){Move m{b.n/2,b.n/2};return b.legal(m,c)?m:fallback(c);}
+         auto v=generate(c);std::sort(v.begin(),v.end(),better);
+-        bool block=false;for(const auto& a:v){if(a.win)return a.m;block|=a.block;}
++        bool block=false;for(const auto& a:v){if(a.win){human_gate="immediate_win";return a.m;}block|=a.block;}
+         if(block && b.rule==Rule::Caro){
+             if(!caro_blocks(v,c))return v.front().m; // cannot stop immediate win; keep legal threat block
+             std::sort(v.begin(),v.end(),better);
+@@ -267,6 +295,7 @@
+         for(auto a:v){if(block&&!a.block)break;if(b.legal(a.m,c))legal.push_back(a);if(legal.size()>=24)break;}
+         if(legal.empty())return fallback(c);
+         Move best=legal.front().m;
++        if(block)human_gate="forced_block";
+         if(legal.size()==1||time_up())return best;
+         // Inspect refutations against the entire local frontier, not just
+         // already high-ranked replies. A forced blocking point is a useful
+@@ -294,7 +323,7 @@
+             const auto end=std::min(until,t0+std::chrono::milliseconds(std::min<long long>(350,left/4)));
+             const auto own_end=std::min(end,t0+std::chrono::milliseconds(std::min<long long>(24,left/20)));
+             Move attack=own_attack(b,c,ours,theirs,Probe{own_end});
+-            if(attack.x>=0)return attack;
++            if(attack.x>=0){human_gate="own_vcf";return attack;}
+             std::vector<Candidate> pool;
+             for(auto a:v){if(block&&!a.block)break;if(b.legal(a.m,c))pool.push_back(a);}
+             const int n=static_cast<int>(pool.size());
+@@ -346,6 +375,7 @@
+                     legal.swap(vetted);best=legal.front().m;
+                 }
+             }
++            if(human_history && !block && left>=40)human_mix(c,pool,mark,legal);
+         }
+         if(team>0 && b.rule==Rule::Standard && b.n==15){
+             try{return split(c,legal,best,team,fixed,log);}catch(const std::bad_alloc&){return best;}
+@@ -386,6 +416,18 @@
+     if(b.rule!=Rule::Renju||b.n!=15||b.cells.size()!=225||(color!=1&&color!=2))return {-1,-1};
+     return Search(b,millis).run(color,true);
+ }
++Move choose_freestyle_human(const Board& b,int c,int ms,const std::vector<int>& h) {
++    auto end=budget_stop(Clock::now(),ms);bool ok=b.n==15&&b.rule==Rule::Freestyle&&h.size()>=8&&h.size()<=24&&c==1+int(h.size()%2);
++    Board replay(15,Rule::Freestyle);if(ok)for(int j=0;j<int(h.size());j++){int i=h[j];Move m{i%15,i/15};
++        if(i<0||i>=225||!replay.legal(m,1+j%2)||replay.wins(m,1+j%2)){ok=false;break;}replay.set(m,1+j%2);}
++    ok=ok&&replay.cells==b.cells;
++    if(!ok)return choose_move(b,c,std::max(1,int(std::chrono::duration_cast<std::chrono::milliseconds>(end-Clock::now()).count())));
++    Search s(b,ms);s.until=end;s.human_history=&h;Move m=s.run(c);
++    if(std::getenv("GOMOKU_HUMAN_STATS"))
++        std::fprintf(stderr,"HUMAN1 gate=%s eligible=%d core=%d promoted=%d extra=%d chosen_extra=%d\n",s.human_gate,s.human_eligible,s.human_core,s.human_promoted,s.human_extra,
++        int(s.idx(m)==s.extras[0]||s.idx(m)==s.extras[1]));
++    return m;
++}
+ Move choose_move(const Board& b,int color,int millis) {
+     if((color!=1&&color!=2)||b.n<=0||b.cells.size()!=static_cast<std::size_t>(b.n)*b.n)return {-1,-1};
+     return Search(b,millis).run(color);
+--- /dev/null
++++ b/src/human_model.hpp
+@@ -0,0 +1,30 @@
++// Original 49-feature Freestyle human-choice ridge/softmax model trained on Aug–Sep CC0 examples.
++// Order hints only. No prediction of optimal play; raw coefficients fixed before Oct/Nov validation.
++#pragma once
++#include <array>
++#include <cmath>
++#include <algorithm>
++#include <vector>
++namespace gomoku::human {
++inline int cd(int a,int b){return std::max(std::abs(a%15-b%15),std::abs(a/15-b/15));}
++inline bool ray(int a,int b){int dx=std::abs(a%15-b%15),dy=std::abs(a/15-b/15);return !dx||!dy||dx==dy;}
++inline constexpr std::array<double,49> weights={0.4856543091297109,0.26793014275708515,0.5054196404247243,-0.270891022714012,-0.6370401974339017,-0.532853242145324,-0.21752938382893383,0.09714752548922811,-0.09745497262877645,0.24452641030386144,-0.4001161769676037,-0.17777405112337233,0.31548719389497826,0.0818677604010663,0.24506022850585224,-0.0965129028764259,0.015500823771170787,0.045873411829509804,0.24086032550607184,-0.07583171870669982,0.18543809997514227,0.03659421751288368,0.0818385675144036,0.3509237830673787,0.1812774626612797,0.0501705570565699,-0.5134395101551233,-0.14613260753170243,-0.08612358895140415,-0.0932290998842563,-0.29285137059026345,-1.0039464352232812,-1.6275887729124152,-1.262899000667297,1.3054258811240316,-0.25307184070889505,-1.0106243974171027,-0.373210562170169,0.46843607283212907,-0.019647149703352264,0.016050481457584226,0.10781349145378406,-0.02733190490452642,0.06364316015958536,0.0004200563908917328,0.030507203326266552,-0.018229289371933532,0.0047694889059621635,0.041745985975824865};
++template<typename S> double score(const S& s,int i,int c,const std::vector<int>& history,int v1,int v2){
++ const auto& b=s.b;const int n=static_cast<int>(history.size());int x=i%15,y=i/15,k=0;std::array<float,49>a{};
++ const int center=std::abs(x-7)+std::abs(y-7),dd=cd(i,112),edge=std::min({x,y,14-x,14-y});
++   
++   
++   a[k++]=std::log1p(v1/100.);a[k++]=std::log1p(v2/100.);a[k++]=std::log1p(std::max(v1,v2)/100.);
++   a[k++]=v1>=100000;a[k++]=v2>=100000;a[k++]=v1>=76000;a[k++]=v2>=76000;
++   a[k++]=dd;a[k++]=center;a[k++]=edge==0;a[k++]=edge<=2;
++   for(int j=1;j<=3;j++){int q=history[n-j],d=cd(i,q);a[k++]=std::min(d,6);a[k++]=d==1;a[k++]=d==2;a[k++]=ray(i,q)&&d<=4;}
++   int num[3][4]{};double meanD[3]{};
++   for(int p:history){int d=cd(i,p);int side=b.cells[p];if(d<=3)++num[side][d];meanD[side]+=d;}
++   for(int side:{c,3-c}){for(int d=1;d<=3;d++)a[k++]=num[side][d];a[k++]=meanD[side]/(side==1?(n+1)/2:n/2);}
++   for(int side:{c,3-c}){int ranks[6]{};for(int d=0;d<4;d++){const auto&p=s.patterns[side==1?s.rays.black(i,d):s.rays.white(i,d)];ranks[p.rank]++;}
++    a[k++]=ranks[1];a[k++]=ranks[2];a[k++]=ranks[3]+ranks[4];a[k++]=ranks[1]+ranks[2]+ranks[3]+ranks[4]>=2;}
++   bool late=n>=16;for(bool cond:{late,c==2}){for(int index:{0,1,7,11,15})a[k++]=cond?a[index]:0;}
++
++ double z=0;for(int j=0;j<49;j++)z+=a[j]*weights[j];return z;
++}
++}
