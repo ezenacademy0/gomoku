@@ -54,3 +54,5 @@ RIF·Yamaguchi·Soosõrv-8·Taraguchi-10의 개국 선택과 Pro/Long Pro 착수
 [더 깊은 전술 탐색의 실제 효과와 한계](docs/deeper-threats.md) · [미리 고정한 합성 국면 17개](analysis/standard_synthetic_holdout.md)
 
 [공격하는 쪽의 강제승 수읽기와 별도 대조 실험](docs/offensive-vcf.md) · [시간초과 대국을 자동 재개하지 않는 복구 절차](docs/series-recovery-v2.md)
+
+[표준 규칙의 선택적 병렬 탐색](docs/root-split.md): Linux에서 15×15 일반 표준, 200ms 이상인 경우에만 `INFO thread_num 2` 또는 `3`을 요청할 수 있습니다. 기본은 1개이고, CPU 제약에 맞춰 줄이며 다른 규칙·개국에는 적용하지 않습니다. 같은 시간에 일부 시험 국면을 더 깊이 탐색했지만 실전 승률 향상을 입증한 것은 아닙니다.

@@ -1,6 +1,7 @@
 // Line-oriented Piskvork/Gomocup engine. Coordinates are zero-based x,y.
 #include "gomoku.hpp"
 #include "pro_policy.hpp"
+#include "root_split_probe.hpp"
 #include <algorithm>
 #include <charconv>
 #include <cctype>
@@ -52,12 +53,14 @@ std::optional<Rule> rule_from(int v) {
 }
 
 struct Session {
+    int requested_threads=1;
+    bool saw_swap_negotiation=false;
     int n=0, self=0, rule_id=0, timeout=1000, time_left=2147483647;
     std::optional<Board> board;
     pro::Mode opening=pro::Mode::None, bound_opening=pro::Mode::None;
     bool finished=false, awaiting_swap_board=false;
     void reset(int size) {
-        n=size; self=0; finished=false; awaiting_swap_board=false;
+        n=size; self=0; saw_swap_negotiation=false; finished=false; awaiting_swap_board=false;
         board.emplace(n,rule_from(rule_id).value_or(Rule::Freestyle));
     }
     bool ready(bool replacing=false) {
@@ -100,6 +103,8 @@ struct Session {
         else if(board->rule==Rule::Renju && opening==pro::Mode::None && n==15 && ply>=6)
             // emit_move requests a stone, not a swap, proposal, selection, or color.
             p=choose_ordinary_renju_move(*board,self,budget());
+        else if(requested_threads>1&&std::min(timeout,time_left)>=200&&!saw_swap_negotiation&&board->rule==Rule::Standard&&opening==pro::Mode::None&&n==15)
+            p=choose_standard_threaded_move(*board,self,budget(),requested_threads);
         else p=choose_move(*board,self,budget());
         if (board->at(p.x,p.y)!=0 || !board->legal(p,self) || !pro::permitted(opening,p,self,ply)) {
             say("ERROR no legal move found"); return;
@@ -123,6 +128,7 @@ struct Session {
             return;
         }
         bool ok=single && number(token,v);
+        if (key=="THREAD_NUM") {requested_threads=(ok&&v>=1)?v:1;return;}
         if (key=="RULE") rule_id=ok?v:-1;
         else if (key=="TIMEOUT_TURN" && ok && v>=0) timeout=v;
         else if (key=="TIME_LEFT" && ok) time_left=v;
@@ -180,7 +186,7 @@ struct Session {
             say("ERROR invalid Swap2 stage or non-standard rule"); return;
         }
         if (in.empty()) {
-            int c=n/2; awaiting_swap_board=true;
+            int c=n/2; saw_swap_negotiation=true; awaiting_swap_board=true;
             say(xy({c,c})+" "+xy({c+1,c})+" "+xy({c-1,c+1}));
             return;
         }
@@ -193,10 +199,10 @@ struct Session {
         Move a=in[0].p,z=in[2].p;
         int dx=std::abs(a.x-z.x),dy=std::abs(a.y-z.y);
         bool aligned=(dx==0 || dy==0 || dx==dy);
-        if (aligned && std::max(dx,dy)<=2) { awaiting_swap_board=true; say("SWAP"); return; }
+        if (aligned && std::max(dx,dy)<=2) { saw_swap_negotiation=true; awaiting_swap_board=true; say("SWAP"); return; }
         Move p=choose_move(b,2,budget());
         if (b.at(p.x,p.y)!=0 || !b.legal(p,2)) say("ERROR no legal Swap2 choice");
-        else { awaiting_swap_board=true; say(xy(p)); }
+        else { saw_swap_negotiation=true; awaiting_swap_board=true; say(xy(p)); }
     }
     void block(bool swap) {
         std::string line; std::vector<Stone> input;

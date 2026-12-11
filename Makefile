@@ -1,6 +1,7 @@
 CXX ?= c++
 CPPFLAGS += -Isrc
 CXXFLAGS ?= -O3 -std=c++17 -Wall -Wextra -Wpedantic
+CXXFLAGS += -pthread
 BUILD ?= build
 ENGINE := $(BUILD)/pbrain-gomoku
 SOURCES := src/main.cpp src/search.cpp src/board.cpp
@@ -49,3 +50,17 @@ test: renju-proof-test
 renju-proof-test: $(BUILD)/renju_proof_probe $(BUILD)/renju_proof_guards
 	$(BUILD)/renju_proof_guards
 	python3 tests/test_renju_proof.py $(BUILD)/renju_proof_probe
+
+ROOT_SPLIT_HEADERS := src/root_split_resource.hpp src/root_split_probe.hpp
+$(ENGINE) $(BUILD)/search_test $(BUILD)/replay_trap_probe $(BUILD)/offensive_vcf_test: $(ROOT_SPLIT_HEADERS)
+
+$(BUILD)/forced_reply_test $(BUILD)/caro_parry_test: $(ROOT_SPLIT_HEADERS)
+$(BUILD)/root_resource_test: tests/root_resource.cpp src/root_split_resource.hpp | $(BUILD)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+$(BUILD)/threaded_vcf_guards: tests/threaded_vcf_guards.cpp src/search.cpp src/board.cpp src/gomoku.hpp $(ROOT_SPLIT_HEADERS) $(RENJU_HEADERS) src/caro_parry.hpp src/forced_reply.hpp src/offensive_vcf.hpp src/ray_codes.hpp | $(BUILD)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) tests/threaded_vcf_guards.cpp src/search.cpp src/board.cpp -o $@
+.PHONY: root-split-test
+test: root-split-test
+root-split-test: $(BUILD)/root_resource_test $(BUILD)/threaded_vcf_guards
+	$(BUILD)/root_resource_test
+	$(BUILD)/threaded_vcf_guards

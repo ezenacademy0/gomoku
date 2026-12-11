@@ -8,6 +8,12 @@
 #include <cstdio>
 #endif
 #include "ray_codes.hpp"
+#include "root_split_probe.hpp"
+#include "root_split_resource.hpp"
+#include <atomic>
+#include <memory>
+#include <thread>
+#include <system_error>
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -18,6 +24,9 @@
 namespace gomoku {
 namespace {
 using Clock=std::chrono::steady_clock;
+Clock::time_point budget_stop(Clock::time_point t,int ms){
+    return t+std::chrono::milliseconds(std::max(0,ms-std::max(1,std::min(150,ms/20))));
+}
 constexpr int MATE=100000000, INF=MATE+100000;
 struct Pattern {int rank, score;}; // rank 5 already five; 4 open four; 3 four; 2 open three
 bool five(const std::array<int,9>& a) {
@@ -59,10 +68,12 @@ struct Search {
     const std::array<Pattern,6561>& patterns;std::vector<TT> tt;
     std::vector<std::array<std::uint64_t,3>> keys; std::uint64_t hash=0;
     RayCodes rays;
+    bool fixed_membership=false;
+    bool count_nodes=false;std::uint64_t evaluated=0;
     std::vector<int> near; int stones=0;
-    Search(const Board& original,int millis):b(original),
-        until(Clock::now()+std::chrono::milliseconds(std::max(0,millis-std::max(1,std::min(150,millis/20))))),
-        patterns(table()),tt(1u<<16),keys(b.n*b.n),rays(b),near(b.n*b.n,0){
+    Search(const Board& original,int millis,bool stock_tt=true):b(original),
+        until(budget_stop(Clock::now(),millis)),
+        patterns(table()),tt(stock_tt?(1u<<16):0),keys(b.n*b.n),rays(b),near(b.n*b.n,0){
         for(int i=0;i<b.n*b.n;++i){int x=i%b.n,y=i/b.n;
             for(int c=1;c<=2;++c)keys[i][c]=scramble(i*2+c);
             if(b.cells[i]){hash^=keys[i][b.cells[i]];change_near({x,y},1);++stones;}
@@ -141,11 +152,13 @@ struct Search {
         }return true;
     }
     int search(int c,int depth,int ply,int alpha,int beta) {
+        if(count_nodes)++evaluated;
         if(time_up())return 0;
         if(stones>=b.n*b.n)return 0;
         const std::uint64_t key=hash^(c==1?0x98706fd01d9ecc45ULL:0xa01957d3523c690dULL);
         const int aorig=alpha,borig=beta;
-        TT& e=tt[key&(tt.size()-1)]; int hint=-1;
+        const auto slot=key&(tt.size()-1);TT& e=tt[slot];int hint=-1;
+
         if(e.depth>=0&&e.key==key){hint=e.move;if(depth>=0&&e.depth>=depth){
             if(e.flag==0)return e.score;
             if(e.flag==1)alpha=std::max(alpha,e.score);else beta=std::min(beta,e.score);
@@ -160,9 +173,19 @@ struct Search {
             if(nblock>=2)return -MATE+ply+1;
         }
         if(block&&depth<=-3)return static_value(v,c); // bound forced-block extensions
-        if(hint>=0)for(auto& a:v)if(idx(a.m)==hint)a.order+=12000000;
-        std::sort(v.begin(),v.end(),better);
         const int limit=ply==1?15:(depth>=3?10:8);
+        if(fixed_membership){
+            // Standard legal empties only. Fix selectable membership before
+            // timing-independent TT move ordering; a hint may never widen it.
+            std::sort(v.begin(),v.end(),better);
+            if(block){auto it=std::find_if(v.begin(),v.end(),[](auto& a){return !a.block;});v.erase(it,v.end());}
+            if(v.size()>static_cast<size_t>(limit))v.resize(limit);
+            auto it=std::find_if(v.begin(),v.end(),[&](auto& a){return idx(a.m)==hint;});
+            if(it!=v.end())std::rotate(v.begin(),it,it+1);
+        }else{
+            if(hint>=0)for(auto& a:v)if(idx(a.m)==hint)a.order+=12000000;
+            std::sort(v.begin(),v.end(),better);
+        }
         int seen=0,best=-INF,bestmove=-1;
         for(auto& a:v){if(block&&!a.block)break;if(!b.legal(a.m,c))continue;
             put(a.m,c);int val=-search(3-c,depth-1,ply+1,-beta,-alpha);pop(a.m,c);
@@ -175,7 +198,60 @@ struct Search {
             e={key,depth,best,best<=aorig?2:best>=borig?1:0,bestmove};
         return best;
     }
-    Move run(int c,bool ordinary_renju=false){
+    // All trials/epochs are owned by exactly one worker. A stable initial
+    // bound avoids racy shared alpha, and is honest about fail-low bounds.
+    Move split(int c,std::vector<Candidate> legal,Move best,int team,int fixed,RootProbe* log){
+        team=std::min(team,static_cast<int>(legal.size()));
+        // A fixed storage budget, independent of requested team size. A table
+        // follows its root between depths, never two workers at the same time.
+        std::vector<std::vector<TT>> per_root(b.cells.size());
+        for(auto& m:legal)per_root[idx(m.m)].resize(4096);
+        fixed_membership=true;std::vector<TT>().swap(tt);
+        std::vector<std::unique_ptr<Search>> clones;
+        for(int i=1;i<team && !time_up();++i)clones.push_back(std::make_unique<Search>(*this));
+        std::vector<Search*> w{this};for(auto& s:clones)w.push_back(s.get());
+        for(auto* s:w)s->count_nodes=log!=nullptr;
+        if(log)log->team=static_cast<int>(w.size());
+        const auto full=fixed>0;
+        for(int d=1;d<=(fixed?std::abs(fixed):10)&&!time_up();++d){
+            auto pivot=std::find_if(legal.begin(),legal.end(),[&](auto x){return x.m.x==best.x&&x.m.y==best.y;});
+            if(pivot!=legal.end())std::rotate(legal.begin(),pivot,pivot+1);
+            std::vector<int> scores(legal.size(),-INF);std::atomic<std::size_t> next{1};std::atomic<bool> fault{false};
+            auto evaluate=[&](Search& s,std::size_t k,int alpha){
+                const auto m=legal[k].m;auto& slice=per_root[s.idx(m)];
+                s.tt.swap(slice);s.put(m,c);
+                // Integer zero-width scout. Only a proven strict improvement
+                // is re-searched at the full upper end before selection.
+                int val;
+                if(alpha==-INF)val=-s.search(3-c,d-1,1,-INF,INF);
+                else{
+                    val=-s.search(3-c,d-1,1,-alpha-1,-alpha);
+                    if(val>alpha && !s.expired)val=-s.search(3-c,d-1,1,-INF,-alpha);
+                    else val=alpha; // upper bound; cannot displace the first PV
+                }
+                scores[k]=val;s.pop(m,c);s.tt.swap(slice);
+            };
+            // Youngest brother first. Only the first completed fixed root
+            // score is shared; no thread writes another worker's board/TT.
+            evaluate(*this,0,-INF);if(expired)break;
+            const int a=full?-INF:scores[0];
+            auto process=[&](Search* s){try{while(!fault.load(std::memory_order_relaxed)&&!s->time_up()){
+                auto k=next.fetch_add(1,std::memory_order_relaxed);if(k>=legal.size())break;
+                evaluate(*s,k,a);
+            }}catch(...){fault.store(true,std::memory_order_relaxed);}};
+            std::vector<std::thread> jobs;jobs.reserve(w.size()-1);
+            try{for(size_t j=1;j<w.size();++j)jobs.emplace_back(process,w[j]);}
+            catch(const std::system_error&){/* remaining workers/parent still drain the queue */}
+            process(this);for(auto& job:jobs)job.join(); // no word of result until all joined
+            if(fault.load()||Clock::now()>=until||std::any_of(w.begin(),w.end(),[](Search* s){return s->expired;}))break;
+            auto it=std::max_element(scores.begin(),scores.end());int score=*it;best=legal[it-scores.begin()].m;
+            if(log){log->depth=d;log->score=score;if(fixed)log->ordered_scores=scores;}
+            if(score>=MATE-d-1&&!fixed)break;
+        }
+        if(log)for(auto s:w)log->nodes+=s->evaluated;
+        return best;
+    }
+    Move run(int c,bool ordinary_renju=false,int team=0,int fixed=0,RootProbe* log=nullptr){
         if(stones==0){Move m{b.n/2,b.n/2};return b.legal(m,c)?m:fallback(c);}
         auto v=generate(c);std::sort(v.begin(),v.end(),better);
         bool block=false;for(const auto& a:v){if(a.win)return a.m;block|=a.block;}
@@ -202,7 +278,7 @@ struct Search {
 #endif
             if(!cert.attacks.empty() && Clock::now()<end)return cert.attacks.front();
         }
-        if((b.rule==Rule::Freestyle || b.rule==Rule::Standard) && b.n==15 && left>=40){
+        if(!fixed && (b.rule==Rule::Freestyle || b.rule==Rule::Standard) && b.n==15 && left>=40){
             using namespace forced_reply;
             const bool exact=b.rule==Rule::Standard;
             Bits ours,theirs;
@@ -267,20 +343,36 @@ struct Search {
                 }
             }
         }
-        for(int depth=1;depth<=10;++depth){
+        if(team>0 && b.rule==Rule::Standard && b.n==15){
+            try{return split(c,legal,best,team,fixed,log);}catch(const std::bad_alloc&){return best;}
+        }
+        count_nodes=log!=nullptr;
+        for(int depth=1;depth<=(fixed?std::abs(fixed):10);++depth){
             int a=-INF,value=-INF;Move next=best;
             // Keep the previous principal move first to improve alpha-beta pruning.
             auto position=std::find_if(legal.begin(),legal.end(),[&](const Candidate& x){return x.m.x==best.x&&x.m.y==best.y;});
             if(position!=legal.end())std::rotate(legal.begin(),position,position+1);
             for(auto& m:legal){put(m.m,c);int score=-search(3-c,depth-1,1,-INF,-a);pop(m.m,c);
-                if(expired)return best;
+                if(expired){if(log)log->nodes=evaluated;return best;}
                 if(score>value){value=score;next=m.m;}a=std::max(a,score);
                 if(value>=MATE-depth-1)break;
-            }best=next;if(value>=MATE-depth-1||time_up())break;
+            }best=next;if(log){log->depth=depth;log->score=value;log->nodes=evaluated;}if(value>=MATE-depth-1||time_up())break;
         }
         return best;
     }
 };
+}
+RootProbe root_split_probe(const Board& b,int c,int ms,int threads,int fixed,bool stock){
+    RootProbe out;if(b.rule!=Rule::Standard||b.n!=15||b.cells.size()!=225||(c!=1&&c!=2))return out;
+    auto deadline=budget_stop(Clock::now(),ms);auto r=root_split::resources(threads);Search search(b,ms,stock);search.until=deadline;
+    out.move=search.run(c,false,stock?0:r.team,fixed,&out);out.returned_by_guard=out.depth==0;
+    return out;
+}
+Move choose_standard_threaded_move(const Board& b,int c,int ms,int request){
+    if(request<=1 || ms<175 || b.rule!=Rule::Standard||b.n!=15)return choose_move(b,c,ms);
+    if((c!=1&&c!=2)||b.cells.size()!=225)return {-1,-1};
+    auto deadline=budget_stop(Clock::now(),ms);auto r=root_split::resources(std::min(request,3));Search s(b,ms,r.team<=1);s.until=deadline;
+    return s.run(c,false,r.team>1?r.team:0);
 }
 Move choose_ordinary_renju_move(const Board& b,int color,int millis){
     if(b.rule!=Rule::Renju||b.n!=15||b.cells.size()!=225||(color!=1&&color!=2))return {-1,-1};
