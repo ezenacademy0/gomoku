@@ -2,6 +2,7 @@
 // substitute for the rule referee when declaring a win or playing a move.
 #include "gomoku.hpp"
 #include "forced_reply.hpp"
+#include "ray_codes.hpp"
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -12,7 +13,6 @@
 namespace gomoku {
 namespace {
 using Clock=std::chrono::steady_clock;
-constexpr int DX[]{1,0,1,1}, DY[]{0,1,1,-1};
 constexpr int MATE=100000000, INF=MATE+100000;
 struct Pattern {int rank, score;}; // rank 5 already five; 4 open four; 3 four; 2 open three
 bool five(const std::array<int,9>& a) {
@@ -53,16 +53,13 @@ struct Search {
     Board b; Clock::time_point until; bool expired=false;
     const std::array<Pattern,6561>& patterns;std::vector<TT> tt;
     std::vector<std::array<std::uint64_t,3>> keys; std::uint64_t hash=0;
-    // Precompute all ray indices; sentinel cell omitted from board accesses.
-    std::vector<std::array<int,32>> ray;
+    RayCodes rays;
     std::vector<int> near; int stones=0;
     Search(const Board& original,int millis):b(original),
         until(Clock::now()+std::chrono::milliseconds(std::max(0,millis-std::max(1,std::min(150,millis/20))))),
-        patterns(table()),tt(1u<<16),keys(b.n*b.n),ray(b.n*b.n),near(b.n*b.n,0){
+        patterns(table()),tt(1u<<16),keys(b.n*b.n),rays(b),near(b.n*b.n,0){
         for(int i=0;i<b.n*b.n;++i){int x=i%b.n,y=i/b.n;
             for(int c=1;c<=2;++c)keys[i][c]=scramble(i*2+c);
-            for(int d=0;d<4;++d){int j=0;for(int k=-4;k<=4;++k)if(k){int xx=x+DX[d]*k,yy=y+DY[d]*k;
-                ray[i][d*8+j++]=(xx<0||yy<0||xx>=b.n||yy>=b.n)?-1:yy*b.n+xx;}}
             if(b.cells[i]){hash^=keys[i][b.cells[i]];change_near({x,y},1);++stones;}
         }
     }
@@ -72,15 +69,13 @@ struct Search {
         for(int y=std::max(0,m.y-2);y<=std::min(b.n-1,m.y+2);++y)
             for(int x=std::max(0,m.x-2);x<=std::min(b.n-1,m.x+2);++x)near[y*b.n+x]+=delta;
     }
-    void put(Move m,int c){const int i=idx(m);b.set(m,c);hash^=keys[i][c];change_near(m,1);++stones;}
-    void pop(Move m,int c){const int i=idx(m);b.set(m,0);hash^=keys[i][c];change_near(m,-1);--stones;}
+    void put(Move m,int c){const int i=idx(m);b.set(m,c);rays.change(i,c,+1);hash^=keys[i][c];change_near(m,1);++stones;}
+    void pop(Move m,int c){const int i=idx(m);b.set(m,0);rays.change(i,c,-1);hash^=keys[i][c];change_near(m,-1);--stones;}
     void threats(int i,Threat& bl,Threat& wh)const{
         int ct[2][6]{};
         int scores[2]{};
-        for(int d=0;d<4;++d){int eb=0,ew=0;
-            for(int j=7;j>=0;--j){int k=ray[i][d*8+j],s=k<0?-1:b.cells[k];
-                eb=eb*3+(s==0?0:s==1?1:2);ew=ew*3+(s==0?0:s==2?1:2);}
-            const Pattern p[]={patterns[eb],patterns[ew]};
+        for(int d=0;d<4;++d){
+            const Pattern p[]={patterns[rays.black(i,d)],patterns[rays.white(i,d)]};
             for(int c=0;c<2;++c){scores[c]+=p[c].score;++ct[c][p[c].rank];}
         }
         for(int c=0;c<2;++c){

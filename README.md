@@ -46,3 +46,5 @@ python3 tools/match.py audit match-runs/standard.jsonl
 RIF·Yamaguchi·Soosõrv-8·Taraguchi-10의 개국 선택과 Pro/Long Pro 착수는 별도 심판으로 검증할 수 있습니다. 이 심판들이 stock Rapfi를 대신해 개국을 결정하지는 않습니다. Pro·Long Pro 전용 심판은 합법적인 후보만 전달하고 실제 착수는 각 엔진이 고릅니다.
 
 [중단된 검증 복구](docs/series-recovery.md) · [검색 변경의 검증 범위](docs/forced-defense-gate.md) · [20초 표준 대국 8판의 독립 전술 분석](analysis/standard_vcf.md)
+
+[방향별 패턴 캐시와 동등성 확인](docs/ray-cache.md) · [고급 렌주 개국의 상대 엔진 지원 한계](docs/renju-offer-support.md)
