@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 import match
+import verify_assisted_rif
 import pro_game_v2
 import pro_pair_diagnostic
 import renju_placement_diagnostic
@@ -230,7 +231,7 @@ def unique(records):
 def verify(base):
     # A new machine-readable benchmark is a review event, not an implicit result or silent exclusion.
     inventory={p.name for p in base.iterdir() if p.is_dir() or p.suffix in ('.json','.jsonl')}
-    need(inventory==set(FILES)|set(SEALED)|set(EXCLUDED),'benchmark inventory changed; review new/missing dataset')
+    need(inventory==set(FILES)|set(SEALED)|set(EXCLUDED)|{verify_assisted_rif.FOLDER},'benchmark inventory changed; review new/missing dataset')
     for file,digest in FILES.items():pin(base/file,digest)
     records=[flat(base,'standard-20s-interrupted.jsonl','standard',M1,20000,9,10),
              flat(base,'standard-deep-v3-500ms.jsonl','standard',STD3,500,1,4),
@@ -250,7 +251,7 @@ def verify(base):
                 limits=['Offline replay of pinned public evidence, not a new game, remote binary attestation or verification of the latest upstream release.',
                         'Swap2 negotiations are untimed in this export; normal moves have a 3000ms ceiling, not 150ms.',
                         'A missing terminal record or technical failure is not a draw, loss or forfeit. Shared CPU is not dedicated hardware.'],
-                profiles=records)
+                profiles=records,assisted_opening_diagnostics=[verify_assisted_rif.verify(base/verify_assisted_rif.FOLDER)])
 
 
 def human(d):
@@ -268,6 +269,10 @@ def human(d):
     print('공식 상대에 해당 규칙/개국 협상 미지원: '+', '.join(UNSUPPORTED))
     print('Pro·Long Pro는 상대 전용 모드가 아니라 첫 세 착수의 제한을 적용한 별도 어댑터로 검증.')
     print(f"후보 간 비교 {len(d['excluded_from_rapfi'])}개 자료는 Rapfi 전적에서 제외. Swap2 150ms는 지시 시간이며 두 판 모두 후보의 최종 색은 백.")
+    for a in d['assisted_opening_diagnostics']:
+        p=a['played']
+        print(f"별도 참고 | {a['rule']} 외부 개국 어댑터 (20초 공식 조건 제외): "
+              f"{p['wins']}승 {p['draws']}무 {p['losses']}패, 실제 흑 {p['black']}·백 {p['white']}.")
     print('검증 범위: 고정된 공개 기보와 규칙·시계의 재생. 당시 프로세스 자체나 최신 외부 배포판을 재검증하지 않음.')
 
 

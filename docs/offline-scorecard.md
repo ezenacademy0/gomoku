@@ -15,3 +15,5 @@ python3 -B tools/verify_scorecard.py
 - 종료코드 0은 **등록된 역사적 기보 검증 성공**입니다. 9승 달성이 아닙니다. 자료·영수증·판독기가 맞지 않거나 새 벤치마크 자료를 발견하면 명령은 0 아닌 코드로 멈춥니다. 승인한 새 자료를 목록에 추가하기 전에는 전체 명세가 검증됐다고 출력하지 않습니다.
 
 검증기 자체의 변조 방지 및 무부작용 테스트: `python3 -B tests/test_verify_scorecard.py -v`.
+
+Classic RIF의 별도 개국 정책을 쓴 대국은 독립 항목 `assisted_opening_diagnostics`에서 실제 개국·역할 교환·착수·시계·승패를 검증합니다. 후보는 두 판 모두 백이었고 공식 Rapfi 자체의 RIF 대회 성적에는 포함하지 않습니다. [어댑터 기보·범위](../analysis/rif-full/README.md).
