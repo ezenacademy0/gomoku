@@ -21,7 +21,7 @@ script=sys.argv[1];sys.path.insert(0,os.path.dirname(script));sys.argv=[script,'
 """
             p=subprocess.run([sys.executable,'-I','-B','-c',guard,str(ROOT/'tools/verify_scorecard.py')],cwd=t,capture_output=True,text=True)
         self.assertEqual(p.returncode,0,p.stderr);d=json.loads(p.stdout)
-        self.assertEqual(len(d['profiles']),10);self.assertFalse(d['passed_rules'])
+        self.assertEqual(len(d['profiles']),10+len(card.DEEP_NATIVE));self.assertFalse(d['passed_rules'])
         self.assertEqual(d['profiles'][0]['played'],dict(wins=0,draws=0,losses=8,black=4,white=4))
         self.assertFalse(any('RIF' in r['rule'] for r in d['profiles']))
         self.assertEqual(len(d['excluded_from_rapfi']),3);self.assertIn('RIF championship opening',d['pinned_release_without_full_native_benchmark'])

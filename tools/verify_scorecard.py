@@ -11,6 +11,7 @@ from pathlib import Path
 
 import match
 import verify_assisted_rif
+import verify_deep_standard_diagnostic as deep_diagnostic
 import pro_game_v2
 import pro_pair_diagnostic
 import renju_placement_diagnostic
@@ -42,6 +43,13 @@ SEALED = {
     'pro-longpro-29a5e9a2-500ms': ('997d32126a8594584c4b295a93db62e4a4655c0abb22e43dcdc62069daf90e57','092f65eed3f599f3643e6624cb6789216be660878110b4ab0b81813a16da6e57'),
     'pro-longpro-811c02dc-v2-500ms': ('17e47ed0f8d2bc0fd7999096b3226b312a66646f2b3457abd640925f6a3df753','4838d4535a635a95727fe947aef5857c5a1160f81be2a9664df19414766dfc5e'),
 }
+# Anchors independently checked before any ledger entry was activated.
+DEEP_NATIVE = {'standard-deep-08b0e60f-2500ms': {
+    'scope':'cdb232047a68db5d6bbaf239110eb933af7f783f64c139e3a462c8a9ba8386db',
+    'pre':'b75eb1c259ee2f36e70e91fb1763e4c4a2d43cf49c18a6b8d311befb1ab7df27',
+    'seal':'83b1fc4f01d9ef879d60506c4bc9a4e4cdc2b931082c0b9029002a650b929648',
+    'phase':'series',
+    'driver':'7ecf13007ae143d638db9c875dc40c9d59d7dc2e4f256f0a26dc413a57040bd1'}}
 EXCLUDED = {'ladder-own-vcf-vs-m1-standard-200ms':'candidate vs candidate, no Rapfi',
             'value-only-85a23307-vs-control-200ms-stopped':'candidate vs candidate, no scored move',
             'policy-only-24680073-vs-control-200ms-stopped':'candidate vs candidate; stopped, no complete pair'}
@@ -231,13 +239,14 @@ def unique(records):
 def verify(base):
     # A new machine-readable benchmark is a review event, not an implicit result or silent exclusion.
     inventory={p.name for p in base.iterdir() if p.is_dir() or p.suffix in ('.json','.jsonl')}
-    need(inventory==set(FILES)|set(SEALED)|set(EXCLUDED)|{verify_assisted_rif.FOLDER},'benchmark inventory changed; review new/missing dataset')
+    need(inventory==set(FILES)|set(SEALED)|set(EXCLUDED)|{verify_assisted_rif.FOLDER}|set(DEEP_NATIVE),'benchmark inventory changed; review new/missing dataset')
     for file,digest in FILES.items():pin(base/file,digest)
     records=[flat(base,'standard-20s-interrupted.jsonl','standard',M1,20000,9,10),
              flat(base,'standard-deep-v3-500ms.jsonl','standard',STD3,500,1,4),
              flat(base,'freestyle-smoke-500ms.jsonl','freestyle',M1,500,1,2),
              flat(base,'freestyle-search-v2-500ms.jsonl','freestyle',FREE2,500,1,2),swap(base)]
     for n in SEALED:records.extend(series(base,n))
+    records.extend(deep_diagnostic.verify(base,n,v,ledger,entry) for n,v in DEEP_NATIVE.items())
     unique(records)
     passed=sorted({r['rule'] for r in records if r['complete_20s_qualifier'] and r['played']['wins']>=9})
     std=records[0]['played']
@@ -260,7 +269,14 @@ def human(d):
     for r in d['profiles']:
         p=r['played'];details=[]
         for g in r['attempts']:
-            if g['result']=='unscored':details.append(f"#{g['fixture']} {g['plies']}수 미채점 ({g['reason']})")
+            if g['result']=='unscored':
+                if r['profile']==deep_diagnostic.PROFILE:
+                    f=r['fixture_details'][g['fixture']-1]
+                    fault=f.get('unadmitted_ply')
+                    side={'rapfi':'Rapfi','candidate':'후보'}.get(f.get('unadmitted_side'))
+                    note=f"; {side} {fault}수째 미승인" if fault and side else ''
+                    details.append(f"#{g['fixture']} 사전 배치 {f['base_plies']}수 + 승인 {f['competitive_plies']}수 미채점{note}")
+                else:details.append(f"#{g['fixture']} {g['plies']}수 미채점 ({g['reason']})")
             if g['result']=='unstarted':details.append(f"#{g['fixture']} 미시작")
         wdl=f"{p['wins']}-{p['draws']}-{p['losses']}" if p['black']+p['white'] else '채점 없음'
         print(f"{r['rule']:23} {r['candidate_sha256'][:8]}  {r['nominal_ms']}/{r['hard_ms']}  "

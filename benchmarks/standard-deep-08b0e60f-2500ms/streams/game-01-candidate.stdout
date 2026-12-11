@@ -1,0 +1,12 @@
+OK
+name="Gomoku baseline", version="0.1"
+name="Gomoku baseline", version="0.1"
+SEARCH_PROFILE v1 deep_search=1 ceiling=16 thread_num=3 team_limit=3
+6,7
+name="Gomoku baseline", version="0.1"
+OK
+name="Gomoku baseline", version="0.1"
+SEARCH_PROFILE v1 deep_search=1 ceiling=16 thread_num=3 team_limit=3
+name="Gomoku baseline", version="0.1"
+8,10
+name="Gomoku baseline", version="0.1"

@@ -17,3 +17,5 @@ python3 -B tools/verify_scorecard.py
 검증기 자체의 변조 방지 및 무부작용 테스트: `python3 -B tests/test_verify_scorecard.py -v`.
 
 Classic RIF의 별도 개국 정책을 쓴 대국은 독립 항목 `assisted_opening_diagnostics`에서 실제 개국·역할 교환·착수·시계·승패를 검증합니다. 후보는 두 판 모두 백이었고 공식 Rapfi 자체의 RIF 대회 성적에는 포함하지 않습니다. [어댑터 기보·범위](../analysis/rif-full/README.md).
+
+[출고 엔진의 2.5초 진단](../benchmarks/standard-deep-08b0e60f-2500ms/README.md)은 별도의 11번째 **검증 조건**으로 표시합니다. 11번째 규칙이나 20초 정식 결과가 아닙니다. 흑 1국 미완료, 백 2국 미시작으로 채점한 판은 없습니다.
