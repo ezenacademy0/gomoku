@@ -35,7 +35,7 @@ test: $(BUILD)/caro_parry_test $(BUILD)/offensive_vcf_test $(BUILD)/ray_codes_te
 	$(BUILD)/property_test
 	$(BUILD)/board_test
 	$(BUILD)/search_test
-	GOMOKU_ENGINE="$(abspath $(ENGINE))" python3 -m unittest discover -s tests -p '*test*.py' -v
+	GOMOKU_ENGINE="$(abspath $(ENGINE))" GOMOKU_OPEN_BUILD="$(abspath $(BUILD))" python3 -m unittest discover -s tests -p '*test*.py' -v
 clean:
 	$(RM) -r "$(BUILD)"
 
@@ -64,3 +64,6 @@ test: root-split-test
 root-split-test: $(BUILD)/root_resource_test $(BUILD)/threaded_vcf_guards
 	$(BUILD)/root_resource_test
 	$(BUILD)/threaded_vcf_guards
+
+include tools/renju-openings.mk
+test: opening-actors

@@ -4,7 +4,7 @@
 
 **현재 정식 목표를 통과한 규칙은 0개입니다.** 초기 표준 엔진은 20초 대국에서 완료된 8판 모두 졌고, 새 버전의 9승은 확인되지 않았습니다.
 
-[규칙별 현재 성적과 미검증 항목](docs/rule-scorecard.md) · [한 명령으로 기보 검증하기](docs/offline-scorecard.md)
+[규칙별 현재 성적과 미검증 항목](docs/rule-scorecard.md) · [한 명령으로 기보 검증하기](docs/offline-scorecard.md) · [렌주 4종 오프닝을 빈 판에서 실행하기](docs/renju-opening-cli.md)
 
 ```sh
 python3 -B tools/verify_scorecard.py   # 엔진 실행·파일 수정·네트워크 없음
