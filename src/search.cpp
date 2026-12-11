@@ -162,17 +162,68 @@ struct Search {
         if(legal.empty())return fallback(c);
         Move best=legal.front().m;
         if(legal.size()==1||time_up())return best;
-        // Before trusting a forcing four, check whether its required reply
-        // sets up a provable win for the opponent. Unknown is not eliminated.
+        // Inspect refutations against the entire local frontier, not just
+        // already high-ranked replies. A forced blocking point is a useful
+        // alternative to try *before* making a seemingly forcing four.
         const auto left=std::chrono::duration_cast<std::chrono::milliseconds>(until-Clock::now()).count();
         if((b.rule==Rule::Freestyle || b.rule==Rule::Standard) && b.n==15 && left>=40){
-            forced_reply::Probe p{Clock::now()+std::chrono::milliseconds(std::min<long long>(120,left/8))};
-            std::vector<Candidate> remaining;
-            for(const auto& m:legal) {
-                if(Clock::now()>=p.stop || m.own<100000 || !p.poisoned(b,m.m,c))
-                    remaining.push_back(m);
+            using namespace forced_reply;
+            const bool exact=b.rule==Rule::Standard;
+            Bits ours,theirs;
+            for(int y=0;y<15;++y)for(int x=0;x<15;++x){int side=b.at(x,y);
+                if(side==c)ours.set(20*y+x);else if(side)theirs.set(20*y+x);}
+            std::vector<Candidate> pool;
+            for(auto a:v){if(block&&!a.block)break;if(b.legal(a.m,c))pool.push_back(a);}
+            const int n=static_cast<int>(pool.size());
+            std::vector<int> queue,mark(n,0),loc(300,-1);
+            std::vector<bool> queued(n);
+            for(int i=0;i<n;++i)loc[20*pool[i].m.y+pool[i].m.x]=i;
+            auto add=[&](int i){if(i>=0&&!queued[i]){queue.push_back(i);queued[i]=true;}};
+            for(int i=0;i<std::min(24,n);++i){
+                if(pool[i].own<100000)continue;
+                auto positions=ours;positions.set(20*pool[i].m.y+pool[i].m.x);
+                Bits force=forced_reply::wins(positions,theirs,exact);
+                if(force.count()==1)for(int k=0;k<300;++k)if(force[k]){add(loc[k]);break;}
             }
-            if(!remaining.empty()){legal.swap(remaining);best=legal.front().m;}
+            for(int i=0;i<n;++i)add(i);
+            auto end=Clock::now()+std::chrono::milliseconds(std::min<long long>(350,left/4));
+            bool any_refuted=false;
+            for(int i:queue){
+                if(mark[i]||Clock::now()>=end)continue;
+                Move m=pool[i].m; auto d=ours;d.set(20*m.y+m.x);
+                // A hard query must not monopolize all the time intended for
+                // screening other defenses. Never treat a timeout as a proof.
+                auto slice=std::chrono::milliseconds(std::max<long long>(2,std::min<long long>(18,left/22)));
+                Probe p{std::min(end,Clock::now()+slice)};
+                Cert witness;
+                if(p.bounded(theirs,d,witness,exact)){
+                    mark[i]=2;any_refuted=true;
+                    // A concrete winning line often refutes many low-priority
+                    // defenses as well. Recheck the line anew, including every
+                    // counter-win and actual winning endpoints, before removal.
+                    for(int k=0;k<n&&Clock::now()<end;++k)if(!mark[k]){
+                        auto d2=ours;d2.set(20*pool[k].m.y+pool[k].m.x);
+                        if(p.replay(theirs,d2,witness,exact))mark[k]=2;
+                    }
+                }else if(Clock::now()>=p.stop){mark[i]=3;}
+                else if(pool[i].own>=100000 && p.poisoned(b,m,c)){
+                    mark[i]=2;any_refuted=true;
+                }else mark[i]=Clock::now()>=p.stop?3:1;
+            }
+            if(any_refuted){
+                std::vector<Candidate> vetted,unseen;
+                for(int i=0;i<n;++i){
+                    if(mark[i]==1)vetted.push_back(pool[i]);
+                    else if(mark[i]!=2)unseen.push_back(pool[i]);
+                }
+                // Prefer an examined option if present. "Examined" means no
+                // certificate in this bounded family, not game-theoretic safety.
+                if(vetted.empty())vetted.swap(unseen);
+                if(!vetted.empty()){
+                    if(vetted.size()>24)vetted.resize(24);
+                    legal.swap(vetted);best=legal.front().m;
+                }
+            }
         }
         for(int depth=1;depth<=10;++depth){
             int a=-INF,value=-INF;Move next=best;

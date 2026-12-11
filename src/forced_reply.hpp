@@ -39,7 +39,11 @@ inline Bits wins(const Bits& a,const Bits& d,bool exact=false) {
     }
     return r&geometry().valid&~(a|d);
 }
-struct Cert {std::array<int,2> attack{{-1,-1}};};
+constexpr int max_forcing_turns=7;
+struct Cert {
+    std::array<int,max_forcing_turns> attack;
+    Cert(){attack.fill(-1);}
+};
 struct Probe {
     Time::time_point stop;
     // Check an actual sequence, not a score. Each attack must win now, make
@@ -58,10 +62,10 @@ struct Probe {
         }
         return false;
     }
-    bool solve(Bits a,Bits d,int j,Cert& line,bool exact)const {
+    bool solve(Bits a,Bits d,int j,int maxj,Cert& line,bool exact)const {
         if(Time::now()>=stop)return false;
         const auto aw=wins(a,d,exact);if(aw.any())return true;
-        if(j>=2)return false;
+        if(j>=maxj)return false;
         auto dw=wins(d,a,exact);if(dw.count()>=2)return false;
         Bits tried;
         for(const auto& w:geometry().lines){
@@ -71,11 +75,36 @@ struct Probe {
                 if(a[k]||d[k]||tried[k]||(dw.any()&&!dw[k]))continue;
                 tried.set(k); a.set(k);Bits next=wins(a,d,exact);
                 bool ok=next.count()>=2;
-                if(!ok&&next.count()==1&&j+1<2)ok=solve(a,d|next,j+1,line,exact);
+                if(!ok&&next.count()==1&&j+1<maxj)ok=solve(a,d|next,j+1,maxj,line,exact);
                 a.reset(k);if(ok){line.attack[j]=k;return true;}
             }
         }
         return false;
+    }
+    // Try short witnesses first. A long DFS in arbitrary order could spend
+    // the entire wall budget pursuing an irrelevant attack. We only reject
+    // a move after finding concrete, replayable proofs; truncation is unknown.
+    bool bounded(const Bits& a,const Bits& d,Cert& line,bool exact,int maxj=max_forcing_turns)const {
+        for(int limit=1;limit<=maxj;++limit){
+            if(Time::now()>=stop)return false;
+            Cert candidate;
+            if(solve(a,d,0,limit,candidate,exact)){line=candidate;return true;}
+        }return false;
+    }
+    // Test a directly refutable root move in the same positive-proof family.
+    // Witnesses from other candidates are only hints: replay must succeed
+    // against this exact new defending stone, including fresh counter-wins.
+    bool direct(const Board& b,Move m,int c,int limit,std::vector<Cert>& known)const {
+        if(limit<1||limit>max_forcing_turns||Time::now()>=stop||b.n!=15||
+           (b.rule!=Rule::Freestyle&&b.rule!=Rule::Standard)||!b.legal(m,c)||b.wins(m,c))return false;
+        const bool exact=b.rule==Rule::Standard;
+        Bits mover,op;
+        for(int j=0;j<225;++j){int k=j%15+(j/15)*20;if(b.cells[j]==c)mover.set(k);else if(b.cells[j])op.set(k);}
+        mover.set(m.x+20*m.y);
+        for(const auto& seq:known)if(replay(op,mover,seq,exact))return true;
+        Cert seq;
+        if(!solve(op,mover,0,limit,seq,exact))return false;
+        known.push_back(seq);return true;
     }
     // Original mover chooses m, which looks forcing: exactly one five threat.
     // After the obligatory block the original mover has a quiet defensive turn.
@@ -86,6 +115,10 @@ struct Probe {
         const bool exact=b.rule==Rule::Standard;
         Bits mover,op;for(int j=0;j<225;++j){int z=b.cells[j],k=j%15+(j/15)*20;if(z==c)mover.set(k);else if(z)op.set(k);}
         mover.set(m.x+20*m.y);
+        return bait_bits(mover,op,exact,1);
+    }
+    bool bait_bits(Bits mover,Bits op,bool exact,int extra)const {
+        if(Time::now()>=stop)return false;
         if(wins(op,mover,exact).any())return true; // an immediate loss, not a forced sequence
         Bits forced=wins(mover,op,exact);if(forced.count()!=1)return false;
         op|=forced;if(wins(mover,op,exact).any())return false;
@@ -96,7 +129,13 @@ struct Probe {
             ++tested;mover.set(k);
             bool refuted=false;
             for(const Cert& seq:known)if(replay(op,mover,seq,exact)){refuted=true;break;}
-            if(!refuted){Cert seq;if(!solve(op,mover,0,seq,exact))return false;known.push_back(seq);}
+            if(!refuted){
+                Cert seq;
+                if(bounded(op,mover,seq,exact))known.push_back(seq);
+                // A quiet-turn reply may itself be a second poisoned four.
+                // Do not mistake failure of direct VCF for a genuine escape.
+                else if(extra==0 || !bait_bits(mover,op,exact,extra-1))return false;
+            }
             mover.reset(k);
         }
         return tested>0; // full board without a true win is a draw

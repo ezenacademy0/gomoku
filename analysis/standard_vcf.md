@@ -48,7 +48,12 @@ In the four bait cases neither side had an immediate win before the candidate
 created its four. The opponent's forced blocking stone then left **no legal
 candidate reply** without a verified loss. Playing the block square in advance
 instead changes the position and avoids a directly found short continuous-four
-certificate. It is *not* proved to save the game.
+certificate. Nevertheless **all four such alternatives are proved losses**:
+they create a reversed forcing four, Rapfi blocks on the original candidate
+square, and *every* candidate reply has a verified continuous-four loss. The
+new reverse-branch coverage is respectively 169/169, 204/204, 183/183 and
+204/204. This second-order result illustrates why failure to find a direct
+line cannot establish safety.
 
 Concrete earlier regression: G4, white ply 20. After [8,10], black has
 [4,10] (white must play [3,10]), [5,9] (white must play [3,11]), then [5,8]

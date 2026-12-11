@@ -1,0 +1,393 @@
+{
+  "rule": "standard",
+  "board_size": 15,
+  "turn_ms": 200,
+  "opponent_attacker_turn_horizon": 7,
+  "fixture_sha256": "abba068c5b2bea46ffe87ec13b90c00465ddf7d2ee179032bdd7142eecc63fd1",
+  "audit_script_sha256": "cd1a28f13a121187560f3cc82a063b504bf1fd712ebce3a625393d518668a563",
+  "engine_sha256": {
+    "old": "bdb7dbe9611e69d6827625e5358fe3ec9e8872051cbb760c71789f99f3e568d7",
+    "new": "3d14ce1f76173a170e16fed0acc31d66e7d854334bd21de6bbb888e04f3b3f47"
+  },
+  "method": "One fresh process, no warmup/game/retuning. Hard wall-clock budget from BOARD send until full move line (START/ABOUT outside clock); order alternates. Known historical positions, not strength evidence. Absence of a certificate means unknown.",
+  "rows": [
+    {
+      "game": 4,
+      "ply": 20,
+      "candidate_color": 2,
+      "historical_play": [
+        8,
+        10
+      ],
+      "candidate_wins_before": [],
+      "opponent_wins_before": [],
+      "probes": {
+        "old": {
+          "status": "on_time_move",
+          "wall_ns": 168568368,
+          "move": [
+            8,
+            10
+          ],
+          "classification": "opponent_direct_vcf_proved",
+          "opponent_witness": [
+            {
+              "play": [
+                4,
+                10
+              ],
+              "win_cells": [
+                [
+                  3,
+                  10
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                5,
+                9
+              ],
+              "win_cells": [
+                [
+                  3,
+                  11
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                5,
+                8
+              ],
+              "win_cells": [
+                [
+                  5,
+                  6
+                ],
+                [
+                  5,
+                  11
+                ]
+              ],
+              "type": "fork"
+            }
+          ]
+        },
+        "new": {
+          "status": "on_time_move",
+          "wall_ns": 167339902,
+          "move": [
+            4,
+            10
+          ],
+          "classification": "unknown_no_opponent_direct_vcf_in_bound",
+          "opponent_witness": []
+        }
+      }
+    },
+    {
+      "game": 5,
+      "ply": 35,
+      "candidate_color": 1,
+      "historical_play": [
+        11,
+        10
+      ],
+      "candidate_wins_before": [],
+      "opponent_wins_before": [],
+      "probes": {
+        "new": {
+          "status": "on_time_move",
+          "wall_ns": 170465179,
+          "move": [
+            5,
+            3
+          ],
+          "classification": "unknown_no_opponent_direct_vcf_in_bound",
+          "opponent_witness": []
+        },
+        "old": {
+          "status": "on_time_move",
+          "wall_ns": 167726308,
+          "move": [
+            11,
+            10
+          ],
+          "classification": "opponent_direct_vcf_proved",
+          "opponent_witness": [
+            {
+              "play": [
+                6,
+                5
+              ],
+              "win_cells": [
+                [
+                  3,
+                  5
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                4,
+                7
+              ],
+              "win_cells": [
+                [
+                  3,
+                  8
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                5,
+                7
+              ],
+              "win_cells": [
+                [
+                  5,
+                  8
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                5,
+                4
+              ],
+              "win_cells": [
+                [
+                  5,
+                  3
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                2,
+                7
+              ],
+              "win_cells": [
+                [
+                  3,
+                  7
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                3,
+                6
+              ],
+              "win_cells": [
+                [
+                  6,
+                  3
+                ],
+                [
+                  1,
+                  8
+                ]
+              ],
+              "type": "fork"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "game": 7,
+      "ply": 49,
+      "candidate_color": 1,
+      "historical_play": [
+        11,
+        10
+      ],
+      "candidate_wins_before": [],
+      "opponent_wins_before": [],
+      "probes": {
+        "old": {
+          "status": "on_time_move",
+          "wall_ns": 167383698,
+          "move": [
+            11,
+            10
+          ],
+          "classification": "opponent_direct_vcf_proved",
+          "opponent_witness": [
+            {
+              "play": [
+                8,
+                8
+              ],
+              "win_cells": [
+                [
+                  8,
+                  10
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                10,
+                8
+              ],
+              "win_cells": [
+                [
+                  11,
+                  8
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                10,
+                11
+              ],
+              "win_cells": [
+                [
+                  9,
+                  10
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                10,
+                10
+              ],
+              "win_cells": [
+                [
+                  10,
+                  7
+                ],
+                [
+                  10,
+                  12
+                ]
+              ],
+              "type": "fork"
+            }
+          ]
+        },
+        "new": {
+          "status": "on_time_move",
+          "wall_ns": 167322070,
+          "move": [
+            11,
+            10
+          ],
+          "classification": "opponent_direct_vcf_proved",
+          "opponent_witness": [
+            {
+              "play": [
+                8,
+                8
+              ],
+              "win_cells": [
+                [
+                  8,
+                  10
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                10,
+                8
+              ],
+              "win_cells": [
+                [
+                  11,
+                  8
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                10,
+                11
+              ],
+              "win_cells": [
+                [
+                  9,
+                  10
+                ]
+              ],
+              "type": "forced_block"
+            },
+            {
+              "play": [
+                10,
+                10
+              ],
+              "win_cells": [
+                [
+                  10,
+                  7
+                ],
+                [
+                  10,
+                  12
+                ]
+              ],
+              "type": "fork"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "game": 8,
+      "ply": 20,
+      "candidate_color": 2,
+      "historical_play": [
+        3,
+        11
+      ],
+      "candidate_wins_before": [],
+      "opponent_wins_before": [
+        [
+          3,
+          11
+        ]
+      ],
+      "probes": {
+        "new": {
+          "status": "on_time_move",
+          "wall_ns": 1708367,
+          "move": [
+            3,
+            11
+          ],
+          "classification": "unknown_no_opponent_direct_vcf_in_bound",
+          "opponent_witness": []
+        },
+        "old": {
+          "status": "on_time_move",
+          "wall_ns": 2073591,
+          "move": [
+            3,
+            11
+          ],
+          "classification": "unknown_no_opponent_direct_vcf_in_bound",
+          "opponent_witness": []
+        }
+      }
+    }
+  ]
+}

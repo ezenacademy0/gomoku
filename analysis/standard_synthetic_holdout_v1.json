@@ -1,0 +1,819 @@
+{
+  "version": 1,
+  "origin": "Synthetic patterns authored without candidate outputs or sampled match moves. Rotations and color/translation forms are dependent controls, not independent games.",
+  "rule": "standard-exact-five",
+  "size": 15,
+  "attacker_turns_after_reply": 3,
+  "fixtures": [
+    {
+      "id": "P01-base",
+      "family": "crossing_threes",
+      "candidate": 1,
+      "black": [
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "white": [
+        [
+          3,
+          7
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "probe": [
+        7,
+        7
+      ],
+      "expected": "poisoned_four_proved"
+    },
+    {
+      "id": "P01-rotation",
+      "family": "crossing_threes",
+      "candidate": 1,
+      "black": [
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          1,
+          12
+        ]
+      ],
+      "white": [
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "probe": [
+        7,
+        7
+      ],
+      "expected": "poisoned_four_proved"
+    },
+    {
+      "id": "P02-base",
+      "family": "broken_four",
+      "candidate": 1,
+      "black": [
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "white": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "probe": [
+        6,
+        7
+      ],
+      "expected": "poisoned_four_proved"
+    },
+    {
+      "id": "P02-rotation",
+      "family": "broken_four",
+      "candidate": 1,
+      "black": [
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "white": [
+        [
+          9,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "probe": [
+        7,
+        6
+      ],
+      "expected": "poisoned_four_proved"
+    },
+    {
+      "id": "P03-base",
+      "family": "edge_diagonal",
+      "candidate": 1,
+      "black": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "white": [
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "probe": [
+        2,
+        2
+      ],
+      "expected": "poisoned_four_proved"
+    },
+    {
+      "id": "P03-rotation",
+      "family": "edge_diagonal",
+      "candidate": 1,
+      "black": [
+        [
+          14,
+          0
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          10,
+          4
+        ]
+      ],
+      "white": [
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          6
+        ]
+      ],
+      "probe": [
+        12,
+        2
+      ],
+      "expected": "poisoned_four_proved"
+    },
+    {
+      "id": "N01-base",
+      "family": "opponent_overline_guards",
+      "candidate": 1,
+      "black": [
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          1,
+          13
+        ]
+      ],
+      "white": [
+        [
+          3,
+          7
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "probe": [
+        7,
+        7
+      ],
+      "expected": "forced_reply_but_no_universal_certificate_within_bound"
+    },
+    {
+      "id": "N01-rotation",
+      "family": "opponent_overline_guards",
+      "candidate": 1,
+      "black": [
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "white": [
+        [
+          7,
+          3
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "probe": [
+        7,
+        7
+      ],
+      "expected": "forced_reply_but_no_universal_certificate_within_bound"
+    },
+    {
+      "id": "N02-base",
+      "family": "own_crossing_fork",
+      "candidate": 1,
+      "black": [
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "white": [
+        [
+          3,
+          7
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "probe": [
+        7,
+        7
+      ],
+      "expected": "candidate_fork_proved_win"
+    },
+    {
+      "id": "N02-rotation",
+      "family": "own_crossing_fork",
+      "candidate": 1,
+      "black": [
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "white": [
+        [
+          7,
+          3
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          1,
+          13
+        ]
+      ],
+      "probe": [
+        7,
+        7
+      ],
+      "expected": "candidate_fork_proved_win"
+    },
+    {
+      "id": "N03-base",
+      "family": "candidate_overline_guard",
+      "candidate": 1,
+      "black": [
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "white": [
+        [
+          3,
+          7
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ]
+      ],
+      "probe": [
+        7,
+        7
+      ],
+      "expected": "no_forcing_four"
+    },
+    {
+      "id": "N03-rotation",
+      "family": "candidate_overline_guard",
+      "candidate": 1,
+      "black": [
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "white": [
+        [
+          7,
+          3
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "probe": [
+        7,
+        7
+      ],
+      "expected": "no_forcing_four"
+    },
+    {
+      "id": "N04-base",
+      "family": "defensible_counterthreat",
+      "candidate": 1,
+      "black": [
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "white": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "probe": [
+        6,
+        7
+      ],
+      "expected": "forced_reply_but_no_universal_certificate_within_bound"
+    },
+    {
+      "id": "N04-rotation",
+      "family": "defensible_counterthreat",
+      "candidate": 1,
+      "black": [
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "white": [
+        [
+          9,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "probe": [
+        7,
+        6
+      ],
+      "expected": "forced_reply_but_no_universal_certificate_within_bound"
+    },
+    {
+      "id": "N05-base",
+      "family": "defender_own_win",
+      "candidate": 1,
+      "black": [
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "white": [
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ]
+      ],
+      "probe": [
+        6,
+        7
+      ],
+      "expected": "opponent_immediate_win"
+    },
+    {
+      "id": "N05-rotation",
+      "family": "defender_own_win",
+      "candidate": 1,
+      "black": [
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          13,
+          0
+        ]
+      ],
+      "white": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "probe": [
+        7,
+        6
+      ],
+      "expected": "opponent_immediate_win"
+    },
+    {
+      "id": "P02-white-translated",
+      "family": "broken_four",
+      "candidate": 2,
+      "black": [
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "white": [
+        [
+          5,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          9,
+          4
+        ]
+      ],
+      "probe": [
+        8,
+        4
+      ],
+      "expected": "poisoned_four_proved"
+    }
+  ]
+}

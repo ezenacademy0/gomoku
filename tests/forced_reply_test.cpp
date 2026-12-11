@@ -26,10 +26,33 @@ int main(){
             if(r==0||r==3){
                 const Move selected=choose_move(b,c,120);
                 expect(b.legal(selected,c),"search returned illegal move");
-                expect(!same(selected,trans(played,r)),"selected known poisoned four");
-                Probe verify{Time::now()+std::chrono::milliseconds(150)};
-                expect(!verify.poisoned(b,selected,c),"selected a different proven trap");
-                std::cout<<"game "<<fixture+1<<" transform="<<r<<" choice="<<selected.x<<","<<selected.y<<" unknown, not proven safe\n";
+                if(fixture==0){
+                    // This position really has bounded escapes; validate the
+                    // selected alternative in BOTH audited families.
+                    expect(!same(selected,trans(played,r)),"selected known poisoned four");
+                    Probe verify{Time::now()+std::chrono::milliseconds(300)};
+                    std::vector<Cert> cache;
+                    for(int d=1;d<=max_forcing_turns;++d)
+                        expect(!verify.direct(b,selected,c,d,cache),"selected direct forced loss");
+                    expect(!verify.poisoned(b,selected,c),"selected another nested forced loss");
+                    expect(Time::now()<verify.stop,"could not verify chosen move before test deadline");
+                } else if(r==0){
+                    // All 206 legal moves lose in this position. Substituting a
+                    // different losing point would not be a real tactical save.
+                    // Prove this rather than excluding a move by its coordinate.
+                    std::vector<Cert> known;int direct=0,bait=0;
+                    for(int y=0;y<15;++y)for(int x=0;x<15;++x){
+                        Move move{x,y};if(!b.legal(move,c))continue;
+                        Probe verify{Time::now()+std::chrono::milliseconds(300)};
+                        bool refuted=false;
+                        for(int d=1;d<=max_forcing_turns&&!refuted;++d)refuted=verify.direct(b,move,c,d,known);
+                        if(refuted){++direct;continue;}
+                        expect(verify.poisoned(b,move,c),"found unclassified move in asserted lost position");
+                        ++bait;
+                    }
+                    expect(direct==204 && bait==2,"loss exhaustion counts");
+                }
+                std::cout<<"game "<<fixture+1<<" transform="<<r<<" choice="<<selected.x<<","<<selected.y<<"\n";
             }
             // A nonforcing legal remote move on this position must NOT be tagged
             // as a poisoned four; avoiding the recorded proof does not prove a draw.
@@ -37,6 +60,21 @@ int main(){
             expect(!Probe{Time::now()}.poisoned(b,trans(played,r),c),"expired proof");
             b.rule=Rule::Caro;expect(!p.poisoned(b,trans(played,r),c),"wrong rule");
         }
+    }
+    // A cached attack is never automatically trusted under a different
+    // defending move. The second move occupies the only open-four builder.
+    for(auto rule:{Rule::Freestyle,Rule::Standard})for(int r=0;r<8;++r){
+        Board q(15,rule);
+        for(int x:{5,6,8})q.set(trans({x,7},r),2);
+        Probe probe{Time::now()+std::chrono::milliseconds(200)};
+        std::vector<Cert> cache;
+        expect(probe.direct(q,trans({0,0},r),1,2,cache),"simple adversarial fork");
+        expect(!cache.empty(),"expected replayable witness");
+        expect(!probe.direct(q,trans({7,7},r),1,7,cache),"stale certificate was reused");
+        for(int x:{5,6,8})q.set(trans({x,4},r),1);
+        expect(!probe.direct(q,trans({7,4},r),1,7,cache),"failed to reject counter-winning defender");
+        q.rule=Rule::Caro;expect(!probe.direct(q,trans({0,0},r),1,7,cache),"Caro scope");
+        q.rule=Rule::Renju;expect(!probe.direct(q,trans({0,0},r),1,7,cache),"Renju scope");
     }
     // Regression: a horizontal sixth stone suppresses that axis in exact
     // five, but must not veto an exact vertical five on the same move.

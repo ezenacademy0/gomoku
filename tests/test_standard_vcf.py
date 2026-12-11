@@ -73,5 +73,21 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(count,204)
 
 
+class ReversedBait(unittest.TestCase):
+    def test_direct_absence_does_not_mean_safe(self):
+        game=a.load_games(ROOT/'analysis/standard8_positions.jsonl')[1]
+        seq=game['opening']+game['moves']
+        opp=bb(seq[:19:2]);own=bb(seq[1:19:2])
+        alt=a.cell(10,9); forced=a.cell(11,10)
+        self.assertIsNone(a.solve(opp,own|alt,7))
+        self.assertEqual(a.ray_wins(own|alt,opp),forced)
+        self.assertFalse(a.ray_wins(opp,own|alt))
+        for reply in a.members(a.FULL & ~(own|alt|opp|forced)):
+            self.assertFalse(a.ray_win(own|alt|reply,reply))
+            proof=a.solve(opp|forced,own|alt|reply,7)
+            self.assertIsNotNone(proof)
+            a.verify(opp|forced,own|alt|reply,proof)
+
+
 if __name__=="__main__":
     unittest.main()

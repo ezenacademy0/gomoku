@@ -267,11 +267,33 @@ def analyze_game(game,turns):
             forced=from_xy(moves[p-2])
             if (not ray_wins(own0,opp0) and not ray_wins(opp0,own0) and
                     not ray_wins(opp0,own0|prev) and ray_wins(own0|prev,opp0)==forced):
+                # Independent second-order check: swapping the two squares can
+                # create a reversed four. A negative direct VCF search alone
+                # cannot resolve this compound attack.
+                alt_board=own0|forced
+                reverse=ray_wins(alt_board,opp0)
+                reverse_meta=None
+                if not ray_win(alt_board,forced) and reverse.bit_count()==1 and not ray_wins(opp0,alt_board):
+                    after=opp0|reverse
+                    legal=list(members(FULL & ~(after|alt_board)))
+                    solved=0
+                    for candidate_reply in legal:
+                        if ray_win(alt_board|candidate_reply,candidate_reply):
+                            continue
+                        proof=solve(after,alt_board|candidate_reply,turns)
+                        if proof:
+                            verify(after,alt_board|candidate_reply,proof)
+                            solved+=1
+                    reverse_meta={"forced_block":xy(reverse),"legal_replies":len(legal),
+                                  "verified_losses":solved}
+                reverse_loss=reverse_meta and reverse_meta["legal_replies"]>0 and (
+                    reverse_meta["verified_losses"]==reverse_meta["legal_replies"])
                 bait={"candidate_ply":p-2,"played_four":xy(prev),"only_reply_to_own_four":xy(forced),
                       "after_that_block_every_candidate_move_loses_to_verified_line":True,
                       "occupy_reply_square_instead":xy(forced),
                       "opponent_continuous_four_certificate_found_after_alternative":bool(solve(opp0,own0|forced,turns)),
-                      "alternative_minimax_value":"unknown"}
+                      "alternative_compound_sweep":reverse_meta,
+                      "alternative_minimax_value":"loss_proved" if reverse_loss else "unknown"}
     return {"id":game["id"],"final_ply":len(moves),"candidate_color":game["candidate_color"],
             "winner":game["winner"],"earliest_counterexample":early,
             "first_forced_loss_after_non_obligatory_candidate_move":first_forced,

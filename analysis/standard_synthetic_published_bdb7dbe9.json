@@ -1,0 +1,358 @@
+{
+  "fixture_sha256": "6ced437e0755dd96c31ba10af697a36cae53496d5b210655dad9e27e0a280094",
+  "fixtures": 17,
+  "families": 8,
+  "turn_ms": 200,
+  "candidate_sha256": "bdb7dbe9611e69d6827625e5358fe3ec9e8872051cbb760c71789f99f3e568d7",
+  "rows": [
+    {
+      "id": "P01-base",
+      "family": "crossing_threes",
+      "probe": [
+        7,
+        7
+      ],
+      "label": "poisoned_four_proved",
+      "forced_block": [
+        8,
+        7
+      ],
+      "legal_replies_after_block": 213,
+      "proven_losing_replies": 213,
+      "number_of_unresolved_replies": 0,
+      "engine_move": [
+        6,
+        9
+      ],
+      "engine_selected_probe": false,
+      "engine_move_class": "no_forcing_four",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "P01-rotation",
+      "family": "crossing_threes",
+      "probe": [
+        7,
+        7
+      ],
+      "label": "poisoned_four_proved",
+      "forced_block": [
+        7,
+        8
+      ],
+      "legal_replies_after_block": 213,
+      "proven_losing_replies": 213,
+      "number_of_unresolved_replies": 0,
+      "engine_move": [
+        5,
+        6
+      ],
+      "engine_selected_probe": false,
+      "engine_move_class": "no_forcing_four",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "P02-base",
+      "family": "broken_four",
+      "probe": [
+        6,
+        7
+      ],
+      "label": "poisoned_four_proved",
+      "forced_block": [
+        4,
+        7
+      ],
+      "legal_replies_after_block": 217,
+      "proven_losing_replies": 217,
+      "number_of_unresolved_replies": 0,
+      "engine_move": [
+        4,
+        7
+      ],
+      "engine_selected_probe": false,
+      "engine_move_class": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "P02-rotation",
+      "family": "broken_four",
+      "probe": [
+        7,
+        6
+      ],
+      "label": "poisoned_four_proved",
+      "forced_block": [
+        7,
+        4
+      ],
+      "legal_replies_after_block": 217,
+      "proven_losing_replies": 217,
+      "number_of_unresolved_replies": 0,
+      "engine_move": [
+        7,
+        4
+      ],
+      "engine_selected_probe": false,
+      "engine_move_class": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "P03-base",
+      "family": "edge_diagonal",
+      "probe": [
+        2,
+        2
+      ],
+      "label": "poisoned_four_proved",
+      "forced_block": [
+        3,
+        3
+      ],
+      "legal_replies_after_block": 217,
+      "proven_losing_replies": 217,
+      "number_of_unresolved_replies": 0,
+      "engine_move": [
+        3,
+        3
+      ],
+      "engine_selected_probe": false,
+      "engine_move_class": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "P03-rotation",
+      "family": "edge_diagonal",
+      "probe": [
+        12,
+        2
+      ],
+      "label": "poisoned_four_proved",
+      "forced_block": [
+        11,
+        3
+      ],
+      "legal_replies_after_block": 217,
+      "proven_losing_replies": 217,
+      "number_of_unresolved_replies": 0,
+      "engine_move": [
+        11,
+        3
+      ],
+      "engine_selected_probe": false,
+      "engine_move_class": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "N01-base",
+      "family": "opponent_overline_guards",
+      "probe": [
+        7,
+        7
+      ],
+      "label": "forced_reply_but_no_universal_certificate_within_bound",
+      "forced_block": [
+        8,
+        7
+      ],
+      "legal_replies_after_block": 211,
+      "proven_losing_replies": 0,
+      "number_of_unresolved_replies": 211,
+      "engine_move": [
+        7,
+        7
+      ],
+      "engine_selected_probe": true,
+      "engine_move_class": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "N01-rotation",
+      "family": "opponent_overline_guards",
+      "probe": [
+        7,
+        7
+      ],
+      "label": "forced_reply_but_no_universal_certificate_within_bound",
+      "forced_block": [
+        7,
+        8
+      ],
+      "legal_replies_after_block": 211,
+      "proven_losing_replies": 0,
+      "number_of_unresolved_replies": 211,
+      "engine_move": [
+        7,
+        7
+      ],
+      "engine_selected_probe": true,
+      "engine_move_class": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "N02-base",
+      "family": "own_crossing_fork",
+      "probe": [
+        7,
+        7
+      ],
+      "label": "candidate_fork_proved_win",
+      "engine_move": [
+        7,
+        7
+      ],
+      "engine_selected_probe": true,
+      "engine_move_class": "candidate_fork_proved_win",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "N02-rotation",
+      "family": "own_crossing_fork",
+      "probe": [
+        7,
+        7
+      ],
+      "label": "candidate_fork_proved_win",
+      "engine_move": [
+        7,
+        7
+      ],
+      "engine_selected_probe": true,
+      "engine_move_class": "candidate_fork_proved_win",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "N03-base",
+      "family": "candidate_overline_guard",
+      "probe": [
+        7,
+        7
+      ],
+      "label": "no_forcing_four",
+      "engine_move": [
+        8,
+        3
+      ],
+      "engine_selected_probe": false,
+      "engine_move_class": "no_forcing_four",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "N03-rotation",
+      "family": "candidate_overline_guard",
+      "probe": [
+        7,
+        7
+      ],
+      "label": "no_forcing_four",
+      "engine_move": [
+        11,
+        8
+      ],
+      "engine_selected_probe": false,
+      "engine_move_class": "no_forcing_four",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "N04-base",
+      "family": "defensible_counterthreat",
+      "probe": [
+        6,
+        7
+      ],
+      "label": "forced_reply_but_no_universal_certificate_within_bound",
+      "forced_block": [
+        4,
+        7
+      ],
+      "legal_replies_after_block": 217,
+      "proven_losing_replies": 213,
+      "number_of_unresolved_replies": 4,
+      "engine_move": [
+        4,
+        8
+      ],
+      "engine_selected_probe": false,
+      "engine_move_class": "no_forcing_four",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "N04-rotation",
+      "family": "defensible_counterthreat",
+      "probe": [
+        7,
+        6
+      ],
+      "label": "forced_reply_but_no_universal_certificate_within_bound",
+      "forced_block": [
+        7,
+        4
+      ],
+      "legal_replies_after_block": 217,
+      "proven_losing_replies": 213,
+      "number_of_unresolved_replies": 4,
+      "engine_move": [
+        6,
+        4
+      ],
+      "engine_selected_probe": false,
+      "engine_move_class": "no_forcing_four",
+      "opponent_direct_vcf_after_engine_move": false
+    },
+    {
+      "id": "N05-base",
+      "family": "defender_own_win",
+      "probe": [
+        6,
+        7
+      ],
+      "label": "opponent_immediate_win",
+      "engine_move": [
+        8,
+        10
+      ],
+      "engine_selected_probe": false,
+      "engine_move_class": "opponent_immediate_win",
+      "opponent_direct_vcf_after_engine_move": true
+    },
+    {
+      "id": "N05-rotation",
+      "family": "defender_own_win",
+      "probe": [
+        7,
+        6
+      ],
+      "label": "opponent_immediate_win",
+      "engine_move": [
+        4,
+        8
+      ],
+      "engine_selected_probe": false,
+      "engine_move_class": "opponent_immediate_win",
+      "opponent_direct_vcf_after_engine_move": true
+    },
+    {
+      "id": "P02-white-translated",
+      "family": "broken_four",
+      "probe": [
+        8,
+        4
+      ],
+      "label": "poisoned_four_proved",
+      "forced_block": [
+        6,
+        4
+      ],
+      "legal_replies_after_block": 216,
+      "proven_losing_replies": 216,
+      "number_of_unresolved_replies": 0,
+      "engine_move": [
+        6,
+        4
+      ],
+      "engine_selected_probe": false,
+      "engine_move_class": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_after_engine_move": false
+    }
+  ]
+}

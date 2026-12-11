@@ -1,0 +1,898 @@
+{
+  "fixture_sha256": "6ced437e0755dd96c31ba10af697a36cae53496d5b210655dad9e27e0a280094",
+  "choices": {
+    "a5e31f07ee1338dfd33b228d561bf58f5b0a11ec66be8b5f0221afdcb951cd62": {
+      "P01-base": [
+        6,
+        9
+      ],
+      "P01-rotation": [
+        5,
+        6
+      ],
+      "P02-base": [
+        4,
+        7
+      ],
+      "P02-rotation": [
+        7,
+        4
+      ],
+      "P03-base": [
+        3,
+        3
+      ],
+      "P03-rotation": [
+        11,
+        3
+      ],
+      "N01-base": [
+        7,
+        7
+      ],
+      "N01-rotation": [
+        7,
+        7
+      ],
+      "N02-base": [
+        7,
+        7
+      ],
+      "N02-rotation": [
+        7,
+        7
+      ],
+      "N03-base": [
+        8,
+        3
+      ],
+      "N03-rotation": [
+        11,
+        8
+      ],
+      "N04-base": [
+        4,
+        8
+      ],
+      "N04-rotation": [
+        6,
+        4
+      ],
+      "N05-base": [
+        8,
+        10
+      ],
+      "N05-rotation": [
+        4,
+        8
+      ],
+      "P02-white-translated": [
+        6,
+        4
+      ]
+    },
+    "bdb7dbe9611e69d6827625e5358fe3ec9e8872051cbb760c71789f99f3e568d7": {
+      "P01-base": [
+        6,
+        9
+      ],
+      "P01-rotation": [
+        5,
+        6
+      ],
+      "P02-base": [
+        4,
+        7
+      ],
+      "P02-rotation": [
+        7,
+        4
+      ],
+      "P03-base": [
+        3,
+        3
+      ],
+      "P03-rotation": [
+        11,
+        3
+      ],
+      "N01-base": [
+        7,
+        7
+      ],
+      "N01-rotation": [
+        7,
+        7
+      ],
+      "N02-base": [
+        7,
+        7
+      ],
+      "N02-rotation": [
+        7,
+        7
+      ],
+      "N03-base": [
+        8,
+        3
+      ],
+      "N03-rotation": [
+        11,
+        8
+      ],
+      "N04-base": [
+        4,
+        8
+      ],
+      "N04-rotation": [
+        6,
+        4
+      ],
+      "N05-base": [
+        8,
+        10
+      ],
+      "N05-rotation": [
+        4,
+        8
+      ],
+      "P02-white-translated": [
+        6,
+        4
+      ]
+    },
+    "3d14ce1f76173a170e16fed0acc31d66e7d854334bd21de6bbb888e04f3b3f47": {
+      "P01-base": [
+        6,
+        9
+      ],
+      "P01-rotation": [
+        5,
+        6
+      ],
+      "P02-base": [
+        4,
+        7
+      ],
+      "P02-rotation": [
+        7,
+        4
+      ],
+      "P03-base": [
+        3,
+        3
+      ],
+      "P03-rotation": [
+        11,
+        3
+      ],
+      "N01-base": [
+        7,
+        7
+      ],
+      "N01-rotation": [
+        7,
+        7
+      ],
+      "N02-base": [
+        7,
+        7
+      ],
+      "N02-rotation": [
+        7,
+        7
+      ],
+      "N03-base": [
+        8,
+        3
+      ],
+      "N03-rotation": [
+        11,
+        8
+      ],
+      "N04-base": [
+        4,
+        8
+      ],
+      "N04-rotation": [
+        6,
+        4
+      ],
+      "N05-base": [
+        8,
+        10
+      ],
+      "N05-rotation": [
+        4,
+        8
+      ],
+      "P02-white-translated": [
+        6,
+        4
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "P01-base",
+      "role": "probe",
+      "move": [
+        7,
+        7
+      ],
+      "oracle_7": "poisoned_four_proved",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "P01-base",
+      "role": "6,9",
+      "move": [
+        6,
+        9
+      ],
+      "oracle_7": "no_forcing_four",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "P01-rotation",
+      "role": "probe",
+      "move": [
+        7,
+        7
+      ],
+      "oracle_7": "poisoned_four_proved",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "P01-rotation",
+      "role": "5,6",
+      "move": [
+        5,
+        6
+      ],
+      "oracle_7": "no_forcing_four",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "P02-base",
+      "role": "probe",
+      "move": [
+        6,
+        7
+      ],
+      "oracle_7": "poisoned_four_proved",
+      "opponent_direct_vcf_within_7": true,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": 8
+        }
+      }
+    },
+    {
+      "id": "P02-base",
+      "role": "4,7",
+      "move": [
+        4,
+        7
+      ],
+      "oracle_7": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "P02-rotation",
+      "role": "probe",
+      "move": [
+        7,
+        6
+      ],
+      "oracle_7": "poisoned_four_proved",
+      "opponent_direct_vcf_within_7": true,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": 8
+        }
+      }
+    },
+    {
+      "id": "P02-rotation",
+      "role": "7,4",
+      "move": [
+        7,
+        4
+      ],
+      "oracle_7": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "P03-base",
+      "role": "probe",
+      "move": [
+        2,
+        2
+      ],
+      "oracle_7": "poisoned_four_proved",
+      "opponent_direct_vcf_within_7": true,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": 8
+        }
+      }
+    },
+    {
+      "id": "P03-base",
+      "role": "3,3",
+      "move": [
+        3,
+        3
+      ],
+      "oracle_7": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "P03-rotation",
+      "role": "probe",
+      "move": [
+        12,
+        2
+      ],
+      "oracle_7": "poisoned_four_proved",
+      "opponent_direct_vcf_within_7": true,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": 8
+        }
+      }
+    },
+    {
+      "id": "P03-rotation",
+      "role": "11,3",
+      "move": [
+        11,
+        3
+      ],
+      "oracle_7": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N01-base",
+      "role": "probe",
+      "move": [
+        7,
+        7
+      ],
+      "oracle_7": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N01-base",
+      "role": "7,7",
+      "move": [
+        7,
+        7
+      ],
+      "oracle_7": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N01-rotation",
+      "role": "probe",
+      "move": [
+        7,
+        7
+      ],
+      "oracle_7": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N01-rotation",
+      "role": "7,7",
+      "move": [
+        7,
+        7
+      ],
+      "oracle_7": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N02-base",
+      "role": "probe",
+      "move": [
+        7,
+        7
+      ],
+      "oracle_7": "candidate_fork_proved_win",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N02-base",
+      "role": "7,7",
+      "move": [
+        7,
+        7
+      ],
+      "oracle_7": "candidate_fork_proved_win",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N02-rotation",
+      "role": "probe",
+      "move": [
+        7,
+        7
+      ],
+      "oracle_7": "candidate_fork_proved_win",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N02-rotation",
+      "role": "7,7",
+      "move": [
+        7,
+        7
+      ],
+      "oracle_7": "candidate_fork_proved_win",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N03-base",
+      "role": "probe",
+      "move": [
+        7,
+        7
+      ],
+      "oracle_7": "no_forcing_four",
+      "opponent_direct_vcf_within_7": true,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 8
+        }
+      }
+    },
+    {
+      "id": "N03-base",
+      "role": "8,3",
+      "move": [
+        8,
+        3
+      ],
+      "oracle_7": "no_forcing_four",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N03-rotation",
+      "role": "probe",
+      "move": [
+        7,
+        7
+      ],
+      "oracle_7": "no_forcing_four",
+      "opponent_direct_vcf_within_7": true,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 8
+        }
+      }
+    },
+    {
+      "id": "N03-rotation",
+      "role": "11,8",
+      "move": [
+        11,
+        8
+      ],
+      "oracle_7": "no_forcing_four",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N04-base",
+      "role": "probe",
+      "move": [
+        6,
+        7
+      ],
+      "oracle_7": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N04-base",
+      "role": "4,8",
+      "move": [
+        4,
+        8
+      ],
+      "oracle_7": "no_forcing_four",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N04-rotation",
+      "role": "probe",
+      "move": [
+        7,
+        6
+      ],
+      "oracle_7": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N04-rotation",
+      "role": "6,4",
+      "move": [
+        6,
+        4
+      ],
+      "oracle_7": "no_forcing_four",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    },
+    {
+      "id": "N05-base",
+      "role": "probe",
+      "move": [
+        6,
+        7
+      ],
+      "oracle_7": "opponent_immediate_win",
+      "opponent_direct_vcf_within_7": true,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": 8
+        }
+      }
+    },
+    {
+      "id": "N05-base",
+      "role": "8,10",
+      "move": [
+        8,
+        10
+      ],
+      "oracle_7": "opponent_immediate_win",
+      "opponent_direct_vcf_within_7": true,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": 8
+        }
+      }
+    },
+    {
+      "id": "N05-rotation",
+      "role": "probe",
+      "move": [
+        7,
+        6
+      ],
+      "oracle_7": "opponent_immediate_win",
+      "opponent_direct_vcf_within_7": true,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": 8
+        }
+      }
+    },
+    {
+      "id": "N05-rotation",
+      "role": "4,8",
+      "move": [
+        4,
+        8
+      ],
+      "oracle_7": "opponent_immediate_win",
+      "opponent_direct_vcf_within_7": true,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": 8
+        }
+      }
+    },
+    {
+      "id": "P02-white-translated",
+      "role": "probe",
+      "move": [
+        8,
+        4
+      ],
+      "oracle_7": "poisoned_four_proved",
+      "opponent_direct_vcf_within_7": true,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 8,
+          "direct_transforms_of_8": 8
+        }
+      }
+    },
+    {
+      "id": "P02-white-translated",
+      "role": "6,4",
+      "move": [
+        6,
+        4
+      ],
+      "oracle_7": "forced_reply_but_no_universal_certificate_within_bound",
+      "opponent_direct_vcf_within_7": false,
+      "detectors": {
+        "f62b1c9e24b21914caaf3574b6b4361a46e82fba714f773766842a2eac3000a3": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": null
+        },
+        "fc5015f754784cb47c968116c6b24dfe9b0139ae1a8c2bd770b3a8f104b96593": {
+          "rejected_transforms_of_8": 0,
+          "direct_transforms_of_8": 0
+        }
+      }
+    }
+  ],
+  "note": "Probe false means inconclusive. True can signify immediate loss rather than poisoned four. A board without these certificates is not proven safe."
+}

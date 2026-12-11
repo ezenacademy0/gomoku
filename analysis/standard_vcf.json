@@ -93,7 +93,15 @@
           4
         ],
         "opponent_continuous_four_certificate_found_after_alternative": false,
-        "alternative_minimax_value": "unknown"
+        "alternative_compound_sweep": {
+          "forced_block": [
+            6,
+            5
+          ],
+          "legal_replies": 169,
+          "verified_losses": 169
+        },
+        "alternative_minimax_value": "loss_proved"
       }
     },
     {
@@ -170,7 +178,15 @@
           9
         ],
         "opponent_continuous_four_certificate_found_after_alternative": false,
-        "alternative_minimax_value": "unknown"
+        "alternative_compound_sweep": {
+          "forced_block": [
+            11,
+            10
+          ],
+          "legal_replies": 204,
+          "verified_losses": 204
+        },
+        "alternative_minimax_value": "loss_proved"
       }
     },
     {
@@ -261,7 +277,15 @@
           9
         ],
         "opponent_continuous_four_certificate_found_after_alternative": false,
-        "alternative_minimax_value": "unknown"
+        "alternative_compound_sweep": {
+          "forced_block": [
+            3,
+            7
+          ],
+          "legal_replies": 183,
+          "verified_losses": 183
+        },
+        "alternative_minimax_value": "loss_proved"
       }
     },
     {
@@ -741,7 +765,15 @@
           3
         ],
         "opponent_continuous_four_certificate_found_after_alternative": false,
-        "alternative_minimax_value": "unknown"
+        "alternative_compound_sweep": {
+          "forced_block": [
+            5,
+            4
+          ],
+          "legal_replies": 204,
+          "verified_losses": 204
+        },
+        "alternative_minimax_value": "loss_proved"
       }
     },
     {
