@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "date_utc": "2026-12-11",
+  "classification": "unscored engineering diagnostic; never mix with 20s acceptance games",
+  "configuration": {
+    "starting_rule": "Standard, exact five; Swap2 opening",
+    "board_size": 15,
+    "nominal_turn_ms": 150,
+    "hard_wall_ms": 3000,
+    "threads_per_engine": 1,
+    "opponent_strength": 100,
+    "pondering": false,
+    "clock_note": "The nominal engine budget and permissive diagnostic wall ceiling differ. Both of these games had one normal move above 150 ms. They are not acceptance evidence.",
+    "diagnostic_method": "Probe driver used tools/swap2.py for negotiation, tools/match.py Brain/req for transport and wins(..., standard) for adjudication. Following actual color choice it sent the complete BOARD before every move. The main match CLI may instead use incremental TURN; the historical transcript, not a promise of deterministic replay against fresh engines, is authoritative.",
+    "events_format": "Each [x,y,ns] is a move after the opening; ns is elapsed wall time for the reply, excluding startup, warmup and color negotiation. Game stopped when the last move made exactly five. Other than those recorded in opening decisions, no external stones were inserted."
+  },
+  "provenance": {
+    "rapfi_tag": "250615",
+    "rapfi_source": "1be1551ced57e38d53ed58f6d74bf6f8b4bdc230",
+    "opponent_details": "docs/rapfi.md",
+    "candidate_build": "g++ 14.2.0, -Isrc -O3 -std=c++17 -Wall -Wextra -Wpedantic src/main.cpp src/search.cpp src/board.cpp; independent rebuild matched byte-for-byte",
+    "candidate_source_sha256": {
+      "src/main.cpp": "38a2517ed8eaea0b08824c052c9e8a895b63136e543a2f3b0187fa450215b9cb",
+      "src/board.cpp": "acb19de2ecb0593adb7768c76d6b475a5cad4bcd8771a3fa00b03e58921e8804",
+      "src/search.cpp": "c3c738163b178459e8a48bc2939e13939fb1a9272802f72e0bc5f2571d608386",
+      "src/gomoku.hpp": "1a86e5f58002aca05b4dedc90b80ff52ad5b384ae7e648e63fed287e694f9e2c"
+    }
+  },
+  "record": {
+    "candidate": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 2,
+      "black": 0,
+      "white": 2
+    },
+    "acceptance_games": 0
+  },
+  "games": [
+    {
+      "test": "diagnostic-short-clock-not-acceptance",
+      "rule": "exact-five swap2",
+      "nominal_ms": 150,
+      "wall_timeout_ms": 3000,
+      "opener": "candidate",
+      "binary_sha256": {
+        "candidate": "ce1c0f791d7285e6088ad8de028336cc17f50b046d1cc19b840d373b1d50381a",
+        "rapfi": "b1e313a98d8c6d683ecd6e0b2c1f976aee9f643636b20fead44ff89453567801"
+      },
+      "black": "rapfi",
+      "white": "candidate",
+      "decisions": [
+        {
+          "actor": "candidate",
+          "stones_before": 0,
+          "reply": "7,7 8,7 6,8"
+        },
+        {
+          "actor": "rapfi",
+          "stones_before": 3,
+          "reply": "SWAP"
+        }
+      ],
+      "opening": [
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "events": [
+        [
+          7,
+          6,
+          142077702
+        ],
+        [
+          8,
+          6,
+          128997771
+        ],
+        [
+          9,
+          5,
+          130869719
+        ],
+        [
+          6,
+          5,
+          135631938
+        ],
+        [
+          9,
+          6,
+          126295872
+        ],
+        [
+          6,
+          6,
+          126083653
+        ],
+        [
+          6,
+          9,
+          129919977
+        ],
+        [
+          7,
+          8,
+          125859867
+        ],
+        [
+          9,
+          4,
+          126189232
+        ],
+        [
+          9,
+          7,
+          123624518
+        ],
+        [
+          6,
+          7,
+          141015362
+        ],
+        [
+          5,
+          8,
+          129868284
+        ],
+        [
+          9,
+          3,
+          98977009
+        ],
+        [
+          9,
+          2,
+          108871507
+        ],
+        [
+          8,
+          5,
+          127081670
+        ],
+        [
+          10,
+          3,
+          92177777
+        ],
+        [
+          8,
+          8,
+          126262038
+        ],
+        [
+          5,
+          7,
+          175025056
+        ],
+        [
+          10,
+          7,
+          141100299
+        ],
+        [
+          5,
+          9,
+          6368885
+        ],
+        [
+          4,
+          10,
+          2723274
+        ],
+        [
+          5,
+          6,
+          576377
+        ],
+        [
+          5,
+          5,
+          326771
+        ],
+        [
+          5,
+          10,
+          604979
+        ]
+      ],
+      "weights": [
+        "MESSAGE mix9svq nnue: load weight from mix9svqstandard_bs15.bin.lz4"
+      ],
+      "winner": "rapfi"
+    },
+    {
+      "test": "diagnostic-short-clock-not-acceptance",
+      "rule": "exact-five swap2",
+      "nominal_ms": 150,
+      "wall_timeout_ms": 3000,
+      "opener": "rapfi",
+      "binary_sha256": {
+        "candidate": "ce1c0f791d7285e6088ad8de028336cc17f50b046d1cc19b840d373b1d50381a",
+        "rapfi": "b1e313a98d8c6d683ecd6e0b2c1f976aee9f643636b20fead44ff89453567801"
+      },
+      "black": "rapfi",
+      "white": "candidate",
+      "decisions": [
+        {
+          "actor": "rapfi",
+          "stones_before": 0,
+          "reply": "3,3 5,5 6,6"
+        },
+        {
+          "actor": "candidate",
+          "stones_before": 3,
+          "reply": "7,5"
+        }
+      ],
+      "opening": [
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "events": [
+        [
+          6,
+          5,
+          131820395
+        ],
+        [
+          6,
+          4,
+          126256168
+        ],
+        [
+          5,
+          3,
+          129064742
+        ],
+        [
+          4,
+          6,
+          135599907
+        ],
+        [
+          3,
+          7,
+          126046118
+        ],
+        [
+          7,
+          3,
+          126208478
+        ],
+        [
+          8,
+          2,
+          115845338
+        ],
+        [
+          7,
+          4,
+          131718160
+        ],
+        [
+          7,
+          6,
+          145005216
+        ],
+        [
+          5,
+          4,
+          126204206
+        ],
+        [
+          4,
+          4,
+          153399325
+        ],
+        [
+          8,
+          4,
+          126220536
+        ],
+        [
+          9,
+          4,
+          131191619
+        ],
+        [
+          6,
+          2,
+          130772634
+        ],
+        [
+          9,
+          5,
+          144929592
+        ],
+        [
+          7,
+          2,
+          126193194
+        ],
+        [
+          7,
+          1,
+          117533401
+        ],
+        [
+          6,
+          3,
+          131162925
+        ],
+        [
+          4,
+          5,
+          127032045
+        ],
+        [
+          9,
+          3,
+          144800913
+        ],
+        [
+          10,
+          3,
+          112820050
+        ],
+        [
+          8,
+          5,
+          126210200
+        ],
+        [
+          9,
+          6,
+          122554494
+        ],
+        [
+          5,
+          2,
+          138240480
+        ],
+        [
+          4,
+          1,
+          126124041
+        ],
+        [
+          8,
+          6,
+          126209489
+        ],
+        [
+          8,
+          7,
+          112827141
+        ],
+        [
+          4,
+          2,
+          138759552
+        ],
+        [
+          3,
+          2,
+          120588458
+        ],
+        [
+          6,
+          1,
+          126215888
+        ],
+        [
+          6,
+          0,
+          126551842
+        ],
+        [
+          8,
+          1,
+          126187357
+        ],
+        [
+          9,
+          0,
+          138305491
+        ],
+        [
+          4,
+          0,
+          129572897
+        ],
+        [
+          5,
+          1,
+          125260199
+        ],
+        [
+          9,
+          7,
+          126148543
+        ],
+        [
+          10,
+          8,
+          131260480
+        ],
+        [
+          11,
+          1,
+          140016722
+        ],
+        [
+          10,
+          2,
+          120111426
+        ],
+        [
+          10,
+          1,
+          126149565
+        ],
+        [
+          7,
+          8,
+          124384133
+        ],
+        [
+          12,
+          1,
+          53702064
+        ],
+        [
+          9,
+          1,
+          4503114
+        ],
+        [
+          13,
+          1,
+          127946713
+        ],
+        [
+          14,
+          1,
+          4414651
+        ],
+        [
+          10,
+          5,
+          138361075
+        ],
+        [
+          9,
+          8,
+          113967839
+        ],
+        [
+          10,
+          9,
+          272660
+        ],
+        [
+          8,
+          8,
+          1294414
+        ],
+        [
+          6,
+          8,
+          419871
+        ],
+        [
+          11,
+          8,
+          332920
+        ]
+      ],
+      "weights": [
+        "MESSAGE mix9svq nnue: load weight from mix9svqstandard_bs15.bin.lz4"
+      ],
+      "winner": "rapfi"
+    }
+  ]
+}

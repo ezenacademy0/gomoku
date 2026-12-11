@@ -16,7 +16,7 @@ import subprocess
 import sys
 import time
 
-RULES = {"freestyle": 0, "standard": 1}
+RULES = {"freestyle": 0, "standard": 1, "renju": 4, "swap2": 1}
 SIZE = 15
 # Five deterministic, distinct, nonterminal opening positions, each used twice.
 # These are neutral in *allocation*, not asserted to be equal in theoretical value.
@@ -38,8 +38,27 @@ def sha(path):
     return h.hexdigest()
 
 
+def swap_module():
+    try: import swap2 as module
+    except ImportError: from tools import swap2 as module
+    return module
+
+
+def placed_outcome(board, x, y, color, rule):
+    """Work on pre-placement state; never trust either player's adjudication."""
+    if not (0<=x<SIZE and 0<=y<SIZE) or (x,y) in board: raise ValueError("occupied/out of bounds")
+    if rule=="renju":
+        try: from renju_referee import classify
+        except ImportError: from tools.renju_referee import classify
+        grid=[[board.get((xx,yy),0) for xx in range(SIZE)] for yy in range(SIZE)]
+        status=classify(grid,x,y,color)
+        if status not in ("win","legal"): raise ValueError("Renju forbidden: "+status)
+        return status=="win"
+    return wins({**board, (x,y):color}, x,y,"standard" if rule=="swap2" else rule)
+
+
 def wins(board, x, y, rule):
-    if rule not in RULES:
+    if rule not in ("freestyle","standard"):
         raise ValueError(f"unsupported rule {rule}")
     c = board[x,y]
     for dx,dy in DIRECTIONS:
@@ -128,7 +147,7 @@ def req(b, command, ms):
 def play(args, index, cargs, oargs, journal=None):
     pair = index // 2
     candidate = 1 + index % 2
-    opening = OPENINGS[pair]
+    opening = () if args.rule=="swap2" else OPENINGS[pair]
     g = dict(type="game", id=index+1, pair=pair+1, candidate_color=candidate,
              opening=list(opening), moves=[], winner=0, status="incomplete")
     pieces = {pt:1+i%2 for i,pt in enumerate(opening)}
@@ -164,6 +183,26 @@ def play(args, index, cargs, oargs, journal=None):
                 if b.warning:
                     raise MatchError("engine reported configuration failure: "+b.warning)
                 g.setdefault("diagnostics",{})["candidate" if own else "opponent"] = list(b.info)
+            if args.rule=="swap2":
+                mod=swap_module()
+                players={"candidate":brains[candidate], "rapfi":brains[3-candidate]}
+                opener="candidate" if index%2==0 else "rapfi"
+                events=[]
+                g.update(opener=opener, negotiation=events)
+                def ask(player, stones):
+                    cmd=mod.command_text(stones,rapfi=(player=="rapfi"))
+                    response,ns=req(players[player],cmd,args.turn_ms)
+                    events.append({"actor":player,"stones_before":len(stones),"reply":response,"ns":ns})
+                    if journal: jsonline(journal,{"opening_decision":events[-1]})
+                    return response
+                try: dec=mod.negotiate(ask,opener)
+                except mod.OpeningError as e: raise MatchError(str(e)) from e
+                candidate=1 if dec.black=="candidate" else 2
+                g.update(candidate_color=candidate,opening=list(dec.stones))
+                brains={1:players[dec.black],2:players[dec.white]}
+                board_moves=list(dec.stones)
+                pieces={p:1+i%2 for i,p in enumerate(board_moves)}
+                # First scored request for each is BOARD, overwriting opening state.
             seen = set()
             while len(board_moves) < SIZE*SIZE:
                 color = len(board_moves)%2+1
@@ -186,11 +225,13 @@ def play(args, index, cargs, oargs, journal=None):
                 x,y = map(int,m.groups())
                 if not (0<=x<SIZE and 0<=y<SIZE) or (x,y) in pieces:
                     raise MatchError("illegal move: "+reply[:160])
+                try: terminal=placed_outcome(pieces,x,y,color,args.rule)
+                except ValueError as e: raise MatchError(str(e)) from e
+                if b.warning: raise MatchError("engine reported configuration failure: "+b.warning)
                 board_moves.append((x,y)); pieces[x,y]=color
                 g["moves"].append([x,y,elapsed])
                 if journal: jsonline(journal,{"ply":len(board_moves),"color":color,"xy":[x,y],"ns":elapsed})
-                if b.warning: raise MatchError("engine reported configuration failure: "+b.warning)
-                if wins(pieces,x,y,args.rule):
+                if terminal:
                     g.update(winner=color, status="won"); break
             else:
                 g["status"]="draw"
@@ -228,7 +269,7 @@ def run(args):
         jsonline(f,manifest)
         for i in range(args.games):
             with open(str(args.out)+f".game{i+1:02d}.jsonl","x",encoding="utf8") as journal:
-                jsonline(journal,{"game_id":i+1,"opening":OPENINGS[i//2],"candidate_color":1+i%2})
+                jsonline(journal,{"game_id":i+1,"opening_mode":"negotiated" if args.rule=="swap2" else "paired fixture","provisional_first":"candidate" if i%2==0 else "opponent"})
                 g=play(args,i,ca,oa,journal)
                 jsonline(journal,{"status":g["status"],"winner":g["winner"],"error":g.get("error")})
             jsonline(f,g)
@@ -239,12 +280,32 @@ def run(args):
 
 
 def validate_game(g, manifest, idx):
-    if g.get("type")!="game" or g.get("id") != idx+1 or g.get("pair")!=idx//2+1 or g.get("candidate_color")!=idx%2+1:
-        raise ValueError("duplicate/missing/out-of-sequence game, pair, or color")
-    opening = list(map(list, OPENINGS[idx//2]))
-    if g["opening"]!= opening:
-        raise ValueError("opening does not match precommitted pair")
+    if g.get("type")!="game" or g.get("id") != idx+1 or g.get("pair")!=idx//2+1:
+        raise ValueError("duplicate/missing/out-of-sequence game or pair")
     rule=manifest["rule"]
+    if rule=="swap2":
+        if g.get("status")=="incomplete" and not g["moves"]:
+            return "incomplete" # failed to negotiate; no result can be scored
+        opener="candidate" if idx%2==0 else "rapfi"
+        if g.get("opener")!=opener: raise ValueError("wrong opening seat")
+        events=list(g["negotiation"]); j=0
+        def reply(actor,stones):
+            nonlocal j
+            if j>=len(events): raise ValueError("missing negotiation decision")
+            e=events[j]; j+=1
+            if (e.get("actor")!=actor or type(e.get("ns")) is not int or
+                    not 0<e["ns"]<=manifest["turn_ms"]*1000000 or len(stones)!=e.get("stones_before")):
+                raise ValueError("invalid negotiation actor, stage or clock")
+            return e["reply"]
+        decision=swap_module().negotiate(reply,opener)
+        if j!=len(events): raise ValueError("unexpected trailing negotiation decision")
+        opening=list(map(list,decision.stones))
+        if g["candidate_color"]!=(1 if decision.black=="candidate" else 2):
+            raise ValueError("wrong negotiated candidate color")
+    else:
+        opening = list(map(list, OPENINGS[idx//2]))
+        if g["candidate_color"]!=idx%2+1: raise ValueError("wrong candidate color")
+    if g["opening"]!= opening: raise ValueError("opening differs from schedule/negotiation")
     board={tuple(pt):i%2+1 for i,pt in enumerate(opening)}
     winner=0
     for stone in g["moves"]:
@@ -255,9 +316,9 @@ def validate_game(g, manifest, idx):
         if winner or not (0<=x<SIZE and 0<=y<SIZE and 0<elapsed<=manifest["turn_ms"]*1000000) or (x,y) in board:
             raise ValueError("illegal, post-terminal, or overtime move")
         color=len(board)%2+1
+        terminal=placed_outcome(board,x,y,color,rule)
         board[x,y]=color
-        if wins(board,x,y,rule):
-            winner=color
+        if terminal: winner=color
     if g["status"]=="incomplete":
         if winner or len(board)==SIZE*SIZE: raise ValueError("incomplete record already terminal")
         return "incomplete"
@@ -278,8 +339,9 @@ def audit(path):
             or type(m.get("turn_ms")) is not int or m["turn_ms"]<=0 or len(games)>m["games"]):
         raise ValueError("invalid manifest or extra games")
     c=Counter(validate_game(g,m,i) for i,g in enumerate(games))
-    complete=(len(games)==m["games"]==10 and not c['incomplete'] and m["turn_ms"]==DEFAULT_MS)
-    return {"rule":m["rule"],"recorded_games":len(games),"counts":dict(c),
+    colors=Counter(g["candidate_color"] for g in games if g["status"]!="incomplete")
+    complete=(len(games)==m["games"]==10 and colors=={1:5,2:5} and not c['incomplete'] and m["turn_ms"]==DEFAULT_MS)
+    return {"rule":m["rule"],"recorded_games":len(games),"counts":dict(c),"candidate_colors":dict(colors),
             "ten_game_score":("met" if c["win"]>=9 else "not_met") if complete else "ineligible",
             "opponent_provenance":"not certified by this tool",
             "target_certified":False}

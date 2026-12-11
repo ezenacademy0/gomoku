@@ -19,7 +19,7 @@ printf 'START 15\nINFO rule 1\nINFO timeout_turn 20000\nBEGIN\nEND\n' | ./build/
 - **탐색:** 4방향 위협 패턴으로 후보 정렬, 즉승·필수 방어, 선택적 반복 깊이 알파베타 탐색, 전이표, 시간 예산. 독립 개발한 베이스라인이며 전폭 탐색이나 완전해법이 아닙니다. Rapfi 코드·가중치를 후보 엔진에 포함하지 않습니다.
 - **착수 규칙:** 자유(5개 이상), 표준(정확히 5개), 렌주(흑 금수 포함), Gomocup 표준 Caro(정확히 5개, 양끝이 상대 돌이면 제외). 렌주 규칙 코드는 재귀적으로 불법 연장을 거르지만 공식 인증을 받은 심판은 아닙니다.
 - **통신:** `START`, `RESTART`, `BEGIN`, `TURN`, `BOARD`, `INFO`, `ABOUT`, `END`. `INFO rule` 0/1/4/9를 구분합니다. `SWAP2BOARD` 결정 인터페이스 지원과 양쪽의 개국 절차 전체가 검증된 대국 성적은 별개입니다.
-- **심판:** 상대 프로세스를 실제로 실행하고, 응답의 경과 시간·착수 순서·완성된 기보를 기록합니다. 지원하지 않는 룰, 프로토콜 오류 또는 미완료 대국을 승리로 기록하지 않습니다. `run --help`에서 현재 허용된 룰을 확인하세요.
+- **심판:** 상대 프로세스를 실제로 실행하고, 응답의 경과 시간·착수 순서·완성된 기보를 기록합니다. 현재 실제 대국 모드는 자유·표준·렌주·표준 Swap2 네 가지예요. 지원하지 않는 룰, 프로토콜 오류 또는 미완료 대국을 승리로 기록하지 않습니다. `run --help`에서 현재 허용된 룰을 확인하세요.
 
 ## 실제 대국
 
@@ -32,7 +32,7 @@ mkdir -p match-runs
 python3 tools/match.py run --candidate ./build/pbrain-gomoku \
   --opponent "$RF_BIN" --opponent-cwd "$RF_DIR" \
   --opponent-info 'strength 100' --opponent-info 'pondering 0' \
-  --opponent-info 'thread_num 1' --rule standard --games 10 --turn-ms 20000 \
+  --opponent-info 'thread_num 1' --opponent-hashclear --rule standard --games 10 --turn-ms 20000 \
   --out match-runs/standard.jsonl
 python3 tools/match.py audit match-runs/standard.jsonl
 ```
@@ -40,3 +40,7 @@ python3 tools/match.py audit match-runs/standard.jsonl
 위 설정은 **단일 스레드 재현 예시**입니다. 최고 강도 주장은 스킬 값만이 아니라 하드웨어, 스레드·메모리 상한, 가중치, 고정된 양색 오프닝, 시간 조건까지 공개해야 합니다. 최종 9승/10판 판정은 이 기보를 재검증한 뒤 내려야 합니다.
 
 일부 항목은 착수 규칙이 아니라 제안·선택·색 교환까지 포함하는 개국 절차입니다. 양 엔진이 실제 선택을 하지 않은 초기 배치에서 시작한 대국을 Taraguchi‑10, Soosõrv‑8, Yamaguchi, RIF 등 공식 개국 대국으로 대신하지 않습니다. Pro와 Long Pro 및 여러 Caro 변형도 구분합니다. [상대 엔진의 규칙별 범위](docs/rapfi.md#native-support-is-not-referee-support).
+
+[실제 진단 대국 기보](benchmarks/README.md) · [오프닝 규칙 및 지원 범위](docs/openings.md) · [대국 심판과 감사](docs/match-harness.md)
+
+RIF·Yamaguchi·Soosõrv-8·Taraguchi-10의 개국 선택과 Pro/Long Pro 착수는 별도 심판으로 검증할 수 있습니다. 이 심판들이 stock Rapfi를 대신해 개국을 결정하지는 않습니다.
