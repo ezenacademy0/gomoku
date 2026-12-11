@@ -1,0 +1,368 @@
+{
+  "nominal_ms": 100,
+  "sha256": {
+    "base": "46f8911edc4804fb0675c7cb26b93d6628e1cc796ee2c81f9a019976f4c2e548",
+    "candidate": "29a5e9a2ad8f91899d86cf6851d26b8e017f0b23ae5e1f060e046483268e4e9d",
+    "traced": "944d72b49b21351a610d7ad19326d4450a20550c6839ffe62aa6b5681ef347d1"
+  },
+  "four_dependent_diagrams_two_histories": [
+    {
+      "id": "reachable-black-11th-move",
+      "rotation_degrees": 0,
+      "base": {
+        "moves": [
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            6
+          ]
+        ],
+        "checked_win": true,
+        "root_wall_ms_including_startup": 9.931,
+        "trace_per_query": [
+          [],
+          []
+        ],
+        "winning_finishes": [
+          [
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          [
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              4
+            ]
+          ]
+        ],
+        "legal_replies_enumerated": 426
+      },
+      "candidate": {
+        "moves": [
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            6
+          ]
+        ],
+        "checked_win": true,
+        "root_wall_ms_including_startup": 6.978,
+        "trace_per_query": [
+          [],
+          []
+        ],
+        "winning_finishes": [
+          [
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          [
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              4
+            ]
+          ]
+        ],
+        "legal_replies_enumerated": 426
+      },
+      "traced_first_move_certificate_length": 2
+    },
+    {
+      "id": "reachable-black-11th-move",
+      "rotation_degrees": 90,
+      "base": {
+        "moves": [
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "checked_win": true,
+        "root_wall_ms_including_startup": 4.595,
+        "trace_per_query": [
+          [],
+          []
+        ],
+        "winning_finishes": [
+          [
+            [
+              5,
+              9
+            ],
+            [
+              10,
+              9
+            ]
+          ],
+          [
+            [
+              10,
+              9
+            ],
+            [
+              5,
+              9
+            ]
+          ]
+        ],
+        "legal_replies_enumerated": 426
+      },
+      "candidate": {
+        "moves": [
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "checked_win": true,
+        "root_wall_ms_including_startup": 4.207,
+        "trace_per_query": [
+          [],
+          []
+        ],
+        "winning_finishes": [
+          [
+            [
+              5,
+              9
+            ],
+            [
+              10,
+              9
+            ]
+          ],
+          [
+            [
+              10,
+              9
+            ],
+            [
+              5,
+              9
+            ]
+          ]
+        ],
+        "legal_replies_enumerated": 426
+      },
+      "traced_first_move_certificate_length": 2
+    },
+    {
+      "id": "reachable-white-12th-move",
+      "rotation_degrees": 0,
+      "base": {
+        "moves": [
+          [
+            11,
+            7
+          ],
+          [
+            11,
+            6
+          ]
+        ],
+        "checked_win": true,
+        "root_wall_ms_including_startup": 4.576,
+        "trace_per_query": [
+          [],
+          []
+        ],
+        "winning_finishes": [
+          [
+            [
+              11,
+              4
+            ],
+            [
+              11,
+              9
+            ]
+          ],
+          [
+            [
+              11,
+              9
+            ],
+            [
+              11,
+              4
+            ]
+          ]
+        ],
+        "legal_replies_enumerated": 424
+      },
+      "candidate": {
+        "moves": [
+          [
+            11,
+            7
+          ],
+          [
+            11,
+            6
+          ]
+        ],
+        "checked_win": true,
+        "root_wall_ms_including_startup": 5.06,
+        "trace_per_query": [
+          [],
+          []
+        ],
+        "winning_finishes": [
+          [
+            [
+              11,
+              4
+            ],
+            [
+              11,
+              9
+            ]
+          ],
+          [
+            [
+              11,
+              9
+            ],
+            [
+              11,
+              4
+            ]
+          ]
+        ],
+        "legal_replies_enumerated": 424
+      },
+      "traced_first_move_certificate_length": 2
+    },
+    {
+      "id": "reachable-white-12th-move",
+      "rotation_degrees": 90,
+      "base": {
+        "moves": [
+          [
+            7,
+            11
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "checked_win": true,
+        "root_wall_ms_including_startup": 5.221,
+        "trace_per_query": [
+          [],
+          []
+        ],
+        "winning_finishes": [
+          [
+            [
+              5,
+              11
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          [
+            [
+              10,
+              11
+            ],
+            [
+              5,
+              11
+            ]
+          ]
+        ],
+        "legal_replies_enumerated": 424
+      },
+      "candidate": {
+        "moves": [
+          [
+            7,
+            11
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "checked_win": true,
+        "root_wall_ms_including_startup": 5.764,
+        "trace_per_query": [
+          [],
+          []
+        ],
+        "winning_finishes": [
+          [
+            [
+              5,
+              11
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          [
+            [
+              10,
+              11
+            ],
+            [
+              5,
+              11
+            ]
+          ]
+        ],
+        "legal_replies_enumerated": 424
+      },
+      "traced_first_move_certificate_length": 2
+    }
+  ],
+  "controls": {
+    "too_little_time": "no Renju proof call",
+    "early_three_stones": "no Renju proof call",
+    "freestyle": "no Renju proof call",
+    "standard": "no Renju proof call",
+    "caro": "no Renju proof call",
+    "negotiation": "ERROR invalid Swap2 stage or non-standard rule",
+    "unimplemented_opening": "ERROR unsupported opening/rule/size"
+  },
+  "note": "No matches. Baseline may already win; compare board decisions, not presence of trace. Wall time includes fresh process startup, not a strength estimate."
+}

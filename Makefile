@@ -37,3 +37,15 @@ test: $(BUILD)/caro_parry_test $(BUILD)/offensive_vcf_test $(BUILD)/ray_codes_te
 	GOMOKU_ENGINE="$(abspath $(ENGINE))" python3 -m unittest discover -s tests -p '*test*.py' -v
 clean:
 	$(RM) -r "$(BUILD)"
+
+RENJU_HEADERS := src/renju_budget.hpp src/renju_proof.hpp
+$(ENGINE) $(BUILD)/board_test $(BUILD)/search_test $(BUILD)/property_test $(BUILD)/forced_reply_test $(BUILD)/replay_trap_probe $(BUILD)/offensive_vcf_test: $(RENJU_HEADERS)
+$(BUILD)/renju_proof_probe: tests/renju_proof_probe.cpp src/board.cpp src/gomoku.hpp $(RENJU_HEADERS) | $(BUILD)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) tests/renju_proof_probe.cpp src/board.cpp -o $@
+$(BUILD)/renju_proof_guards: tests/renju_proof_guards.cpp src/board.cpp src/gomoku.hpp $(RENJU_HEADERS) | $(BUILD)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) tests/renju_proof_guards.cpp src/board.cpp -o $@
+.PHONY: renju-proof-test
+test: renju-proof-test
+renju-proof-test: $(BUILD)/renju_proof_probe $(BUILD)/renju_proof_guards
+	$(BUILD)/renju_proof_guards
+	python3 tests/test_renju_proof.py $(BUILD)/renju_proof_probe

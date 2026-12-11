@@ -1,4 +1,4 @@
-#include "gomoku.hpp"
+#include "renju_budget.hpp"
 #include <array>
 
 namespace gomoku {
@@ -56,7 +56,10 @@ bool double_four(const Board& b, Move m) {
 // three has a *legal* extension to a straight four, not merely a visual
 // pattern. Filter cheap geometric candidates before recursive foul checks.
 struct Extension { int key; Move m; };
-bool black_legal_placed(Board& b, Move m) {
+using Stop = std::chrono::steady_clock::time_point;
+struct Expired {};
+bool black_legal_placed(Board& b, Move m, const Stop* stop) {
+    if (stop && std::chrono::steady_clock::now() >= *stop) throw Expired{};
     auto r=black_runs(b,m);
     if (r.five) return true; // RIF 9.2, even with a simultaneous foul
     if (r.overline || double_four(b,m)) return false;
@@ -92,7 +95,7 @@ bool black_legal_placed(Board& b, Move m) {
         b.set(e.m,1);
         // RIF definition of a three excludes a winning extension. Every
         // recursive invocation adds a stone; no heuristic depth cutoff.
-        bool usable=!black_runs(b,e.m).five && black_legal_placed(b,e.m);
+        bool usable=!black_runs(b,e.m).five && black_legal_placed(b,e.m,stop);
         b.set(e.m,0);
         if (!usable) continue;
         if (first_key!=-1) return false;
@@ -100,25 +103,34 @@ bool black_legal_placed(Board& b, Move m) {
     }
     return true;
 }
-}
-bool Board::legal(Move m,int color) const {
-    if ((color!=1 && color!=2) || !known(rule) || at(m.x,m.y)!=0) return false;
-    if (rule!=Rule::Renju || color!=1) return true;
+bool legal_impl(const Board& board,Move m,int color,const Stop* stop) {
+    if ((color!=1 && color!=2) || !known(board.rule) || board.at(m.x,m.y)!=0) return false;
+    if (board.rule!=Rule::Renju || color!=1) return true;
     // Fewer than four nearby black stones cannot make any forbidden shape.
     int neighbors=0;
     for (auto d:dirs) {
         for (int sign:{-1,1}) {
             for (int i=1;i<=4;++i) {
-                int v=value(*this,off(m,d,i*sign));
+                int v=value(board,off(m,d,i*sign));
                 if (v==-1 || v==2) break;
                 neighbors += v==1;
             }
         }
     }
     if (neighbors<4) return true;
-    Board work=*this;
+    Board work=board;
     work.set(m,1);
-    return black_legal_placed(work,m);
+    return black_legal_placed(work,m,stop);
+}
+}
+bool Board::legal(Move m,int color) const { return legal_impl(*this,m,color,nullptr); }
+std::optional<bool> legal_before(const Board& b,Move m,int c,Stop stop) {
+    if (std::chrono::steady_clock::now()>=stop) return std::nullopt;
+    try {
+        bool result=legal_impl(b,m,c,&stop);
+        if(std::chrono::steady_clock::now()<stop) return result;
+    } catch(const Expired&) {}
+    return std::nullopt;
 }
 bool Board::wins(Move m,int color) const {
     if ((color!=1 && color!=2) || !known(rule) || at(m.x,m.y)!=0) return false;

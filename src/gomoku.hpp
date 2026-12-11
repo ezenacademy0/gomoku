@@ -12,4 +12,6 @@ struct Board {
  bool wins(Move m,int color) const;
 };
 Move choose_move(const Board&,int color,int millis);
+// Ordinary Renju placements only; opening/offer decisions must use their own path.
+Move choose_ordinary_renju_move(const Board&,int color,int millis);
 }

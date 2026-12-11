@@ -1,0 +1,234 @@
+{
+  "cases": 24,
+  "rows": [
+    {
+      "case": "black-earlier-two-attack-chain",
+      "replay": true,
+      "first": "must_block",
+      "finder_line": [
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "observed_finder_us": 162,
+      "legal_replies_enumerated": 422
+    },
+    {
+      "case": "white-earlier-two-attack-chain",
+      "replay": true,
+      "first": "must_block",
+      "finder_line": [
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "observed_finder_us": 103,
+      "legal_replies_enumerated": 424
+    },
+    {
+      "case": "incomplete-chain-not-a-win",
+      "replay": false,
+      "first": "must_block",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 177
+    },
+    {
+      "case": "trailing-stone-after-proved-fork",
+      "replay": false,
+      "first": "must_block",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 387
+    },
+    {
+      "case": "white-forces-black-overline-block",
+      "replay": true,
+      "first": "illegal_block",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 212
+    },
+    {
+      "case": "white-forces-black-double-four-block",
+      "replay": true,
+      "first": "illegal_block",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 210
+    },
+    {
+      "case": "white-forces-black-double-three-block",
+      "replay": true,
+      "first": "illegal_block",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 214
+    },
+    {
+      "case": "fake-three-restores-black-block",
+      "replay": false,
+      "first": "must_block",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 180
+    },
+    {
+      "case": "recursive-fake-three-restores-black-block",
+      "replay": false,
+      "first": "must_block",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 114
+    },
+    {
+      "case": "same-near-edge-extension-legal-block-still-forbidden",
+      "replay": true,
+      "first": "illegal_block",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 201
+    },
+    {
+      "case": "black-block-exact-five-overrides-overline-and-wins",
+      "replay": false,
+      "first": "counterwin",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 169
+    },
+    {
+      "case": "defender-white-can-win-elsewhere",
+      "replay": false,
+      "first": "counterwin",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 107
+    },
+    {
+      "case": "black-attacking-double-four-is-illegal",
+      "replay": false,
+      "first": "illegal_attack",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 0
+    },
+    {
+      "case": "black-attacking-double-three-is-illegal",
+      "replay": false,
+      "first": "illegal_attack",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 0
+    },
+    {
+      "case": "black-attacking-overline-is-illegal",
+      "replay": false,
+      "first": "illegal_attack",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 0
+    },
+    {
+      "case": "white-overline-is-immediate-win",
+      "replay": true,
+      "first": "immediate",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 0
+    },
+    {
+      "case": "black-attacking-five-overrides-overline",
+      "replay": true,
+      "first": "immediate",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 0
+    },
+    {
+      "case": "unresolved-opening-decision",
+      "replay": false,
+      "first": "unknown",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 0
+    },
+    {
+      "case": "expired-proof-fails-closed",
+      "replay": false,
+      "first": "unknown",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 0
+    },
+    {
+      "case": "preexisting-terminal-board-rejected",
+      "replay": false,
+      "first": "unknown",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 0
+    },
+    {
+      "case": "occupied-attack-rejected",
+      "replay": false,
+      "first": "illegal_attack",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 0
+    },
+    {
+      "case": "no-immediate-threat",
+      "replay": false,
+      "first": "no_four",
+      "finder_line": [],
+      "observed_finder_us": 0,
+      "legal_replies_enumerated": 0
+    },
+    {
+      "case": "reachable-black-11th-move",
+      "replay": true,
+      "first": "must_block",
+      "finder_line": [
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "observed_finder_us": 111,
+      "legal_replies_enumerated": 426
+    },
+    {
+      "case": "reachable-white-12th-move",
+      "replay": true,
+      "first": "must_block",
+      "finder_line": [
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          6
+        ]
+      ],
+      "observed_finder_us": 103,
+      "legal_replies_enumerated": 424
+    }
+  ],
+  "certificate": "positive only, ordinary placement, 15x15 Renju"
+}

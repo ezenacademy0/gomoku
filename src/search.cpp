@@ -3,6 +3,10 @@
 #include "gomoku.hpp"
 #include "caro_parry.hpp"
 #include "offensive_vcf.hpp"
+#include "renju_proof.hpp"
+#ifdef GOMOKU_TRACE_RENJU_PROOF
+#include <cstdio>
+#endif
 #include "ray_codes.hpp"
 #include <algorithm>
 #include <array>
@@ -171,7 +175,7 @@ struct Search {
             e={key,depth,best,best<=aorig?2:best>=borig?1:0,bestmove};
         return best;
     }
-    Move run(int c){
+    Move run(int c,bool ordinary_renju=false){
         if(stones==0){Move m{b.n/2,b.n/2};return b.legal(m,c)?m:fallback(c);}
         auto v=generate(c);std::sort(v.begin(),v.end(),better);
         bool block=false;for(const auto& a:v){if(a.win)return a.m;block|=a.block;}
@@ -188,6 +192,16 @@ struct Search {
         // already high-ranked replies. A forced blocking point is a useful
         // alternative to try *before* making a seemingly forcing four.
         const auto left=std::chrono::duration_cast<std::chrono::milliseconds>(until-Clock::now()).count();
+        if(ordinary_renju && b.rule==Rule::Renju && b.n==15 && stones>=6 && !block && left>=40){
+            // Same absolute turn deadline as search. Never extend the turn on failure.
+            const auto end=std::min(until,Clock::now()+std::chrono::milliseconds(
+                std::min<long long>(5,left/20)));
+            const auto cert=renju_proof::find(b,c,3,end,true);
+#ifdef GOMOKU_TRACE_RENJU_PROOF
+            std::fprintf(stderr,"RENJU_ORDINARY_PROOF %zu\n",cert.attacks.size());
+#endif
+            if(!cert.attacks.empty() && Clock::now()<end)return cert.attacks.front();
+        }
         if((b.rule==Rule::Freestyle || b.rule==Rule::Standard) && b.n==15 && left>=40){
             using namespace forced_reply;
             const bool exact=b.rule==Rule::Standard;
@@ -267,6 +281,10 @@ struct Search {
         return best;
     }
 };
+}
+Move choose_ordinary_renju_move(const Board& b,int color,int millis){
+    if(b.rule!=Rule::Renju||b.n!=15||b.cells.size()!=225||(color!=1&&color!=2))return {-1,-1};
+    return Search(b,millis).run(color,true);
 }
 Move choose_move(const Board& b,int color,int millis) {
     if((color!=1&&color!=2)||b.n<=0||b.cells.size()!=static_cast<std::size_t>(b.n)*b.n)return {-1,-1};

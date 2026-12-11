@@ -97,6 +97,9 @@ struct Session {
         Move p;
         if (restricted && ply==0) p={7,7}; // forced by the opening law
         else if (restricted && ply==2) p=pro::third_choice(*board,opening,budget());
+        else if(board->rule==Rule::Renju && opening==pro::Mode::None && n==15 && ply>=6)
+            // emit_move requests a stone, not a swap, proposal, selection, or color.
+            p=choose_ordinary_renju_move(*board,self,budget());
         else p=choose_move(*board,self,budget());
         if (board->at(p.x,p.y)!=0 || !board->legal(p,self) || !pro::permitted(opening,p,self,ply)) {
             say("ERROR no legal move found"); return;
