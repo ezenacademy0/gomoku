@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "type": "diagnostic_scope_disposition",
+  "status": "QUARANTINED_CLOSED",
+  "reason": "Hard wall-clock timeout by White (Rapfi) on fixture 3, ply 12. No accepted timed move; not counted as a win, loss, draw, or forfeit. No replay of #3 or skip to #4.",
+  "scope_sha256": "c72bdfc4a6de9483be8f1bdb165a36d1466533015926c64dda72fe43d2693e8d",
+  "candidate_sha256": "3d14ce1f76173a170e16fed0acc31d66e7d854334bd21de6bbb888e04f3b3f47",
+  "rule": "standard",
+  "games_preregistered": 4,
+  "turn_ms": 500,
+  "summary": {
+    "candidate_wins": 0,
+    "candidate_losses": 2,
+    "draws": 0,
+    "scored": 2,
+    "fixture_3": "incomplete, no score",
+    "fixture_4": "not started",
+    "fixture_1_first_attempt": "31 plies, nonterminal at host interruption, excluded from score and preserved verbatim per-move in sidecar"
+  },
+  "may_resume": false,
+  "next_permitted_fixture": null,
+  "ledger_note": "The legacy read-only controller status can advertise next_fixture=3 because its output is a ledger cursor. This separately recorded terminal disposition prohibits launching it. It does not modify the immutable scope or technically override a manual controller invocation.",
+  "read_only_verification": "python3 -B tools/match.py audit benchmarks/standard-deep-v3-500ms.jsonl",
+  "test_significance": "Diagnostic only. Does not measure a 20-second 10-game acceptance result.",
+  "artifact_sha256": {
+    "standard-deep-v3-500ms.jsonl": "27a3e23e928a1446fb7613e12581bf439122529383558361c5a0f3afdb654943",
+    "standard-deep-v3-500ms-game01-void.jsonl": "12f01598f9f78b98cddfc3ae3d31ffe9b20bf13f4608509e006fab0b0a2e2735"
+  }
+}

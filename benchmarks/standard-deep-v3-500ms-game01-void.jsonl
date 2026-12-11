@@ -1,0 +1,33 @@
+{"type": "void_attempt", "fixture": 1, "scope_sha256": "c72bdfc4a6de9483be8f1bdb165a36d1466533015926c64dda72fe43d2693e8d", "scored": false, "last_ply": 31, "status": "nonterminal, host interruption; process exit unobserved", "raw_journal_sha256": "f1857a84bffd51b07eb0d9923c8caed96f4fc9746ddab66ad19425a4ad6d4cd4", "stream_sha256": {"candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "candidate.stdin": "ed312a0da8bc5a8ffa981ac4eff2b44a5d7019dc94f95a29f08698bb58713979", "candidate.stdout": "b49b738dcf0c82226c909afd2c16ca65bbee626dd86d4928cfc0d481514df79d", "opponent.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "opponent.stdin": "7461477ca24a2226a31fd868fcedb2d07fe4619803afab5faf1eba76c2071580", "opponent.stdout": "b92d4669d8dcb5e1f156a890517b37fccf83fa95aa790d5d2de4011c7bde3973", "worker.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "worker.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}
+{"fixture": 1, "opening": [], "candidate_color": 1}
+{"ply": 1, "color": 1, "xy": [7, 7], "ns": 635471}
+{"ply": 2, "color": 2, "xy": [7, 6], "ns": 472482528}
+{"ply": 3, "color": 1, "xy": [6, 6], "ns": 429220701}
+{"ply": 4, "color": 2, "xy": [8, 8], "ns": 429542519}
+{"ply": 5, "color": 1, "xy": [6, 8], "ns": 429090982}
+{"ply": 6, "color": 2, "xy": [8, 6], "ns": 472233811}
+{"ply": 7, "color": 1, "xy": [6, 7], "ns": 266222046}
+{"ply": 8, "color": 2, "xy": [6, 9], "ns": 473591857}
+{"ply": 9, "color": 1, "xy": [8, 7], "ns": 430371472}
+{"ply": 10, "color": 2, "xy": [5, 7], "ns": 472537897}
+{"ply": 11, "color": 1, "xy": [6, 4], "ns": 428269354}
+{"ply": 12, "color": 2, "xy": [6, 5], "ns": 472211827}
+{"ply": 13, "color": 1, "xy": [5, 5], "ns": 428206626}
+{"ply": 14, "color": 2, "xy": [4, 4], "ns": 474631521}
+{"ply": 15, "color": 1, "xy": [4, 6], "ns": 428250321}
+{"ply": 16, "color": 2, "xy": [7, 3], "ns": 430180165}
+{"ply": 17, "color": 1, "xy": [3, 7], "ns": 428378403}
+{"ply": 18, "color": 2, "xy": [2, 8], "ns": 472166016}
+{"ply": 19, "color": 1, "xy": [4, 10], "ns": 428212948}
+{"ply": 20, "color": 2, "xy": [5, 9], "ns": 472251818}
+{"ply": 21, "color": 1, "xy": [5, 6], "ns": 428242818}
+{"ply": 22, "color": 2, "xy": [4, 9], "ns": 475773035}
+{"ply": 23, "color": 1, "xy": [3, 9], "ns": 186578119}
+{"ply": 24, "color": 2, "xy": [8, 9], "ns": 475811243}
+{"ply": 25, "color": 1, "xy": [7, 9], "ns": 362376}
+{"ply": 26, "color": 2, "xy": [3, 8], "ns": 471897191}
+{"ply": 27, "color": 1, "xy": [5, 10], "ns": 428237760}
+{"ply": 28, "color": 2, "xy": [7, 10], "ns": 472282001}
+{"ply": 29, "color": 1, "xy": [3, 10], "ns": 422840954}
+{"ply": 30, "color": 2, "xy": [2, 10], "ns": 472961922}
+{"ply": 31, "color": 1, "xy": [10, 7], "ns": 428264200}
