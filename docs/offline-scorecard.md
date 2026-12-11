@@ -19,3 +19,5 @@ python3 -B tools/verify_scorecard.py
 Classic RIF의 별도 개국 정책을 쓴 대국은 독립 항목 `assisted_opening_diagnostics`에서 실제 개국·역할 교환·착수·시계·승패를 검증합니다. 후보는 두 판 모두 백이었고 공식 Rapfi 자체의 RIF 대회 성적에는 포함하지 않습니다. [어댑터 기보·범위](../analysis/rif-full/README.md).
 
 [출고 엔진의 2.5초 진단](../benchmarks/standard-deep-08b0e60f-2500ms/README.md)은 별도의 11번째 **검증 조건**으로 표시합니다. 11번째 규칙이나 20초 정식 결과가 아닙니다. 흑 1국 미완료, 백 2국 미시작으로 채점한 판은 없습니다.
+
+[다른 시작 국면의 2.3초 지시/3초 하드 진단](../benchmarks/standard-deep-08b0e60f-margin-3000-2300/README.md)은 12번째 **검증 조건**입니다. 별도 사전 점검은 통과했으나 첫 대국에서 새로 실행한 상대가 설정 확인에 응답하지 않았습니다. 시작 위치의 여섯 돌, 연습수와 설정 처리는 실전 착수나 승패로 세지 않습니다.

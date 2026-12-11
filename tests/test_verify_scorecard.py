@@ -35,16 +35,16 @@ runpy.run_path(sys.argv[0],run_name='__main__')
 """
         p=subprocess.run([sys.executable,'-B','-c',guard],cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
         self.assertEqual(p.returncode,0,p.stderr);d=json.loads(p.stdout)
-        self.assertEqual(d['passed_rules'],[]);self.assertEqual(len(d['profiles']),10+len(s.DEEP_NATIVE))
+        self.assertEqual(d['passed_rules'],[]);self.assertEqual(len(d['profiles']),10+len(s.DEEP_NATIVE)+len(s.MARGIN_NATIVE))
         self.assertEqual([(r['rule'],r['played']['losses']) for r in d['profiles'][:10]],
             [('standard',8),('standard',2),('freestyle',2),('freestyle',2),('swap2',2),
              ('ordinary-renju-placement',2),('pro',0),('long-pro',0),('pro',2),('long-pro',2)])
         self.assertEqual([(g['fixture'],g['plies']) for g in d['profiles'][1]['attempts'] if g['result']=='unscored'],[(1,31),(3,11)])
         self.assertEqual(d['profiles'][4]['played']['white'],2)
-        self.assertEqual([r['scope_sha256'] for r in d['profiles'][10:]],
+        self.assertEqual([r['scope_sha256'] for r in d['profiles'][10:10+len(s.DEEP_NATIVE)]],
                          [reg['scope'] for reg in s.DEEP_NATIVE.values()])
         self.assertTrue(all(r['rule']=='standard' and r['nominal_ms']==r['hard_ms']==2500
-                            and r['candidate_sha256']==s.deep_diagnostic.CANDIDATE for r in d['profiles'][10:]))
+                            and r['candidate_sha256']==s.deep_diagnostic.CANDIDATE for r in d['profiles'][10:10+len(s.DEEP_NATIVE)]))
         self.assertFalse(any(r['complete_20s_qualifier'] for r in d['profiles']))
         self.assertTrue(all(p.startswith('benchmarks/') for r in d['profiles'] for p in r['sources']))
 

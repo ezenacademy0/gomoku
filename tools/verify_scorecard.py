@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 import match
+import verify_margin_standard_diagnostic as margin_diagnostic
 import verify_assisted_rif
 import verify_deep_standard_diagnostic as deep_diagnostic
 import pro_game_v2
@@ -50,6 +51,10 @@ DEEP_NATIVE = {'standard-deep-08b0e60f-2500ms': {
     'seal':'83b1fc4f01d9ef879d60506c4bc9a4e4cdc2b931082c0b9029002a650b929648',
     'phase':'series',
     'driver':'7ecf13007ae143d638db9c875dc40c9d59d7dc2e4f256f0a26dc413a57040bd1'}}
+MARGIN_NATIVE = {'standard-deep-08b0e60f-margin-3000-2300': {
+    'scope':'a2e11863fc24eaeb0524e72da1223a275d97bce48932673d8c70981bae96b082',
+    'pre':'824345b7fdef3dcc694147485cdc5b3e43eb5a9c0acf658da72dd5c7a1117bf9',
+    'seal':'9549107e76ad015aebc2cbe44a205dc00ddf051bf87e7fd29907033645f1b87e'}}
 EXCLUDED = {'ladder-own-vcf-vs-m1-standard-200ms':'candidate vs candidate, no Rapfi',
             'value-only-85a23307-vs-control-200ms-stopped':'candidate vs candidate, no scored move',
             'policy-only-24680073-vs-control-200ms-stopped':'candidate vs candidate; stopped, no complete pair'}
@@ -239,7 +244,7 @@ def unique(records):
 def verify(base):
     # A new machine-readable benchmark is a review event, not an implicit result or silent exclusion.
     inventory={p.name for p in base.iterdir() if p.is_dir() or p.suffix in ('.json','.jsonl')}
-    need(inventory==set(FILES)|set(SEALED)|set(EXCLUDED)|{verify_assisted_rif.FOLDER}|set(DEEP_NATIVE),'benchmark inventory changed; review new/missing dataset')
+    need(inventory==set(FILES)|set(SEALED)|set(EXCLUDED)|{verify_assisted_rif.FOLDER}|set(DEEP_NATIVE)|set(MARGIN_NATIVE),'benchmark inventory changed; review new/missing dataset')
     for file,digest in FILES.items():pin(base/file,digest)
     records=[flat(base,'standard-20s-interrupted.jsonl','standard',M1,20000,9,10),
              flat(base,'standard-deep-v3-500ms.jsonl','standard',STD3,500,1,4),
@@ -247,6 +252,7 @@ def verify(base):
              flat(base,'freestyle-search-v2-500ms.jsonl','freestyle',FREE2,500,1,2),swap(base)]
     for n in SEALED:records.extend(series(base,n))
     records.extend(deep_diagnostic.verify(base,n,v,ledger,entry) for n,v in DEEP_NATIVE.items())
+    records.extend(margin_diagnostic.verify(base,n,v,ledger,entry) for n,v in MARGIN_NATIVE.items())
     unique(records)
     passed=sorted({r['rule'] for r in records if r['complete_20s_qualifier'] and r['played']['wins']>=9})
     std=records[0]['played']
@@ -270,12 +276,14 @@ def human(d):
         p=r['played'];details=[]
         for g in r['attempts']:
             if g['result']=='unscored':
-                if r['profile']==deep_diagnostic.PROFILE:
+                if r['profile'] in (deep_diagnostic.PROFILE,margin_diagnostic.PROFILE):
                     f=r['fixture_details'][g['fixture']-1]
                     fault=f.get('unadmitted_ply')
                     side={'rapfi':'Rapfi','candidate':'후보'}.get(f.get('unadmitted_side'))
                     note=f"; {side} {fault}수째 미승인" if fault and side else ''
-                    details.append(f"#{g['fixture']} 사전 배치 {f['base_plies']}수 + 승인 {f['competitive_plies']}수 미채점{note}")
+                    if f.get('setup_only'):
+                        details.append(f"#{g['fixture']} 준비 중 중단, 대국 착수·착수 시계 기록 없음")
+                    else:details.append(f"#{g['fixture']} 사전 배치 {f['base_plies']}수 + 승인 {f['competitive_plies']}수 미채점{note}")
                 else:details.append(f"#{g['fixture']} {g['plies']}수 미채점 ({g['reason']})")
             if g['result']=='unstarted':details.append(f"#{g['fixture']} 미시작")
         wdl=f"{p['wins']}-{p['draws']}-{p['losses']}" if p['black']+p['white'] else '채점 없음'
