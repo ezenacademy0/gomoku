@@ -1,0 +1,535 @@
+{"clock":13557973870035,"scope":"17e47ed0f8d2bc0fd7999096b3226b312a66646f2b3457abd640925f6a3df753","slot":{"id":"f93ad8afc27042848964884119771e74735c03226daacb899e24208138868669","number":3,"side":1,"variant":"long-pro"},"t":"start","utc":"2026-12-11T17:01:24.653609+00:00"}
+{"actor":"candidate","affinity":[3],"binary":"811c02dc78fa20e37c5d08327aec034706c88c294f2466b8c5a0158151f3b122","t":"spawn"}
+{"actor":"candidate","kind":"ready","phase":"setup","ply":0,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","kind":"ready","phase":"setup","ply":0,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","kind":"ready","phase":"setup","ply":0,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","mode":"LONGPRO","options":["rule 1","strength 100","thread_num 1","pondering 0","timeout_match 0","timeout_turn 420"],"t":"setup","warm":"6,7"}
+{"actor":"rapfi","affinity":[3],"binary":"b1e313a98d8c6d683ecd6e0b2c1f976aee9f643636b20fead44ff89453567801","t":"spawn"}
+{"actor":"rapfi","kind":"info","phase":"setup","ply":0,"t":"wire","text":"MESSAGE Load config from \"config.toml\""}
+{"actor":"rapfi","kind":"info","phase":"setup","ply":0,"t":"wire","text":"MESSAGE Evaluator set to mix9svq."}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"setup","ply":0,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","kind":"info","phase":"setup","ply":0,"t":"wire","text":"MESSAGE mix9svq nnue: load weight from mix9svqstandard_bs15.bin.lz4"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"setup","ply":0,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","kind":"info","phase":"setup","ply":0,"t":"wire","text":"MESSAGE Transposition table cleared."}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"setup","ply":0,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","mode":null,"options":["rule 1","strength 100","thread_num 1","pondering 0","timeout_match 0","timeout_turn 420"],"t":"setup","warm":"6,7"}
+{"actor":"candidate","clock":13558155834206,"command":"BEGIN","ply":1,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":1,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13558155899073,"ms":420,"ply":1,"t":"issue"}
+{"actor":"candidate","answer":"7,7","clock":13558155929689,"ply":1,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":1,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13558155954737,"ns":120531,"ply":1,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":1,"t":"admitted","xy":[7,7]}
+{"actor":"rapfi","clock":13558155978122,"command":"BOARD\n7,7,2\nDONE","ply":2,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"turn","ply":2,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13558158214227,"ms":420,"ply":2,"t":"issue"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE OptiTime 351ms | MaxTime 390ms"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 2-3 | Eval -476 | Time 0ms | E5 H6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 3-4 | Eval -476 | Time 1ms | H5 I7"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 4-4 | Eval -533 | Time 1ms | H5 I7 J6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 5-5 | Eval -376 | Time 1ms | H5 I7 J6 J8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 6-6 | Eval -383 | Time 1ms | H5 I7 J6 J8 H6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 7-10 | Eval -517 | Time 1ms | H5 I7 J6 J8 H6 I8 K8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 8-12 | Eval -520 | Time 4ms | H5 I7 J6 I8 I6 J7 K6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 9-8 | Eval -520 | Time 4ms | H5 I7 J6 I8 I6 J7 K6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 10-8 | Eval -520 | Time 4ms | H5 I7 J6 I8 I6 J7 K6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 11-20 | Eval -412 | Time 27ms | H7 G6 F8 I7 G9 H6 E7 D6 F6 G5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 12-11 | Eval -412 | Time 27ms | H7 G6 F8 I7 G9 H6 E7 D6 F6 G5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 13-11 | Eval -412 | Time 32ms | H7 G6 F8 I7 G9 H6 E7 D6 F6 G5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 14-22 | Eval -440 | Time 310ms | H7 G6 G8 I6 H6 F7 H5 G5 H4 H3 K7 I5 I7 J7 K9 J8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Depth 14-18 | Eval -472 | Time 390ms | H7 G6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":2,"t":"wire","text":"MESSAGE Speed 253K | Depth 14-18 | Eval -472 | Node 98K | Time 390ms"}
+{"actor":"rapfi","answer":"7,6","clock":13558550276761,"ply":2,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 2.0%","kind":"ready","phase":"turn","ply":2,"seen":1,"sent":2,"t":"wire"}
+{"actor":"rapfi","clock":13558556598168,"ns":400620046,"ply":2,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":2,"t":"admitted","xy":[7,6]}
+{"actor":"candidate","clock":13558556681362,"command":"TURN 7,6","ply":3,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":3,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13558556743756,"ms":420,"ply":3,"t":"issue"}
+{"actor":"candidate","answer":"7,11","clock":13558557787397,"ply":3,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":3,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13558557818584,"ns":1137222,"ply":3,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":3,"t":"admitted","xy":[7,11]}
+{"actor":"rapfi","clock":13558557838463,"command":"TURN 7,11","ply":4,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 2.0%","kind":"ready","phase":"turn","ply":4,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13558558971228,"ms":420,"ply":4,"t":"issue"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE OptiTime 351ms | MaxTime 390ms"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 2-3 | Eval -13 | Time 0ms | H6 G7"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 3-4 | Eval 19 | Time 0ms | H6 I7 J6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 4-4 | Eval 19 | Time 0ms | H6 I7 J6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 5-6 | Eval -40 | Time 1ms | F7 G9 G6 I8 E8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 6-6 | Eval -40 | Time 1ms | F7 G9 G6 I8 E8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 7-6 | Eval -40 | Time 1ms | F7 G9 G6 I8 E8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 8-10 | Eval -63 | Time 2ms | F7 I7 G9 I9 G7 I8 I10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 9-10 | Eval -63 | Time 2ms | F7 I7 G9 I9 G7 I8 I10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 10-17 | Eval -67 | Time 10ms | G7 F7 I8 G6 J7 H9 I6 I7 H5 K8 G4 F3"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 11-13 | Eval -67 | Time 10ms | G7 F7 I8 G6 J7 H9 I6 I7 H5 K8 G4 F3"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 12-16 | Eval 19 | Time 20ms | F7 I7 F9 F10 G9 E9 G11 G8 I8 G6 H11"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 13-37 | Eval 53 | Time 164ms | F7 G9 G8 I7 F10 F9 H9 E6 G6 I8 H5 I4 I10 J11 G5 I5 I6 J6 K5 G4 H4 H3 J5 K4"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 14-22 | Eval 53 | Time 166ms | F7 G9 G8 I7 F10 F9 H9 E6 G6 I8 H5 I4 I10 J11 G5 I5 I6 J6 K5 G4 H4"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 15-33 | Eval -13 | Time 313ms | F7 I7 G8 F9 G9 G7 F6 E6 F5 F4 G6 E4 H5 I4 G5 I5 I8 J9 E7 H4 G4 F8 G2 G3"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Depth 16-29 | Eval 18 | Time 374ms | F7 I7 G8 F9 G9 G7 F6 E6 F5 F4 G6 E4 H5 I4 G5 I5 I8 J9 H4 E7 H6 H3 I6 J6 J5 K4"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":4,"t":"wire","text":"MESSAGE Speed 259K | Depth 16-29 | Eval 18 | Node 96K | Time 374ms"}
+{"actor":"rapfi","answer":"5,6","clock":13558935329639,"ply":4,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 1.4%","kind":"ready","phase":"turn","ply":4,"seen":1,"sent":2,"t":"wire"}
+{"actor":"rapfi","clock":13558941681278,"ns":383842815,"ply":4,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":4,"t":"admitted","xy":[5,6]}
+{"actor":"candidate","clock":13558941715730,"command":"TURN 5,6","ply":5,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":5,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13558941779075,"ms":420,"ply":5,"t":"issue"}
+{"actor":"candidate","answer":"5,9","clock":13559294367729,"ply":5,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":5,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13559294939570,"ns":353223840,"ply":5,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":5,"t":"admitted","xy":[5,9]}
+{"actor":"rapfi","clock":13559295020081,"command":"TURN 5,9","ply":6,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 1.4%","kind":"ready","phase":"turn","ply":6,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13559296331990,"ms":420,"ply":6,"t":"issue"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE OptiTime 351ms | MaxTime 390ms"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 2-3 | Eval 504 | Time 1ms | G6 G9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 3-6 | Eval 504 | Time 1ms | G6 G9 I7"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 4-6 | Eval 504 | Time 1ms | G6 G9 I7"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 5-6 | Eval 711 | Time 1ms | G6 G9 I7 G7 I8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 6-6 | Eval 711 | Time 1ms | G6 G9 I7 G7 I8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 7-14 | Eval 208 | Time 3ms | G7 I7 G9 G8 E7 D7 F8 H10 E9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 8-14 | Eval 208 | Time 3ms | G7 I7 G9 G8 E7 D7 F8 H10 E9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 9-14 | Eval 208 | Time 3ms | G7 I7 G9 G8 E7 D7 F8 H10 E9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 10-14 | Eval 208 | Time 3ms | G7 I7 G9 G8 E7 D7 F8 H10 E9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 11-19 | Eval 241 | Time 21ms | G6 E9 D8 E11 I7 G7 I8 F5 I6 I5 H6 F6 I9 I10 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 12-18 | Eval 265 | Time 22ms | G6 E9 D8 E11 I7 G7 I8 F5 I6 I5 H6 F6 I9 I10 J9 K10 H9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 13-19 | Eval 265 | Time 23ms | G6 E9 D8 E11 I7 G7 I8 F5 I6 I5 H6 F6 I9 I10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 14-19 | Eval 265 | Time 24ms | G6 E9 D8 E11 I7 G7 I8 F5 I6 I5 H6 F6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 15-19 | Eval 265 | Time 25ms | G6 E9 D8 E11 I7 G7 I8 F5 I6 I5 H6 F6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 16-19 | Eval 265 | Time 30ms | G6 E9 D8 E11 I7 G7 I8 F5 I6 I5 H6 F6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 17-19 | Eval 241 | Time 42ms | G6 E9 D8 E11 I7 G7 I8 F5 I6 I5 H6 F6 I9 I10 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 18-18 | Eval 265 | Time 64ms | G6 E9 D8 E11 I7 G7 I8 F5 I6 I5 H6 F6 I9 I10 J9 K10 H9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Depth 18-29 | Eval 409 | Time 393ms | G6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":6,"t":"wire","text":"MESSAGE Speed 429K | Depth 18-29 | Eval 409 | Node 168K | Time 393ms"}
+{"actor":"rapfi","answer":"6,5","clock":13559691307986,"ply":6,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 1.0%","kind":"ready","phase":"turn","ply":6,"seen":1,"sent":2,"t":"wire"}
+{"actor":"rapfi","clock":13559697617250,"ns":402597169,"ply":6,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":6,"t":"admitted","xy":[6,5]}
+{"actor":"candidate","clock":13559697652774,"command":"TURN 6,5","ply":7,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":7,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13559697777872,"ms":420,"ply":7,"t":"issue"}
+{"actor":"candidate","answer":"6,10","clock":13559995123197,"ply":7,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":7,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13559995255386,"ns":297602612,"ply":7,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":7,"t":"admitted","xy":[6,10]}
+{"actor":"rapfi","clock":13559995290218,"command":"TURN 6,10","ply":8,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 1.0%","kind":"ready","phase":"turn","ply":8,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13559996517835,"ms":420,"ply":8,"t":"issue"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE OptiTime 351ms | MaxTime 390ms"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 2-6 | Eval 436 | Time 1ms | E9 G9 I7"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 3-5 | Eval 436 | Time 1ms | E9 G9 I7 G7"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 4-5 | Eval 436 | Time 1ms | E9 G9 I7 G7"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 5-5 | Eval 436 | Time 1ms | E9 G9 I7 G7"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 6-18 | Eval 306 | Time 1ms | E9 G9 I7 G7 I8 G10 G8 G13 G12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 7-18 | Eval 306 | Time 1ms | E9 G9 I7 G7 I8 G10 G8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 8-12 | Eval 306 | Time 1ms | E9 G9 I7 G7 I8 G10 G8 G13 G12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 9-12 | Eval 306 | Time 1ms | E9 G9 I7 G7 I8 G10 G8 G13 G12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 10-20 | Eval 524 | Time 5ms | E9 E11 I7 G7 I8 G9 D12 J9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 11-10 | Eval 436 | Time 5ms | E9 E11 I7 G7 I8 G9 D12 J9 I9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 12-20 | Eval 676 | Time 17ms | E9 G9 I7 E11 D12 I13 J14 G7 I8 G10 G8 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 13-20 | Eval 688 | Time 19ms | E9 G9 I7 I13 J14 G7 I8 J9 I6 G10 G8 G12 G13"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 14-19 | Eval 1046 | Time 72ms | E9 G9 I7 E7 I8 J9 I6 D12 E11 I5 G8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 15-12 | Eval 1046 | Time 73ms | E9 G9 I7 E7 I8 J9 I6 D12 E11 I5 G8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 16-29 | Eval +M41 | Time 211ms | E9 E10 G7 I7 G9 G10 D10 F8 I8 F5 H9 I10 H10 I13 J14 D9 G8 G5 I6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 17-39 | Eval +M33 | Time 220ms | E9 G9 I7 G7 I8 G8 G10 F5 I6 I5 H6 I13 J14 J6 G5 E11 D12 F4 F6 E6 H9 F11 I10 I9 J9 K10 J7 K6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 18-33 | Eval +M31 | Time 231ms | E9 G9 I7 G7 I8 G8 G10 F5 I6 I5 H6 I13 J14 E11 D12 F6 I9 I10 K6 J6 J7 H9 K7 L7 K10 J9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 19-27 | Eval +M31 | Time 241ms | E9 G9 I7 G7 I8 G8 G10 F5 I6 I5 H6 I13 J14 E11 D12 F6 I9 I10 K6 J6 J7 H9 K7 L7 K10 J9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 20-27 | Eval +M31 | Time 252ms | E9 G9 I7 G7 I8 G8 G10 F5 I6 I5 H6 I13 J14 E11 D12 F6 I9 I10 K6 J6 J7 H9 K7 L7 K10 J9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 21-27 | Eval +M31 | Time 265ms | E9 G9 I7 G7 I8 G8 G10 F5 I6 I5 H6 I13 J14 E11 D12 F6 I9 I10 K6 J6 J7 H9 K7 L7 K10 J9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 22-27 | Eval +M31 | Time 290ms | E9 G9 I7 G7 I8 G8 G10 F5 I6 I5 H6 I13 J14 E11 D12 F6 I9 I10 K6 J6 J7 H9 K7 L7 K10 J9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 23-27 | Eval +M29 | Time 336ms | E9 G9 I7 G7 I8 G8 G10 F5 I6 I5 I9 I10 H6 E11 D12 I13 J14 F6 K6 J6 H5 E5 D4 E8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Depth 24-25 | Eval +M29 | Time 387ms | E9 G9 I7 G7 I8 G8 G10 F5 I6 I5 I9 I10 H6 E11 D12 I13 J14 F6 K6 J6 H5 E5 D4 E8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":8,"t":"wire","text":"MESSAGE Speed 415K | Depth 24-25 | Eval +M29 | Node 161K | Time 388ms"}
+{"actor":"rapfi","answer":"4,8","clock":13560386099664,"ply":8,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 1.5%","kind":"ready","phase":"turn","ply":8,"seen":1,"sent":2,"t":"wire"}
+{"actor":"rapfi","clock":13560392530822,"ns":397240604,"ply":8,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":8,"t":"admitted","xy":[4,8]}
+{"actor":"candidate","clock":13560392569961,"command":"TURN 4,8","ply":9,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":9,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13560392670592,"ms":420,"ply":9,"t":"issue"}
+{"actor":"candidate","answer":"6,8","clock":13560744818258,"ply":9,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":9,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13560744952460,"ns":352382499,"ply":9,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":9,"t":"admitted","xy":[6,8]}
+{"actor":"rapfi","clock":13560744988003,"command":"TURN 6,8","ply":10,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 1.5%","kind":"ready","phase":"turn","ply":10,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13560746197413,"ms":420,"ply":10,"t":"issue"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE OptiTime 351ms | MaxTime 390ms"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 2-16 | Eval +M27 | Time 0ms | I7 G7 I8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 3-6 | Eval +M27 | Time 1ms | I7 G7 I8 G8 G10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 4-6 | Eval +M27 | Time 1ms | I7 G7 I8 G8 G10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 5-9 | Eval +M27 | Time 1ms | I7 G7 I8 G8 G10 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 6-8 | Eval +M27 | Time 1ms | I7 G7 I8 G8 G10 F5 I6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 7-13 | Eval +M29 | Time 1ms | I7 G7 I8 G8 G10 F5 I6 E11 D12 J14 I13"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 8-12 | Eval +M29 | Time 1ms | I7 G7 I8 G8 G10 F5 I6 E11 D12 J14 I13"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 9-17 | Eval +M29 | Time 2ms | I7 G7 I8 G8 G10 F5 I6 E11 D12 J14 I13 I5 H6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 10-14 | Eval +M29 | Time 2ms | I7 G7 I8 G8 G10 F5 I6 E11 D12 J14 I13 I5 H6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 11-14 | Eval +M29 | Time 3ms | I7 G7 I8 G8 G10 F5 I6 E11 D12 J14 I13 I5 H6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 12-27 | Eval +M27 | Time 3ms | I7 G7 I8 G8 G10 F5 I6 E11 D12 J14 I13 I5 H6 F6 I9 I10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 13-27 | Eval +M27 | Time 4ms | I7 G7 I8 G8 G10 F5 I6 E11 D12 J14 I13 I5 H6 F6 I9 I10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 14-23 | Eval +M27 | Time 4ms | I7 G7 I8 G8 G10 F5 I6 E11 D12 J14 I13 I5 H6 F6 I9 I10 K6 J6 H9 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 15-23 | Eval +M27 | Time 5ms | I7 G7 I8 G8 G10 F5 I6 E11 D12 I5 I9 I10 H6 I13 J14 F6 K6 J6 H5 E5 D4 E8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 16-22 | Eval +M27 | Time 5ms | I7 G7 I8 G8 G10 F5 I6 E11 D12 I5 I9 I10 H6 I13 J14 F6 K6 J6 H5 E5 D4"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 17-23 | Eval +M27 | Time 5ms | I7 G7 I8 G8 G10 F5 I6 E11 D12 I5 I9 I10 H6 I13 J14 F6 K6 J6 H5 E5 D4 E8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 18-23 | Eval +M27 | Time 7ms | I7 G7 I8 G8 G10 F5 I6 I5 I9 I10 H6 E11 D12 I13 J14 F6 K6 J6 H5 E5 D4 E8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 19-23 | Eval +M27 | Time 7ms | I7 G7 I8 G8 G10 F5 I6 I5 I9 I10 H6 E11 D12 I13 J14 F6 K6 J6 H5 E5 D4 E8"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 20-23 | Eval +M23 | Time 13ms | I7 G7 I8 G8 G10 F5 I6 I5 H5 E8 J7 F8 D8 H6 J4 I13 J14 D12 E11"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 21-20 | Eval +M23 | Time 25ms | I7 G7 I8 G8 G10 F5 I6 I5 H5 E8 J7 F8 D8 H6 J4 I13 J14 D12 E11"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 22-20 | Eval +M23 | Time 60ms | I7 G7 I8 G8 G10 F5 I6 I5 H5 E8 J7 F8 D8 H6 J4 I13 J14 D12 E11"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 23-20 | Eval +M21 | Time 94ms | I7 G7 I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 24-17 | Eval +M21 | Time 149ms | I7 G7 I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 25-17 | Eval +M21 | Time 209ms | I7 G7 I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Depth 26-17 | Eval +M21 | Time 296ms | I7 G7 I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":10,"t":"wire","text":"MESSAGE Speed 336K | Depth 26-17 | Eval +M21 | Node 99K | Time 296ms"}
+{"actor":"rapfi","answer":"8,6","clock":13561044659468,"ply":10,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 1.1%","kind":"ready","phase":"turn","ply":10,"seen":1,"sent":2,"t":"wire"}
+{"actor":"rapfi","clock":13561051083976,"ns":306095973,"ply":10,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":10,"t":"admitted","xy":[8,6]}
+{"actor":"candidate","clock":13561051125358,"command":"TURN 8,6","ply":11,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":11,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13561051197967,"ms":420,"ply":11,"t":"issue"}
+{"actor":"candidate","answer":"6,6","clock":13561191392251,"ply":11,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":11,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13561191699143,"ns":140573785,"ply":11,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":11,"t":"admitted","xy":[6,6]}
+{"actor":"rapfi","clock":13561191817601,"command":"TURN 6,6","ply":12,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 1.1%","kind":"ready","phase":"turn","ply":12,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13561193059119,"ms":420,"ply":12,"t":"issue"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE OptiTime 351ms | MaxTime 390ms"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 2-6 | Eval +M19 | Time 2ms | I8 G8 G10 F5 I6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 3-6 | Eval +M19 | Time 4ms | I8 G8 G10 F5 I6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 4-11 | Eval +M19 | Time 4ms | I8 G8 G10 F5 I6 I5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 5-11 | Eval +M19 | Time 4ms | I8 G8 G10 F5 I6 I5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 6-12 | Eval +M19 | Time 4ms | I8 G8 G10 F5 I6 I5 L7"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 7-12 | Eval +M19 | Time 5ms | I8 G8 G10 F5 I6 I5 L7 E11 D12"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 8-15 | Eval +M19 | Time 5ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 9-15 | Eval +M19 | Time 5ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 10-15 | Eval +M19 | Time 5ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 11-15 | Eval +M19 | Time 6ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 12-15 | Eval +M19 | Time 6ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 13-15 | Eval +M19 | Time 8ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 14-15 | Eval +M19 | Time 10ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 15-15 | Eval +M19 | Time 11ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 16-15 | Eval +M19 | Time 13ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 17-15 | Eval +M19 | Time 14ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 18-15 | Eval +M19 | Time 16ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 19-15 | Eval +M19 | Time 17ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 20-15 | Eval +M19 | Time 20ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 21-15 | Eval +M19 | Time 21ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 22-15 | Eval +M19 | Time 26ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 23-15 | Eval +M19 | Time 37ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 24-15 | Eval +M19 | Time 93ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 25-15 | Eval +M19 | Time 203ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Depth 26-15 | Eval +M19 | Time 367ms | I8 G8 G10 F5 I6 I5 L7 E11 D12 I13 J14 J7 J9 K10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":12,"t":"wire","text":"MESSAGE Speed 351K | Depth 26-15 | Eval +M19 | Node 129K | Time 368ms"}
+{"actor":"rapfi","answer":"8,7","clock":13561563155745,"ply":12,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 1.8%","kind":"ready","phase":"turn","ply":12,"seen":1,"sent":2,"t":"wire"}
+{"actor":"rapfi","clock":13561569547333,"ns":377729732,"ply":12,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":12,"t":"admitted","xy":[8,7]}
+{"actor":"candidate","clock":13561569614585,"command":"TURN 8,7","ply":13,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":13,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13561569691781,"ms":420,"ply":13,"t":"issue"}
+{"actor":"candidate","answer":"6,9","clock":13561737988755,"ply":13,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":13,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13561738134154,"ns":168519569,"ply":13,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":13,"t":"admitted","xy":[6,9]}
+{"actor":"rapfi","clock":13561738176197,"command":"TURN 6,9","ply":14,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 1.8%","kind":"ready","phase":"turn","ply":14,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13561739400550,"ms":420,"ply":14,"t":"issue"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE OptiTime 351ms | MaxTime 390ms"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 2-14 | Eval +M17 | Time 1ms | G8 J9 I6 G12 G13 D12 E11"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 3-14 | Eval +M17 | Time 1ms | G8 J9 I6 G12 G13 D12 E11 F12 E12"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 4-14 | Eval +M17 | Time 1ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 5-14 | Eval +M17 | Time 1ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 6-14 | Eval +M17 | Time 1ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 7-14 | Eval +M17 | Time 2ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 8-14 | Eval +M17 | Time 2ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 9-14 | Eval +M17 | Time 2ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 10-14 | Eval +M17 | Time 3ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 11-14 | Eval +M17 | Time 4ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 12-14 | Eval +M17 | Time 4ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 13-14 | Eval +M17 | Time 5ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 14-14 | Eval +M17 | Time 6ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 15-14 | Eval +M17 | Time 6ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 16-14 | Eval +M17 | Time 7ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 17-14 | Eval +M17 | Time 9ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 18-14 | Eval +M17 | Time 10ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 19-14 | Eval +M17 | Time 12ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 20-14 | Eval +M17 | Time 14ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 21-14 | Eval +M17 | Time 18ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 22-14 | Eval +M17 | Time 22ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 23-14 | Eval +M17 | Time 29ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 24-14 | Eval +M17 | Time 39ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 25-14 | Eval +M17 | Time 49ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Depth 26-14 | Eval +M17 | Time 60ms | G8 J9 I6 G12 G13 D12 E11 F12 E12 J12 I12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":14,"t":"wire","text":"MESSAGE Speed 535K | Depth 26-14 | Eval +M17 | Node 32K | Time 60ms"}
+{"actor":"rapfi","answer":"6,7","clock":13561801875586,"ply":14,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.2%","kind":"ready","phase":"turn","ply":14,"seen":1,"sent":2,"t":"wire"}
+{"actor":"rapfi","clock":13561808194065,"ns":70017868,"ply":14,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":14,"t":"admitted","xy":[6,7]}
+{"actor":"candidate","clock":13561808228146,"command":"TURN 6,7","ply":15,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":15,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13561808304421,"ms":420,"ply":15,"t":"issue"}
+{"actor":"candidate","answer":"3,11","clock":13561846693491,"ply":15,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":15,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13561846797518,"ns":38569372,"ply":15,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":15,"t":"admitted","xy":[3,11]}
+{"actor":"rapfi","clock":13561846828645,"command":"TURN 3,11","ply":16,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.2%","kind":"ready","phase":"turn","ply":16,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13561848040138,"ms":420,"ply":16,"t":"issue"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE OptiTime 351ms | MaxTime 390ms"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 2-10 | Eval +M15 | Time 0ms | E11 G12 G13 J9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 3-12 | Eval +M15 | Time 0ms | E11 G12 G13 J9 I6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 4-12 | Eval +M15 | Time 0ms | E11 G12 G13 J9 I6 F12 E12 J12 I12"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 5-12 | Eval +M15 | Time 1ms | E11 I13 J14 G12 G13 J9 I6"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 6-12 | Eval +M15 | Time 1ms | E11 I13 J14 G12 G13 J9 I6 F12 E12"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 7-12 | Eval +M13 | Time 1ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 8-11 | Eval +M13 | Time 2ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 9-11 | Eval +M13 | Time 2ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 10-11 | Eval +M13 | Time 3ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 11-11 | Eval +M13 | Time 3ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 12-11 | Eval +M13 | Time 4ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 13-11 | Eval +M13 | Time 4ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 14-11 | Eval +M13 | Time 5ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 15-11 | Eval +M13 | Time 6ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 16-11 | Eval +M13 | Time 7ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 17-11 | Eval +M13 | Time 7ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 18-11 | Eval +M13 | Time 8ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 19-11 | Eval +M13 | Time 9ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 20-11 | Eval +M13 | Time 9ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 21-11 | Eval +M13 | Time 10ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 22-11 | Eval +M13 | Time 11ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 23-11 | Eval +M13 | Time 13ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 24-11 | Eval +M13 | Time 14ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 25-11 | Eval +M13 | Time 17ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Depth 26-11 | Eval +M13 | Time 22ms | E11 I13 J14 G12 G13 J9 E8 F12 E12 E10"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":16,"t":"wire","text":"MESSAGE Speed 487K | Depth 26-11 | Eval +M13 | Node 10K | Time 22ms"}
+{"actor":"rapfi","answer":"4,10","clock":13561872494087,"ply":16,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"turn","ply":16,"seen":1,"sent":2,"t":"wire"}
+{"actor":"rapfi","clock":13561878921315,"ns":32092670,"ply":16,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":16,"t":"admitted","xy":[4,10]}
+{"actor":"candidate","clock":13561878959563,"command":"TURN 4,10","ply":17,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":17,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13561879024410,"ms":420,"ply":17,"t":"issue"}
+{"actor":"candidate","answer":"6,11","clock":13561906389801,"ply":17,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":17,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13561906503392,"ns":27543829,"ply":17,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":17,"t":"admitted","xy":[6,11]}
+{"actor":"rapfi","clock":13561906537394,"command":"TURN 6,11","ply":18,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"turn","ply":18,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13561907758942,"ms":420,"ply":18,"t":"issue"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE OptiTime 351ms | MaxTime 390ms"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 2-8 | Eval +M11 | Time 0ms | G13 J9 E8 E12 F12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 3-8 | Eval +M11 | Time 0ms | G13 J9 E8 E12 F12 I13 J14"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 4-9 | Eval +M11 | Time 0ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 5-9 | Eval +M11 | Time 0ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 6-9 | Eval +M11 | Time 0ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 7-9 | Eval +M11 | Time 1ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 8-9 | Eval +M11 | Time 1ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 9-9 | Eval +M11 | Time 1ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 10-9 | Eval +M11 | Time 1ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 11-9 | Eval +M11 | Time 1ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 12-9 | Eval +M11 | Time 2ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 13-9 | Eval +M11 | Time 2ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 14-9 | Eval +M11 | Time 3ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 15-9 | Eval +M11 | Time 3ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 16-9 | Eval +M11 | Time 4ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 17-9 | Eval +M11 | Time 4ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 18-9 | Eval +M11 | Time 5ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 19-9 | Eval +M11 | Time 6ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 20-9 | Eval +M11 | Time 7ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 21-9 | Eval +M11 | Time 8ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 22-9 | Eval +M11 | Time 10ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 23-9 | Eval +M11 | Time 14ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 24-9 | Eval +M11 | Time 18ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 25-9 | Eval +M11 | Time 23ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Depth 26-9 | Eval +M11 | Time 30ms | G13 J9 E8 E12 F12 I13 J14 D9"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":18,"t":"wire","text":"MESSAGE Speed 478K | Depth 26-9 | Eval +M11 | Node 14K | Time 30ms"}
+{"actor":"rapfi","answer":"6,12","clock":13561940472231,"ply":18,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.2%","kind":"ready","phase":"turn","ply":18,"seen":1,"sent":2,"t":"wire"}
+{"actor":"rapfi","clock":13561946763739,"ns":40226345,"ply":18,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":18,"t":"admitted","xy":[6,12]}
+{"actor":"candidate","clock":13561946794455,"command":"TURN 6,12","ply":19,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":19,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13561946848286,"ms":420,"ply":19,"t":"issue"}
+{"actor":"candidate","answer":"5,11","clock":13561966818980,"ply":19,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":19,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13561966919551,"ns":20125096,"ply":19,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":19,"t":"admitted","xy":[5,11]}
+{"actor":"rapfi","clock":13561966951158,"command":"TURN 5,11","ply":20,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.2%","kind":"ready","phase":"turn","ply":20,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13561968081710,"ms":420,"ply":20,"t":"issue"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE OptiTime 351ms | MaxTime 390ms"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 2-6 | Eval +M9 | Time 0ms | E12 I13 J14 I12 J12"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 3-7 | Eval +M9 | Time 0ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 4-7 | Eval +M9 | Time 0ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 5-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 6-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 7-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 8-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 9-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 10-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 11-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 12-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 13-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 14-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 15-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 16-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 17-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 18-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 19-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 20-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 21-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 22-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 23-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 24-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 25-7 | Eval +M9 | Time 1ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Depth 26-7 | Eval +M9 | Time 2ms | E12 I13 J14 I12 J12 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":20,"t":"wire","text":"MESSAGE Speed 227K | Depth 26-7 | Eval +M9 | Node 455 | Time 2ms"}
+{"actor":"rapfi","answer":"4,11","clock":13561972163021,"ply":20,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"turn","ply":20,"seen":1,"sent":2,"t":"wire"}
+{"actor":"rapfi","clock":13561978500849,"ns":11549691,"ply":20,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":20,"t":"admitted","xy":[4,11]}
+{"actor":"candidate","clock":13561978529302,"command":"TURN 4,11","ply":21,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":21,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13561978617374,"ms":420,"ply":21,"t":"issue"}
+{"actor":"candidate","answer":"9,11","clock":13561993143755,"ply":21,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":21,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13561993209894,"ns":14680592,"ply":21,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":21,"t":"admitted","xy":[9,11]}
+{"actor":"rapfi","clock":13561993237105,"command":"TURN 9,11","ply":22,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"turn","ply":22,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13561994426615,"ms":420,"ply":22,"t":"issue"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE OptiTime 351ms | MaxTime 390ms"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 2-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 3-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 4-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 5-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 6-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 7-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 8-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 9-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 10-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 11-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 12-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 13-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 14-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 15-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 16-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 17-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 18-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 19-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 20-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 21-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 22-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 23-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 24-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 25-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Depth 26-5 | Eval +M7 | Time 1ms | I12 I13 J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":22,"t":"wire","text":"MESSAGE Speed 238K | Depth 26-5 | Eval +M7 | Node 238 | Time 1ms"}
+{"actor":"rapfi","answer":"8,11","clock":13561997900122,"ply":22,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"turn","ply":22,"seen":1,"sent":2,"t":"wire"}
+{"actor":"rapfi","clock":13562004177919,"ns":10940814,"ply":22,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":22,"t":"admitted","xy":[8,11]}
+{"actor":"candidate","clock":13562004204269,"command":"TURN 8,11","ply":23,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":23,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13562004244980,"ms":420,"ply":23,"t":"issue"}
+{"actor":"candidate","answer":"8,12","clock":13562015170071,"ply":23,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":23,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13562015223091,"ns":11018822,"ply":23,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":23,"t":"admitted","xy":[8,12]}
+{"actor":"rapfi","clock":13562015245995,"command":"TURN 8,12","ply":24,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"turn","ply":24,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13562016383207,"ms":420,"ply":24,"t":"issue"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE OptiTime 351ms | MaxTime 390ms"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 2-3 | Eval +M5 | Time 0ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 3-3 | Eval +M5 | Time 0ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 4-3 | Eval +M5 | Time 0ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 5-3 | Eval +M5 | Time 0ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 6-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 7-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 8-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 9-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 10-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 11-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 12-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 13-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 14-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 15-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 16-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 17-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 18-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 19-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 20-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 21-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 22-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 23-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 24-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 25-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Depth 26-3 | Eval +M5 | Time 1ms | J14 F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":24,"t":"wire","text":"MESSAGE Speed 100K | Depth 26-3 | Eval +M5 | Node 100 | Time 1ms"}
+{"actor":"rapfi","answer":"9,13","clock":13562019316010,"ply":24,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"turn","ply":24,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13562020868427,"ns":5622432,"ply":24,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":24,"t":"admitted","xy":[9,13]}
+{"actor":"candidate","clock":13562020890219,"command":"TURN 9,13","ply":25,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":25,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13562020925392,"ms":420,"ply":25,"t":"issue"}
+{"actor":"candidate","answer":"4,9","clock":13562059440171,"ply":25,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":25,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13562059595315,"ns":38705096,"ply":25,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":25,"t":"admitted","xy":[4,9]}
+{"actor":"rapfi","clock":13562059628825,"command":"TURN 4,9","ply":26,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"turn","ply":26,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13562060843703,"ms":420,"ply":26,"t":"issue"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE OptiTime 351ms | MaxTime 390ms"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 2-2 | Eval +M3 | Time 0ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 3-2 | Eval +M3 | Time 0ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 4-2 | Eval +M3 | Time 0ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 5-2 | Eval +M3 | Time 0ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 6-2 | Eval +M3 | Time 0ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 7-2 | Eval +M3 | Time 0ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 8-2 | Eval +M3 | Time 0ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 9-2 | Eval +M3 | Time 0ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 10-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 11-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 12-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 13-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 14-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 15-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 16-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 17-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 18-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 19-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 20-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 21-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 22-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 23-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 24-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 25-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Depth 26-2 | Eval +M3 | Time 1ms | F5"}
+{"actor":"rapfi","kind":"info","phase":"turn","ply":26,"t":"wire","text":"MESSAGE Speed 50000 | Depth 26-2 | Eval +M3 | Node 50 | Time 1ms"}
+{"actor":"rapfi","answer":"5,4","clock":13562064424392,"ply":26,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"turn","ply":26,"seen":1,"sent":2,"t":"wire"}
+{"actor":"rapfi","clock":13562070777693,"ns":11148868,"ply":26,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":26,"t":"admitted","xy":[5,4]}
+{"actor":"candidate","clock":13562070810323,"command":"TURN 5,4","ply":27,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":27,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13562070860819,"ms":420,"ply":27,"t":"issue"}
+{"actor":"candidate","answer":"9,8","clock":13562071049973,"ply":27,"t":"move-reply"}
+{"actor":"candidate","kind":"ready","phase":"turn","ply":27,"reply":"name=\"Gomoku baseline\", version=\"0.1\"","seen":1,"sent":1,"t":"wire"}
+{"actor":"candidate","clock":13562071075852,"ns":265529,"ply":27,"t":"turn-end"}
+{"actor":"candidate","color":1,"ply":27,"t":"admitted","xy":[9,8]}
+{"actor":"rapfi","clock":13562071092467,"command":"TURN 9,8","ply":28,"prepare":"","restore":"","t":"turn-begin"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"turn","ply":28,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13562073004675,"ms":420,"ply":28,"t":"issue"}
+{"actor":"rapfi","answer":"4,3","clock":13562075317936,"ply":28,"t":"move-reply"}
+{"actor":"rapfi","hashusage":"MESSAGE Transposition table full: 0.0%","kind":"ready","phase":"turn","ply":28,"seen":1,"sent":1,"t":"wire"}
+{"actor":"rapfi","clock":13562077535593,"ns":6443126,"ply":28,"t":"turn-end"}
+{"actor":"rapfi","color":2,"ply":28,"t":"admitted","xy":[4,3]}
+{"actor":"candidate","rc":0,"t":"exit"}
+{"actor":"rapfi","rc":0,"t":"exit"}
+{"clock":13562081894863,"id":"f93ad8afc27042848964884119771e74735c03226daacb899e24208138868669","outcome":"candidate_loss","reason":null,"status":"complete","t":"finish","utc":"2026-12-11T17:01:28.761625+00:00","winner":2}

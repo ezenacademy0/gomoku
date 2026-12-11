@@ -13,7 +13,7 @@
 | 표준 고모쿠 | 양쪽 엔진·독립 정확히 5목 심판·시계·기보 재생 | [초기 후보 20초](../benchmarks/standard-20s-interrupted.md) 흑 4패·백 4패, 9번째 중단, 10번째 미실시. [새 후보 500ms](../benchmarks/standard-deep-v3-500ms-status.json) 2패, 3번째 미완료, 4번째 미실시 |
 | 자유 고모쿠 | 양쪽 엔진·독립 5목 이상 심판·시계·기보 재생 | 500ms 흑백 한 판씩, [초기 후보](../benchmarks/freestyle-smoke-500ms.jsonl) 2패, [별도 개정 후보](../benchmarks/freestyle-search-v2-500ms.jsonl) 2패. 20초 완료 성적 없음 |
 | Caro / Gomoku+ | 후보는 Gomocup 표준 Caro(정확한 5, 양끝 상대 돌이면 무효). [두 위협을 동시에 막는 바깥 끝 수를 검증](caro-endcap.md). 공식 Rapfi의 해당 규칙 모드 없음. 다른 동명 변형과 구분 | 완료 성적 없음 |
-| Pro / Long Pro | [전용 심판](pro-match.md)이 합법 착수만 허용하고 두 엔진이 실제 첫 세 수를 선택. 두 개국은 별도로 평가 | [500ms 첫 시도](../benchmarks/pro-longpro-29a5e9a2-500ms/receipt.json): Pro 흑 대국에서 3수 후 상대 프로토콜 오류로 중단. Pro 백·Long Pro 2판 미실시. 두 규칙 모두 완료 성적 없음 |
+| Pro / Long Pro | [전용 심판](pro-match.md)이 합법 착수만 허용하고 두 엔진이 실제 첫 세 수를 선택. 두 개국은 별도로 평가 | [500ms 첫 시도](../benchmarks/pro-longpro-29a5e9a2-500ms/receipt.json): Pro 흑 대국에서 3수 후 상대 프로토콜 오류로 중단. 해당 시도는 승패 없이 닫음. [새 프로토콜의 별도 대국](pro-game-v2.md): Pro 흑 26수 패·백 25수 패, Long Pro 흑 28수 패·백 51수 패. 양쪽 탐색 지시 최대 420ms/전체 500ms. 20초 성적 없음 |
 
 **상대 엔진의 한계:** 독립 심판이 개국 수순을 받을 수 있는 것과 Rapfi가 스스로 해당 선택을 하는 것은 다릅니다. 고급 렌주 개국이나 Caro에 일반 렌주·표준 규칙을 대신 넣어 승리로 집계하지 않습니다. [고급 개국 소스 검토](renju-offer-support.md) · [공식 상대 배포본과 해시](rapfi.md).
 
