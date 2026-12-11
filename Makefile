@@ -8,7 +8,7 @@ SOURCES := src/main.cpp src/search.cpp src/board.cpp
 all: $(ENGINE)
 $(BUILD):
 	mkdir -p $@
-$(ENGINE): $(SOURCES) src/gomoku.hpp src/forced_reply.hpp | $(BUILD)
+$(ENGINE): $(SOURCES) src/gomoku.hpp src/forced_reply.hpp src/pro_policy.hpp | $(BUILD)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SOURCES) -o $@
 $(BUILD)/board_test: tests/board_test.cpp src/board.cpp src/gomoku.hpp | $(BUILD)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) tests/board_test.cpp src/board.cpp -o $@

@@ -4,7 +4,7 @@
 
 ## 빌드 및 실행
 
-필수: GNU Make, C++17 컴파일러. 테스트와 대국 심판은 POSIX 및 Python 3.9+를 사용합니다.
+필수: GNU Make, C++17 컴파일러. 일반 대국 심판은 POSIX와 Python 3.9+를 사용합니다. 전체 테스트(중단 복구 포함)는 Linux와 Python 3.11+로 실행하세요.
 
 ```sh
 make -j
@@ -19,7 +19,7 @@ printf 'START 15\nINFO rule 1\nINFO timeout_turn 20000\nBEGIN\nEND\n' | ./build/
 - **탐색:** 4방향 위협 패턴으로 후보 정렬, 즉승·필수 방어, 선택적 반복 깊이 알파베타 탐색, 전이표, 시간 예산. 독립 개발한 베이스라인이며 전폭 탐색이나 완전해법이 아닙니다. Rapfi 코드·가중치를 후보 엔진에 포함하지 않습니다.
 - **착수 규칙:** 자유(5개 이상), 표준(정확히 5개), 렌주(흑 금수 포함), Gomocup 표준 Caro(정확히 5개, 양끝이 상대 돌이면 제외). 렌주 규칙 코드는 재귀적으로 불법 연장을 거르지만 공식 인증을 받은 심판은 아닙니다.
 - **통신:** `START`, `RESTART`, `BEGIN`, `TURN`, `BOARD`, `INFO`, `ABOUT`, `END`. `INFO rule` 0/1/4/9를 구분합니다. `SWAP2BOARD` 결정 인터페이스 지원과 양쪽의 개국 절차 전체가 검증된 대국 성적은 별개입니다.
-- **심판:** 상대 프로세스를 실제로 실행하고, 응답의 경과 시간·착수 순서·완성된 기보를 기록합니다. 현재 실제 대국 모드는 자유·표준·렌주·표준 Swap2 네 가지예요. 지원하지 않는 룰, 프로토콜 오류 또는 미완료 대국을 승리로 기록하지 않습니다. `run --help`에서 현재 허용된 룰을 확인하세요.
+- **심판:** 상대 프로세스를 실제로 실행하고, 응답의 경과 시간·착수 순서·완성된 기보를 기록합니다. 기본 심판은 자유·표준·렌주·표준 Swap2를 지원하며, Pro·Long Pro에는 [전용 대국 심판](docs/pro-match.md)이 있습니다. 두 모드는 실제 양쪽 엔진의 첫 세 수까지 검증했으며 완주 성적은 없습니다. 지원하지 않는 룰, 프로토콜 오류 또는 미완료 대국을 승리로 기록하지 않습니다. `run --help`에서 현재 허용된 룰을 확인하세요.
 
 ## 실제 대국
 
@@ -43,4 +43,6 @@ python3 tools/match.py audit match-runs/standard.jsonl
 
 [실제 진단 대국 기보](benchmarks/README.md) · [오프닝 규칙 및 지원 범위](docs/openings.md) · [대국 심판과 감사](docs/match-harness.md)
 
-RIF·Yamaguchi·Soosõrv-8·Taraguchi-10의 개국 선택과 Pro/Long Pro 착수는 별도 심판으로 검증할 수 있습니다. 이 심판들이 stock Rapfi를 대신해 개국을 결정하지는 않습니다.
+RIF·Yamaguchi·Soosõrv-8·Taraguchi-10의 개국 선택과 Pro/Long Pro 착수는 별도 심판으로 검증할 수 있습니다. 이 심판들이 stock Rapfi를 대신해 개국을 결정하지는 않습니다. Pro·Long Pro 전용 심판은 합법적인 후보만 전달하고 실제 착수는 각 엔진이 고릅니다.
+
+[중단된 검증 복구](docs/series-recovery.md) · [검색 변경의 검증 범위](docs/forced-defense-gate.md) · [20초 표준 대국 8판의 독립 전술 분석](analysis/standard_vcf.md)

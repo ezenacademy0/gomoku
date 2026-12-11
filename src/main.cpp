@@ -1,5 +1,6 @@
 // Line-oriented Piskvork/Gomocup engine. Coordinates are zero-based x,y.
 #include "gomoku.hpp"
+#include "pro_policy.hpp"
 #include <algorithm>
 #include <charconv>
 #include <cctype>
@@ -53,15 +54,20 @@ std::optional<Rule> rule_from(int v) {
 struct Session {
     int n=0, self=0, rule_id=0, timeout=1000, time_left=2147483647;
     std::optional<Board> board;
+    pro::Mode opening=pro::Mode::None, bound_opening=pro::Mode::None;
     bool finished=false;
     void reset(int size) {
         n=size; self=0; finished=false;
         board.emplace(n,rule_from(rule_id).value_or(Rule::Freestyle));
     }
-    bool ready() {
+    bool ready(bool replacing=false) {
         if (!board) { say("ERROR START required"); return false; }
         auto r=rule_from(rule_id);
         if (!r) { say("ERROR unsupported rule"); return false; }
+        if (!pro::compatible(opening,n,*r)) { say("ERROR unsupported opening/rule/size"); return false; }
+        if (!replacing && !empty() && opening!=bound_opening) {
+            say("ERROR opening changed: RESTART or send fresh chronological BOARD"); return false;
+        }
         board->rule=*r;
         return true;
     }
@@ -82,12 +88,20 @@ struct Session {
         }
         return std::none_of(b.cells.begin(),b.cells.end(),[](int c){return c==0;});
     }
+    int stones() const {
+        return static_cast<int>(std::count_if(board->cells.begin(),board->cells.end(),[](int c){return c!=0;}));
+    }
     void emit_move() {
-        Move p=choose_move(*board,self,budget());
-        if (board->at(p.x,p.y)!=0 || !board->legal(p,self)) {
+        const int ply=stones();
+        const bool restricted=pro::enabled(opening) && self==1;
+        Move p;
+        if (restricted && ply==0) p={7,7}; // forced by the opening law
+        else if (restricted && ply==2) p=pro::third_choice(*board,opening,budget());
+        else p=choose_move(*board,self,budget());
+        if (board->at(p.x,p.y)!=0 || !board->legal(p,self) || !pro::permitted(opening,p,self,ply)) {
             say("ERROR no legal move found"); return;
         }
-        finished=board->wins(p,self); board->set(p,self);
+        finished=board->wins(p,self); board->set(p,self); bound_opening=opening;
         say(xy(p));
     }
     void info(const std::string& args) {
@@ -95,7 +109,17 @@ struct Session {
         std::string key, token, extra;
         ss>>key>>token;
         key=upper(key); int v;
-        bool ok=!(ss>>extra) && number(token,v);
+        bool single=!(ss>>extra);
+        if (key=="OPENING") {
+            auto name=upper(token);
+            if (!single) opening=pro::Mode::Invalid;
+            else if (name=="NONE") opening=pro::Mode::None;
+            else if (name=="PRO") opening=pro::Mode::Pro;
+            else if (name=="LONGPRO" || name=="LONG-PRO") opening=pro::Mode::LongPro;
+            else opening=pro::Mode::Invalid;
+            return;
+        }
+        bool ok=single && number(token,v);
         if (key=="RULE") rule_id=ok?v:-1;
         else if (key=="TIMEOUT_TURN" && ok && v>=0) timeout=v;
         else if (key=="TIME_LEFT" && ok) time_left=v;
@@ -107,10 +131,10 @@ struct Session {
         if (!positions(args,pos,2)) { say("ERROR malformed coordinate"); return; }
         int side=self ? self : 2;
         Move p{pos[0],pos[1]};
-        if (board->at(p.x,p.y)!=0 || !board->legal(p,3-side)) {
+        if (board->at(p.x,p.y)!=0 || !board->legal(p,3-side) || !pro::permitted(opening,p,3-side,stones())) {
             say("ERROR illegal opponent move"); return;
         }
-        finished=board->wins(p,3-side); board->set(p,3-side); self=side;
+        finished=board->wins(p,3-side); board->set(p,3-side); self=side; bound_opening=opening;
         if (finished) { say("ERROR terminal position"); return; }
         emit_move();
     }
@@ -129,6 +153,9 @@ struct Session {
         for (auto s:in) {
             int c = s.field==1 ? side : 3-side;
             if (b.at(s.p.x,s.p.y)!=0) { say("ERROR duplicate or out-of-bounds stone"); return; }
+            if (pro::enabled(opening) && (c!=1+ply%2 || !pro::permitted(opening,s.p,c,ply))) {
+                say("ERROR invalid Pro opening history (chronological BOARD required)"); return;
+            }
             if (b.rule==Rule::Renju && (c!=1+ply%2 || !b.legal(s.p,c))) {
                 say("ERROR invalid Renju history"); return;
             }
@@ -144,7 +171,7 @@ struct Session {
     // Our baseline chooses a legal offer, takes black if its stones are close,
     // otherwise stays white. Choosing to add a fourth/fifth pair is optional.
     void swap2(const std::vector<Stone>& in) {
-        if (board->rule!=Rule::Standard || (in.size()!=0 && in.size()!=3 && in.size()!=5)) {
+        if (opening!=pro::Mode::None || board->rule!=Rule::Standard || (in.size()!=0 && in.size()!=3 && in.size()!=5)) {
             say("ERROR invalid Swap2 stage or non-standard rule"); return;
         }
         if (in.empty()) {
@@ -179,7 +206,7 @@ struct Session {
             input.push_back({{v[0],v[1]},v[2]});
         }
         if (!done) return;
-        if (!ready()) return;
+        if (!ready(!swap)) return;
         if (malformed) { say("ERROR malformed position"); return; }
         if (swap) swap2(input); else load_board(input);
     }
@@ -192,6 +219,14 @@ struct Session {
             std::string args=(k==std::string::npos?"":trim(line.substr(k+1)));
             if (cmd=="END") break;
             if (cmd=="INFO") { info(args); continue; }
+            if (cmd=="YXOPENINGINFO") {
+                auto r=rule_from(rule_id);
+                if (!board || !r || !pro::compatible(opening,n,*r))
+                    say("ERROR unsupported opening/rule/size");
+                else say(opening==pro::Mode::Pro ? "OPENING PRO" :
+                         opening==pro::Mode::LongPro ? "OPENING LONGPRO" : "OPENING NONE");
+                continue;
+            }
             if (cmd=="ABOUT") { say("name=\"Gomoku baseline\", version=\"0.1\""); continue; }
             if (cmd=="START") {
                 int size; if (!number(args,size) || size<5 || size>22) {

@@ -1,0 +1,957 @@
+{
+  "normalized_game_set_sha256": "29c3b19f34d67a5f0ec57692c62d7eb8e2c39862a03eea12d7aae692d70fce02",
+  "rule": "standard",
+  "size": 15,
+  "attacker_turn_horizon": 7,
+  "scope": "line-forcing exact-five wins only; absence means unknown outside horizon or non-forcing strategy",
+  "games": [
+    {
+      "id": 1,
+      "final_ply": 64,
+      "candidate_color": 1,
+      "winner": 2,
+      "earliest_counterexample": null,
+      "first_forced_loss_after_non_obligatory_candidate_move": {
+        "ply": 57,
+        "played": [
+          12,
+          7
+        ],
+        "line": [
+          {
+            "play": [
+              13,
+              8
+            ],
+            "win_cells": [
+              [
+                14,
+                8
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              10,
+              11
+            ],
+            "win_cells": [
+              [
+                10,
+                10
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              11,
+              10
+            ],
+            "win_cells": [
+              [
+                14,
+                7
+              ],
+              [
+                9,
+                12
+              ]
+            ],
+            "type": "fork"
+          }
+        ]
+      },
+      "proved_win_alternative_and_actual_loss": null,
+      "all_reply_sweep": {
+        "before_ply": 57,
+        "legal_replies": 169,
+        "checked_loss_certificates": 169,
+        "bounded_escapes": [],
+        "proof_branch_counts_by_list_length": {
+          "6": 154,
+          "3": 9,
+          "4": 2,
+          "5": 4
+        },
+        "branch_matrix_sha256": "54cadf4517000ebc00b98e4bba581698f00f76b094b5bf089de1a21fe8da9468"
+      },
+      "earlier_four_bait": {
+        "candidate_ply": 55,
+        "played_four": [
+          6,
+          5
+        ],
+        "only_reply_to_own_four": [
+          5,
+          4
+        ],
+        "after_that_block_every_candidate_move_loses_to_verified_line": true,
+        "occupy_reply_square_instead": [
+          5,
+          4
+        ],
+        "opponent_continuous_four_certificate_found_after_alternative": false,
+        "alternative_minimax_value": "unknown"
+      }
+    },
+    {
+      "id": 2,
+      "final_ply": 27,
+      "candidate_color": 2,
+      "winner": 1,
+      "earliest_counterexample": null,
+      "first_forced_loss_after_non_obligatory_candidate_move": {
+        "ply": 22,
+        "played": [
+          9,
+          7
+        ],
+        "line": [
+          {
+            "play": [
+              6,
+              8
+            ],
+            "win_cells": [
+              [
+                4,
+                8
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              4,
+              6
+            ],
+            "win_cells": [
+              [
+                3,
+                5
+              ],
+              [
+                8,
+                10
+              ]
+            ],
+            "type": "fork"
+          }
+        ]
+      },
+      "proved_win_alternative_and_actual_loss": null,
+      "all_reply_sweep": {
+        "before_ply": 22,
+        "legal_replies": 204,
+        "checked_loss_certificates": 204,
+        "bounded_escapes": [],
+        "proof_branch_counts_by_list_length": {
+          "1": 201,
+          "3": 2,
+          "4": 1
+        },
+        "branch_matrix_sha256": "0e9acb8d968a8f047aeb9b7780c44abb85b77e2c5851bdb0b786619c4061aa99"
+      },
+      "earlier_four_bait": {
+        "candidate_ply": 20,
+        "played_four": [
+          11,
+          10
+        ],
+        "only_reply_to_own_four": [
+          10,
+          9
+        ],
+        "after_that_block_every_candidate_move_loses_to_verified_line": true,
+        "occupy_reply_square_instead": [
+          10,
+          9
+        ],
+        "opponent_continuous_four_certificate_found_after_alternative": false,
+        "alternative_minimax_value": "unknown"
+      }
+    },
+    {
+      "id": 3,
+      "final_ply": 50,
+      "candidate_color": 1,
+      "winner": 2,
+      "earliest_counterexample": null,
+      "first_forced_loss_after_non_obligatory_candidate_move": {
+        "ply": 43,
+        "played": [
+          8,
+          11
+        ],
+        "line": [
+          {
+            "play": [
+              7,
+              13
+            ],
+            "win_cells": [
+              [
+                7,
+                14
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              8,
+              13
+            ],
+            "win_cells": [
+              [
+                5,
+                10
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              5,
+              13
+            ],
+            "win_cells": [
+              [
+                4,
+                13
+              ],
+              [
+                9,
+                13
+              ]
+            ],
+            "type": "fork"
+          }
+        ]
+      },
+      "proved_win_alternative_and_actual_loss": null,
+      "all_reply_sweep": {
+        "before_ply": 43,
+        "legal_replies": 183,
+        "checked_loss_certificates": 183,
+        "bounded_escapes": [],
+        "proof_branch_counts_by_list_length": {
+          "4": 173,
+          "3": 4,
+          "6": 3,
+          "5": 3
+        },
+        "branch_matrix_sha256": "ccf08f06e70fd160af7509d606e242e32bab2d77e6b8f0f47fc405b98f156e5c"
+      },
+      "earlier_four_bait": {
+        "candidate_ply": 41,
+        "played_four": [
+          3,
+          7
+        ],
+        "only_reply_to_own_four": [
+          1,
+          9
+        ],
+        "after_that_block_every_candidate_move_loses_to_verified_line": true,
+        "occupy_reply_square_instead": [
+          1,
+          9
+        ],
+        "opponent_continuous_four_certificate_found_after_alternative": false,
+        "alternative_minimax_value": "unknown"
+      }
+    },
+    {
+      "id": 4,
+      "final_ply": 25,
+      "candidate_color": 2,
+      "winner": 1,
+      "earliest_counterexample": {
+        "ply": 20,
+        "played": [
+          8,
+          10
+        ],
+        "forcing_line_after_played": [
+          {
+            "play": [
+              4,
+              10
+            ],
+            "win_cells": [
+              [
+                3,
+                10
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              5,
+              9
+            ],
+            "win_cells": [
+              [
+                3,
+                11
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              5,
+              8
+            ],
+            "win_cells": [
+              [
+                5,
+                6
+              ],
+              [
+                5,
+                11
+              ]
+            ],
+            "type": "fork"
+          }
+        ],
+        "alternative": [
+          4,
+          10
+        ],
+        "alternative_label": "no opponent continuous-four certificate within 7 attacker turns; otherwise unknown"
+      },
+      "first_forced_loss_after_non_obligatory_candidate_move": {
+        "ply": 20,
+        "played": [
+          8,
+          10
+        ],
+        "line": [
+          {
+            "play": [
+              4,
+              10
+            ],
+            "win_cells": [
+              [
+                3,
+                10
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              5,
+              9
+            ],
+            "win_cells": [
+              [
+                3,
+                11
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              5,
+              8
+            ],
+            "win_cells": [
+              [
+                5,
+                6
+              ],
+              [
+                5,
+                11
+              ]
+            ],
+            "type": "fork"
+          }
+        ]
+      },
+      "proved_win_alternative_and_actual_loss": null,
+      "all_reply_sweep": {
+        "before_ply": 20,
+        "legal_replies": 206,
+        "checked_loss_certificates": 205,
+        "bounded_escapes": [
+          [
+            4,
+            10
+          ]
+        ],
+        "proof_branch_counts_by_list_length": {
+          "1": 204,
+          "3": 1
+        },
+        "branch_matrix_sha256": "42aa6a7f13403261b06acb1e644f93f49f71180d5777eee7af9b802d061ed76f"
+      },
+      "earlier_four_bait": null
+    },
+    {
+      "id": 5,
+      "final_ply": 48,
+      "candidate_color": 1,
+      "winner": 2,
+      "earliest_counterexample": {
+        "ply": 35,
+        "played": [
+          11,
+          10
+        ],
+        "forcing_line_after_played": [
+          {
+            "play": [
+              6,
+              5
+            ],
+            "win_cells": [
+              [
+                3,
+                5
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              4,
+              7
+            ],
+            "win_cells": [
+              [
+                3,
+                8
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              5,
+              7
+            ],
+            "win_cells": [
+              [
+                5,
+                8
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              5,
+              4
+            ],
+            "win_cells": [
+              [
+                5,
+                3
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              2,
+              7
+            ],
+            "win_cells": [
+              [
+                3,
+                7
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              3,
+              6
+            ],
+            "win_cells": [
+              [
+                6,
+                3
+              ],
+              [
+                1,
+                8
+              ]
+            ],
+            "type": "fork"
+          }
+        ],
+        "alternative": [
+          6,
+          5
+        ],
+        "alternative_label": "no opponent continuous-four certificate within 7 attacker turns; otherwise unknown"
+      },
+      "first_forced_loss_after_non_obligatory_candidate_move": {
+        "ply": 35,
+        "played": [
+          11,
+          10
+        ],
+        "line": [
+          {
+            "play": [
+              6,
+              5
+            ],
+            "win_cells": [
+              [
+                3,
+                5
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              4,
+              7
+            ],
+            "win_cells": [
+              [
+                3,
+                8
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              5,
+              7
+            ],
+            "win_cells": [
+              [
+                5,
+                8
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              5,
+              4
+            ],
+            "win_cells": [
+              [
+                5,
+                3
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              2,
+              7
+            ],
+            "win_cells": [
+              [
+                3,
+                7
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              3,
+              6
+            ],
+            "win_cells": [
+              [
+                6,
+                3
+              ],
+              [
+                1,
+                8
+              ]
+            ],
+            "type": "fork"
+          }
+        ]
+      },
+      "proved_win_alternative_and_actual_loss": null,
+      "all_reply_sweep": {
+        "before_ply": 35,
+        "legal_replies": 191,
+        "checked_loss_certificates": 175,
+        "bounded_escapes": [
+          [
+            5,
+            3
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "proof_branch_counts_by_list_length": {
+          "6": 175
+        },
+        "branch_matrix_sha256": "625a96d370a590a9b6093b378ddcdd27430085fd2c1e305447b8ef1d3ed195dc"
+      },
+      "earlier_four_bait": null
+    },
+    {
+      "id": 6,
+      "final_ply": 27,
+      "candidate_color": 2,
+      "winner": 1,
+      "earliest_counterexample": null,
+      "first_forced_loss_after_non_obligatory_candidate_move": {
+        "ply": 22,
+        "played": [
+          5,
+          6
+        ],
+        "line": [
+          {
+            "play": [
+              7,
+              10
+            ],
+            "win_cells": [
+              [
+                7,
+                11
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              6,
+              11
+            ],
+            "win_cells": [
+              [
+                10,
+                7
+              ],
+              [
+                5,
+                12
+              ]
+            ],
+            "type": "fork"
+          }
+        ]
+      },
+      "proved_win_alternative_and_actual_loss": null,
+      "all_reply_sweep": {
+        "before_ply": 22,
+        "legal_replies": 204,
+        "checked_loss_certificates": 204,
+        "bounded_escapes": [],
+        "proof_branch_counts_by_list_length": {
+          "1": 202,
+          "4": 1,
+          "5": 1
+        },
+        "branch_matrix_sha256": "df62af8596349b50526d9e86f2e82ec4ab01f482896bf14be25cbc94e7ab9302"
+      },
+      "earlier_four_bait": {
+        "candidate_ply": 20,
+        "played_four": [
+          5,
+          4
+        ],
+        "only_reply_to_own_four": [
+          4,
+          3
+        ],
+        "after_that_block_every_candidate_move_loses_to_verified_line": true,
+        "occupy_reply_square_instead": [
+          4,
+          3
+        ],
+        "opponent_continuous_four_certificate_found_after_alternative": false,
+        "alternative_minimax_value": "unknown"
+      }
+    },
+    {
+      "id": 7,
+      "final_ply": 58,
+      "candidate_color": 1,
+      "winner": 2,
+      "earliest_counterexample": {
+        "ply": 49,
+        "played": [
+          11,
+          10
+        ],
+        "forcing_line_after_played": [
+          {
+            "play": [
+              8,
+              8
+            ],
+            "win_cells": [
+              [
+                8,
+                10
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              10,
+              8
+            ],
+            "win_cells": [
+              [
+                11,
+                8
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              10,
+              11
+            ],
+            "win_cells": [
+              [
+                9,
+                10
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              10,
+              10
+            ],
+            "win_cells": [
+              [
+                10,
+                7
+              ],
+              [
+                10,
+                12
+              ]
+            ],
+            "type": "fork"
+          }
+        ],
+        "alternative": [
+          6,
+          11
+        ],
+        "alternative_label": "no opponent continuous-four certificate within 7 attacker turns; otherwise unknown"
+      },
+      "first_forced_loss_after_non_obligatory_candidate_move": {
+        "ply": 49,
+        "played": [
+          11,
+          10
+        ],
+        "line": [
+          {
+            "play": [
+              8,
+              8
+            ],
+            "win_cells": [
+              [
+                8,
+                10
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              10,
+              8
+            ],
+            "win_cells": [
+              [
+                11,
+                8
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              10,
+              11
+            ],
+            "win_cells": [
+              [
+                9,
+                10
+              ]
+            ],
+            "type": "forced_block"
+          },
+          {
+            "play": [
+              10,
+              10
+            ],
+            "win_cells": [
+              [
+                10,
+                7
+              ],
+              [
+                10,
+                12
+              ]
+            ],
+            "type": "fork"
+          }
+        ]
+      },
+      "proved_win_alternative_and_actual_loss": null,
+      "all_reply_sweep": {
+        "before_ply": 49,
+        "legal_replies": 177,
+        "checked_loss_certificates": 175,
+        "bounded_escapes": [
+          [
+            6,
+            11
+          ],
+          [
+            7,
+            12
+          ]
+        ],
+        "proof_branch_counts_by_list_length": {
+          "1": 172,
+          "5": 2,
+          "4": 1
+        },
+        "branch_matrix_sha256": "d4c3aeac2da475095019e3c3599379f081cde6c0af6b9d2aced1116d56c3f8f2"
+      },
+      "earlier_four_bait": null
+    },
+    {
+      "id": 8,
+      "final_ply": 25,
+      "candidate_color": 2,
+      "winner": 1,
+      "earliest_counterexample": null,
+      "first_forced_loss_after_non_obligatory_candidate_move": {
+        "ply": 22,
+        "played": [
+          5,
+          12
+        ],
+        "line": [
+          {
+            "play": [
+              3,
+              10
+            ],
+            "win_cells": [
+              [
+                2,
+                10
+              ],
+              [
+                7,
+                10
+              ]
+            ],
+            "type": "fork"
+          }
+        ]
+      },
+      "proved_win_alternative_and_actual_loss": null,
+      "all_reply_sweep": {
+        "before_ply": 22,
+        "legal_replies": 204,
+        "checked_loss_certificates": 204,
+        "bounded_escapes": [],
+        "proof_branch_counts_by_list_length": {
+          "1": 204
+        },
+        "branch_matrix_sha256": "8bf7272c258d9ec68aa9d393e543371793b3ca9ea2232d6ae2baa17c38f18369"
+      },
+      "earlier_four_bait": null
+    }
+  ]
+}
