@@ -8,3 +8,5 @@
 | 위협 점수 캐시 | 새 16국면에서 같은 깊이·같은 수·같은 노드를 탐색할 때 중앙 속도비가 두 차례 각각 1.219배·1.132배였습니다. | 첫 실험의 속도 기준은 두 차례 중 하나에서 미달했습니다. 독립 시험도 세 규칙에서 일찍 종료한 국면이 많아 사전에 정한 규칙당 표본 수를 채우지 못했습니다. 국면을 사후 교체하지 않았습니다. |
 
 [평가 모델 실험](static-distillation/student-feasibility.md) · [독립 평가](static-distillation/holdout/README.md) · [캐시 원래 실험](axis-cache/initial/README.md) · [캐시 독립 반복](axis-cache/independent/README.md)
+
+별도의 신경망 정책·가치 평가를 이용한 [트리 탐색 실험](puct-decision-holdout/README.md)에서도 두 탐색 방식 모두 공개 전 고정한 6개 국면에서 같은 승리 수를 골랐습니다. 이는 실제 Rapfi전 6승이 아닙니다. 기존 탐색 대비 기력 향상의 근거로 사용하지 않습니다.

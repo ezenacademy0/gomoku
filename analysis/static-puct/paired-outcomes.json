@@ -1,0 +1,267 @@
+[
+ {
+  "id": 0,
+  "arm": 0,
+  "xy": [
+   8,
+   9
+  ],
+  "wdl": 0,
+  "elapsed_ms": 1.677912,
+  "exe_sha256": "a64cc0d2333381e863ce5fa146d2ac39b74c6dc9ab746a22e00acf9b1eb682df",
+  "warm_ms": 167.359521,
+  "mapped_helpers": {
+   "policy-private.so": false,
+   "value-private.so": false
+  },
+  "receipt": "SEARCH_PROFILE v1 deep_search=0 ceiling=10 thread_num=1 team_limit=1",
+  "search": null
+ },
+ {
+  "id": 0,
+  "arm": 1,
+  "xy": [
+   10,
+   11
+  ],
+  "wdl": 0,
+  "elapsed_ms": 161.228938,
+  "exe_sha256": "a64cc0d2333381e863ce5fa146d2ac39b74c6dc9ab746a22e00acf9b1eb682df",
+  "warm_ms": 161.64313,
+  "mapped_helpers": {
+   "policy-private.so": true,
+   "value-private.so": true
+  },
+  "receipt": "SEARCH_PROFILE v1 deep_search=0 ceiling=10 thread_num=1 team_limit=1",
+  "search": {
+   "reason": "tree",
+   "fallback": 0,
+   "x": 10,
+   "y": 11,
+   "roots": 9,
+   "visited": 9,
+   "visits": 1751,
+   "pick_visits": 860,
+   "nodes": 1751,
+   "depth": 9,
+   "maps": 1734,
+   "values": 1734,
+   "root_v": -0.00271,
+   "state": 2,
+   "childproofs": 6,
+   "search_us": 161065
+  }
+ },
+ {
+  "id": 1,
+  "arm": 1,
+  "xy": [
+   11,
+   3
+  ],
+  "wdl": 0,
+  "elapsed_ms": 161.222739,
+  "exe_sha256": "a64cc0d2333381e863ce5fa146d2ac39b74c6dc9ab746a22e00acf9b1eb682df",
+  "warm_ms": 161.627611,
+  "mapped_helpers": {
+   "policy-private.so": true,
+   "value-private.so": true
+  },
+  "receipt": "SEARCH_PROFILE v1 deep_search=0 ceiling=10 thread_num=1 team_limit=1",
+  "search": {
+   "reason": "tree",
+   "fallback": 0,
+   "x": 11,
+   "y": 3,
+   "roots": 10,
+   "visited": 10,
+   "visits": 2723,
+   "pick_visits": 1557,
+   "nodes": 2723,
+   "depth": 7,
+   "maps": 2716,
+   "values": 2716,
+   "root_v": -0.00108,
+   "state": 2,
+   "childproofs": 7,
+   "search_us": 161059
+  }
+ },
+ {
+  "id": 1,
+  "arm": 0,
+  "xy": [
+   9,
+   3
+  ],
+  "wdl": 0,
+  "elapsed_ms": 2.169731,
+  "exe_sha256": "a64cc0d2333381e863ce5fa146d2ac39b74c6dc9ab746a22e00acf9b1eb682df",
+  "warm_ms": 167.235884,
+  "mapped_helpers": {
+   "policy-private.so": false,
+   "value-private.so": false
+  },
+  "receipt": "SEARCH_PROFILE v1 deep_search=0 ceiling=10 thread_num=1 team_limit=1",
+  "search": null
+ },
+ {
+  "id": 2,
+  "arm": 0,
+  "xy": [
+   6,
+   6
+  ],
+  "wdl": 1,
+  "elapsed_ms": 0.551569,
+  "exe_sha256": "a64cc0d2333381e863ce5fa146d2ac39b74c6dc9ab746a22e00acf9b1eb682df",
+  "warm_ms": 167.531048,
+  "mapped_helpers": {
+   "policy-private.so": false,
+   "value-private.so": false
+  },
+  "receipt": "SEARCH_PROFILE v1 deep_search=0 ceiling=10 thread_num=1 team_limit=1",
+  "search": null
+ },
+ {
+  "id": 2,
+  "arm": 1,
+  "xy": [
+   6,
+   6
+  ],
+  "wdl": 1,
+  "elapsed_ms": 0.082184,
+  "exe_sha256": "a64cc0d2333381e863ce5fa146d2ac39b74c6dc9ab746a22e00acf9b1eb682df",
+  "warm_ms": 161.547997,
+  "mapped_helpers": {
+   "policy-private.so": true,
+   "value-private.so": true
+  },
+  "receipt": "SEARCH_PROFILE v1 deep_search=0 ceiling=10 thread_num=1 team_limit=1",
+  "search": {
+   "reason": "own_vcf",
+   "fallback": 0,
+   "x": 6,
+   "y": 6,
+   "roots": 0,
+   "visited": 0,
+   "visits": 0,
+   "pick_visits": 0,
+   "nodes": 1,
+   "depth": 0,
+   "maps": 0,
+   "values": 0,
+   "root_v": 0.0,
+   "state": 2,
+   "childproofs": 0,
+   "search_us": 13
+  }
+ },
+ {
+  "id": 3,
+  "arm": 1,
+  "xy": [
+   3,
+   4
+  ],
+  "wdl": 1,
+  "elapsed_ms": 0.077427,
+  "exe_sha256": "a64cc0d2333381e863ce5fa146d2ac39b74c6dc9ab746a22e00acf9b1eb682df",
+  "warm_ms": 161.633215,
+  "mapped_helpers": {
+   "policy-private.so": true,
+   "value-private.so": true
+  },
+  "receipt": "SEARCH_PROFILE v1 deep_search=0 ceiling=10 thread_num=1 team_limit=1",
+  "search": {
+   "reason": "own_vcf",
+   "fallback": 0,
+   "x": 3,
+   "y": 4,
+   "roots": 0,
+   "visited": 0,
+   "visits": 0,
+   "pick_visits": 0,
+   "nodes": 1,
+   "depth": 0,
+   "maps": 0,
+   "values": 0,
+   "root_v": 0.0,
+   "state": 2,
+   "childproofs": 0,
+   "search_us": 12
+  }
+ },
+ {
+  "id": 3,
+  "arm": 0,
+  "xy": [
+   3,
+   4
+  ],
+  "wdl": 1,
+  "elapsed_ms": 0.531228,
+  "exe_sha256": "a64cc0d2333381e863ce5fa146d2ac39b74c6dc9ab746a22e00acf9b1eb682df",
+  "warm_ms": 167.234567,
+  "mapped_helpers": {
+   "policy-private.so": false,
+   "value-private.so": false
+  },
+  "receipt": "SEARCH_PROFILE v1 deep_search=0 ceiling=10 thread_num=1 team_limit=1",
+  "search": null
+ },
+ {
+  "id": 4,
+  "arm": 0,
+  "xy": [
+   13,
+   4
+  ],
+  "wdl": 0,
+  "elapsed_ms": 1.205812,
+  "exe_sha256": "a64cc0d2333381e863ce5fa146d2ac39b74c6dc9ab746a22e00acf9b1eb682df",
+  "warm_ms": 167.286821,
+  "mapped_helpers": {
+   "policy-private.so": false,
+   "value-private.so": false
+  },
+  "receipt": "SEARCH_PROFILE v1 deep_search=0 ceiling=10 thread_num=1 team_limit=1",
+  "search": null
+ },
+ {
+  "id": 4,
+  "arm": 1,
+  "xy": [
+   12,
+   5
+  ],
+  "wdl": 0,
+  "elapsed_ms": 161.258953,
+  "exe_sha256": "a64cc0d2333381e863ce5fa146d2ac39b74c6dc9ab746a22e00acf9b1eb682df",
+  "warm_ms": 161.422999,
+  "mapped_helpers": {
+   "policy-private.so": true,
+   "value-private.so": true
+  },
+  "receipt": "SEARCH_PROFILE v1 deep_search=0 ceiling=10 thread_num=1 team_limit=1",
+  "search": {
+   "reason": "tree",
+   "fallback": 0,
+   "x": 12,
+   "y": 5,
+   "roots": 9,
+   "visited": 8,
+   "visits": 2635,
+   "pick_visits": 2075,
+   "nodes": 2635,
+   "depth": 9,
+   "maps": 2500,
+   "values": 2500,
+   "root_v": 0.00041,
+   "state": 2,
+   "childproofs": 5,
+   "search_us": 161087
+  }
+ }
+]

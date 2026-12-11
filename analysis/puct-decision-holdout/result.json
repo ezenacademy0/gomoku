@@ -1,0 +1,598 @@
+{
+  "frozen": "adb099d834a54f77b114a233cb090ce7ebe631768128e1fda1d222b3aa3ac292",
+  "hashes": [
+    "a64cc0d2333381e863ce5fa146d2ac39b74c6dc9ab746a22e00acf9b1eb682df",
+    "4bdaeb593f0cbe7bdc18ba007a1fff5e4bb574a6f39b5ccc847aec474013a567",
+    "f27aab091c95e9a72a6400b24c37aed7c615004485517330a3340743b78b68cd",
+    "84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d"
+  ],
+  "clock_ms": 200,
+  "prereg_addendum": "6dccab5a083dff45ec126b3f53205c580e46d007cb84669a87a22c6e03a72cf8",
+  "cpu": [
+    1
+  ],
+  "neutral": [
+    [
+      7,
+      7
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      9,
+      8
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      5,
+      8
+    ]
+  ],
+  "oracle_rows": [
+    {
+      "id": "RB",
+      "legal": 203,
+      "W": 1,
+      "L": 199,
+      "U": 3,
+      "quiet_wins": 0,
+      "explicit_quiet_reply_certificates": 0,
+      "direct_shortest_attacker_turns": 4
+    },
+    {
+      "id": "RW",
+      "legal": 200,
+      "W": 6,
+      "L": 192,
+      "U": 2,
+      "quiet_wins": 0,
+      "explicit_quiet_reply_certificates": 0,
+      "direct_shortest_attacker_turns": 2
+    },
+    {
+      "id": "DB",
+      "legal": 193,
+      "W": 6,
+      "L": 187,
+      "U": 0,
+      "quiet_wins": 0,
+      "explicit_quiet_reply_certificates": 0,
+      "direct_shortest_attacker_turns": 3
+    },
+    {
+      "id": "DW",
+      "legal": 194,
+      "W": 1,
+      "L": 192,
+      "U": 1,
+      "quiet_wins": 0,
+      "explicit_quiet_reply_certificates": 0,
+      "direct_shortest_attacker_turns": 3
+    },
+    {
+      "id": "QB",
+      "legal": 201,
+      "W": 1,
+      "L": 196,
+      "U": 4,
+      "quiet_wins": 1,
+      "explicit_quiet_reply_certificates": 200,
+      "direct_shortest_attacker_turns": null
+    },
+    {
+      "id": "QW",
+      "legal": 200,
+      "W": 1,
+      "L": 197,
+      "U": 2,
+      "quiet_wins": 1,
+      "explicit_quiet_reply_certificates": 199,
+      "direct_shortest_attacker_turns": null
+    }
+  ],
+  "rows": [
+    {
+      "id": "RB",
+      "arm": 0,
+      "stage": "complete",
+      "warm_board_sha": "e0d8166f2a98f0a1032110dcf546c39adb96d0c4cbac810beb7487285f9479e9",
+      "warm_xy": [
+        6,
+        7
+      ],
+      "warm_ns": 167249293,
+      "scored_board_sha": "c852d8c45f5a4bd375cbbb0167446c1fabc86df71dff6fd4673ca438d098aa00",
+      "scored_xy": [
+        6,
+        6
+      ],
+      "scored_ns": 520733,
+      "witness_type": "W",
+      "grade": "W",
+      "exit": 0,
+      "stderr": "",
+      "diagnostics": []
+    },
+    {
+      "id": "RB",
+      "arm": 1,
+      "stage": "complete",
+      "warm_board_sha": "e0d8166f2a98f0a1032110dcf546c39adb96d0c4cbac810beb7487285f9479e9",
+      "warm_xy": [
+        6,
+        7
+      ],
+      "warm_ns": 163010280,
+      "scored_board_sha": "c852d8c45f5a4bd375cbbb0167446c1fabc86df71dff6fd4673ca438d098aa00",
+      "scored_xy": [
+        6,
+        6
+      ],
+      "scored_ns": 74793,
+      "witness_type": "W",
+      "grade": "W",
+      "exit": 0,
+      "stderr": "PUCT1 reason=tree fallback=0 x=6 y=7 roots=217 visited=14 visits=970 pick_visits=372 nodes=970 depth=9 maps=906 values=906 root_v=0.918480 state=2 childproofs=0 search_us=162825\nPUCT1 reason=own_vcf fallback=0 x=6 y=6 roots=0 visited=0 visits=0 pick_visits=0 nodes=1 depth=0 maps=0 values=0 root_v=0.000000 state=2 childproofs=0 search_us=54\n",
+      "diagnostics": [
+        {
+          "reason": "tree",
+          "fallback": "0",
+          "x": "6",
+          "y": "7",
+          "roots": "217",
+          "visited": "14",
+          "visits": "970",
+          "pick_visits": "372",
+          "nodes": "970",
+          "depth": "9",
+          "maps": "906",
+          "values": "906",
+          "root_v": "0.918480",
+          "state": "2",
+          "childproofs": "0",
+          "search_us": "162825"
+        },
+        {
+          "reason": "own_vcf",
+          "fallback": "0",
+          "x": "6",
+          "y": "6",
+          "roots": "0",
+          "visited": "0",
+          "visits": "0",
+          "pick_visits": "0",
+          "nodes": "1",
+          "depth": "0",
+          "maps": "0",
+          "values": "0",
+          "root_v": "0.000000",
+          "state": "2",
+          "childproofs": "0",
+          "search_us": "54"
+        }
+      ]
+    },
+    {
+      "id": "RW",
+      "arm": 1,
+      "stage": "complete",
+      "warm_board_sha": "e0d8166f2a98f0a1032110dcf546c39adb96d0c4cbac810beb7487285f9479e9",
+      "warm_xy": [
+        6,
+        7
+      ],
+      "warm_ns": 161581688,
+      "scored_board_sha": "02fb92c6d47039b167e82ca403efb609c146e723caac6c9d03e510b3a716d264",
+      "scored_xy": [
+        6,
+        5
+      ],
+      "scored_ns": 33440,
+      "witness_type": "W",
+      "grade": "W",
+      "exit": 0,
+      "stderr": "PUCT1 reason=tree fallback=0 x=6 y=7 roots=217 visited=15 visits=1554 pick_visits=700 nodes=1554 depth=10 maps=1427 values=1427 root_v=0.918480 state=2 childproofs=0 search_us=161431\nPUCT1 reason=own_vcf fallback=0 x=6 y=5 roots=0 visited=0 visits=0 pick_visits=0 nodes=1 depth=0 maps=0 values=0 root_v=0.000000 state=2 childproofs=0 search_us=12\n",
+      "diagnostics": [
+        {
+          "reason": "tree",
+          "fallback": "0",
+          "x": "6",
+          "y": "7",
+          "roots": "217",
+          "visited": "15",
+          "visits": "1554",
+          "pick_visits": "700",
+          "nodes": "1554",
+          "depth": "10",
+          "maps": "1427",
+          "values": "1427",
+          "root_v": "0.918480",
+          "state": "2",
+          "childproofs": "0",
+          "search_us": "161431"
+        },
+        {
+          "reason": "own_vcf",
+          "fallback": "0",
+          "x": "6",
+          "y": "5",
+          "roots": "0",
+          "visited": "0",
+          "visits": "0",
+          "pick_visits": "0",
+          "nodes": "1",
+          "depth": "0",
+          "maps": "0",
+          "values": "0",
+          "root_v": "0.000000",
+          "state": "2",
+          "childproofs": "0",
+          "search_us": "12"
+        }
+      ]
+    },
+    {
+      "id": "RW",
+      "arm": 0,
+      "stage": "complete",
+      "warm_board_sha": "e0d8166f2a98f0a1032110dcf546c39adb96d0c4cbac810beb7487285f9479e9",
+      "warm_xy": [
+        4,
+        7
+      ],
+      "warm_ns": 167294982,
+      "scored_board_sha": "02fb92c6d47039b167e82ca403efb609c146e723caac6c9d03e510b3a716d264",
+      "scored_xy": [
+        6,
+        5
+      ],
+      "scored_ns": 630919,
+      "witness_type": "W",
+      "grade": "W",
+      "exit": 0,
+      "stderr": "",
+      "diagnostics": []
+    },
+    {
+      "id": "DB",
+      "arm": 0,
+      "stage": "complete",
+      "warm_board_sha": "e0d8166f2a98f0a1032110dcf546c39adb96d0c4cbac810beb7487285f9479e9",
+      "warm_xy": [
+        4,
+        7
+      ],
+      "warm_ns": 167292643,
+      "scored_board_sha": "12228f56b47e0b429946d1e07eece6f7493579afdfb2ef8a5bb2362f442dcce3",
+      "scored_xy": [
+        5,
+        7
+      ],
+      "scored_ns": 598520,
+      "witness_type": "W",
+      "grade": "W",
+      "exit": 0,
+      "stderr": "",
+      "diagnostics": []
+    },
+    {
+      "id": "DB",
+      "arm": 1,
+      "stage": "complete",
+      "warm_board_sha": "e0d8166f2a98f0a1032110dcf546c39adb96d0c4cbac810beb7487285f9479e9",
+      "warm_xy": [
+        6,
+        7
+      ],
+      "warm_ns": 161530727,
+      "scored_board_sha": "12228f56b47e0b429946d1e07eece6f7493579afdfb2ef8a5bb2362f442dcce3",
+      "scored_xy": [
+        5,
+        7
+      ],
+      "scored_ns": 50957,
+      "witness_type": "W",
+      "grade": "W",
+      "exit": 0,
+      "stderr": "PUCT1 reason=tree fallback=0 x=6 y=7 roots=217 visited=15 visits=1655 pick_visits=783 nodes=1655 depth=10 maps=1510 values=1510 root_v=0.918480 state=2 childproofs=0 search_us=161377\nPUCT1 reason=own_vcf fallback=0 x=5 y=7 roots=0 visited=0 visits=0 pick_visits=0 nodes=1 depth=0 maps=0 values=0 root_v=0.000000 state=2 childproofs=0 search_us=29\n",
+      "diagnostics": [
+        {
+          "reason": "tree",
+          "fallback": "0",
+          "x": "6",
+          "y": "7",
+          "roots": "217",
+          "visited": "15",
+          "visits": "1655",
+          "pick_visits": "783",
+          "nodes": "1655",
+          "depth": "10",
+          "maps": "1510",
+          "values": "1510",
+          "root_v": "0.918480",
+          "state": "2",
+          "childproofs": "0",
+          "search_us": "161377"
+        },
+        {
+          "reason": "own_vcf",
+          "fallback": "0",
+          "x": "5",
+          "y": "7",
+          "roots": "0",
+          "visited": "0",
+          "visits": "0",
+          "pick_visits": "0",
+          "nodes": "1",
+          "depth": "0",
+          "maps": "0",
+          "values": "0",
+          "root_v": "0.000000",
+          "state": "2",
+          "childproofs": "0",
+          "search_us": "29"
+        }
+      ]
+    },
+    {
+      "id": "DW",
+      "arm": 1,
+      "stage": "complete",
+      "warm_board_sha": "e0d8166f2a98f0a1032110dcf546c39adb96d0c4cbac810beb7487285f9479e9",
+      "warm_xy": [
+        6,
+        7
+      ],
+      "warm_ns": 161502641,
+      "scored_board_sha": "e5be1636b8d574ae388f0c873558281d7bf61a4becd2311a14562634b83d241c",
+      "scored_xy": [
+        3,
+        6
+      ],
+      "scored_ns": 51427,
+      "witness_type": "W",
+      "grade": "W",
+      "exit": 0,
+      "stderr": "PUCT1 reason=tree fallback=0 x=6 y=7 roots=217 visited=15 visits=1666 pick_visits=791 nodes=1666 depth=10 maps=1521 values=1521 root_v=0.918480 state=2 childproofs=0 search_us=161356\nPUCT1 reason=own_vcf fallback=0 x=3 y=6 roots=0 visited=0 visits=0 pick_visits=0 nodes=1 depth=0 maps=0 values=0 root_v=0.000000 state=2 childproofs=0 search_us=28\n",
+      "diagnostics": [
+        {
+          "reason": "tree",
+          "fallback": "0",
+          "x": "6",
+          "y": "7",
+          "roots": "217",
+          "visited": "15",
+          "visits": "1666",
+          "pick_visits": "791",
+          "nodes": "1666",
+          "depth": "10",
+          "maps": "1521",
+          "values": "1521",
+          "root_v": "0.918480",
+          "state": "2",
+          "childproofs": "0",
+          "search_us": "161356"
+        },
+        {
+          "reason": "own_vcf",
+          "fallback": "0",
+          "x": "3",
+          "y": "6",
+          "roots": "0",
+          "visited": "0",
+          "visits": "0",
+          "pick_visits": "0",
+          "nodes": "1",
+          "depth": "0",
+          "maps": "0",
+          "values": "0",
+          "root_v": "0.000000",
+          "state": "2",
+          "childproofs": "0",
+          "search_us": "28"
+        }
+      ]
+    },
+    {
+      "id": "DW",
+      "arm": 0,
+      "stage": "complete",
+      "warm_board_sha": "e0d8166f2a98f0a1032110dcf546c39adb96d0c4cbac810beb7487285f9479e9",
+      "warm_xy": [
+        4,
+        7
+      ],
+      "warm_ns": 167230151,
+      "scored_board_sha": "e5be1636b8d574ae388f0c873558281d7bf61a4becd2311a14562634b83d241c",
+      "scored_xy": [
+        3,
+        6
+      ],
+      "scored_ns": 524890,
+      "witness_type": "W",
+      "grade": "W",
+      "exit": 0,
+      "stderr": "",
+      "diagnostics": []
+    },
+    {
+      "id": "QB",
+      "arm": 0,
+      "stage": "complete",
+      "warm_board_sha": "e0d8166f2a98f0a1032110dcf546c39adb96d0c4cbac810beb7487285f9479e9",
+      "warm_xy": [
+        4,
+        7
+      ],
+      "warm_ns": 167302711,
+      "scored_board_sha": "1a86ada1cb19d79f48ef0b291f302402d9c91dd1c6df7b4a0db18594e975839b",
+      "scored_xy": [
+        7,
+        7
+      ],
+      "scored_ns": 3900417,
+      "witness_type": "QW",
+      "grade": "W",
+      "exit": 0,
+      "stderr": "",
+      "diagnostics": []
+    },
+    {
+      "id": "QB",
+      "arm": 1,
+      "stage": "complete",
+      "warm_board_sha": "e0d8166f2a98f0a1032110dcf546c39adb96d0c4cbac810beb7487285f9479e9",
+      "warm_xy": [
+        6,
+        7
+      ],
+      "warm_ns": 162317677,
+      "scored_board_sha": "1a86ada1cb19d79f48ef0b291f302402d9c91dd1c6df7b4a0db18594e975839b",
+      "scored_xy": [
+        7,
+        7
+      ],
+      "scored_ns": 30196172,
+      "witness_type": "QW",
+      "grade": "W",
+      "exit": 0,
+      "stderr": "PUCT1 reason=tree fallback=0 x=6 y=7 roots=217 visited=15 visits=1411 pick_visits=588 nodes=1411 depth=10 maps=1300 values=1300 root_v=0.918480 state=2 childproofs=0 search_us=162166\nPUCT1 reason=tree_proof fallback=0 x=7 y=7 roots=201 visited=5 visits=490 pick_visits=401 nodes=490 depth=12 maps=282 values=282 root_v=0.886020 state=1 childproofs=0 search_us=30079\n",
+      "diagnostics": [
+        {
+          "reason": "tree",
+          "fallback": "0",
+          "x": "6",
+          "y": "7",
+          "roots": "217",
+          "visited": "15",
+          "visits": "1411",
+          "pick_visits": "588",
+          "nodes": "1411",
+          "depth": "10",
+          "maps": "1300",
+          "values": "1300",
+          "root_v": "0.918480",
+          "state": "2",
+          "childproofs": "0",
+          "search_us": "162166"
+        },
+        {
+          "reason": "tree_proof",
+          "fallback": "0",
+          "x": "7",
+          "y": "7",
+          "roots": "201",
+          "visited": "5",
+          "visits": "490",
+          "pick_visits": "401",
+          "nodes": "490",
+          "depth": "12",
+          "maps": "282",
+          "values": "282",
+          "root_v": "0.886020",
+          "state": "1",
+          "childproofs": "0",
+          "search_us": "30079"
+        }
+      ]
+    },
+    {
+      "id": "QW",
+      "arm": 1,
+      "stage": "complete",
+      "warm_board_sha": "e0d8166f2a98f0a1032110dcf546c39adb96d0c4cbac810beb7487285f9479e9",
+      "warm_xy": [
+        6,
+        7
+      ],
+      "warm_ns": 161477167,
+      "scored_board_sha": "3fe1ac1beb1bd2d0862a0028a4accd43fa6b8da76f3412832fd81840f7ff6489",
+      "scored_xy": [
+        8,
+        8
+      ],
+      "scored_ns": 14199460,
+      "witness_type": "QW",
+      "grade": "W",
+      "exit": 0,
+      "stderr": "PUCT1 reason=tree fallback=0 x=6 y=7 roots=217 visited=15 visits=1481 pick_visits=643 nodes=1481 depth=10 maps=1361 values=1361 root_v=0.918480 state=2 childproofs=0 search_us=161331\nPUCT1 reason=tree_proof fallback=0 x=8 y=8 roots=200 visited=3 visits=404 pick_visits=399 nodes=404 depth=3 maps=205 values=205 root_v=0.831230 state=1 childproofs=0 search_us=14129\n",
+      "diagnostics": [
+        {
+          "reason": "tree",
+          "fallback": "0",
+          "x": "6",
+          "y": "7",
+          "roots": "217",
+          "visited": "15",
+          "visits": "1481",
+          "pick_visits": "643",
+          "nodes": "1481",
+          "depth": "10",
+          "maps": "1361",
+          "values": "1361",
+          "root_v": "0.918480",
+          "state": "2",
+          "childproofs": "0",
+          "search_us": "161331"
+        },
+        {
+          "reason": "tree_proof",
+          "fallback": "0",
+          "x": "8",
+          "y": "8",
+          "roots": "200",
+          "visited": "3",
+          "visits": "404",
+          "pick_visits": "399",
+          "nodes": "404",
+          "depth": "3",
+          "maps": "205",
+          "values": "205",
+          "root_v": "0.831230",
+          "state": "1",
+          "childproofs": "0",
+          "search_us": "14129"
+        }
+      ]
+    },
+    {
+      "id": "QW",
+      "arm": 0,
+      "stage": "complete",
+      "warm_board_sha": "e0d8166f2a98f0a1032110dcf546c39adb96d0c4cbac810beb7487285f9479e9",
+      "warm_xy": [
+        4,
+        7
+      ],
+      "warm_ns": 167267312,
+      "scored_board_sha": "3fe1ac1beb1bd2d0862a0028a4accd43fa6b8da76f3412832fd81840f7ff6489",
+      "scored_xy": [
+        8,
+        8
+      ],
+      "scored_ns": 1434428,
+      "witness_type": "QW",
+      "grade": "W",
+      "exit": 0,
+      "stderr": "",
+      "diagnostics": []
+    }
+  ]
+}
