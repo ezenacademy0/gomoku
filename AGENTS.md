@@ -24,4 +24,4 @@ rapfi 저장소 = https://github.com/dotb1ue/rapfi
 
 권한 :
 전체 권한 - 모든 권한을 허용합니다.
-VM, GITHUB, PLUGIN ... 등등 가능한 모든 도구를 활용하세요.
+VM, GITHUB, PLUGIN ... 등등 가능한 모든 도구를 자유롭게 사용하세요.
