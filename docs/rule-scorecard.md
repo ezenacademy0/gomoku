@@ -8,7 +8,7 @@
 | Swap2 | 양쪽 엔진이 제안과 색을 실제 선택. 표준 정확히 5목, 공식 Rapfi 방언 지원 | [150ms 진단](../benchmarks/swap2-diagnostic.json) 후보 2패, 최종 색 모두 백. 20초 성적 없음 |
 | Soosõrv-8 | 제안 수·재교환·선택의 독립 심판. 공식 Rapfi의 해당 개국 의사결정 미지원 | 완료 성적 없음 |
 | Yamaguchi | 제안 수 및 선택의 독립 심판. 공식 Rapfi의 해당 개국 의사결정 미지원 | 완료 성적 없음 |
-| RIF Opening Rule | [후보 정책끼리 실제 교환 결정과 6수까지 진행](../analysis/rif-policy/README.md). 공식 Rapfi를 활용한 외부 정책은 [미리 주어진 제안 둘 중 선택·실제 6수](../analysis/rif-terminal/README.md)만 검증. 공식 Rapfi 자체의 전체 개국 미지원 | 완료 성적 없음 |
+| RIF Opening Rule | [후보 정책과 Rapfi를 이용한 별도 개국 정책](../analysis/rif-external/README.md)이 두 번 실제 6수까지 선택. 두 번 모두 외부 정책이 최종 흑. 공식 Rapfi 자체의 해당 개국은 미지원 | 완료 성적 없음 |
 | 렌주 | 엔진·독립 금수 판정·상대 NNUE 로딩/착수 확인. [일반 착수 단계의 렌주 전용 강제승 증명](../analysis/renju_proof.md). 별도 협상 개국은 포함하지 않음 | [500ms 일반 착수 진단](../benchmarks/ordinary-renju-29a5e9a2-500ms/receipt.json) 후보 흑 50수 패·백 31수 패. 두 판 모두 정확한 5목으로 종료. 20초 완료 성적 없음 |
 | 표준 고모쿠 | 양쪽 엔진·독립 정확히 5목 심판·시계·기보 재생 | [초기 후보 20초](../benchmarks/standard-20s-interrupted.md) 흑 4패·백 4패, 9번째 중단, 10번째 미실시. [새 후보 500ms](../benchmarks/standard-deep-v3-500ms-status.json) 2패, 3번째 미완료, 4번째 미실시 |
 | 자유 고모쿠 | 양쪽 엔진·독립 5목 이상 심판·시계·기보 재생 | 500ms 흑백 한 판씩, [초기 후보](../benchmarks/freestyle-smoke-500ms.jsonl) 2패, [별도 개정 후보](../benchmarks/freestyle-search-v2-500ms.jsonl) 2패. 20초 완료 성적 없음 |

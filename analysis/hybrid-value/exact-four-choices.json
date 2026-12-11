@@ -1,0 +1,217 @@
+{
+  "cases_sha256": "fa82d6f2c664fac21cbc0a74911482b0ac2312563378d626eb8c853522f1dfda",
+  "control": "38f7a6c9e55388c5263b676d0a9b2fb1a7040b37fee25218aa23ac20f269b919",
+  "hybrid": "85a23307a29ad16ed7a93b61f8e00bbc547f54005420ee016621769130f7643b",
+  "clock": "D3 at max 3000ms, or ordinary wall 150ms. Setup outside each move.",
+  "scope": "Not competition; 9/10 empty cells; objective WDL exact. No independent conclusion about strength or early play.",
+  "rows": [
+    {
+      "engine": 0,
+      "fixed_depth": 3,
+      "move": [
+        9,
+        7
+      ],
+      "wdl": 0,
+      "best": 0,
+      "ns": 1942720,
+      "exit": 0,
+      "id": 1
+    },
+    {
+      "engine": 1,
+      "fixed_depth": 3,
+      "move": [
+        9,
+        7
+      ],
+      "wdl": 0,
+      "best": 0,
+      "ns": 22018058,
+      "exit": 0,
+      "id": 1
+    },
+    {
+      "engine": 0,
+      "fixed_depth": 0,
+      "move": [
+        9,
+        7
+      ],
+      "wdl": 0,
+      "best": 0,
+      "ns": 3034001,
+      "exit": 0,
+      "id": 1
+    },
+    {
+      "engine": 1,
+      "fixed_depth": 0,
+      "move": [
+        9,
+        7
+      ],
+      "wdl": 0,
+      "best": 0,
+      "ns": 33390314,
+      "exit": 0,
+      "id": 1
+    },
+    {
+      "engine": 1,
+      "fixed_depth": 3,
+      "move": [
+        13,
+        7
+      ],
+      "wdl": 1,
+      "best": 1,
+      "ns": 5157432,
+      "exit": 0,
+      "id": 2
+    },
+    {
+      "engine": 0,
+      "fixed_depth": 3,
+      "move": [
+        13,
+        7
+      ],
+      "wdl": 1,
+      "best": 1,
+      "ns": 1670862,
+      "exit": 0,
+      "id": 2
+    },
+    {
+      "engine": 1,
+      "fixed_depth": 0,
+      "move": [
+        13,
+        7
+      ],
+      "wdl": 1,
+      "best": 1,
+      "ns": 13731,
+      "exit": 0,
+      "id": 2
+    },
+    {
+      "engine": 0,
+      "fixed_depth": 0,
+      "move": [
+        13,
+        7
+      ],
+      "wdl": 1,
+      "best": 1,
+      "ns": 1699004,
+      "exit": 0,
+      "id": 2
+    },
+    {
+      "engine": 0,
+      "fixed_depth": 3,
+      "move": [
+        4,
+        13
+      ],
+      "wdl": 0,
+      "best": 0,
+      "ns": 1827437,
+      "exit": 0,
+      "id": 3
+    },
+    {
+      "engine": 1,
+      "fixed_depth": 3,
+      "move": [
+        4,
+        13
+      ],
+      "wdl": 0,
+      "best": 0,
+      "ns": 2739068,
+      "exit": 0,
+      "id": 3
+    },
+    {
+      "engine": 0,
+      "fixed_depth": 0,
+      "move": [
+        4,
+        13
+      ],
+      "wdl": 0,
+      "best": 0,
+      "ns": 2725307,
+      "exit": 0,
+      "id": 3
+    },
+    {
+      "engine": 1,
+      "fixed_depth": 0,
+      "move": [
+        4,
+        13
+      ],
+      "wdl": 0,
+      "best": 0,
+      "ns": 15382033,
+      "exit": 0,
+      "id": 3
+    },
+    {
+      "engine": 1,
+      "fixed_depth": 3,
+      "move": [
+        6,
+        7
+      ],
+      "wdl": 0,
+      "best": 0,
+      "ns": 22915,
+      "exit": 0,
+      "id": 4
+    },
+    {
+      "engine": 0,
+      "fixed_depth": 3,
+      "move": [
+        6,
+        7
+      ],
+      "wdl": 0,
+      "best": 0,
+      "ns": 1783571,
+      "exit": 0,
+      "id": 4
+    },
+    {
+      "engine": 1,
+      "fixed_depth": 0,
+      "move": [
+        6,
+        7
+      ],
+      "wdl": 0,
+      "best": 0,
+      "ns": 43875154,
+      "exit": 0,
+      "id": 4
+    },
+    {
+      "engine": 0,
+      "fixed_depth": 0,
+      "move": [
+        6,
+        7
+      ],
+      "wdl": 0,
+      "best": 0,
+      "ns": 3233240,
+      "exit": 0,
+      "id": 4
+    }
+  ]
+}

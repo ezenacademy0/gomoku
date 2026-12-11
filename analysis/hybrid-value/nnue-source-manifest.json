@@ -1,0 +1,41 @@
+{
+  "upstream": "1be1551ced57e38d53ed58f6d74bf6f8b4bdc230",
+  "net": "918b757a129258e9e765f77fe17d507c2bb1a60b",
+  "readme_url": "https://raw.githubusercontent.com/dotb1ue/rapfi-networks/918b757a129258e9e765f77fe17d507c2bb1a60b/README.md",
+  "license_url": "https://raw.githubusercontent.com/dotb1ue/rapfi-networks/918b757a129258e9e765f77fe17d507c2bb1a60b/LICENSE",
+  "license_sha256": "084bc2aebf95358b73255bd38213fdb27bfd19c6819ae7c1d0679400cf01cea1",
+  "weights": [
+    {
+      "file": "mix9svqfreestyle_bsmix.bin.lz4",
+      "local_sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+      "git_blob": "af04ad2bbb1d95aa5721921627294ef30fdbb0b2",
+      "pinned_paths": [
+        "mix9svq/mix9svqfreestyle_bsmix.bin.lz4"
+      ]
+    },
+    {
+      "file": "mix9svqrenju_bs15_black.bin.lz4",
+      "local_sha256": "7ab8c974c30da07717ce6a504616a62ac8c981500503f0ced0fadefd3f46c5ec",
+      "git_blob": "cf62d3ce5d31fa8e2a516ee06752b39314670a3f",
+      "pinned_paths": [
+        "mix9svq/mix9svqrenju_bs15_black.bin.lz4"
+      ]
+    },
+    {
+      "file": "mix9svqrenju_bs15_white.bin.lz4",
+      "local_sha256": "a31f318518d3b5630489054d9eb013fd5353c553999640c2bcfd8d95e6fe4e4e",
+      "git_blob": "e90bde41d7d4d4d77d86e033c1c633ff9ce1bbbd",
+      "pinned_paths": [
+        "mix9svq/mix9svqrenju_bs15_white.bin.lz4"
+      ]
+    },
+    {
+      "file": "mix9svqstandard_bs15.bin.lz4",
+      "local_sha256": "84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d",
+      "git_blob": "2be689a99baa98c3dc9a95d3211c5c0bb54ee11d",
+      "pinned_paths": [
+        "mix9svq/mix9svqstandard_bs15.bin.lz4"
+      ]
+    }
+  ]
+}
