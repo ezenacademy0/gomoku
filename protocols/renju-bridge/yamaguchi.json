@@ -1,0 +1,46 @@
+{
+  "rule": "yamaguchi",
+  "mode": "renju-negotiated-adapter-smoke-v1",
+  "qualification": false,
+  "native": false,
+  "candidate_seats": [
+    "A",
+    "B"
+  ],
+  "paired_colors_required": false,
+  "fail_stop": true,
+  "rule_id": 4,
+  "size": 15,
+  "baseline_sha256": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468",
+  "candidate_sha256": "6600175b328f9b3cec60ef4f399b29545da3473c939dbd1f24524647e649d52b",
+  "assets": {
+    "config.toml": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c",
+    "model210901.bin": "b3425ab5dbb73b25aad6f1c816e4700438c1fca265bf7a9c42aa3c2c006444af",
+    "mix9svqstandard_bs15.bin.lz4": "84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d",
+    "mix9svqfreestyle_bsmix.bin.lz4": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+    "mix9svqrenju_bs15_black.bin.lz4": "7ab8c974c30da07717ce6a504616a62ac8c981500503f0ced0fadefd3f46c5ec",
+    "mix9svqrenju_bs15_white.bin.lz4": "a31f318518d3b5630489054d9eb013fd5353c553999640c2bcfd8d95e6fe4e4e"
+  },
+  "adapter": "rapfi-negotiated-multipv-v1",
+  "action_ms": 20000,
+  "opening": {
+    "threads": 1,
+    "hash_kib": 16384,
+    "depth": 3,
+    "strength": 100,
+    "pondering": false,
+    "database": false,
+    "last_ply": 6
+  },
+  "ordinary": {
+    "turn_ms": 500,
+    "margin_ms": 150,
+    "engine_ms": 350,
+    "threads": 2,
+    "hash_kib": 131072,
+    "strength": 100,
+    "pondering": false
+  },
+  "post_opening_first_ply": 7,
+  "affinity_size": 2
+}
