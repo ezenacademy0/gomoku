@@ -1,0 +1,337 @@
+--- /dev/null
++++ b/Rapfi/command/caroguard.h
+@@ -0,0 +1,221 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// New 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/caro-root.md.
++#pragma once
++
++#include <array>
++#include <bitset>
++#include <cstddef>
++#include <istream>
++#include <string>
++#include <vector>
++
++// A root guard, not a new Rule or network. The search still uses Standard.
++// This implementation uses ray walks, independent of the Python window oracle.
++namespace Command::CaroGuard {
++
++inline constexpr int Size  = 15;
++inline constexpr int Cells = Size * Size;
++inline constexpr int Axes[][2] = {{1, 0}, {0, 1}, {1, 1}, {1, -1}};
++using Mask = std::bitset<Cells>;
++
++struct Choice
++{
++    int         point = -1;
++    const char *reason = "invalid";
++    bool        wins = false;
++};
++
++class Position
++{
++    // This small private board uses 0 = empty, 1 = Black and 2 = White.
++    std::array<int, Cells> stones {};
++    int                    ply = 0;
++
++    static int at(int x, int y)
++    {
++        return 0 <= x && x < Size && 0 <= y && y < Size ? y * Size + x : -1;
++    }
++
++    int occupant(int p) const { return p < 0 ? -1 : stones[p]; }
++    int side() const { return 1 + ply % 2; }
++
++    struct Line
++    {
++        bool win = false;
++        int  cap = -1;
++    };
++
++    // Pretend an empty point is filled. Walk to the first non-friendly
++    // cell at each end. A wall is neither a cap nor a playable response.
++    Line line(int p, int color, int dx, int dy) const
++    {
++        int count = 1;
++        auto end = [&](int sign) {
++            int x = p % Size, y = p / Size;
++            for (;;) {
++                x += sign * dx;
++                y += sign * dy;
++                int q = at(x, y);
++                if (occupant(q) != color)
++                    return q;
++                ++count;
++            }
++        };
++        const int a = end(-1);
++        const int b = end(1);
++        if (count != 5)
++            return {};
++        const int enemy = 3 - color;
++        if (occupant(a) == enemy && occupant(b) == enemy)
++            return {};
++        if (occupant(a) == enemy && occupant(b) == 0)
++            return {true, b};
++        if (occupant(b) == enemy && occupant(a) == 0)
++            return {true, a};
++        return {true, -1};
++    }
++
++    struct Threats
++    {
++        Mask gaps, replies;
++        Threats() { replies.set(); }
++
++        // Intersect per line, not per gap: a single gap can win on two axes.
++        void add(int p, Line l)
++        {
++            if (!l.win)
++                return;
++            gaps.set(p);
++            Mask stop;
++            stop.set(p);
++            if (l.cap >= 0)
++                stop.set(l.cap);
++            replies &= stop;
++        }
++    };
++
++    Threats threats(int color) const
++    {
++        Threats t;
++        for (int p = 0; p < Cells; ++p)
++            if (!stones[p])
++                for (const auto &d : Axes)
++                    t.add(p, line(p, color, d[0], d[1]));
++        return t;
++    }
++
++    // Called only when there was no winning move. Thus every new winning
++    // line must contain first: scan at most four cells each way, on its axis.
++    // The first move has already been checked against all opposing wins.
++    bool fork(int first)
++    {
++        stones[first] = side();
++        Threats t;
++        for (const auto &d : Axes) {
++            for (int k = -4; k <= 4; ++k) {
++                int p = at(first % Size + k * d[0], first / Size + k * d[1]);
++                if (occupant(p) == 0)
++                    t.add(p, line(p, side(), d[0], d[1]));
++            }
++        }
++        stones[first] = 0;
++        return t.gaps.any() && t.replies.none();
++    }
++
++    // Preserve any matching proposal, then prefer center, then row-major.
++    static int pick(const Mask &moves, int raw)
++    {
++        if (moves[raw])
++            return raw;
++        int best = -1, distance = Cells;
++        for (int p = 0; p < Cells; ++p) {
++            if (!moves[p])
++                continue;
++            int x = p % Size - 7, y = p / Size - 7;
++            if (x * x + y * y < distance) {
++                best = p;
++                distance = x * x + y * y;
++            }
++        }
++        return best;
++    }
++
++public:
++    // Only nonterminal histories are admissible for a new decision.
++    bool append(int p)
++    {
++        if (p < 0 || p >= Cells || stones[p] || ply >= Cells - 1)
++            return false;
++        for (const auto &d : Axes)
++            if (line(p, side(), d[0], d[1]).win)
++                return false;
++        stones[p] = side();
++        ++ply;
++        return true;
++    }
++
++    Choice decide(int raw)
++    {
++        if (raw < 0 || raw >= Cells || stones[raw])
++            return {};
++        Threats ours = threats(side());
++        if (ours.gaps.any())
++            return {pick(ours.gaps, raw), "win-now", true};
++
++        Threats theirs = threats(3 - side());
++        Mask forks;
++        if (ply / 2 >= 3)
++            for (int p = 0; p < Cells; ++p)
++                if (!stones[p] && theirs.replies[p] && fork(p))
++                    forks.set(p);
++        if (forks.any())
++            return {pick(forks, raw), "forced-win-in-three", false};
++        if (!theirs.gaps.any())
++            return {raw, "proposal", false};
++        if (theirs.replies.any())
++            return {pick(theirs.replies, raw), "parry", false};
++        // This does not terminate a game. Only a played exact five can win.
++        return {raw, "no-parry", false};
++    }
++};
++
++// One complete chronological BOARD payload, relative colors (1=self, 2=other).
++// Unlike the generic parser, never add passes or discard a malformed row.
++inline bool readHistory(std::istream &in, std::vector<int> &moves)
++{
++    Position pos;
++    int      last = 0;
++    bool     good = true;
++    moves.clear();
++    for (std::string s; in >> s;) {
++        if (s == "DONE")
++            return good && last != 1;
++        if (!good)
++            continue;  // drain this request without changing the live board
++
++        std::size_t i = 0;
++        auto coord = [&]() {
++            if (i >= s.size() || s[i] < '0' || s[i] > '9')
++                return -1;
++            int n = s[i++] - '0';
++            if (i < s.size() && s[i] >= '0' && s[i] <= '9') {
++                if (!n)
++                    return -1;
++                n = n * 10 + s[i++] - '0';
++            }
++            return n < Size && i < s.size() && s[i++] == ',' ? n : -1;
++        };
++        const int x = coord();
++        const int y = coord();
++        if (x < 0 || y < 0 || i + 1 != s.size() || (s[i] != '1' && s[i] != '2')
++            || last == s[i] - '0' || !pos.append(y * Size + x)) {
++            good = false;
++            continue;
++        }
++        last = s[i] - '0';
++        moves.push_back(y * Size + x);
++    }
++    return false;  // missing DONE
++}
++
++}  // namespace Command::CaroGuard
+--- a/Rapfi/command/gomocup.cpp
++++ b/Rapfi/command/gomocup.cpp
+@@ -32,6 +32,7 @@
+ #include "../search/searcher.h"
+ #include "../search/searchthread.h"
+ #include "../tuning/tunemap.h"
++#include "caroguard.h"
+ #include "command.h"
+ #include "dbcommand.h"
+ 
+@@ -98,6 +99,7 @@
+     }
+ }
+ 
++template <void (*Commit)(ActionType, Pos) = sendActionAndUpdateBoard>
+ void think(Board                             &board,
+            uint16_t                           multiPV     = 1,
+            Search::SearchOptions::BalanceMode balanceMode = Search::SearchOptions::BALANCE_NONE,
+@@ -133,7 +135,7 @@
+         std::lock_guard<std::mutex> lock(protocolMutex);
+ #endif
+ 
+-        sendActionAndUpdateBoard(Search::Engine.ctx.resultAction, Search::Engine.ctx.bestMove);
++        Commit(Search::Engine.ctx.resultAction, Search::Engine.ctx.bestMove);
+         thinking = false;
+ 
+         // Subtract used match time
+@@ -722,6 +724,66 @@
+     options.proThirdDistance = 0;
+ }
+ 
++/// The Standard principal variation and value describe the proposal only.
++/// Commit exactly one corrected move, under the normal protocol callback lock.
++void sendCaroAction(ActionType action, Pos raw)
++{
++    if (action != ActionType::Move || !board->isInBoard(raw) || !board->isLegal(raw)) {
++        ERRORL("YXCARO: invalid Standard proposal.");
++        return;
++    }
++
++    CaroGuard::Position position;
++    for (int i = 0; i < board->ply(); ++i) {
++        Pos p = board->getHistoryMove(i);
++        if (!board->isInBoard(p) || !position.append(p.y() * CaroGuard::Size + p.x())) {
++            ERRORL("YXCARO: inconsistent position.");
++            return;
++        }
++    }
++    auto pick = position.decide(raw.y() * CaroGuard::Size + raw.x());
++    if (pick.point < 0 || pick.point >= CaroGuard::Cells) {
++        ERRORL("YXCARO: invalid root decision.");
++        return;
++    }
++    Pos selected(pick.point % CaroGuard::Size, pick.point / CaroGuard::Size);
++    if (!board->isLegal(selected)) {
++        ERRORL("YXCARO: occupied root decision.");
++        return;
++    }
++    MESSAGEL("CARO root-v1 standard " << raw.x() << ',' << raw.y() << ' ' << pick.reason
++                                     << ' ' << (pick.wins ? 1 : 0));
++    sendActionAndUpdateBoard(ActionType::Move, selected);
++}
++
++/// One request, not a persistent rule switch. Read through DONE even on error.
++void caroRoot()
++{
++    std::vector<int> history;
++    if (!CaroGuard::readHistory(std::cin, history)) {
++        ERRORL("YXCARO: expected a complete, chronological, nonterminal Caro history.");
++        return;
++    }
++    if (!board || board->size() != CaroGuard::Size || options.rule.rule != STANDARD
++        || options.rule.opRule != GameRule::FREEOPEN
++        || Config::GeneralCfg.ioCoordMode != CoordConversionMode::NONE) {
++        ERRORL("YXCARO requires START 15, INFO rule 1 and unconverted coordinates.");
++        return;
++    }
++    if (!dynamic_cast<Search::AB::ABSearcher *>(Search::Engine.searcher())
++        || Search::Engine.dbStorage() || !options.blockMoves.empty() || options.pondering
++        || Search::Engine.ctx.inPonder || options.proThirdDistance || options.maxMoves < 225
++        || Config::GeneralCfg.reloadConfigEachMove) {
++        ERRORL("YXCARO needs ordinary alpha-beta without database, masks, pondering or reload.");
++        return;
++    }
++    board->newGame(options.rule);
++    for (int p : history)
++        board->move(options.rule, Pos(p % CaroGuard::Size, p / CaroGuard::Size));
++
++    think<sendCaroAction>(*board);
++}
++
+ void swap2board()
+ {
+     options.rule.opRule = GameRule::SWAP2;
+@@ -938,6 +1000,7 @@
+     else if (cmd == "YXSEARCHDEFEND")      CheckBoardOK(searchDefend);
+     else if (cmd == "YXDBSPLIT")           CheckBoardOK([] { auto ctx = dbCommandContext(); splitDatabase(ctx); });
+     else if (cmd == "YXDBMERGE")           CheckBoardOK([] { auto ctx = dbCommandContext(); mergeDatabase(ctx); });
++    else if (cmd == "YXCARO")              caroRoot();
+     else if (cmd == "YXPRO")               CheckBoardOK([] { proOpening(3); });
+     else if (cmd == "YXLONGPRO")           CheckBoardOK([] { proOpening(4); });
+     else if (cmd == "SWAP2BOARD")          CheckBoardOK(swap2board);
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -124,7 +124,7 @@
+ {
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1\", ";
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Caro-root-v1\", ";
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+     return ss.str();

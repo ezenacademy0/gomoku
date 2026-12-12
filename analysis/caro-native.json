@@ -1,0 +1,1491 @@
+{
+  "rule": "caro-exact5-enemy-caps",
+  "qualification": false,
+  "games": 0,
+  "native_full_search": false,
+  "depth": 6,
+  "threads": 1,
+  "strength": 100,
+  "rows": {
+    "capped-gap": {
+      "moves": [
+        [
+          4,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "baseline": {
+        "xy": [
+          6,
+          7
+        ],
+        "trace_sha256": "d51a3bd80767b127d8bd5d7b54b4df3f0e1c8fb213eec4411e89063646859cda",
+        "depths": [
+          1
+        ]
+      },
+      "off": {
+        "xy": [
+          6,
+          7
+        ],
+        "trace_sha256": "d51a3bd80767b127d8bd5d7b54b4df3f0e1c8fb213eec4411e89063646859cda",
+        "depths": [
+          1
+        ]
+      },
+      "guarded": {
+        "xy": [
+          6,
+          7
+        ],
+        "trace_sha256": "d51a3bd80767b127d8bd5d7b54b4df3f0e1c8fb213eec4411e89063646859cda",
+        "depths": [
+          1
+        ],
+        "raw": [
+          6,
+          7
+        ],
+        "reason": "proposal",
+        "win": false
+      }
+    },
+    "after-capped-five": {
+      "moves": [
+        [
+          4,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "baseline": {
+        "xy": [
+          12,
+          3
+        ],
+        "trace_sha256": "7a015baa908d29cc53f2072435a63183afa7c3d31ee761a9a0fde762071b9503",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "off": {
+        "xy": [
+          12,
+          3
+        ],
+        "trace_sha256": "7a015baa908d29cc53f2072435a63183afa7c3d31ee761a9a0fde762071b9503",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "guarded": {
+        "xy": [
+          12,
+          3
+        ],
+        "trace_sha256": "7a015baa908d29cc53f2072435a63183afa7c3d31ee761a9a0fde762071b9503",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "raw": [
+          12,
+          3
+        ],
+        "reason": "proposal",
+        "win": false
+      }
+    },
+    "false-win-must-defend": {
+      "moves": [
+        [
+          4,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "baseline": {
+        "xy": [
+          6,
+          7
+        ],
+        "trace_sha256": "d51a3bd80767b127d8bd5d7b54b4df3f0e1c8fb213eec4411e89063646859cda",
+        "depths": [
+          1
+        ]
+      },
+      "off": {
+        "xy": [
+          6,
+          7
+        ],
+        "trace_sha256": "d51a3bd80767b127d8bd5d7b54b4df3f0e1c8fb213eec4411e89063646859cda",
+        "depths": [
+          1
+        ]
+      },
+      "guarded": {
+        "xy": [
+          3,
+          6
+        ],
+        "trace_sha256": "d51a3bd80767b127d8bd5d7b54b4df3f0e1c8fb213eec4411e89063646859cda",
+        "depths": [
+          1
+        ],
+        "raw": [
+          6,
+          7
+        ],
+        "reason": "parry",
+        "win": false
+      }
+    },
+    "gap-or-outer-cap": {
+      "moves": [
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "baseline": {
+        "xy": [
+          5,
+          7
+        ],
+        "trace_sha256": "e53a5f24eac5d161cfa35aa8a530d30a3d27cd48707d542b7262bd0cad594401",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "off": {
+        "xy": [
+          5,
+          7
+        ],
+        "trace_sha256": "e53a5f24eac5d161cfa35aa8a530d30a3d27cd48707d542b7262bd0cad594401",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "guarded": {
+        "xy": [
+          5,
+          7
+        ],
+        "trace_sha256": "e53a5f24eac5d161cfa35aa8a530d30a3d27cd48707d542b7262bd0cad594401",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "raw": [
+          5,
+          7
+        ],
+        "reason": "parry",
+        "win": false
+      }
+    },
+    "unique-shared-cap": {
+      "moves": [
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          8,
+          6
+        ]
+      ],
+      "baseline": {
+        "xy": [
+          8,
+          4
+        ],
+        "trace_sha256": "cf4f82fdc727810dcf3353633b28ea6f32c7509841ef581d5b10062dfe9e6145",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "off": {
+        "xy": [
+          8,
+          4
+        ],
+        "trace_sha256": "cf4f82fdc727810dcf3353633b28ea6f32c7509841ef581d5b10062dfe9e6145",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "guarded": {
+        "xy": [
+          8,
+          7
+        ],
+        "trace_sha256": "cf4f82fdc727810dcf3353633b28ea6f32c7509841ef581d5b10062dfe9e6145",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "raw": [
+          8,
+          4
+        ],
+        "reason": "parry",
+        "win": false
+      }
+    },
+    "board-edge": {
+      "moves": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          12,
+          12
+        ]
+      ],
+      "baseline": {
+        "xy": [
+          4,
+          7
+        ],
+        "trace_sha256": "e4d59c314736e0583dc13426c991fea1f2e577b314a602a4fede006c9128548f",
+        "depths": [
+          1
+        ]
+      },
+      "off": {
+        "xy": [
+          4,
+          7
+        ],
+        "trace_sha256": "e4d59c314736e0583dc13426c991fea1f2e577b314a602a4fede006c9128548f",
+        "depths": [
+          1
+        ]
+      },
+      "guarded": {
+        "xy": [
+          4,
+          7
+        ],
+        "trace_sha256": "e4d59c314736e0583dc13426c991fea1f2e577b314a602a4fede006c9128548f",
+        "depths": [
+          1
+        ],
+        "raw": [
+          4,
+          7
+        ],
+        "reason": "win-now",
+        "win": true
+      }
+    },
+    "overline-gap": {
+      "moves": [
+        [
+          3,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "baseline": {
+        "xy": [
+          8,
+          8
+        ],
+        "trace_sha256": "2ffd9f924222420156d446ed6f5a4c5102778e046df8ff08b76fd12a8ddc9d3d",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "off": {
+        "xy": [
+          8,
+          8
+        ],
+        "trace_sha256": "2ffd9f924222420156d446ed6f5a4c5102778e046df8ff08b76fd12a8ddc9d3d",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "guarded": {
+        "xy": [
+          8,
+          8
+        ],
+        "trace_sha256": "2ffd9f924222420156d446ed6f5a4c5102778e046df8ff08b76fd12a8ddc9d3d",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "raw": [
+          8,
+          8
+        ],
+        "reason": "proposal",
+        "win": false
+      }
+    },
+    "real-fork": {
+      "moves": [
+        [
+          5,
+          7
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          13,
+          3
+        ]
+      ],
+      "baseline": {
+        "xy": [
+          7,
+          7
+        ],
+        "trace_sha256": "a806a6d5b56bf2143d5fc1f7cfec6bb4f5d7c6b87193f43115790279adf98205",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "off": {
+        "xy": [
+          7,
+          7
+        ],
+        "trace_sha256": "a806a6d5b56bf2143d5fc1f7cfec6bb4f5d7c6b87193f43115790279adf98205",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "guarded": {
+        "xy": [
+          7,
+          7
+        ],
+        "trace_sha256": "a806a6d5b56bf2143d5fc1f7cfec6bb4f5d7c6b87193f43115790279adf98205",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "raw": [
+          7,
+          7
+        ],
+        "reason": "forced-win-in-three",
+        "win": false
+      }
+    },
+    "false-fork": {
+      "moves": [
+        [
+          5,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "baseline": {
+        "xy": [
+          7,
+          7
+        ],
+        "trace_sha256": "a806a6d5b56bf2143d5fc1f7cfec6bb4f5d7c6b87193f43115790279adf98205",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "off": {
+        "xy": [
+          7,
+          7
+        ],
+        "trace_sha256": "a806a6d5b56bf2143d5fc1f7cfec6bb4f5d7c6b87193f43115790279adf98205",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "guarded": {
+        "xy": [
+          7,
+          7
+        ],
+        "trace_sha256": "a806a6d5b56bf2143d5fc1f7cfec6bb4f5d7c6b87193f43115790279adf98205",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "raw": [
+          7,
+          7
+        ],
+        "reason": "proposal",
+        "win": false
+      }
+    },
+    "no-parry": {
+      "moves": [
+        [
+          5,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "baseline": {
+        "xy": [
+          9,
+          7
+        ],
+        "trace_sha256": "70cf868d6988289b724e3efb447a2abaaae55ee119ab9a487ffd2d6be0e51cb5",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "off": {
+        "xy": [
+          9,
+          7
+        ],
+        "trace_sha256": "70cf868d6988289b724e3efb447a2abaaae55ee119ab9a487ffd2d6be0e51cb5",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "guarded": {
+        "xy": [
+          9,
+          7
+        ],
+        "trace_sha256": "70cf868d6988289b724e3efb447a2abaaae55ee119ab9a487ffd2d6be0e51cb5",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "raw": [
+          9,
+          7
+        ],
+        "reason": "no-parry",
+        "win": false
+      }
+    },
+    "live-and-capped": {
+      "moves": [
+        [
+          4,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "baseline": {
+        "xy": [
+          6,
+          7
+        ],
+        "trace_sha256": "d51a3bd80767b127d8bd5d7b54b4df3f0e1c8fb213eec4411e89063646859cda",
+        "depths": [
+          1
+        ]
+      },
+      "off": {
+        "xy": [
+          6,
+          7
+        ],
+        "trace_sha256": "d51a3bd80767b127d8bd5d7b54b4df3f0e1c8fb213eec4411e89063646859cda",
+        "depths": [
+          1
+        ]
+      },
+      "guarded": {
+        "xy": [
+          4,
+          8
+        ],
+        "trace_sha256": "d51a3bd80767b127d8bd5d7b54b4df3f0e1c8fb213eec4411e89063646859cda",
+        "depths": [
+          1
+        ],
+        "raw": [
+          6,
+          7
+        ],
+        "reason": "win-now",
+        "win": true
+      }
+    },
+    "same-gap-two-lines": {
+      "moves": [
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "baseline": {
+        "xy": [
+          5,
+          7
+        ],
+        "trace_sha256": "73dcfaccaefd9ada8df2f79a36697a9a4d58b75158af9fa2fb96384c80a41699",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "off": {
+        "xy": [
+          5,
+          7
+        ],
+        "trace_sha256": "73dcfaccaefd9ada8df2f79a36697a9a4d58b75158af9fa2fb96384c80a41699",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "guarded": {
+        "xy": [
+          5,
+          7
+        ],
+        "trace_sha256": "73dcfaccaefd9ada8df2f79a36697a9a4d58b75158af9fa2fb96384c80a41699",
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "raw": [
+          5,
+          7
+        ],
+        "reason": "parry",
+        "win": false
+      }
+    },
+    "capped-race-synthetic": {
+      "moves": [
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "baseline": {
+        "xy": [
+          6,
+          3
+        ],
+        "trace_sha256": "67fecd85b1e4c20ea0986c9773418fb4dcfe1d2e0d0016d81cd8b243c2206577",
+        "depths": [
+          1
+        ]
+      },
+      "off": {
+        "xy": [
+          6,
+          3
+        ],
+        "trace_sha256": "67fecd85b1e4c20ea0986c9773418fb4dcfe1d2e0d0016d81cd8b243c2206577",
+        "depths": [
+          1
+        ]
+      },
+      "guarded": {
+        "xy": [
+          7,
+          10
+        ],
+        "trace_sha256": "67fecd85b1e4c20ea0986c9773418fb4dcfe1d2e0d0016d81cd8b243c2206577",
+        "depths": [
+          1
+        ],
+        "raw": [
+          6,
+          3
+        ],
+        "reason": "forced-win-in-three",
+        "win": false
+      }
+    }
+  },
+  "hashes": {
+    "baseline": "6600175b328f9b3cec60ef4f399b29545da3473c939dbd1f24524647e649d52b",
+    "candidate": "c57cb2f87e728a002643090a32be873217b0a939bc5f328c9660161bade467d6",
+    "config.toml": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c",
+    "model210901.bin": "b3425ab5dbb73b25aad6f1c816e4700438c1fca265bf7a9c42aa3c2c006444af",
+    "mix9svqstandard_bs15.bin.lz4": "84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d"
+  },
+  "baseline": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+  "ordinary_lab1": {
+    "standard": {
+      "xy": [
+        8,
+        6
+      ],
+      "trace_sha256": "00adc758892a955233ec2acf1e478256f9536cd265611eb125f94d6716194b6b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "pro": {
+      "xy": [
+        4,
+        3
+      ],
+      "trace_sha256": "cda58664ba8a1b1c383c4f9d4846ba8e8cc7a7aeb1da5a54e9279b6ab7da241a",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "long-pro": {
+      "xy": [
+        11,
+        6
+      ],
+      "trace_sha256": "0537f86d50994eda9e384d9c79ebf2225643702d7f367840a25e10d920ceb8aa",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "freestyle": {
+      "xy": [
+        8,
+        9
+      ],
+      "trace_sha256": "e1a84240343006915d7db6ddb248e9233a5b6b6725eb1660b23f90b6e526305b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "renju": {
+      "xy": [
+        8,
+        9
+      ],
+      "trace_sha256": "103bef694d022d9413641f75905542814a706fd20779f3795ba7606acb282c9e",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "standard-after": {
+      "xy": [
+        8,
+        6
+      ],
+      "trace_sha256": "00adc758892a955233ec2acf1e478256f9536cd265611eb125f94d6716194b6b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "candidate": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 1 Caro-root-v1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+  "ordinary_before": {
+    "standard": {
+      "xy": [
+        8,
+        6
+      ],
+      "trace_sha256": "00adc758892a955233ec2acf1e478256f9536cd265611eb125f94d6716194b6b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "pro": {
+      "xy": [
+        4,
+        3
+      ],
+      "trace_sha256": "cda58664ba8a1b1c383c4f9d4846ba8e8cc7a7aeb1da5a54e9279b6ab7da241a",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "long-pro": {
+      "xy": [
+        11,
+        6
+      ],
+      "trace_sha256": "0537f86d50994eda9e384d9c79ebf2225643702d7f367840a25e10d920ceb8aa",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "freestyle": {
+      "xy": [
+        8,
+        9
+      ],
+      "trace_sha256": "e1a84240343006915d7db6ddb248e9233a5b6b6725eb1660b23f90b6e526305b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "renju": {
+      "xy": [
+        8,
+        9
+      ],
+      "trace_sha256": "103bef694d022d9413641f75905542814a706fd20779f3795ba7606acb282c9e",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "standard-after": {
+      "xy": [
+        8,
+        6
+      ],
+      "trace_sha256": "00adc758892a955233ec2acf1e478256f9536cd265611eb125f94d6716194b6b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "rejections": {
+    "bad-packet-0": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-1": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-2": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-3": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-4": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-5": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-6": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-7": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-8": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-9": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-10": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-11": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-12": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-13": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "bad-packet-14": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "freestyle": "ERROR YXCARO requires START 15, INFO rule 1 and unconverted coordinates.",
+    "renju": "ERROR YXCARO requires START 15, INFO rule 1 and unconverted coordinates.",
+    "mask": "ERROR YXCARO needs ordinary alpha-beta without database, masks, pondering or reload.",
+    "ponder": "ERROR YXCARO needs ordinary alpha-beta without database, masks, pondering or reload.",
+    "cutoff": "ERROR YXCARO needs ordinary alpha-beta without database, masks, pondering or reload.",
+    "wrong-size": "ERROR YXCARO requires START 15, INFO rule 1 and unconverted coordinates."
+  },
+  "recovery": {
+    "selected": [
+      8,
+      7
+    ],
+    "raw": [
+      8,
+      4
+    ],
+    "bad": "ERROR YXCARO: expected a complete, chronological, nonterminal Caro history.",
+    "occupied": "ERROR Coord is not valid or empty.",
+    "reply": {
+      "xy": [
+        5,
+        7
+      ],
+      "trace_sha256": "5e051a9aa7366b5023767dba639b8883fced31329063554f05dfefd5b041c424",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "fresh": {
+      "xy": [
+        12,
+        3
+      ],
+      "trace_sha256": "7a015baa908d29cc53f2072435a63183afa7c3d31ee761a9a0fde762071b9503",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "raw": [
+        12,
+        3
+      ],
+      "reason": "proposal",
+      "win": false
+    }
+  },
+  "ordinary_after": {
+    "standard": {
+      "xy": [
+        8,
+        6
+      ],
+      "trace_sha256": "00adc758892a955233ec2acf1e478256f9536cd265611eb125f94d6716194b6b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "pro": {
+      "xy": [
+        4,
+        3
+      ],
+      "trace_sha256": "cda58664ba8a1b1c383c4f9d4846ba8e8cc7a7aeb1da5a54e9279b6ab7da241a",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "long-pro": {
+      "xy": [
+        11,
+        6
+      ],
+      "trace_sha256": "0537f86d50994eda9e384d9c79ebf2225643702d7f367840a25e10d920ceb8aa",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "freestyle": {
+      "xy": [
+        8,
+        9
+      ],
+      "trace_sha256": "e1a84240343006915d7db6ddb248e9233a5b6b6725eb1660b23f90b6e526305b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "renju": {
+      "xy": [
+        8,
+        9
+      ],
+      "trace_sha256": "103bef694d022d9413641f75905542814a706fd20779f3795ba7606acb282c9e",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "standard-after": {
+      "xy": [
+        8,
+        6
+      ],
+      "trace_sha256": "00adc758892a955233ec2acf1e478256f9536cd265611eb125f94d6716194b6b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "summary": {
+    "cases": 13,
+    "overrides": 4,
+    "reasons": {
+      "proposal": 4,
+      "parry": 4,
+      "win-now": 2,
+      "forced-win-in-three": 2,
+      "no-parry": 1
+    },
+    "rejections": 21
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "rule": "caro-exact5-enemy-caps",
+  "native_full_search": false,
+  "games": 0,
+  "qualification": false,
+  "sanitizer": false,
+  "samples": {
+    "all-legal-proposals": 2796,
+    "symmetry-and-color": 208,
+    "random-legal": 288,
+    "last-empty": 1,
+    "invalid": 19
+  },
+  "decisions": {
+    "proposal": 1109,
+    "parry": 924,
+    "win-now": 546,
+    "forced-win-in-three": 475,
+    "no-parry": 239
+  },
+  "total": 3312,
+  "input_sha256": "921b3a9bdcdb989781acab47de125dc89a49b02b54e81b5c89fee884b6fd7920",
+  "output_sha256": "126e55dc7457f10b96ebbedc21a445777f7562903e38ea332dea359e14d08e60",
+  "header_sha256": "e5cf49d141ad8121d7d4edfdb6b5c4af8d52580e08c6fc978968649a7ea6f755"
+}
