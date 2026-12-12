@@ -1,0 +1,422 @@
+{
+  "baseline": "6600175b328f9b3cec60ef4f399b29545da3473c939dbd1f24524647e649d52b",
+  "engine": "47d8ef15ef1a0829332dbc5df308a31eec03a0e9373c29c6e2cd4b59645244c1",
+  "side": "White",
+  "threads": 1,
+  "max_depth": 39,
+  "hash_kib": 131072,
+  "trials": [
+    {
+      "symmetry": 0,
+      "turn_ms": 350,
+      "witness": [
+        8,
+        9
+      ],
+      "baseline": {
+        "move": [
+          8,
+          9
+        ],
+        "witness_chosen": true
+      },
+      "engine": {
+        "move": [
+          3,
+          10
+        ],
+        "witness_chosen": false
+      }
+    },
+    {
+      "symmetry": 1,
+      "turn_ms": 350,
+      "witness": [
+        5,
+        8
+      ],
+      "engine": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 19
+        },
+        "move": [
+          5,
+          8
+        ],
+        "witness_chosen": true
+      },
+      "baseline": {
+        "move": [
+          4,
+          3
+        ],
+        "witness_chosen": false
+      }
+    },
+    {
+      "symmetry": 2,
+      "turn_ms": 350,
+      "witness": [
+        6,
+        5
+      ],
+      "baseline": {
+        "move": [
+          7,
+          4
+        ],
+        "witness_chosen": false
+      },
+      "engine": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12167,
+          "ms": 18
+        },
+        "move": [
+          6,
+          5
+        ],
+        "witness_chosen": true
+      }
+    },
+    {
+      "symmetry": 3,
+      "turn_ms": 350,
+      "witness": [
+        9,
+        6
+      ],
+      "engine": {
+        "move": [
+          10,
+          7
+        ],
+        "witness_chosen": false
+      },
+      "baseline": {
+        "move": [
+          10,
+          7
+        ],
+        "witness_chosen": false
+      }
+    },
+    {
+      "symmetry": 4,
+      "turn_ms": 350,
+      "witness": [
+        6,
+        9
+      ],
+      "baseline": {
+        "move": [
+          6,
+          9
+        ],
+        "witness_chosen": true
+      },
+      "engine": {
+        "move": [
+          6,
+          9
+        ],
+        "witness_chosen": true
+      }
+    },
+    {
+      "symmetry": 5,
+      "turn_ms": 350,
+      "witness": [
+        5,
+        6
+      ],
+      "engine": {
+        "move": [
+          5,
+          6
+        ],
+        "witness_chosen": true
+      },
+      "baseline": {
+        "move": [
+          5,
+          6
+        ],
+        "witness_chosen": true
+      }
+    },
+    {
+      "symmetry": 6,
+      "turn_ms": 350,
+      "witness": [
+        8,
+        5
+      ],
+      "baseline": {
+        "move": [
+          8,
+          5
+        ],
+        "witness_chosen": true
+      },
+      "engine": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 19
+        },
+        "move": [
+          8,
+          5
+        ],
+        "witness_chosen": true
+      }
+    },
+    {
+      "symmetry": 7,
+      "turn_ms": 350,
+      "witness": [
+        9,
+        8
+      ],
+      "engine": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 18
+        },
+        "move": [
+          9,
+          8
+        ],
+        "witness_chosen": true
+      },
+      "baseline": {
+        "move": [
+          10,
+          3
+        ],
+        "witness_chosen": false
+      }
+    },
+    {
+      "symmetry": 0,
+      "turn_ms": 3000,
+      "witness": [
+        8,
+        9
+      ],
+      "baseline": {
+        "move": [
+          7,
+          10
+        ],
+        "witness_chosen": false
+      },
+      "engine": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 15433,
+          "ms": 37
+        },
+        "move": [
+          8,
+          9
+        ],
+        "witness_chosen": true
+      }
+    },
+    {
+      "symmetry": 1,
+      "turn_ms": 3000,
+      "witness": [
+        5,
+        8
+      ],
+      "engine": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 19
+        },
+        "move": [
+          5,
+          8
+        ],
+        "witness_chosen": true
+      },
+      "baseline": {
+        "move": [
+          4,
+          3
+        ],
+        "witness_chosen": false
+      }
+    },
+    {
+      "symmetry": 2,
+      "turn_ms": 3000,
+      "witness": [
+        6,
+        5
+      ],
+      "baseline": {
+        "move": [
+          7,
+          4
+        ],
+        "witness_chosen": false
+      },
+      "engine": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12167,
+          "ms": 19
+        },
+        "move": [
+          6,
+          5
+        ],
+        "witness_chosen": true
+      }
+    },
+    {
+      "symmetry": 3,
+      "turn_ms": 3000,
+      "witness": [
+        9,
+        6
+      ],
+      "engine": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 14444,
+          "ms": 31
+        },
+        "move": [
+          9,
+          6
+        ],
+        "witness_chosen": true
+      },
+      "baseline": {
+        "move": [
+          10,
+          7
+        ],
+        "witness_chosen": false
+      }
+    },
+    {
+      "symmetry": 4,
+      "turn_ms": 3000,
+      "witness": [
+        6,
+        9
+      ],
+      "baseline": {
+        "move": [
+          6,
+          9
+        ],
+        "witness_chosen": true
+      },
+      "engine": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 15416,
+          "ms": 36
+        },
+        "move": [
+          6,
+          9
+        ],
+        "witness_chosen": true
+      }
+    },
+    {
+      "symmetry": 5,
+      "turn_ms": 3000,
+      "witness": [
+        5,
+        6
+      ],
+      "engine": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 14573,
+          "ms": 31
+        },
+        "move": [
+          5,
+          6
+        ],
+        "witness_chosen": true
+      },
+      "baseline": {
+        "move": [
+          5,
+          6
+        ],
+        "witness_chosen": true
+      }
+    },
+    {
+      "symmetry": 6,
+      "turn_ms": 3000,
+      "witness": [
+        8,
+        5
+      ],
+      "baseline": {
+        "move": [
+          8,
+          5
+        ],
+        "witness_chosen": true
+      },
+      "engine": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 18
+        },
+        "move": [
+          8,
+          5
+        ],
+        "witness_chosen": true
+      }
+    },
+    {
+      "symmetry": 7,
+      "turn_ms": 3000,
+      "witness": [
+        9,
+        8
+      ],
+      "engine": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 19
+        },
+        "move": [
+          9,
+          8
+        ],
+        "witness_chosen": true
+      },
+      "baseline": {
+        "move": [
+          9,
+          8
+        ],
+        "witness_chosen": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "about": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 1 Cert-1 disabled\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+  "depth": "MESSAGE Depth 22-20 | Eval 93 | Time 720ms | H11",
+  "move": "H11"
+}

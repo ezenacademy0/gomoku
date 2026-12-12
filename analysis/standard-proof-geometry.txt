@@ -1,0 +1,4 @@
+GCC 14.2, C++17, -O2:
+Standard exact-five geometry: 552392 comparisons passed.
+GCC 14.2, C++17, -Og -g -fsanitize=address,undefined -fno-omit-frame-pointer (detect_leaks=0):
+Standard exact-five geometry: 552392 comparisons passed.

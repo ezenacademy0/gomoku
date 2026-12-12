@@ -1,0 +1,131 @@
+{
+  "engine_sha256": "47d8ef15ef1a0829332dbc5df308a31eec03a0e9373c29c6e2cd4b59645244c1",
+  "certificates": [
+    {
+      "proof": {
+        "plies_at_most": 29,
+        "nodes": 15433,
+        "ms": 39
+      },
+      "move": [
+        8,
+        9
+      ]
+    },
+    {
+      "proof": {
+        "plies_at_most": 29,
+        "nodes": 12213,
+        "ms": 20
+      },
+      "move": [
+        5,
+        8
+      ]
+    },
+    {
+      "proof": {
+        "plies_at_most": 29,
+        "nodes": 12167,
+        "ms": 19
+      },
+      "move": [
+        6,
+        5
+      ]
+    },
+    {
+      "proof": {
+        "plies_at_most": 29,
+        "nodes": 14444,
+        "ms": 37
+      },
+      "move": [
+        9,
+        6
+      ]
+    },
+    {
+      "proof": {
+        "plies_at_most": 29,
+        "nodes": 15416,
+        "ms": 37
+      },
+      "move": [
+        6,
+        9
+      ]
+    },
+    {
+      "proof": {
+        "plies_at_most": 29,
+        "nodes": 14573,
+        "ms": 32
+      },
+      "move": [
+        5,
+        6
+      ]
+    },
+    {
+      "proof": {
+        "plies_at_most": 29,
+        "nodes": 12213,
+        "ms": 26
+      },
+      "move": [
+        8,
+        5
+      ]
+    },
+    {
+      "proof": {
+        "plies_at_most": 29,
+        "nodes": 12213,
+        "ms": 19
+      },
+      "move": [
+        9,
+        8
+      ]
+    }
+  ],
+  "safe_declines": {
+    "game_limit": {
+      "move": [
+        3,
+        10
+      ],
+      "same_as_lab1": true
+    },
+    "node_limit": {
+      "move": [
+        3,
+        10
+      ],
+      "same_as_lab1": true
+    },
+    "short_depth": {
+      "move": [
+        3,
+        10
+      ],
+      "same_as_lab1": true
+    },
+    "freestyle": {
+      "move": [
+        3,
+        10
+      ],
+      "same_as_lab1": true
+    },
+    "blocked": {
+      "move": [
+        3,
+        10
+      ],
+      "same_as_lab1": true
+    }
+  },
+  "identity": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 1 Cert-1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\""
+}

@@ -1,0 +1,39 @@
+{
+  "builds": {
+    "cert": "47d8ef15ef1a0829332dbc5df308a31eec03a0e9373c29c6e2cd4b59645244c1",
+    "lab1": "6600175b328f9b3cec60ef4f399b29545da3473c939dbd1f24524647e649d52b",
+    "shield": "503208a58deeda59ec53ead62be060924a9802511b587c590ff811ba5e8f3d3f"
+  },
+  "counts": {
+    "cert": {
+      "attack_messages": 4,
+      "calls": 16,
+      "chose_D12": 0,
+      "chose_I10": 6,
+      "redirects": 0,
+      "refuted_D12_by_I10": 0
+    },
+    "lab1": {
+      "attack_messages": 0,
+      "calls": 16,
+      "chose_D12": 0,
+      "chose_I10": 4,
+      "redirects": 0,
+      "refuted_D12_by_I10": 0
+    },
+    "shield": {
+      "attack_messages": 4,
+      "calls": 16,
+      "chose_D12": 0,
+      "chose_I10": 6,
+      "redirects": 0,
+      "refuted_D12_by_I10": 0
+    }
+  },
+  "games": 0,
+  "margin_ms": 150,
+  "mode": "development-positions-only",
+  "sha256": "2b644f371e99088bde9ca7e9b83384dab67a90f94fa2feccc40580571f25053f",
+  "turn_ms": 500,
+  "verified_calls": 48
+}
