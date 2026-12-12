@@ -1,0 +1,12 @@
+{
+  "integer_scores": 0,
+  "mate_scores": 5,
+  "min_abs": null,
+  "max_abs": null,
+  "positive_integer": 0,
+  "negative_integer": 0,
+  "black_forced_markers": 5,
+  "white_forced_markers": 0,
+  "above_150": 0,
+  "passing_dev_cutoffs": 0
+}

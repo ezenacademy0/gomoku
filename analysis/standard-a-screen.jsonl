@@ -1,0 +1,10 @@
+{"intent": 1, "baseline": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468", "max_depth": 13, "opening_set": "22dd1c8f1e4968742d5a78c68df3decdc4ea0be8ae92b2c47a61c7064d68d582"}
+{"done": 1, "scores": {"7": "+M7", "10": "+M7", "13": "+M7"}}
+{"intent": 2, "baseline": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468", "max_depth": 13, "opening_set": "22dd1c8f1e4968742d5a78c68df3decdc4ea0be8ae92b2c47a61c7064d68d582"}
+{"done": 2, "scores": {"7": "+M7", "10": "+M7", "13": "+M7"}}
+{"intent": 3, "baseline": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468", "max_depth": 13, "opening_set": "22dd1c8f1e4968742d5a78c68df3decdc4ea0be8ae92b2c47a61c7064d68d582"}
+{"done": 3, "scores": {"7": 1099, "10": "+M9", "13": "+M9"}}
+{"intent": 4, "baseline": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468", "max_depth": 13, "opening_set": "22dd1c8f1e4968742d5a78c68df3decdc4ea0be8ae92b2c47a61c7064d68d582"}
+{"done": 4, "scores": {"7": "+M7", "10": "+M7", "13": "+M7"}}
+{"intent": 5, "baseline": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468", "max_depth": 13, "opening_set": "22dd1c8f1e4968742d5a78c68df3decdc4ea0be8ae92b2c47a61c7064d68d582"}
+{"done": 5, "scores": {"7": "+M5", "10": "+M5", "13": "+M5"}}

@@ -1,0 +1,122 @@
+{
+  "audit": "consistent",
+  "baseline_sha256": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468",
+  "black": 5,
+  "candidate_sha256": "6600175b328f9b3cec60ef4f399b29545da3473c939dbd1f24524647e649d52b",
+  "checked_inputs": [
+    "baseline",
+    "candidate",
+    "code",
+    "assets"
+  ],
+  "completed": 10,
+  "draws": 0,
+  "execution_provenance_verified": false,
+  "external_pins_matched": true,
+  "games": [
+    {
+      "candidate_color": 1,
+      "game": 1,
+      "opening_id": "holdout-00455",
+      "peak_turn_ns": 30953788,
+      "plies": 15,
+      "result": "win"
+    },
+    {
+      "candidate_color": 2,
+      "game": 2,
+      "opening_id": "holdout-00455",
+      "peak_turn_ns": 36096893,
+      "plies": 15,
+      "result": "loss"
+    },
+    {
+      "candidate_color": 1,
+      "game": 3,
+      "opening_id": "holdout-00470",
+      "peak_turn_ns": 35265421,
+      "plies": 15,
+      "result": "win"
+    },
+    {
+      "candidate_color": 2,
+      "game": 4,
+      "opening_id": "holdout-00470",
+      "peak_turn_ns": 25999006,
+      "plies": 15,
+      "result": "loss"
+    },
+    {
+      "candidate_color": 1,
+      "game": 5,
+      "opening_id": "holdout-00559",
+      "peak_turn_ns": 119808893,
+      "plies": 17,
+      "result": "win"
+    },
+    {
+      "candidate_color": 2,
+      "game": 6,
+      "opening_id": "holdout-00559",
+      "peak_turn_ns": 192687544,
+      "plies": 17,
+      "result": "loss"
+    },
+    {
+      "candidate_color": 1,
+      "game": 7,
+      "opening_id": "holdout-00604",
+      "peak_turn_ns": 27006970,
+      "plies": 15,
+      "result": "win"
+    },
+    {
+      "candidate_color": 2,
+      "game": 8,
+      "opening_id": "holdout-00604",
+      "peak_turn_ns": 27041662,
+      "plies": 15,
+      "result": "loss"
+    },
+    {
+      "candidate_color": 1,
+      "game": 9,
+      "opening_id": "holdout-00872",
+      "peak_turn_ns": 17774557,
+      "plies": 13,
+      "result": "win"
+    },
+    {
+      "candidate_color": 2,
+      "game": 10,
+      "opening_id": "holdout-00872",
+      "peak_turn_ns": 17638191,
+      "plies": 13,
+      "result": "loss"
+    }
+  ],
+  "invalid": 0,
+  "losses": 5,
+  "manifest_sha256": "9505166dab55e367c125f89de05c8f9c32bed3a9cf56c7bd9f1dbbf4f45c6f07",
+  "mode": "acceptance",
+  "openings_sha256": "22dd1c8f1e4968742d5a78c68df3decdc4ea0be8ae92b2c47a61c7064d68d582",
+  "pairs": {
+    "baseline_advantage": 0,
+    "black_sweeps": 5,
+    "both_drawn": 0,
+    "candidate_advantage": 0,
+    "white_sweeps": 0
+  },
+  "pinned_threshold_met": false,
+  "planned": 10,
+  "recorded_threshold_met": false,
+  "rule": "standard",
+  "summary_sha256": "7b2fb4edb05257056247b019a54bc90a59f0da79a055e8c5ebe220e9ebbb64d4",
+  "unstarted": 0,
+  "versions": {
+    "baseline": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI)\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+    "candidate": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\""
+  },
+  "white": 5,
+  "wins": 5
+}
