@@ -1,0 +1,55 @@
+{
+  "basis": "Lab 1: NMC-1, Caro Hybrid and adapted Renju W6. Lab 2 RC1: M1 parallel, Tail-2 and RC2 integration. No changes to F1, D1 or R1.",
+  "scopes": {
+    "caro4": {
+      "docs/caro-hybrid.md": "8c5377db8db5985b29d119f149dec62ae68e92f6e36a02dd73665b9f5532611d",
+      "openings/caro-hybrid-checks.json": "0b9d889e98eac6479733698b28426ea0d19abf83a7a77a4f530e1b49c2a3255e",
+      "openings/caro-hybrid-pair.json": "98445ae9623e4d0f9a42bf69150a180062972d385cead590734c678dd93a804d",
+      "patches/caro-hybrid.patch": "e5f58802327a0db8bcf0e13cad8f8da872ba0d59565a331090b7137c13615875",
+      "tests/test_caro_hybrid.py": "e17e4f580ad16bb0d3a1aa93ed73338474fa85638d37ba70f7b89b3ccf026eee",
+      "tools/caro_hybrid_match.py": "f760aa58f1490e1bac5802a490c34aa5d1b2f06b13bd83da58733fa78fdd19d6",
+      "tools/check_caro_hybrid.py": "b77aeb73ab84ab8f00dafe06b4f04700a0903ef8516356d0d87ddc581db9d027",
+      "tools/check_caro_hybrid_native.py": "af977eaa1621024190a7a1c8c7efaaaac1677ce6d2657b83e8ca9deb027c8258"
+    },
+    "caro4review": {
+      "docs/caro-hybrid-audit.md": "44c453e9882b7b03891c29d4c3dad7ee6fb87d71f8372c423361c33daa0ded9b",
+      "tests/test_caro_v4_audit.py": "b23ad101b2a0f96f7dd9f1b9130d0ad125787ed4145f1d0a0e5ab598bfdb2744",
+      "tools/caro_v4_referee.py": "b96f5310d287ee0ea7f2256e0b3295f02f604f526e0b4e05c874bc629d831418",
+      "tools/verify_caro_hybrid_match.py": "36784703b383b351f500787ac60da85b7394639493d9019c3d3de13b001459d7"
+    },
+    "commitment": {
+      "analysis/renju-commitment/registration/SHA256SUMS": "8c941a3c61f60ba436de4b8dc5db8059bf4ca1e8115c93f0965ba1879912be08",
+      "analysis/renju-commitment/registration/plan.json": "36d2ab1f7d94bc5a1be4b2a88e81374ceec06a46ddf2cc7043ba6072e608b0bb",
+      "docs/renju-commitment.md": "5a7692007e31c56f79162d44b1d093592460a2a0008d27b5f86dc9ccb2a31caf",
+      "tests/test_renju_commit.py": "65ba41a0bb68339946c57da34975731a73c39110fdb45bb6668e69257da7405f",
+      "tools/audit_renju_commit.py": "f8302a1959efb4ee4e1c5da85a497c1edf61499bfe8d746ce03d5e86ead98498",
+      "tools/check_renju_commit.py": "8d1fb69a5338a65019f424f41d8017ac8887357b15db144983b3b1300e0c683b",
+      "tools/renju_commit_cases.py": "2c35bb9c29b714d33469de5390195d9ba2e286b5416720d32b982df17341b486",
+      "tools/renju_commit_policy.py": "1e977d2eea72c91793bcb97db03d823a86a5b089e65f864d8a8b3a6a78ef7243",
+      "tools/renju_commit_wire.py": "46fcab406676b68d7658c5f597aa0dd32441f679f773815d2accf2aeea453101",
+      "tools/verify_renju_commit.py": "3e0402e401c91a2f3f412d6bfff11c8a009c94bfffb781d4874fb596996631c3"
+    },
+    "nmc1": {
+      "docs/negative-continuity-prior.md": "aa951b880fea56894657f9c3579b88c317f34455f9b7efcc2c16e9ca89c7f07a",
+      "patches/negative-continuity.patch": "f39d541aa4e7493b7f4176c525732e54013a01b1fa3b6b26a617d6a31a73ad95",
+      "tests/test_negative_continuity.py": "f65f3dc1011b73415650cef9db38a45faf46d802f4d9b28c16e73b95f128bf32",
+      "tests/verify_negative_continuity.cpp": "f2b83674d878d14076fd40777b0592569a3fbec2734d24b24e008ce327205e5a",
+      "tools/negative_continuity.py": "cdfcf2146402d484910a7c42e9f917b83669262cd56fc88f439edc8f0b8355f3",
+      "tools/negative_continuity_check.py": "c72bdf98aee0842a67147a7407c07542df476468031c7b3749b5155b6c6d9b2f"
+    },
+    "policy9": {
+      "docs/m1-9t.md": "4897dd0671aa3f0835a9854b36d0bad1dcf0735167fe847a16c553634eadfbf4",
+      "tests/test_bench_m1_9t.py": "fa54b7852aa47091ce352ab2c5295d426c86026e2943f41669ba8b8bac9e1eb9",
+      "tools/bench_m1_9t.py": "ca9f1a0f6a88b1d09d55ef83aa0648e45b831e431deb8476f8327b243b93149a"
+    },
+    "rc2": {
+      "docs/lab2-rc2-prior.md": "45c704905e8004009711161f320b14f31e40db07e5486506e4a043ad9b3b53cf",
+      "patches/lab2-rc2.patch": "ee21f7ca247347d272a85cd1a3f600b0bbd732b580fae3039de23e8d7a1b2f7a",
+      "tools/check_lab2.py": "4924ac0adebac332fc192f4d129d4afcfd37d2963cc3c494dc16344429f70a3c"
+    },
+    "tail2": {
+      "analysis/tail2-prior.json": "5dc299c762d10e37ce42f16192a200a6fe2d551457217d90686febad62321e56"
+    }
+  },
+  "state": "source-only before window 5 compilation or execution; no result or strength claim; any superseding changes must be distinguished"
+}
