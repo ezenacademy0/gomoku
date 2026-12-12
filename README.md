@@ -14,3 +14,9 @@
 - [AGENTS.md](AGENTS.md) 기준은 착수당 20초 안에 규칙별 흑 5판·백 5판을 마치고 9승 이상입니다. 무승부나 중단은 승리가 아닙니다. 이 기준은 기력이 수학적으로 열 배라는 뜻이 아닙니다.
 
 이 프로젝트는 Rapfi 개발진의 공식 배포본이 아닙니다. [원저자와 기여자](AUTHORS) · [GNU GPL v3](Copying.txt). 원본에 포함된 개별 제3자 라이브러리의 고지와 라이선스를 유지합니다. 별도로 받는 가중치는 [Networks 저장소의 이용 조건](https://github.com/dotb1ue/rapfi-networks/blob/7eeb19b55219a48138756293f92211a1539bab4d/README.md)을 참조하세요.
+
+## 재현
+
+[빌드와 검증](docs/reproduce.md) · [대국기 사용법](docs/rapfi-match.md) · [자가 대국 4판의 공개 기보](benchmarks/selfplay-500-2t)
+
+Linux와 Python 3.11 이상에서 `python3 -B tools/verify_rapfi.py benchmarks/selfplay-500-2t`로 동봉된 기록을 대조할 수 있습니다. 외부에서 고정한 해시까지 확인하려면 위 검증 문서의 전체 명령을 사용하세요. **이 4판은 수정 전 같은 엔진끼리의 진단**이며 개량판 승패나 정식 점수가 아닙니다.
