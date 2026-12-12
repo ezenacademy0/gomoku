@@ -1,0 +1,9 @@
+{
+  "files": {
+    "docs/vote-losses.md": "e76541fe1b8ec1936e3a833965b9be01e4ada86c37980c9d977ecf340b8266f8",
+    "tests/test_verify_vote_losses.py": "f6ba148470b2044411eba9421f3e77d84ae1cd90eee3f7bffea02afa88391f9e",
+    "tools/verify_vote_losses.py": "a158c81319897d2bf7a3878f1569f68dac0ece2e3ada0cc077f1d521ba1b7580"
+  },
+  "origin": "Commit-v1",
+  "stage": "before offline proof search"
+}
