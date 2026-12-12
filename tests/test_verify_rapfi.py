@@ -75,7 +75,7 @@ def synthetic_rows(m, mh, number, result):
 
 
 def build(where, results, *, mode="diagnostic", change_m=None, change_row=None, change_s=None,
-          selfplay=False, pairs=None):
+          selfplay=False, pairs=None, release=False):
     # Every opening contains an even number of stones. Distinct distances resist D4 mapping.
     entries = [{"id":str(i), "moves":[] if i == 0 else [[2, 4], [2+i, 4]]}
                for i in range(pairs or ((len(results)+1)//2))]
@@ -86,8 +86,15 @@ def build(where, results, *, mode="diagnostic", change_m=None, change_row=None, 
              hash_kib=131072, strength=100, pondering=False, turn_ms=20000,
              margin_ms=500, engine_ms=19500, baseline_sha256="a"*64,
              candidate_sha256=("a" if selfplay else "b")*64,
-             code={name:"c"*64 for name in v.SOURCES},
+             code=dict(v.V1_CODE),
              assets={**v.FIXED_ASSETS, "model210901.bin":list(v.MODEL_VERSIONS)[1]})
+    if release:
+        m.update(schema=2, mode="release-diagnostic", code=dict(v.V2_CODE),
+                 baseline_release="250615", baseline_commit="1be1551ced57e38d53ed58f6d74bf6f8b4bdc230",
+                 candidate_base_commit="1387d11312190ec66665d361ff07a7c70221b78a",
+                 baseline_sha256=v.STABLE_SHA,
+                 assets={"baseline":{**v.FIXED_ASSETS, "model210901.bin":list(v.MODEL_VERSIONS)[0]},
+                         "candidate":m["assets"]})
     if change_m:
         change_m(m)
     mh = sha(packed(m))
@@ -96,6 +103,8 @@ def build(where, results, *, mode="diagnostic", change_m=None, change_row=None, 
     files, ledger = {}, []
     for i, outcome in enumerate(results, 1):
         rows = synthetic_rows(m, mh, i, outcome)
+        if release and outcome != "invalid":
+            rows[1]["about"] = rows[1]["about"].replace("0.44.01", "0.43.01")
         if change_row and i == 1:
             change_row(rows)
         raw_game = b"".join(map(packed, rows))
@@ -108,6 +117,8 @@ def build(where, results, *, mode="diagnostic", change_m=None, change_row=None, 
     s = dict(manifest_sha256=mh, files=files, invalid=invalid, wins=results.count("win"),
              losses=results.count("loss"), draws=results.count("draw"), planned=len(entries)*2,
              completed=len(results)-invalid, state="invalid" if invalid else "complete")
+    if release:
+        s.update(mode="release-diagnostic")
     if change_s:
         change_s(s)
     (where/"summary.json").write_bytes(packed(s))
@@ -188,6 +199,29 @@ class Replay(unittest.TestCase):
             self.assertRaises(v.BadRecord, v.audit, p, a, b)
         self.assertRaises(v.BadRecord, v.parse, b'{"x":1,"x":2}')
         self.assertRaises(v.BadRecord, v.parse, b'{"x":NaN}')
+
+    def test_release_diagnostic_isolated(self):
+        args = self.fixture(["win"]*10, release=True)
+        self.assertRaises(v.BadRecord, v.audit, *args)
+        info = v.audit(*args, release=True)
+        self.assertEqual(info["wins"], 10)
+        self.assertFalse(info["recorded_threshold_met"])
+        self.assertRaises(v.BadRecord, v.audit, *self.fixture(), release=True)
+        for mutate in (lambda m:m.update(mode="acceptance"), lambda m:m.update(baseline_release="other"),
+                       lambda m:m.update(baseline_sha256="d"*64),
+                       lambda m:m["assets"].update(baseline=m["assets"]["candidate"]),
+                       lambda m:m["code"].update({"rapfi_release_match.py":"1"*64})):
+            self.assertRaises(v.BadRecord, v.audit, *self.fixture(release=True, change_m=mutate),
+                              release=True)
+
+    def test_pair_breakdown_never_counts_a_partial_or_invalid_pair(self):
+        p, a, b = self.fixture(["win", "loss", "loss", "win", "win", "invalid"])
+        got = v.audit(p, a, b)
+        self.assertEqual(got["pairs"], dict(black_sweeps=1, white_sweeps=1, both_drawn=0,
+                                            candidate_advantage=0, baseline_advantage=0))
+        results = [dict(result=k) for k in ("win", "draw", "draw", "loss", "draw", "draw", "win")]
+        self.assertEqual(v.paired_results(results), dict(black_sweeps=0, white_sweeps=0,
+                         both_drawn=1, candidate_advantage=1, baseline_advantage=1))
 
     def test_no_translation_or_color_duplicate(self):
         points = [(4, 6), (6, 4), (4, 5), (8, 7)]
