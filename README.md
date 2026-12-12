@@ -2,7 +2,7 @@
 
 이 브랜치는 자체 엔진이 아닌 [Rapfi](https://github.com/dotb1ue/rapfi) 기반입니다. 2026-12-12에 확인한 개발판의 [수정 전 소스](https://github.com/ezenacademy0/gomoku/commit/8169a47ff88d04ab969d128e21bc51c7ed7c5ee4)를 기준으로 **Gomoku-Lab 1**을 만들었습니다.
 
-[변경 사항과 실제 검사](docs/lab1.md) · [규칙별 지원 범위](docs/pro-opening.md) · [빌드와 검증](docs/reproduce.md)
+[대국 검증표](docs/scorecard.md) · [변경 사항과 실제 검사](docs/lab1.md) · [규칙별 지원 범위](docs/pro-opening.md) · [빌드와 검증](docs/reproduce.md)
 
 렌주에서 놓쳤던 백의 유일한 승착을 복구하고, Pro·Long Pro의 셋째 수 제한을 두 번째 수부터 읽도록 했습니다. 신경망 계산과 여러 탐색 스레드의 수 선택도 수정했습니다.
 
@@ -16,7 +16,7 @@
 
 - `Rapfi/` 전체 원본의 Git 트리: `5a506c21eda356315d2cfb650db0332dcc760b2f` (225개 파일). 새 브랜치에만 가져왔으며 공식 저장소는 건드리지 않습니다.
 - 원본의 CMake 빌드와 기본 대국 프로토콜을 유지합니다. 별도 [Networks](https://github.com/dotb1ue/rapfi-networks/tree/7eeb19b55219a48138756293f92211a1539bab4d) 자료가 필요합니다. 같은 이름의 보조 평가 모델도 정식판과 개발판이 다르므로 섞지 마세요.
-- 원본과 동일한 평가 파일·컴파일 조건·스레드·제한시간을 사용하고, 같은 시작 국면의 흑백을 맞바꿉니다. 표준룰 검증용으로 개발 국면과 분리해 고정한 5개 국면 파일의 SHA-256은 `22dd1c8f1e4968742d5a78c68df3decdc4ea0be8ae92b2c47a61c7064d68d582`입니다. 후보 확정 전에는 내용 대신 해시만 공개합니다.
+- 원본과 동일한 평가 파일·컴파일 조건·스레드·제한시간을 사용하고, 같은 시작 국면의 흑백을 맞바꿉니다. 표준룰 예비 세트 A의 [5개 시작 국면](openings/standard-holdout.json) 파일 해시는 `22dd1c8f1e4968742d5a78c68df3decdc4ea0be8ae92b2c47a61c7064d68d582`입니다. B·F1은 사전 등록한 국면으로 따로 비교합니다.
 - [AGENTS.md](AGENTS.md) 기준은 착수당 20초 안에 규칙별 흑 5판·백 5판을 마치고 9승 이상입니다. 무승부나 중단은 승리가 아닙니다. 이 기준은 기력이 수학적으로 열 배라는 뜻이 아닙니다.
 
 이 프로젝트는 Rapfi 개발진의 공식 배포본이 아닙니다. [원저자와 기여자](AUTHORS) · [GNU GPL v3](Copying.txt). 원본에 포함된 개별 제3자 라이브러리의 고지와 라이선스를 유지합니다. 별도로 받는 가중치는 [Networks 저장소의 이용 조건](https://github.com/dotb1ue/rapfi-networks/blob/7eeb19b55219a48138756293f92211a1539bab4d/README.md)을 참조하세요.
