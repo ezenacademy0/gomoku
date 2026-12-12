@@ -1,0 +1,42 @@
+diff --git a/Rapfi/search/ab/search.cpp b/Rapfi/search/ab/search.cpp
+--- a/Rapfi/search/ab/search.cpp
++++ b/Rapfi/search/ab/search.cpp
+@@ -2079,8 +2079,24 @@
+ 
+         return value;
+     }
+ 
++    // A forced white block can be a counter-four.  In this direction it
++    // was vcfdefend() that just placed White; the caller here is Black.
++    // A static stand pat cannot save Black if its sole parry is illegal.
++    // quickWinCheck has already given priority to any immediate black five.
++    if constexpr (Rule == RENJU) {
++        if (self == BLACK && board.p4Count(WHITE, A_FIVE) == 1) {
++            ScoredMove parry;
++            if (generate<DEFEND_FIVE>(board, &parry) != &parry
++                && board.checkForbiddenPoint(parry.pos)) {
++                if (board.nonPassMoveCount() + 2 > thisThread->options().maxMoves)
++                    return getDrawValue(board, thisThread->options(), ss->ply);
++                return mated_in(ss->ply + 2);
++            }
++        }
++    }
++
+     // Step 3. Mate distance pruning
+     alpha = std::max(mated_in(ss->ply), alpha);
+     beta  = std::min(mate_in(ss->ply + 1), beta);
+     if (alpha >= beta)
+diff --git a/Rapfi/core/version.cpp b/Rapfi/core/version.cpp
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -124,9 +124,9 @@
+ std::string getEngineInfo()
+ {
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 2 RC1\", ";
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 2 RC1 QCounter-1\", ";
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+     return ss.str();
+ }
