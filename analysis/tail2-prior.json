@@ -1,0 +1,22 @@
+{
+  "base": "Lab 2 RC1",
+  "binary": "f2ac731523b96654130ed7dc21880b2b179802c244c8535568f380d139404bcd",
+  "gate": "At least one extended marker, zero certificate conflicts, at least one strictly improved outcome, zero worse outcome and distance across the 30 pairs. Not match qualification.",
+  "generator": "15 fixed histories under both Standard and Freestyle; retain every slot or quarantine. No substitutions or game data.",
+  "inputs": {
+    "docs/neutral-c2-exact.md": "13496ab0b0a39215ba615ee543cc8fa5856a207a38b566b8822b9e49584674ef",
+    "docs/tail-c2.md": "914882ca5d2f5a7b58dfce6bd724ac2837fd4ade018d79adda42891c1c36ba55",
+    "docs/tail2.md": "605d0e0fd8c7a2513a3174b4f21cb87612500155909c6577eee638982e655dfc",
+    "patches/tail2.patch": "bdefb6be87366153632645eac13f371a674685cb3c6d600b49ad36703aa38ba3",
+    "tests/test_audit_neutral_tail_c2.py": "585be93e3c90d624f6e438e6f4b06296992d6bf79f857c1c2231600f209263bb",
+    "tests/test_tail_c2.py": "f10da6f577e1a1c92d36a502fb9b8eda8fc49ef5fc6681728b84c0215ca45614",
+    "tests/verify_tail2.cpp": "6cb5367d77f6d898532e0f8fe727a6c704a391dddfafb3e81fe9f1eea1cbd38c",
+    "tools/audit_neutral_tail_c2.py": "e5e29e4a9ed71840cda7ddc1b18a57aa2c676f3099480af56ee94290b77d34a4",
+    "tools/measure_tail2.py": "e4a85e99b3cd661d8fcc6459db2ff22b38289fa5b5cd62c25c35f9041a1530b4",
+    "tools/tail_c2.py": "2c0da667de00170211e168711d369665dd5fad7df6a4615b3dfd022ea2df368b"
+  },
+  "measurement": "60 fresh BOARD calls; alternate first binary across geometry then rule. 1 thread 128 MiB 350ms internal 500ms including communication. Abort and retain on malformed or late response. No replacement.",
+  "scope": "C2 synthetic Tail-2 decisions only, zero games. No live acceptance inputs.",
+  "source_tree": "a48e99d8de28587bf5c6bc3659156d6e34fa8aeb",
+  "verification": "Independently pin complete reference and neutral controls; every legal first action and both preference orders must agree with independent classification in normal and sanitizer builds. Recheck C1 comparator. No engine run unless all pass."
+}

@@ -1,0 +1,57 @@
+{
+  "base": "a48e99d8de28587bf5c6bc3659156d6e34fa8aeb",
+  "base_binaries": {
+    "stock": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468",
+    "lab1": "6600175b328f9b3cec60ef4f399b29545da3473c939dbd1f24524647e649d52b",
+    "rc1": "f2ac731523b96654130ed7dc21880b2b179802c244c8535568f380d139404bcd"
+  },
+  "rc1_patch": "70d4f96d036cd7d310bf22b9a374c98e58f5bae79628c570210c3382a2ab5546",
+  "patch": "0a24eaec00265cb8cae465444e1d4848f57a2a737587b6e94031cf354ac84294",
+  "source_tree": "5b9426477edb0a65f5e4e788a83f3305a09b6a6f",
+  "compiler": [
+    "gcc-14 (Debian 14.2.0-19) 14.2.0",
+    "g++-14 (Debian 14.2.0-19) 14.2.0"
+  ],
+  "flags": {
+    "c": [
+      "gcc-14",
+      "-O3",
+      "-DNDEBUG"
+    ],
+    "cxx": [
+      "g++-14",
+      "-std=gnu++17",
+      "-O3",
+      "-DNDEBUG",
+      "-DMULTI_THREADING",
+      "-DUSE_SSE",
+      "-DUSE_AVX2",
+      "-DUSE_AVX512",
+      "-DUSE_BMI2",
+      "-DUSE_VNNI",
+      "-ffp-contract=off",
+      "-mavx512f",
+      "-mavx512dq",
+      "-mavx512bw",
+      "-mavx512vnni",
+      "-mavx512vl",
+      "-mbmi2"
+    ]
+  },
+  "recompiled": [
+    "core/version.cpp",
+    "eval/mix9svqnnue.cpp"
+  ],
+  "builds": {
+    "memo": {
+      "extra_flags": [],
+      "binary_sha256": "8f861f0ab5142d17706b4e2a5704cdcc15508d1a609e00beb77b8b93bb843efd"
+    },
+    "audit": {
+      "extra_flags": [
+        "-DGOMOKU_POLICY_AUDIT"
+      ],
+      "binary_sha256": "75bc9b4487c3fa2be73f811c92817e529cf258a618cf3c280b936dfefa7b17e7"
+    }
+  }
+}

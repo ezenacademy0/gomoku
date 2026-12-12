@@ -1,0 +1,46 @@
+{
+  "version": "RootRescue-1SF",
+  "basis": "Lab 1 4fa323e8b9d04193f994b6a90325d7d33fee9462",
+  "source_freeze_commit": "893dfee1",
+  "normal_clock_decision": "no-normal-clock-evidence",
+  "new_tournament_games": 0,
+  "execution": {
+    "cpu_build": [
+      0,
+      1
+    ],
+    "cpu_entry_and_reproof": 0,
+    "threads": 1,
+    "hash_kib": 131072,
+    "compiler": "GCC 14.2.0, AVX-512 VNNI",
+    "checker_flags": [
+      "-std=c++17",
+      "-O3"
+    ],
+    "unchanged_objects": "Lab 1",
+    "recompiled": [
+      "core/version.cpp",
+      "search/ab/search.cpp"
+    ]
+  },
+  "redaction": {
+    "raw_journal_sha256": "1b865d3a805ffba9106314a81b61f0fa24e5550aa49e4d86627bb612dad7001c",
+    "raw_summary_sha256": "d9050ed9d0ce8fec1eb8267113b5dfe805527ce2cd2b97bfb8d6c5abc58df26a",
+    "public_journal_sha256": "04be56f78398eaa4ce7830835b03e0b2cf54dda359da06a6c873aa8f26346010",
+    "public_summary_sha256": "e29609b630ac77705af79df8f57742b845b09b788649a2d57e6f64a9d95a524c",
+    "changes": "Replace local runtime folder prefix only in the two startup messages per request with runtime/. Replace journal_sha256 once in public summary.",
+    "startup_paths_replaced": 152,
+    "other_changes": 0,
+    "verification": "First run independently re-proved every raw claim including all first defense moves. Public replay instructions in docs/root-rescue.md; no further invocation in window."
+  },
+  "files_sha256": {
+    "analysis/root-rescue/checker-self-test.txt": "c3489d07b112177f63134e31d6f0a046440ff4f84f042a9e1ab1d4957145ed44",
+    "analysis/root-rescue/receipts.jsonl": "04be56f78398eaa4ce7830835b03e0b2cf54dda359da06a6c873aa8f26346010",
+    "analysis/root-rescue/summary.json": "e29609b630ac77705af79df8f57742b845b09b788649a2d57e6f64a9d95a524c",
+    "docs/root-rescue-prior.md": "80beb8bd23e6004d133abc0f462ff3ab50f89faa1aebac7d59dbbe39ffabe9b4",
+    "docs/root-rescue.md": "c416d1ee4ce9ac5d59e31c5f4a866bdfd6ac54310bbd3e5a0f21598000260720",
+    "patches/root-rescue.patch": "e8b12807b5d1287a1cbe8245c931b8bbb4934d56eeb2f9d5ceb7fe40c9826f97",
+    "tests/verify_root_rescue.cpp": "b785636805a154dedf5e4371e6815b913f504ef42b24d789407530184c033143",
+    "tests/verify_root_rescue.py": "45dd5f88ca41948db1f0f2e3b64f2eacd6ea3e000cc2f301b87e893cb0dd9dae"
+  }
+}

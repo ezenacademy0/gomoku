@@ -1,0 +1,1253 @@
+{
+  "journal_sha256": "04be56f78398eaa4ce7830835b03e0b2cf54dda359da06a6c873aa8f26346010",
+  "hashes": {
+    "lab": "6600175b328f9b3cec60ef4f399b29545da3473c939dbd1f24524647e649d52b",
+    "on": "6e5f701455a1ef5bc742f8aee2b946ccf43ecdd7dd6e129c6a25530d46c35dd5",
+    "off": "6f6ec96591c01da99d1e5b0a7ac6719b1e5dc1884f6cf9256e691fa6caed59b5",
+    "audit_on": "b8e45d32e48c7e6b3e5603f2467757ac06ad1136a04f710c0303aacfaa4bec29",
+    "audit_off": "5c9ee5ebf1e7cfdfe84e29439b6529328f7dde7f905ed4ebaad77b7e11ac7bf3",
+    "checker": "0944bb7e6a241e94ac5fed04c0a672517c52205abf25aef8a9452441acd2c98e",
+    "config": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c"
+  },
+  "summary": {
+    "known-iteration": {
+      "pairs": 8,
+      "proofs": 3,
+      "changes": 3,
+      "against_same_losing_baseline": 3,
+      "old_attack_still_proves": 0,
+      "newly_chose_known_loss": 0,
+      "corroborated_loss_avoided": 3
+    },
+    "known-timed": {
+      "pairs": 16,
+      "proofs": 2,
+      "changes": 0,
+      "against_same_losing_baseline": 0,
+      "old_attack_still_proves": 0,
+      "newly_chose_known_loss": 0,
+      "corroborated_loss_avoided": 0
+    },
+    "public-B5": {
+      "pairs": 8,
+      "proofs": 0,
+      "changes": 0,
+      "against_same_losing_baseline": 0,
+      "old_attack_still_proves": 0,
+      "newly_chose_known_loss": 0,
+      "corroborated_loss_avoided": 0
+    }
+  },
+  "decision": "no-normal-clock-evidence",
+  "zero_games": true,
+  "replacement_wdl_proven": false,
+  "excluded": [],
+  "rows": [
+    {
+      "id": 0,
+      "group": "known-iteration",
+      "rule": 1,
+      "ms": 3000,
+      "ply": 71,
+      "orientation": 0,
+      "answers": {
+        "audit_off": {
+          "move": 52,
+          "proofs": [],
+          "elapsed_ns": 332241861
+        },
+        "audit_on": {
+          "move": 52,
+          "proofs": [],
+          "elapsed_ns": 299309678,
+          "restored": true,
+          "work": {
+            "checks": 1,
+            "budget": 100,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 1,
+      "group": "known-iteration",
+      "rule": 1,
+      "ms": 3000,
+      "ply": 71,
+      "orientation": 1,
+      "answers": {
+        "audit_on": {
+          "move": 77,
+          "proofs": [],
+          "elapsed_ns": 691541945,
+          "restored": true,
+          "work": {
+            "checks": 1,
+            "budget": 100,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        },
+        "audit_off": {
+          "move": 77,
+          "proofs": [],
+          "elapsed_ns": 656155035
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 2,
+      "group": "known-iteration",
+      "rule": 1,
+      "ms": 3000,
+      "ply": 71,
+      "orientation": 2,
+      "answers": {
+        "audit_off": {
+          "move": 172,
+          "proofs": [],
+          "elapsed_ns": 646840024
+        },
+        "audit_on": {
+          "move": 172,
+          "proofs": [],
+          "elapsed_ns": 692528904,
+          "restored": true,
+          "work": {
+            "checks": 1,
+            "budget": 100,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 3,
+      "group": "known-iteration",
+      "rule": 1,
+      "ms": 3000,
+      "ply": 71,
+      "orientation": 3,
+      "answers": {
+        "audit_on": {
+          "move": 108,
+          "proofs": [
+            {
+              "depth": 17,
+              "lost": 176,
+              "reply": 99,
+              "bound": 30,
+              "quiet": [
+                115,
+                147
+              ],
+              "urgent": [
+                71,
+                147,
+                115
+              ],
+              "replay": {
+                "id": 0,
+                "proof": 30,
+                "first_defenses": 153,
+                "expanded_defenses": 176900,
+                "same_attack_on_alternative": 0,
+                "direct": 1
+              }
+            }
+          ],
+          "elapsed_ns": 836743882,
+          "restored": true,
+          "work": {
+            "checks": 2,
+            "budget": 100,
+            "charged": 10,
+            "searches": 1,
+            "finished": 1,
+            "extra": 97
+          },
+          "change": {
+            "lost": 176,
+            "new": 108,
+            "depth": 17,
+            "direct": 1
+          }
+        },
+        "audit_off": {
+          "move": 176,
+          "proofs": [],
+          "elapsed_ns": 730719986
+        }
+      },
+      "lab_known_loss": true,
+      "new_known_loss": false,
+      "same_attack_reproves": false,
+      "different_from_losing_baseline": true
+    },
+    {
+      "id": 4,
+      "group": "known-iteration",
+      "rule": 1,
+      "ms": 3000,
+      "ply": 71,
+      "orientation": 4,
+      "answers": {
+        "audit_off": {
+          "move": 159,
+          "proofs": [],
+          "elapsed_ns": 394734338
+        },
+        "audit_on": {
+          "move": 159,
+          "proofs": [],
+          "elapsed_ns": 400478636,
+          "restored": true,
+          "work": {
+            "checks": 1,
+            "budget": 100,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 5,
+      "group": "known-iteration",
+      "rule": 1,
+      "ms": 3000,
+      "ply": 71,
+      "orientation": 5,
+      "answers": {
+        "audit_on": {
+          "move": 139,
+          "proofs": [],
+          "elapsed_ns": 476476217,
+          "restored": true,
+          "work": {
+            "checks": 1,
+            "budget": 100,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        },
+        "audit_off": {
+          "move": 139,
+          "proofs": [],
+          "elapsed_ns": 448026616
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 6,
+      "group": "known-iteration",
+      "rule": 1,
+      "ms": 3000,
+      "ply": 71,
+      "orientation": 6,
+      "answers": {
+        "audit_off": {
+          "move": 48,
+          "proofs": [],
+          "elapsed_ns": 383927131
+        },
+        "audit_on": {
+          "move": 65,
+          "proofs": [
+            {
+              "depth": 17,
+              "lost": 48,
+              "reply": 83,
+              "bound": 30,
+              "quiet": [
+                35,
+                67
+              ],
+              "urgent": [
+                67,
+                55,
+                35
+              ],
+              "replay": {
+                "id": 0,
+                "proof": 30,
+                "first_defenses": 153,
+                "expanded_defenses": 159522,
+                "same_attack_on_alternative": 0,
+                "direct": 0
+              }
+            }
+          ],
+          "elapsed_ns": 652989716,
+          "restored": true,
+          "work": {
+            "checks": 2,
+            "budget": 100,
+            "charged": 5,
+            "searches": 1,
+            "finished": 1,
+            "extra": 232
+          },
+          "change": {
+            "lost": 48,
+            "new": 65,
+            "depth": 17,
+            "direct": 0
+          }
+        }
+      },
+      "lab_known_loss": true,
+      "new_known_loss": false,
+      "same_attack_reproves": false,
+      "different_from_losing_baseline": true
+    },
+    {
+      "id": 7,
+      "group": "known-iteration",
+      "rule": 1,
+      "ms": 3000,
+      "ply": 71,
+      "orientation": 7,
+      "answers": {
+        "audit_on": {
+          "move": 108,
+          "proofs": [
+            {
+              "depth": 17,
+              "lost": 56,
+              "reply": 129,
+              "bound": 30,
+              "quiet": [
+                87,
+                115
+              ],
+              "urgent": [
+                115,
+                87,
+                161
+              ],
+              "replay": {
+                "id": 0,
+                "proof": 30,
+                "first_defenses": 153,
+                "expanded_defenses": 159522,
+                "same_attack_on_alternative": 0,
+                "direct": 1
+              }
+            }
+          ],
+          "elapsed_ns": 829082769,
+          "restored": true,
+          "work": {
+            "checks": 2,
+            "budget": 100,
+            "charged": 6,
+            "searches": 1,
+            "finished": 1,
+            "extra": 80
+          },
+          "change": {
+            "lost": 56,
+            "new": 108,
+            "depth": 17,
+            "direct": 1
+          }
+        },
+        "audit_off": {
+          "move": 56,
+          "proofs": [],
+          "elapsed_ns": 733468354
+        }
+      },
+      "lab_known_loss": true,
+      "new_known_loss": false,
+      "same_attack_reproves": false,
+      "different_from_losing_baseline": true
+    },
+    {
+      "id": 8,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 160,
+      "ply": 71,
+      "orientation": 0,
+      "answers": {
+        "lab": {
+          "move": 52,
+          "proofs": [],
+          "elapsed_ns": 135036405
+        },
+        "on": {
+          "move": 52,
+          "proofs": [],
+          "elapsed_ns": 133713240,
+          "work": {
+            "checks": 1,
+            "budget": 13,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 9,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 160,
+      "ply": 71,
+      "orientation": 1,
+      "answers": {
+        "on": {
+          "move": 116,
+          "proofs": [],
+          "elapsed_ns": 132647999,
+          "work": {
+            "checks": 1,
+            "budget": 13,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        },
+        "lab": {
+          "move": 116,
+          "proofs": [],
+          "elapsed_ns": 131786346
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 10,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 160,
+      "ply": 71,
+      "orientation": 2,
+      "answers": {
+        "lab": {
+          "move": 69,
+          "proofs": [],
+          "elapsed_ns": 133782866
+        },
+        "on": {
+          "move": 69,
+          "proofs": [],
+          "elapsed_ns": 133401479,
+          "work": {
+            "checks": 1,
+            "budget": 13,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 11,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 160,
+      "ply": 71,
+      "orientation": 3,
+      "answers": {
+        "on": {
+          "move": 145,
+          "proofs": [],
+          "elapsed_ns": 134907988,
+          "work": {
+            "checks": 2,
+            "budget": 13,
+            "charged": 2,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        },
+        "lab": {
+          "move": 145,
+          "proofs": [],
+          "elapsed_ns": 134512780
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 12,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 160,
+      "ply": 71,
+      "orientation": 4,
+      "answers": {
+        "lab": {
+          "move": 52,
+          "proofs": [],
+          "elapsed_ns": 130827456
+        },
+        "on": {
+          "move": 52,
+          "proofs": [],
+          "elapsed_ns": 133114875,
+          "work": {
+            "checks": 2,
+            "budget": 13,
+            "charged": 2,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 13,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 160,
+      "ply": 71,
+      "orientation": 5,
+      "answers": {
+        "on": {
+          "move": 168,
+          "proofs": [
+            {
+              "depth": 14,
+              "lost": 168,
+              "reply": 95,
+              "bound": 30,
+              "quiet": [
+                109,
+                137
+              ],
+              "urgent": [
+                63,
+                137,
+                109
+              ],
+              "replay": {
+                "id": 0,
+                "proof": 30,
+                "first_defenses": 153,
+                "expanded_defenses": 176828,
+                "same_attack_on_alternative": -1,
+                "direct": 0
+              }
+            }
+          ],
+          "elapsed_ns": 134910642,
+          "work": {
+            "checks": 2,
+            "budget": 13,
+            "charged": 10,
+            "searches": 1,
+            "finished": 0,
+            "extra": 48
+          }
+        },
+        "lab": {
+          "move": 168,
+          "proofs": [],
+          "elapsed_ns": 136424927
+        }
+      },
+      "lab_known_loss": true,
+      "new_known_loss": true
+    },
+    {
+      "id": 14,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 160,
+      "ply": 71,
+      "orientation": 6,
+      "answers": {
+        "lab": {
+          "move": 65,
+          "proofs": [],
+          "elapsed_ns": 131697853
+        },
+        "on": {
+          "move": 65,
+          "proofs": [],
+          "elapsed_ns": 131571742,
+          "work": {
+            "checks": 2,
+            "budget": 13,
+            "charged": 2,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 15,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 160,
+      "ply": 71,
+      "orientation": 7,
+      "answers": {
+        "on": {
+          "move": 108,
+          "proofs": [],
+          "elapsed_ns": 133953545,
+          "work": {
+            "checks": 2,
+            "budget": 13,
+            "charged": 2,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        },
+        "lab": {
+          "move": 108,
+          "proofs": [],
+          "elapsed_ns": 135570780
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 16,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 350,
+      "ply": 71,
+      "orientation": 0,
+      "answers": {
+        "on": {
+          "move": 52,
+          "proofs": [],
+          "elapsed_ns": 324968703,
+          "work": {
+            "checks": 2,
+            "budget": 32,
+            "charged": 2,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        },
+        "lab": {
+          "move": 52,
+          "proofs": [],
+          "elapsed_ns": 297542033
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 17,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 350,
+      "ply": 71,
+      "orientation": 1,
+      "answers": {
+        "lab": {
+          "move": 116,
+          "proofs": [],
+          "elapsed_ns": 325491328
+        },
+        "on": {
+          "move": 116,
+          "proofs": [],
+          "elapsed_ns": 322579324,
+          "work": {
+            "checks": 1,
+            "budget": 32,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 18,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 350,
+      "ply": 71,
+      "orientation": 2,
+      "answers": {
+        "on": {
+          "move": 172,
+          "proofs": [],
+          "elapsed_ns": 322423979,
+          "work": {
+            "checks": 2,
+            "budget": 32,
+            "charged": 2,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        },
+        "lab": {
+          "move": 172,
+          "proofs": [],
+          "elapsed_ns": 326115532
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 19,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 350,
+      "ply": 71,
+      "orientation": 3,
+      "answers": {
+        "lab": {
+          "move": 145,
+          "proofs": [],
+          "elapsed_ns": 307755542
+        },
+        "on": {
+          "move": 145,
+          "proofs": [],
+          "elapsed_ns": 294128100,
+          "work": {
+            "checks": 2,
+            "budget": 32,
+            "charged": 2,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 20,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 350,
+      "ply": 71,
+      "orientation": 4,
+      "answers": {
+        "on": {
+          "move": 159,
+          "proofs": [],
+          "elapsed_ns": 323500536,
+          "work": {
+            "checks": 2,
+            "budget": 32,
+            "charged": 2,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        },
+        "lab": {
+          "move": 159,
+          "proofs": [],
+          "elapsed_ns": 324627326
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 21,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 350,
+      "ply": 71,
+      "orientation": 5,
+      "answers": {
+        "lab": {
+          "move": 139,
+          "proofs": [],
+          "elapsed_ns": 295113648
+        },
+        "on": {
+          "move": 139,
+          "proofs": [
+            {
+              "depth": 14,
+              "lost": 168,
+              "reply": 95,
+              "bound": 30,
+              "quiet": [
+                109,
+                137
+              ],
+              "urgent": [
+                63,
+                137,
+                109
+              ],
+              "replay": {
+                "id": 0,
+                "proof": 30,
+                "first_defenses": 153,
+                "expanded_defenses": 176828,
+                "same_attack_on_alternative": -1,
+                "direct": 0
+              }
+            }
+          ],
+          "elapsed_ns": 325244489,
+          "work": {
+            "checks": 3,
+            "budget": 32,
+            "charged": 11,
+            "searches": 1,
+            "finished": 1,
+            "extra": 65
+          }
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 22,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 350,
+      "ply": 71,
+      "orientation": 6,
+      "answers": {
+        "on": {
+          "move": 172,
+          "proofs": [],
+          "elapsed_ns": 321757098,
+          "work": {
+            "checks": 2,
+            "budget": 32,
+            "charged": 2,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        },
+        "lab": {
+          "move": 172,
+          "proofs": [],
+          "elapsed_ns": 324746300
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 23,
+      "group": "known-timed",
+      "rule": 1,
+      "ms": 350,
+      "ply": 71,
+      "orientation": 7,
+      "answers": {
+        "lab": {
+          "move": 108,
+          "proofs": [],
+          "elapsed_ns": 321771971
+        },
+        "on": {
+          "move": 108,
+          "proofs": [],
+          "elapsed_ns": 325471397,
+          "work": {
+            "checks": 2,
+            "budget": 32,
+            "charged": 2,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        }
+      },
+      "lab_known_loss": false,
+      "new_known_loss": false
+    },
+    {
+      "id": 24,
+      "group": "public-B5",
+      "rule": 1,
+      "ms": 350,
+      "ply": 22,
+      "orientation": null,
+      "answers": {
+        "lab": {
+          "move": 68,
+          "proofs": [],
+          "elapsed_ns": 321655135
+        },
+        "on": {
+          "move": 68,
+          "proofs": [],
+          "elapsed_ns": 322648597,
+          "work": {
+            "checks": 1,
+            "budget": 32,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "id": 25,
+      "group": "public-B5",
+      "rule": 0,
+      "ms": 350,
+      "ply": 22,
+      "orientation": null,
+      "answers": {
+        "on": {
+          "move": 67,
+          "proofs": [],
+          "elapsed_ns": 322313900,
+          "work": {
+            "checks": 2,
+            "budget": 32,
+            "charged": 2,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        },
+        "lab": {
+          "move": 67,
+          "proofs": [],
+          "elapsed_ns": 322329445
+        }
+      }
+    },
+    {
+      "id": 26,
+      "group": "public-B5",
+      "rule": 1,
+      "ms": 350,
+      "ply": 34,
+      "orientation": null,
+      "answers": {
+        "on": {
+          "move": 86,
+          "proofs": [],
+          "elapsed_ns": 322854468,
+          "work": {
+            "checks": 1,
+            "budget": 32,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        },
+        "lab": {
+          "move": 86,
+          "proofs": [],
+          "elapsed_ns": 289308103
+        }
+      }
+    },
+    {
+      "id": 27,
+      "group": "public-B5",
+      "rule": 0,
+      "ms": 350,
+      "ply": 34,
+      "orientation": null,
+      "answers": {
+        "lab": {
+          "move": 86,
+          "proofs": [],
+          "elapsed_ns": 325290252
+        },
+        "on": {
+          "move": 86,
+          "proofs": [],
+          "elapsed_ns": 323791787,
+          "work": {
+            "checks": 1,
+            "budget": 32,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "id": 28,
+      "group": "public-B5",
+      "rule": 1,
+      "ms": 350,
+      "ply": 46,
+      "orientation": null,
+      "answers": {
+        "lab": {
+          "move": 204,
+          "proofs": [],
+          "elapsed_ns": 290510867
+        },
+        "on": {
+          "move": 204,
+          "proofs": [],
+          "elapsed_ns": 343459625,
+          "work": {
+            "checks": 1,
+            "budget": 32,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        }
+      }
+    },
+    {
+      "id": 29,
+      "group": "public-B5",
+      "rule": 0,
+      "ms": 350,
+      "ply": 46,
+      "orientation": null,
+      "answers": {
+        "on": {
+          "move": 204,
+          "proofs": [],
+          "elapsed_ns": 321259581,
+          "work": {
+            "checks": 1,
+            "budget": 32,
+            "charged": 1,
+            "searches": 0,
+            "finished": 0,
+            "extra": 0
+          }
+        },
+        "lab": {
+          "move": 204,
+          "proofs": [],
+          "elapsed_ns": 322193201
+        }
+      }
+    },
+    {
+      "id": 30,
+      "group": "public-B5",
+      "rule": 1,
+      "ms": 350,
+      "ply": 58,
+      "orientation": null,
+      "answers": {
+        "on": {
+          "move": 140,
+          "proofs": [],
+          "elapsed_ns": 321694289
+        },
+        "lab": {
+          "move": 140,
+          "proofs": [],
+          "elapsed_ns": 322000581
+        }
+      }
+    },
+    {
+      "id": 31,
+      "group": "public-B5",
+      "rule": 0,
+      "ms": 350,
+      "ply": 58,
+      "orientation": null,
+      "answers": {
+        "lab": {
+          "move": 140,
+          "proofs": [],
+          "elapsed_ns": 291348077
+        },
+        "on": {
+          "move": 140,
+          "proofs": [],
+          "elapsed_ns": 323283581
+        }
+      }
+    },
+    {
+      "id": 32,
+      "group": "control-short",
+      "rule": 1,
+      "ms": 350,
+      "ply": 71,
+      "orientation": null,
+      "answers": {
+        "lab": {
+          "move": 153,
+          "proofs": [],
+          "elapsed_ns": 10327181
+        },
+        "on": {
+          "move": 153,
+          "proofs": [],
+          "elapsed_ns": 11067941
+        }
+      },
+      "same_move": true
+    },
+    {
+      "id": 33,
+      "group": "control-restricted",
+      "rule": 1,
+      "ms": 350,
+      "ply": 71,
+      "orientation": null,
+      "answers": {
+        "on": {
+          "move": 114,
+          "proofs": [],
+          "elapsed_ns": 107245958
+        },
+        "lab": {
+          "move": 114,
+          "proofs": [],
+          "elapsed_ns": 116585274
+        }
+      },
+      "same_move": true
+    },
+    {
+      "id": 34,
+      "group": "control-nodes",
+      "rule": 1,
+      "ms": 350,
+      "ply": 71,
+      "orientation": null,
+      "answers": {
+        "lab": {
+          "move": 153,
+          "proofs": [],
+          "elapsed_ns": 13149129
+        },
+        "on": {
+          "move": 153,
+          "proofs": [],
+          "elapsed_ns": 12521259
+        }
+      },
+      "same_move": true
+    },
+    {
+      "id": 35,
+      "group": "control-blocked",
+      "rule": 1,
+      "ms": 350,
+      "ply": 71,
+      "orientation": null,
+      "answers": {
+        "on": {
+          "move": 52,
+          "proofs": [],
+          "elapsed_ns": 323940655
+        },
+        "lab": {
+          "move": 52,
+          "proofs": [],
+          "elapsed_ns": 327186135
+        }
+      },
+      "same_move": true
+    },
+    {
+      "id": 36,
+      "group": "control-disabled",
+      "rule": 1,
+      "ms": 350,
+      "ply": 71,
+      "orientation": null,
+      "answers": {
+        "lab": {
+          "move": 52,
+          "proofs": [],
+          "elapsed_ns": 293702147
+        },
+        "off": {
+          "move": 52,
+          "proofs": [],
+          "elapsed_ns": 325015856
+        }
+      },
+      "same_move": true
+    },
+    {
+      "id": 37,
+      "group": "control-tiny-time",
+      "rule": 1,
+      "ms": 80,
+      "ply": 71,
+      "orientation": null,
+      "answers": {
+        "on": {
+          "move": 155,
+          "proofs": [],
+          "elapsed_ns": 53056593
+        },
+        "lab": {
+          "move": 155,
+          "proofs": [],
+          "elapsed_ns": 53342430
+        }
+      },
+      "same_move": true
+    }
+  ]
+}

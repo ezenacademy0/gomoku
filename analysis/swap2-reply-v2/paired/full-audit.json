@@ -1,0 +1,120 @@
+{
+  "mode": "swap2-reply2-native-500ms",
+  "qualification": false,
+  "execution_attested": false,
+  "audit": "consistent",
+  "checked_inputs": [
+    "baseline",
+    "candidate",
+    "code",
+    "assets"
+  ],
+  "manifest_sha256": "421c72d5a99142e57263a50fb5e131d68581ec6c80846d2a1a73933963c49e2d",
+  "summary_sha256": "a515ad4d9fec9b03225cc425b4c4accab0f102334999a4583de4cbdc04e129fe",
+  "games": [
+    {
+      "game": 1,
+      "candidate_seat": 1,
+      "candidate_color": 2,
+      "opening": [
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "choices": [
+        {
+          "role": "candidate",
+          "before": 0,
+          "reply": "3,2 5,4 4,5",
+          "elapsed_ns": 2239357,
+          "status": "book",
+          "stages": [],
+          "last_info_depth": 0
+        },
+        {
+          "role": "baseline",
+          "before": 3,
+          "reply": "SWAP",
+          "elapsed_ns": 321754251,
+          "status": "stock",
+          "stages": [],
+          "last_info_depth": 15
+        }
+      ],
+      "peak_decision_ns": 324148147,
+      "result": "win",
+      "plies": 76
+    },
+    {
+      "game": 2,
+      "candidate_seat": 2,
+      "candidate_color": 2,
+      "opening": [
+        [
+          5,
+          5
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "choices": [
+        {
+          "role": "baseline",
+          "before": 0,
+          "reply": "5,5 8,8 7,7",
+          "elapsed_ns": 1150100,
+          "status": "book",
+          "stages": [],
+          "last_info_depth": 0
+        },
+        {
+          "role": "candidate",
+          "before": 3,
+          "reply": "9,8",
+          "elapsed_ns": 324480547,
+          "status": "native",
+          "stages": [],
+          "last_info_depth": 20,
+          "completed_depth": 20
+        }
+      ],
+      "peak_decision_ns": 326930901,
+      "result": "draw",
+      "plies": 225
+    }
+  ],
+  "planned": 2,
+  "completed": 2,
+  "wins": 1,
+  "losses": 0,
+  "draws": 1,
+  "invalid": 0,
+  "candidate_black": 0,
+  "candidate_white": 2,
+  "candidate_receiver_decisions": 1,
+  "candidate_audits_started": 0,
+  "candidate_clock_fallbacks": 0,
+  "candidate_incomplete_fallbacks": 0,
+  "candidate_pair_offers": 0,
+  "candidate_overrides": 0,
+  "distinct_H3": 2
+}

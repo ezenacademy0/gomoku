@@ -1,0 +1,294 @@
+diff --git a/Rapfi/core/version.cpp b/Rapfi/core/version.cpp
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -1,4 +1,5 @@
+ /*
++ *  Modified 2026-12-12: optional proof-based TwoFork root filter.
+  *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+  *  Copyright (C) 2022  Rapfi developers
+@@ -124,7 +125,7 @@
+ {
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1\", ";
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 TwoFork-v1\", ";
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+     return ss.str();
+diff --git a/Rapfi/search/ab/search.cpp b/Rapfi/search/ab/search.cpp
+--- a/Rapfi/search/ab/search.cpp
++++ b/Rapfi/search/ab/search.cpp
+@@ -1,4 +1,5 @@
+ /*
++ *  Modified 2026-12-12: optional proof-based TwoFork root filter.
+  *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+  *  Copyright (C) 2022  Rapfi developers
+@@ -34,6 +35,7 @@
+ #include "../skill.h"
+ #include "parameter.h"
+ #include "rootvote.h"
++#include "twoforkentry.h"
+ #include "searcher.h"
+ #include "searchstack.h"
+ 
+@@ -262,6 +264,7 @@
+ 
+ void ABSearchData::clearData(SearchThread &th)
+ {
++    twoForkRestricted = false;
+     multiPv         = 1;
+     pvIdx           = 0;
+     rootDepth       = 0;
+@@ -331,6 +334,9 @@
+             return nullptr;
+         }
+     }
++
++    // Time control is live; all worker boards were copied and are idle.
++    TwoFork::constrain(th);
+ 
+     // Init transposition table generation
+     TT.incGeneration();
+@@ -1996,7 +2002,8 @@
+ 
+     // Don't save partial result in singular extension, multi pv at root or balance mode.
+     if (!skipMove
+-        && !(RootNode && (searchData->pvIdx || options.balanceMode || options.blockMoves.size())))
++        && !(RootNode && (searchData->pvIdx || options.balanceMode || options.blockMoves.size()
++                          || searchData->twoForkRestricted)))
+         TT.store(posKey, bestValue, ss->staticEval, ss->ttPv, bound, bestMove, (int)depth, ss->ply);
+ 
+     assert(bestValue > -VALUE_INFINITE && bestValue < VALUE_INFINITE);
+diff --git a/Rapfi/search/ab/searcher.h b/Rapfi/search/ab/searcher.h
+--- a/Rapfi/search/ab/searcher.h
++++ b/Rapfi/search/ab/searcher.h
+@@ -1,4 +1,5 @@
+ /*
++ *  Modified 2026-12-12: optional proof-based TwoFork root filter.
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+  *  Copyright (C) 2022  Rapfi developers
+  *
+@@ -37,6 +38,7 @@
+     int              rootDepth;        /// Current searched depth
+     Value            rootDelta;        /// Current window size of the root node
+     Value            rootAlpha;        /// Current alpha value of the root node
++    bool             twoForkRestricted = false;  /// Filtered root: never store a full root TT score
+     bool             singularRoot;     /// Is there only a single response at root?
+     std::atomic<int> completedDepth;   /// Previously completed depth
+     std::atomic<int> bestMoveChanges;  /// How many time best move has changed in this search
+diff --git a/Rapfi/search/ab/twofork.h b/Rapfi/search/ab/twofork.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/twofork.h
+@@ -0,0 +1,133 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab, 2026-12-12. A conservative root-only two-fork loss certificate.
++#pragma once
++
++#include <algorithm>
++#include <array>
++#include <bitset>
++#include <cstdint>
++#include <vector>
++
++namespace Search::AB::TwoFork {
++
++constexpr int Side = 15, Area = Side * Side;
++using Cells = std::array<uint8_t, Area>;  // 0 empty, 1 to play, 2 opponent
++using Mask = std::bitset<Area>;
++using Fork = std::array<int, 3>;          // play fork, then either winning point
++struct Witness {
++    int setup = -1;
++    Fork first {}, second {};
++};
++struct Report {
++    Mask losses;
++    std::array<Witness, Area> proof {};
++};
++
++inline bool inside(int x, int y) { return x >= 0 && x < Side && y >= 0 && y < Side; }
++
++// For a candidate m we prove this sequence:
++//   us m; them q; us any x; them one of r1,r2; us any y; them win.
++// A 5-cell segment with >=3 of our existing stones could still support a
++// counter-four after m,x. To stay conservative, q must spoil it. Every
++// 2-stone segment upgraded by m must likewise contain q. Therefore neither
++// an immediate counterwin nor a forced reply can interrupt the two forks.
++// We ignore our own overline exclusions in this negative test: overestimating
++// our counterplay can only *decline* a proof, never manufacture one.
++template<class Stop>
++Report inspect(const Cells &board, bool exact, Stop stop)
++{
++    if (stop()) return {};
++    Mask vacant, must;
++    must.set();
++    std::array<Mask, Area> canSetup;
++    for (int p = 0; p < Area; ++p) {
++        if (board[p] > 2) return {};
++        if (!board[p]) vacant.set(p);
++        canSetup[p].set();
++    }
++    if (vacant.count() < 6) return {};
++    std::vector<uint32_t> routes;
++    routes.reserve(512);
++    constexpr int dx[] = {1, 0, 1, -1}, dy[] = {0, 1, 1, 1};
++    for (int y = 0; y < Side; ++y) {
++        if (stop()) return {};
++        for (int x = 0; x < Side; ++x) {
++            for (int d = 0; d < 4; ++d) {
++                if (!inside(x + 4 * dx[d], y + 4 * dy[d])) continue;
++                int us = 0, them = 0, n = 0, gaps[5];
++                for (int i = 0; i < 5; ++i) {
++                    int p = x + i * dx[d] + Side * (y + i * dy[d]);
++                    if (!board[p]) gaps[n++] = p;
++                    else if (board[p] == 1) ++us;
++                    else ++them;
++                }
++                if (!them && us >= 2) {
++                    if (us >= 4) return {};  // do not compete with immediate wins
++                    Mask holes;
++                    for (int i = 0; i < n; ++i) holes.set(gaps[i]);
++                    if (us == 3) {
++                        must &= holes;
++                        if (must.none()) return {};
++                    }
++                    else
++                        for (int i = 0; i < n; ++i) canSetup[gaps[i]] &= holes;
++                }
++                if (us || them != 2) continue;
++                auto extends = [&](int k) {
++                    int a = x + k * dx[d], b = y + k * dy[d];
++                    return inside(a,b) && board[a + Side*b] == 2;
++                };
++                if (exact && (extends(-1) || extends(5))) continue;
++                // All q,r,w lie inside the same segment. Neither m nor x may
++                // occupy them. A hostile stone just beyond either end is legal.
++                for (int i = 0; i < 3; ++i)
++                    for (int j = 0; j < 3; ++j)
++                        if (i != j)
++                            routes.push_back(uint32_t(gaps[i] << 16)
++                                           | uint32_t(gaps[j] << 8)
++                                           | uint32_t(gaps[3 - i - j]));
++            }
++        }
++    }
++    if (stop()) return {};
++    std::sort(routes.begin(),routes.end());
++    routes.erase(std::unique(routes.begin(),routes.end()),routes.end());
++    Report result;
++    size_t i = 0;
++    int examined = 0;
++    while (i < routes.size()) {
++        if (stop()) return {};
++        int q = int(routes[i] >> 16);
++        std::array<Fork,16> forks;
++        int count = 0;
++        while (i < routes.size() && int(routes[i] >> 16) == q) {
++            size_t start = i++;
++            while (i < routes.size() && (routes[i] >> 8) == (routes[start] >> 8)) ++i;
++            if (i-start >= 2 && count < int(forks.size())) {
++                forks[count++] = {int((routes[start] >> 8) & 255),
++                                  int(routes[start] & 255), int(routes[start+1] & 255)};
++            }
++        }
++        if (count < 2 || !must.test(q)) continue;
++        for (int a = 0; a < count; ++a) {
++            for (int b = a+1; b < count; ++b) {
++                if (++examined > 128) return result;  // positive certificates only
++                Mask reserved;
++                reserved.set(q);
++                for (int p : forks[a]) reserved.set(p);
++                for (int p : forks[b]) reserved.set(p);
++                if (reserved.count() != 7) continue;  // x must not spoil both
++                for (int m = 0; m < Area; ++m) {
++                    if (!vacant.test(m) || reserved.test(m) || result.losses.test(m)
++                        || !canSetup[m].test(q))
++                        continue;
++                    result.losses.set(m);
++                    result.proof[m] = {q, forks[a], forks[b]};
++                }
++            }
++        }
++    }
++    return stop() ? Report {} : result;
++}
++
++}  // namespace Search::AB::TwoFork
+diff --git a/Rapfi/search/ab/twoforkentry.h b/Rapfi/search/ab/twoforkentry.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/twoforkentry.h
+@@ -0,0 +1,71 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab, 2026-12-12. Apply a shared conservative mask before the workers start.
++#pragma once
++#include "../../config.h"
++#include "../../core/iohelper.h"
++#include "../../game/board.h"
++#include "../searchthread.h"
++#include "searcher.h"
++#include "twofork.h"
++
++namespace Search::AB::TwoFork {
++
++inline void constrain(SearchThread &th)
++{
++#ifdef POLICY_TRAINING
++    if (th.engine.policyTraceSession()) return;
++#endif
++    auto &o = th.options();
++    auto &b = *th.board;
++    auto &ctx = th.engine.ctx;
++    if ((o.rule.rule != STANDARD && o.rule.rule != FREESTYLE)
++        || o.rule.opRule != GameRule::FREEOPEN || b.size() != Side
++        || b.nonPassMoveCount() < 8 || b.nonPassMoveCount() > 64 || b.passMoveCount()
++        || b.movesLeft() < 6 || o.maxMoves < b.nonPassMoveCount() + 6 || o.maxDepth < 6
++        || o.proThirdDistance || !o.timeLimit || o.pondering || ctx.inPonder.load()
++        || o.multiPV != 1 || o.strengthLevel != 100 || o.balanceMode || o.swapable
++        || th.dbClient || !o.blockMoves.empty() || th.rootMoves.size() < 2)
++        return;
++    auto &clock = ctx.timectl;
++    const Time deadline = std::min<Time>(5, std::min(clock.maximum(),clock.optimum()) / 32);
++    auto stop = [&] { return th.engine.isTerminating() || clock.elapsed() >= deadline; };
++    if (deadline < 2 || stop()) return;
++
++    Cells cells {};
++    auto flat = [](Pos p) { return p.x() + Side*p.y(); };
++    FOR_EVERY_POSITION(&b, p)
++        cells[flat(p)] = b.isEmpty(p) ? 0 : b.get(p) == b.sideToMove() ? 1 : 2;
++    auto report = inspect(cells, o.rule.rule == STANDARD, stop);
++    if (report.losses.none() || stop()) return;
++    auto drop = [&](const RootMove &move) {
++        return !move.pv.empty() && b.isInBoard(move.pv.front())
++            && report.losses.test(flat(move.pv.front()));
++    };
++    Mask removed;
++    for (auto &move : th.rootMoves)
++        if (drop(move)) removed.set(flat(move.pv.front()));
++    if (removed.none() || removed.count() >= th.rootMoves.size()) return;
++
++    // startThinking already joined the initial worker copies. Confirm the
++    // roots still agree before modifying any, then let ordinary AB rank
++    // the survivors. Unknown alternatives are not declared safe or winning.
++    for (const auto &worker : th.engine) {
++        if (worker->rootMoves.size() != th.rootMoves.size()) return;
++        for (size_t i = 0; i < th.rootMoves.size(); ++i) {
++            auto &pv = worker->rootMoves[i].pv;
++            if (pv.empty() || th.rootMoves[i].pv.empty() || pv.front() != th.rootMoves[i].pv.front())
++                return;
++        }
++    }
++    if (stop()) return;
++    for (const auto &worker : th.engine) {
++        auto &roots = worker->rootMoves;
++        roots.erase(std::remove_if(roots.begin(),roots.end(),drop),roots.end());
++        worker->searchDataAs<ABSearchData>()->twoForkRestricted = true;
++    }
++    if (Config::GeneralCfg.messageMode == MsgMode::NORMAL)
++        MESSAGEL("TwoFork | Removed " << removed.count() << " | Kept " << th.rootMoves.size()
++                 << " | Mask " << removed << " | Time " << clock.elapsed() << "ms");
++}
++
++}  // namespace Search::AB::TwoFork

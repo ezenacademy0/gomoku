@@ -1,0 +1,889 @@
+diff --git a/Rapfi/core/version.cpp b/Rapfi/core/version.cpp
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -124,7 +124,14 @@
+ {
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1\", ";
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 RootRescue-1SF";
++#ifdef RAPFI_DISABLE_ROOT_RESCUE
++    ss << " disabled";
++#endif
++#ifdef RAPFI_RESCUE_AUDIT_DEPTH
++    ss << " audit depth " << RAPFI_RESCUE_AUDIT_DEPTH;
++#endif
++    ss << "\", ";
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+     return ss.str();
+diff --git a/Rapfi/search/ab/search.cpp b/Rapfi/search/ab/search.cpp
+--- a/Rapfi/search/ab/search.cpp
++++ b/Rapfi/search/ab/search.cpp
+@@ -35,7 +35,10 @@
+ #include "parameter.h"
+ #include "rootvote.h"
+ #include "searcher.h"
+-#include "searchstack.h"
++#include "searchstack.h"
++#ifndef RAPFI_DISABLE_ROOT_RESCUE
++    #include "rootrescue.h"
++#endif
+ 
+ #include <algorithm>
+ #include <array>
+@@ -332,7 +335,10 @@
+         }
+     }
+ 
+-    // Init transposition table generation
++#ifndef RAPFI_DISABLE_ROOT_RESCUE
++    RescueProof::Guard rescue(th);
++#endif
++    // Init transposition table generation
+     TT.incGeneration();
+ 
+     // Starts worker threads, then starts main thread
+@@ -362,11 +368,15 @@
+         }
+     }
+ 
+-    // Output search statistic information
+-    ctx.printer.printSearchEnds(th,
+-                                ctx.timectl,
+-                                bestThread->searchDataAs<ABSearchData>()->completedDepth,
+-                                *bestThread);
++    int reportDepth = bestThread->searchDataAs<ABSearchData>()->completedDepth;
++#ifndef RAPFI_DISABLE_ROOT_RESCUE
++    if (int corrected = rescue.apply(bestThread)) {
++        previousBestValue = bestThread->rootMoves.front().value;
++        reportDepth = corrected;
++    }
++#endif
++    // Output search statistic information
++    ctx.printer.printSearchEnds(th, ctx.timectl, reportDepth, *bestThread);
+ 
+     return &bestThread->rootMoves[0];
+ }
+@@ -446,7 +456,26 @@
+ 
+         // If search is complete, update completed depth.
+         if (!th.engine.isTerminating()) {
+-            sd.completedDepth = sd.rootDepth;
++            sd.completedDepth = sd.rootDepth;
++            if (mainThread
++#ifdef RAPFI_RESCUE_AUDIT_DEPTH
++                && sd.rootDepth == RAPFI_RESCUE_AUDIT_DEPTH
++#endif
++            ) {
++#ifndef RAPFI_DISABLE_ROOT_RESCUE
++                RescueProof::Guard::onDepth(th, sd, [&] {
++                    aspirationSearch(options.rule,
++                                     *th.board,
++                                     stackArray.rootStack(),
++                                     VALUE_NONE,
++                                     Depth(sd.rootDepth));
++                });
++#endif
++#ifdef RAPFI_RESCUE_AUDIT_DEPTH
++                // Matched diagnostic builds only. The normal build never stops here.
++                th.engine.stopThinking();
++#endif
++            }
+         }
+ 
+         // Update the best eval and best move.
+diff --git a/Rapfi/search/ab/rescuegeometry.h b/Rapfi/search/ab/rescuegeometry.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/rescuegeometry.h
+@@ -0,0 +1,63 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab, 2026-12-12. Standard/Freestyle geometry, independent of the evaluator.
++#pragma once
++
++#include <array>
++#include <cstdint>
++
++namespace Search::AB::RescueProof {
++
++// Internal coordinates have an eight-cell, non-playable border. Zero denotes
++// an empty cell, and index zero is never playable.
++struct Geometry
++{
++    static constexpr int Us = 1, Them = 2, Wall = 3;
++    static constexpr int Stride = 32;
++    static constexpr int Directions[] = {1, Stride, Stride - 1, Stride + 1};
++    std::array<uint8_t, 1024> cell {};
++    bool exact = true;
++    bool wins(int span) const { return exact ? span == 5 : span >= 5; }
++    struct Threat {
++        int one = 0, two = 0;
++    };
++
++    // At entry to every ply, the mover has no immediate win. Validate this once
++    // at the root. Subsequently the other color can only remove a winning square,
++    // and the recursion forces the single parry or recognizes two distinct wins.
++    bool winsAt(int p, int c) const {
++        for (int d : Directions) {
++            int n = 1;
++            for (int z = p + d; cell[z] == c; z += d) ++n;
++            for (int z = p - d; cell[z] == c; z -= d) ++n;
++            if (wins(n)) return true;
++        }
++        return false;
++    }
++
++    // Winning squares after a hypothetical play of c at vacant p (or the stone
++    // just placed there). With no previous win, every new five must contain p.
++    // Scan the first empty gap on each ray, including both outer runs to reject
++    // overlines in Standard, or count them in Freestyle. More than two wins need not be distinguished.
++    Threat threats(int p, int c) const {
++        Threat t;
++        for (int d : Directions) {
++            for (int step : {-d, d}) {
++                int z = p + step, span = 1;
++                for (; cell[z] == c; z += step) ++span;
++                if (cell[z] || (exact && span > 4)) continue;
++                ++span;
++                for (int j = z + step; cell[j] == c; j += step) ++span;
++                for (int j = p - step; cell[j] == c; j -= step) ++span;
++                if (!wins(span)) continue;
++                if (!t.one) t.one = z;
++                else if (t.one != z) {
++                    t.two = z;
++                    return t;
++                }
++            }
++        }
++        return t;
++    }
++};
++
++}  // namespace Search::AB::RescueProof
+diff --git a/Rapfi/search/ab/rescuepressure.h b/Rapfi/search/ab/rescuepressure.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/rescuepressure.h
+@@ -0,0 +1,78 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab, 2026-12-12. Conservative four-creation masks for RescueProof.
++#pragma once
++
++#include "rescuegeometry.h"
++
++#include <array>
++#include <cstdint>
++
++namespace Search::AB::RescueProof {
++
++// MayFour is a SUPERSET. It can nominate a stale, blocked, or occupied point,
++// but an omitted empty point cannot create a four. The original exact detector
++// still checks every relevant branch. No result is inferred from a set bit.
++class MayFour {
++    std::array<uint64_t, 16> bits {};
++
++    // Look for exactly three own stones and two gaps, with no opposing stone
++    // or wall in the five and (Standard only) no overline outside. Either gap creates a four
++    // completed by the other. At least one stone in the window was just played.
++    void window(const Geometry &g, int first, int d, int c) {
++        int a = 0, b = 0;
++        for (int k = 0; k < 5; ++k) {
++            int i = first + k * d;
++            if (g.cell[i] == c) continue;
++            if (g.cell[i] || b) return;
++            if (!a) a = i;
++            else b = i;
++        }
++        if (b && (!g.exact || (g.cell[first - d] != c && g.cell[first + 5 * d] != c))) {
++            add(a);
++            add(b);
++        }
++    }
++
++public:
++    void add(int p) { bits[p >> 6] |= uint64_t(1) << (p & 63); }
++    bool has(int p) const { return (bits[p >> 6] >> (p & 63)) & 1; }
++
++    // Moves add stones, never remove them down a branch. An opponent stone
++    // cannot turn an invalid window into a valid one. Our new stone can do
++    // so only INSIDE a window: on its outside it could only cause an overline.
++    // A Freestyle win of length >= 5 has a five-cell subrun including
++    // the proposed endpoint. A new four must have at least one such subrun
++    // which also contains the new stone and setup; otherwise the earlier
++    // four (or immediate win) was already present.
++    // Therefore these 4 x 5 windows suffice. The caller copies the parent
++    // masks on descent; stale bits cost work but cannot hide a defense.
++    void changed(const Geometry &g, int stone, int c) {
++        for (int d : Geometry::Directions)
++            for (int k = 0; k < 5; ++k)
++                window(g, stone - k * d, d, c);
++    }
++};
++
++struct FourPressure {
++    MayFour us, them;
++
++    // Call once at the solver's immutable initial position. The exact detector
++    // used here is common to Cert-1; only descendant updates are incremental.
++    template<class Squares>
++    void initialize(const Geometry &g, const Squares &empty) {
++        for (int p : empty) {
++            if (g.threats(p, Geometry::Us).one) us.add(p);
++            if (g.threats(p, Geometry::Them).one) them.add(p);
++        }
++    }
++
++    // A descendant defender node differs from its predecessor by at most one
++    // new stone of each color. Computing both updates on the final position
++    // covers all live windows, even if the parry changed an opponent window.
++    void descend(const Geometry &g, int attack, int defense) {
++        us.changed(g, attack, Geometry::Us);
++        if (defense) them.changed(g, defense, Geometry::Them);
++    }
++};
++
++}  // namespace Search::AB::RescueProof
+diff --git a/Rapfi/search/ab/rescueproof.h b/Rapfi/search/ab/rescueproof.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/rescueproof.h
+@@ -0,0 +1,381 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab, 2026-12-12. One-sided response proof for RootRescue-1.
++#pragma once
++
++#include "../../config.h"
++#include "../../core/iohelper.h"
++#include "../../game/board.h"
++#include "../../game/scopedmove.h"
++#include "../searchthread.h"
++#include "rescuegeometry.h"
++#include "rescuepressure.h"
++
++#include <algorithm>
++#include <array>
++#include <cstdint>
++#include <cstdlib>
++#include <unordered_map>
++#include <vector>
++
++namespace Search::AB::RescueProof {
++
++// This is a one-sided proof search, not an evaluation. Zero ALWAYS means unknown.
++// Attack choices can be incomplete. A defense must either be searched or shown
++// to preserve a concrete forced line. No result is written into Rapfi's TT.
++template<Rule R>
++class Solver : private Geometry
++{
++    static constexpr unsigned MaxNodes = 65536;
++    static constexpr unsigned MaxEntries = 8192;
++    static constexpr int MaxPlies = 39;
++
++    using Key = std::array<uint64_t, 8>;
++    struct Hash {
++        size_t operator()(const Key &key) const {
++            uint64_t h = 0;
++            for (uint64_t bits : key)
++                h ^= bits + UINT64_C(0x9e3779b97f4a7c15) + (h << 6) + (h >> 2);
++            return size_t(h);
++        }
++    };
++    struct Line {
++        int attack = 0, block = 0;
++        int fork = 0, end1 = 0, end2 = 0;
++
++        int length() const { return attack ? 5 : 3; }
++        bool uses(int p) const {
++            return p == attack || p == block || p == fork || p == end1 || p == end2;
++        }
++    };
++
++    SearchThread &th;
++    Time timeCap;
++    std::array<int, 1024> index {};
++    std::vector<int> empty, setups, priorities;
++    // Bits record both colors relative to this immutable root. Equality checks
++    // ALL occupancy bits, not just the hash. Only defender-to-move positions
++    // enter this table, irrespective of the actual stone colors.
++    Key key {};
++    FourPressure initial;
++    bool pressureReady = false;
++    std::unordered_map<Key, int, Hash> memo;
++    int left = 0;
++    unsigned nodes = 0;
++    bool aborted = false;
++
++    static int square(Pos p) { return (p.y() + 8) * Stride + p.x() + 8; }
++
++    struct Play {
++        Solver &s;
++        int p;
++        uint64_t &word;
++        uint64_t bit;
++        Play(Solver &s, int p, int color)
++            : s(s), p(p), word(s.key[4 * (color - 1) + s.index[p] / 64]),
++              bit(uint64_t(1) << (s.index[p] % 64)) {
++            assert(!s.cell[p]);
++            s.cell[p] = uint8_t(color);
++            word |= bit;
++        }
++        ~Play() {
++            word &= ~bit;
++            s.cell[p] = 0;
++        }
++        Play(const Play &) = delete;
++    };
++
++    bool expired() const {
++        return th.engine.isTerminating() || th.engine.ctx.timectl.elapsed() >= timeCap;
++    }
++    bool stop() {
++        if (aborted || ++nodes > MaxNodes || ((nodes & 15) == 0 && expired()))
++            aborted = true;
++        return aborted;
++    }
++
++    bool forkAt(int p, Line &line) const {
++        if (cell[p]) return false;
++        auto t = threats(p, Us);
++        if (!t.two) return false;
++        line.fork = p;
++        line.end1 = t.one;
++        line.end2 = t.two;
++        return true;
++    }
++
++    bool shortAt(int p, Line &line) {
++        if (cell[p]) return false;
++        auto t = threats(p, Us);
++        if (!t.one) return false;
++        if (t.two) return forkAt(p, line);
++        Play attack(*this, p, Us);
++        if (threats(t.one, Them).one) return false;
++        Play block(*this, t.one, Them);
++        for (int d : Directions)
++            for (int i = -4; i <= 4; ++i)
++                if (i && forkAt(p + i * d, line)) {
++                    line.attack = p;
++                    line.block = t.one;
++                    return true;
++                }
++        return false;
++    }
++
++    bool shortLine(Line &line, const MayFour &attacks) {
++#ifdef RAPFI_RESCUE_PRESSURE_AUDIT
++        // Expensive shadow check, deliberately independent of NDEBUG.
++        for (int p : empty)
++            if (!cell[p] && !attacks.has(p) && threats(p, Us).one) std::abort();
++#endif
++        for (int p : priorities)
++            if (shortAt(p, line)) return true;
++        // Keep the exact same candidate order as the unaccelerated solver.
++        for (int p : empty)
++            if (attacks.has(p) && forkAt(p, line)) return true;
++        for (int p : empty)
++            if (attacks.has(p) && shortAt(p, line)) return true;
++        return false;
++    }
++
++    // The plan's five squares are unchanged if the defender placed elsewhere.
++    // Check the ONE remaining danger: its mandatory block might now countercheck.
++    // A new countercheck involving that earlier stone must share a five-cell
++    // window with the block. Replaying the attack is cheap and also handles
++    // overline cases without geometric assumptions.
++    bool stillWorks(const Line &line, int p) {
++        if (line.uses(p)) return false;
++        if (!line.attack) return true;
++        Play attack(*this, line.attack, Us);
++        return !threats(line.block, Them).one;
++    }
++
++    // A defense can require work only if it creates a four, touches our
++    // concrete witness, or enables a counter-four at its mandatory block.
++    // In the last case the defender's stone and the block must share a new
++    // five-window: shortAt already ruled out a counter-four without that stone.
++    MayFour relevantDefenses(const Line &line, MayFour relevant) {
++        relevant.add(line.fork);
++        relevant.add(line.end1);
++        relevant.add(line.end2);
++        if (line.attack) {
++            relevant.add(line.attack);
++            relevant.add(line.block);
++            Play attack(*this, line.attack, Us);
++            Play block(*this, line.block, Them);
++            relevant.changed(*this, line.block, Them);
++        }
++        return relevant;
++    }
++
++    int reply(Threat danger, int left, const FourPressure &active, int defense) {
++        if (left < 3 || stop() || danger.two) return 0;
++        if (danger.one) {
++            Play parry(*this, danger.one, Us);
++            auto t = threats(danger.one, Us);
++            int d = defend(t, left - 1, active, danger.one, defense);
++            return d ? 1 + d : 0;
++        }
++        Line line;
++        // Since the last defender node only the defender moved, so it could
++        // only remove, not create, possible attacking fours.
++        if (shortLine(line, active.us) && line.length() <= left) return line.length();
++        for (int p : setups) {
++            if (aborted) break;
++            if (cell[p]) continue;
++            Play next(*this, p, Us);
++            int d = defend(threats(p, Us), left - 1, active, p, defense);
++            if (d) return 1 + d;
++        }
++        return 0;
++    }
++
++    int defend(Threat incoming, int left, const FourPressure &parent, int attack, int defense) {
++        if (left < 2 || stop()) return 0;
++        if (incoming.two) return 2;
++        auto hit = memo.find(key);
++        if (hit != memo.end()) return hit->second <= left ? hit->second : 0;
++        // Do no mask work on transpositions, completed forks, or cutoffs.
++        FourPressure active = parent;
++        active.descend(*this, attack, defense);
++        int worst = 0;
++        if (incoming.one) {
++            Play forced(*this, incoming.one, Them);
++            int d = reply(threats(incoming.one, Them), left - 1, active, incoming.one);
++            if (!d) return 0;
++            worst = 1 + d;
++        }
++        else {
++            Line line;
++            if (!shortLine(line, active.us)) return 0;
++            const MayFour relevant = relevantDefenses(line, active.them);
++            // Still count every empty square, including its bound and cutoff.
++            // A negative mask saves only the two local exact geometry probes.
++            for (int p : empty) {
++                if (cell[p]) continue;
++                int d = line.length();
++                if (relevant.has(p)) {
++                    Play response(*this, p, Them);
++                    auto danger = threats(p, Them);
++                    if (danger.one || !stillWorks(line, p))
++                        d = reply(danger, left - 1, active, p);
++                }
++#ifdef RAPFI_RESCUE_PRESSURE_AUDIT
++                else {
++                    Play response(*this, p, Them);
++                    if (threats(p, Them).one || !stillWorks(line, p)) std::abort();
++                }
++#endif
++                if (!d || 1 + d > left) return 0;
++                worst = std::max(worst, 1 + d);
++            }
++        }
++        if (worst && memo.size() < MaxEntries) memo.emplace(key, worst);
++        return worst;
++    }
++
++    // Rapfi pattern counts are hints ONLY: decline most positions cheaply.
++    // A quiet reply might create a direct fork, multiple four-threes, or
++    // a four-three and a second setup with a fork and a new four-three.
++    // Those are only ways to nominate attacks, not evidence of soundness.
++    bool seed(Board &b, Pos root, Color us) {
++        ScopedMove<R> move(b, root);
++        int before = b.p4Count(us, C_BLOCK4_FLEX3);
++        const int forks = b.p4Count(us, B_FLEX4);
++        if ((!before && !forks) || b.p4Count(us, A_FIVE)) return false;
++        setups.clear();
++        priorities.clear();
++        ScopedSwitchSide same(b, us);
++        FOR_EVERY_EMPTY_POS(&b, p) {
++            auto pat = b.pattern4(p, us);
++            if (pat == C_BLOCK4_FLEX3) priorities.push_back(square(p));
++            if (pat < H_FLEX3 || pat >= E_BLOCK4) continue;
++            ScopedMove<R> probe(b, p);
++            if (b.p4Count(us, B_FLEX4) && b.p4Count(us, C_BLOCK4_FLEX3) > before) {
++                setups.push_back(square(p));
++                Pos next = b.stateInfo().lastPattern4(us, C_BLOCK4_FLEX3);
++                if (b.isInBoard(next)) priorities.push_back(square(next));
++            }
++        }
++        return !setups.empty() || forks || before >= 2;
++    }
++
++public:
++    Solver(SearchThread &thread, Time cap) : th(thread), timeCap(cap) {
++        static_assert(R == STANDARD || R == FREESTYLE);
++        exact = R == STANDARD;
++    }
++
++    // Only hints for the external verifier's attacker. The verifier recreates
++    // all defender nodes and checks every win from scratch on a flat board.
++    void hints(std::vector<int> &quiet, std::vector<int> &urgent) const {
++        for (int p : setups) quiet.push_back(index[p]);
++        for (int p : priorities) urgent.push_back(index[p]);
++    }
++
++    unsigned visited() const { return nodes; }
++    bool done() const { return aborted || expired(); }
++
++    // One initialization per solver. The root is immutable between probes;
++    // reserve one search ply when invoked after a candidate has been played.
++    bool initialize(int reserve) {
++        auto &b = *th.board;
++        const Color us = b.sideToMove();
++        left = std::min({MaxPlies, b.movesLeft(), th.options().maxDepth - reserve,
++                         th.options().maxMoves - b.nonPassMoveCount()});
++        if (left < 7 || done()) return false;
++        cell.fill(Wall);
++        FOR_EVERY_POSITION(&b, p) {
++            int q = square(p);
++            index[q] = p.y() * 15 + p.x();
++            cell[q] = b.isEmpty(p) ? 0 : b.get(p) == us ? Us : Them;
++            if (!cell[q]) empty.push_back(q);
++        }
++        FOR_EVERY_POSITION(&b, p) {
++            int q = square(p);
++            if (cell[q] ? winsAt(q, cell[q]) : (winsAt(q, Us) || winsAt(q, Them)))
++                return false;
++        }
++        return !done();
++    }
++
++    // Return a proved upper bound in plies, including root, or zero (unknown).
++    int probe(Pos root) {
++        auto &b = *th.board;
++        const Color us = b.sideToMove();
++        if (done() || !b.isInBoard(root) || !b.isEmpty(root)) return 0;
++        auto pat = b.pattern4(root, us);
++        if (pat < L_FLEX2 || pat >= E_BLOCK4 || !seed(b, root, us)) return 0;
++        int p = square(root);
++        if (threats(p, Us).one) return 0;
++        if (!pressureReady) {
++            initial.initialize(*this, empty);
++            pressureReady = true;
++        }
++        Play attack(*this, p, Us);
++        int d = defend({}, left - 1, initial, p, 0);
++        return d && !done() ? d + 1 : 0;
++    }
++};
++
++enum class State { Unresolved, Refuted, Counter, Incomplete };
++struct Finding {
++    State state = State::Incomplete;
++    Pos reply = Pos::NONE;
++    int bound = 0;
++    unsigned visits = 0;
++    std::vector<int> quiet, urgent;
++};
++
++// Query at a complete main-thread root. The caller has checked the engine
++// mode, time and board. Proof, RAII and cutoff are independent of PV order.
++template<Rule R>
++Finding inspect(SearchThread &th, Pos p, Pos prior, Time deadline) {
++    auto &b = *th.board;
++    Finding f;
++    auto expired = [&]() {
++        return th.engine.isTerminating() || th.engine.ctx.timectl.elapsed() >= deadline;
++    };
++    if (!b.isInBoard(p) || !b.isEmpty(p) || expired()) return f;
++    ScopedMove<R> move(b, p);
++    const Color us = b.sideToMove();
++    // Do not discard any genuine counterattack. Another opposing direct
++    // fork or immediate win makes a replacement too dubious to endorse.
++    if (b.p4Count(us, A_FIVE)) return f;
++    if (b.p4Count(~us, A_FIVE)) {
++        f.state = State::Unresolved;
++        if (prior != Pos::NONE) {
++            FOR_EVERY_EMPTY_POS(&b, q) {
++                if (q != prior && b.pattern4(q, ~us) == A_FIVE) {
++                    f.state = State::Counter;
++                    break;
++                }
++            }
++        }
++        return f;
++    }
++    if (b.p4Count(us, B_FLEX4)) return f;
++    Solver<R> solver(th, deadline);
++    if (!solver.initialize(1)) return f;
++
++    auto test = [&](Pos q) {
++        if (int d = solver.probe(q)) {
++            f.reply = q;
++            f.bound = 1 + d;
++            f.state = State::Refuted;
++            solver.hints(f.quiet, f.urgent);
++            return true;
++        }
++        return false;
++    };
++    f.state = prior == p ? State::Counter : State::Unresolved;
++    if (prior == Pos::NONE || prior == p || !test(prior)) {
++        FOR_EVERY_EMPTY_POS(&b, q) {
++            if (solver.done() || (q != prior && test(q))) break;
++        }
++    }
++    f.visits = solver.visited();
++    if (solver.done()) f.state = State::Incomplete;
++    return f;
++}
++
++}  // namespace Search::AB::RescueProof
+diff --git a/Rapfi/search/ab/rootrescue.h b/Rapfi/search/ab/rootrescue.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/rootrescue.h
+@@ -0,0 +1,252 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab 2026-12-12. RootRescue-1. Owner-thread only. No post-clock search.
++#pragma once
++
++#include "rescueproof.h"
++#include "searcher.h"
++#include <sstream>
++#include <utility>
++
++namespace Search::AB::RescueProof {
++
++class Guard {
++    struct Proof {
++        Pos lost;
++        int depth;
++        Finding finding;
++    };
++    struct Plan {
++        Pos lost;
++        int depth;
++        RootMove move;
++        bool counter;
++    };
++    static inline thread_local Guard *active = nullptr;
++    Guard *parent = nullptr;
++    SearchThread &th;
++    std::array<bool, FULL_BOARD_CELL_COUNT> visited {}, lost {};
++    std::vector<Proof> witnesses;
++    std::vector<Plan> plans;
++    Time budget = 0, spent = 0, extraTime = 0;
++    int checks = 0, attempts = 0, completed = 0;
++
++    static std::string points(const std::vector<int> &squares) {
++        if (squares.empty()) return "-";
++        std::ostringstream out;
++        bool first = true;
++        for (int p : squares) {
++            if (!first) out << ',';
++            out << p;
++            first = false;
++        }
++        return out.str();
++    }
++    static int flat(Pos p) { return p.y() * 15 + p.x(); }
++    static bool plain(const RootMove &m) {
++        return !m.pv.empty() && m.pv.front() > Pos::NONE
++            && m.pv.front().isInBoard(15, 15)
++            && m.value > VALUE_MATED_IN_MAX_PLY && m.value < VALUE_MATE_IN_MAX_PLY;
++    }
++
++    bool room() const {
++        auto &clock = th.engine.ctx.timectl;
++        return !th.engine.isTerminating() && spent + 2 <= budget
++            && clock.elapsed() + 6 < std::min(clock.maximum(), clock.optimum());
++    }
++
++    State check(Pos p, Pos prior, int depth) {
++        auto &clock = th.engine.ctx.timectl;
++        if (!room() || !th.board->isInBoard(p) || !th.board->isEmpty(p))
++            return State::Incomplete;
++        const Time start = clock.elapsed();
++        const Time limit = std::min<Time>(std::min(clock.maximum(), clock.optimum()) - 4,
++                                           start + budget - spent);
++        ++checks;
++        Finding f = th.options().rule.rule == STANDARD ? inspect<STANDARD>(th, p, prior, limit)
++                                                       : inspect<FREESTYLE>(th, p, prior, limit);
++        const Time end = clock.elapsed();
++        spent += std::max<Time>(1, end - start);
++        if (th.engine.isTerminating() || end >= limit) return State::Incomplete;
++        if (f.state != State::Refuted) return f.state;
++        if (f.bound < 6 || f.bound > th.options().maxDepth || f.bound > th.board->movesLeft()
++            || f.bound % 2 || !th.board->isInBoard(f.reply) || !th.board->isEmpty(f.reply)
++            || f.reply == p) return State::Incomplete;
++        lost[p] = true;
++        witnesses.push_back({p, depth, std::move(f)});
++        return State::Refuted;
++    }
++
++    // The normal MultiPV machinery excludes only the first PV and avoids
++    // storing a restricted root score in the TT. Search all remaining normal
++    // root moves with the SAME completed depth and a full window. Restore the
++    // main PV and its metadata even on timeout. Ordinary descendant TT hits,
++    // history and work done by real AB search remain; the proof itself never
++    // touches those. Root node count and elapsed time are never reset.
++    struct SideLine {
++        SearchThread &th;
++        ABSearchData &sd;
++        RootMoves original;
++        uint32_t idx, count;
++        int sel, changes;
++        Value delta, alpha;
++        bool singular;
++        explicit SideLine(SearchThread &t, ABSearchData &s)
++            : th(t), sd(s), original(t.rootMoves), idx(s.pvIdx), count(s.multiPv),
++              sel(t.selDepth), changes(s.bestMoveChanges.load()), delta(s.rootDelta),
++              alpha(s.rootAlpha), singular(s.singularRoot) {
++            sd.pvIdx = 1;
++            sd.multiPv = 2;
++            sd.singularRoot = false;
++            th.selDepth = 0;
++        }
++        ~SideLine() {
++            th.rootMoves.swap(original);
++            th.selDepth = sel;
++            sd.pvIdx = idx;
++            sd.multiPv = count;
++            sd.bestMoveChanges.store(changes);
++            sd.rootDelta = delta;
++            sd.rootAlpha = alpha;
++            sd.singularRoot = singular;
++        }
++        SideLine(const SideLine &) = delete;
++    };
++
++    template<class Research>
++    void sample(ABSearchData &sd, Research research) {
++        if (sd.rootDepth < 12 || attempts >= 2 || checks >= 6 || !room()
++            || !plain(th.rootMoves.front())) return;
++        const Pos first = th.rootMoves.front().pv.front();
++        if (visited[first] || lost[first]) return;
++        visited[first] = true;
++        if (check(first, Pos::NONE, sd.rootDepth) != State::Refuted || !room()) return;
++        const Pos witness = witnesses.back().finding.reply;
++        RootMove alt(Pos::NONE);
++        auto &clock = th.engine.ctx.timectl;
++        const Time start = clock.elapsed();
++        ++attempts;
++        {
++            SideLine save(th, sd);
++            research();
++            if (!th.engine.isTerminating()) alt = th.rootMoves[1];
++        }
++        extraTime += std::max<Time>(0, clock.elapsed() - start);
++        if (th.engine.isTerminating()) return;
++        ++completed;
++        if (!plain(alt) || alt.pv[0] == first || lost[alt.pv[0]] || !room()) return;
++        State v = check(alt.pv[0], witness, sd.rootDepth);
++        if (v == State::Incomplete || v == State::Refuted) return;
++        // Unresolved is NOT a proof of safety. We can never improve on a loss
++        // by choosing that loss again, but the alternative might lose faster.
++        plans.push_back({first, sd.rootDepth, std::move(alt), v == State::Counter});
++    }
++
++public:
++    explicit Guard(SearchThread &main) : parent(active), th(main) {
++        active = nullptr;
++#ifdef POLICY_TRAINING
++        if (th.engine.policyTraceSession()) return;
++#endif
++        auto &o = th.options();
++        auto &b = *th.board;
++        auto &ctx = th.engine.ctx;
++        if ((o.rule.rule != STANDARD && o.rule.rule != FREESTYLE)
++            || o.rule.opRule != GameRule::FREEOPEN || o.proThirdDistance || o.swapable
++            || o.balanceMode || o.maxNodes || o.maxMoves < 225 || o.maxDepth < 12
++            || o.drawResult != SearchOptions::RES_DRAW || !o.timeLimit || o.pondering
++            || ctx.inPonder.load(std::memory_order_relaxed) || o.multiPV != 1
++            || o.strengthLevel != 100 || th.dbClient || !o.blockMoves.empty()
++            || b.size() != 15 || b.nonPassMoveCount() < 12 || b.movesLeft() <= 14
++            || b.passMoveCount() || th.rootMoves.size() < 2
++            || b.p4Count(BLACK, A_FIVE) || b.p4Count(WHITE, A_FIVE)) return;
++        budget = std::min<Time>(100, std::min(ctx.timectl.maximum(), ctx.timectl.optimum()) / 9);
++        if (budget >= 8) active = this;
++    }
++    ~Guard() { active = parent; }
++    Guard(const Guard &) = delete;
++
++    template<class Research>
++    static void onDepth(SearchThread &th, ABSearchData &sd, Research research) {
++        if (!active || &th != &active->th) return;
++#ifdef RAPFI_RESCUE_AUDIT_DEPTH
++        // Verify transactional state on the single-thread diagnostic. Real
++        // search work, child histories and TT entries are intentionally kept.
++        auto snapshot = [&]() {
++            std::vector<uint64_t> state;
++            auto add = [&](auto x) { state.push_back(uint64_t(x)); };
++            auto &b = *th.board;
++            add(b.zobristKey()); add(b.ply()); add(b.sideToMove()); add(b.passMoveCount());
++            add(b.stateInfo().valueBlack);
++            for (int i = 0; i < b.ply(); ++i) add(b.getHistoryMove(i));
++            for (Color c : {BLACK, WHITE}) {
++                add(b.stateInfo().lastFlex4AttackMove[c]);
++                for (int k = 0; k < PATTERN4_NB; ++k) add(b.p4Count(c, Pattern4(k)));
++                for (int k = C_BLOCK4_FLEX3; k <= A_FIVE; ++k)
++                    add(b.stateInfo().lastPattern4(c, Pattern4(k)));
++            }
++            auto candidates = b.candidateIterSet();
++            FOR_EVERY_POSITION(&b, p) {
++                add(b.get(p)); add(b.isCandidate(p)); add(candidates.test(p));
++                for (Color c : {BLACK, WHITE}) {
++                    add(b.pattern4(p,c));
++                    for (int i = 0; i < 4; ++i) add(b.pattern(p,c,i));
++                }
++            }
++            add(th.selDepth); add(th.rootMoves.size());
++            for (const auto &m : th.rootMoves) {
++                add(m.value); add(m.previousValue); add(m.selDepth); add(m.numNodes);
++                add(m.pv.size()); for (Pos p : m.pv) add(p);
++                add(m.previousPv.size()); for (Pos p : m.previousPv) add(p);
++            }
++            add(sd.pvIdx); add(sd.multiPv); add(sd.singularRoot); add(sd.rootDepth);
++            add(sd.rootAlpha); add(sd.rootDelta); add(sd.completedDepth.load());
++            add(sd.bestMoveChanges.load());
++            return state;
++        };
++        const auto before = snapshot();
++#endif
++        active->sample(sd, research);
++#ifdef RAPFI_RESCUE_AUDIT_DEPTH
++        if (snapshot() != before) std::abort();
++        MESSAGEL("Rescue audit | Restored depth " << sd.rootDepth);
++#endif
++    }
++
++    // Called only after all search threads have joined. No further probing
++    // here: apply a completed alternative only to the very move we refuted.
++    int apply(SearchThread *&best) {
++        if (active != this) return 0;
++        const bool report = Config::GeneralCfg.messageMode == MsgMode::NORMAL;
++        if (report) {
++            for (const auto &proof : witnesses) {
++                const auto &f = proof.finding;
++                MESSAGEL("Rescue proof | Depth " << proof.depth << " | Lost " << flat(proof.lost)
++                         << " | Reply " << flat(f.reply) << " | Bound " << f.bound
++                         << " | Quiet " << points(f.quiet) << " | Urgent " << points(f.urgent));
++            }
++            if (checks)
++                MESSAGEL("Rescue work | Checks " << checks << " | Budget " << budget
++                         << " | Charged " << spent << " | Searches " << attempts
++                         << " | Complete " << completed << " | Extra " << extraTime);
++        }
++        if (best->rootMoves.empty() || !plain(best->rootMoves.front())) return 0;
++        const Pos choice = best->rootMoves.front().pv.front();
++        for (const auto &plan : plans) {
++            Pos next = plan.move.pv.front();
++            if (choice != plan.lost || !lost[choice] || lost[next]
++                || !th.board->isEmpty(next)) continue;
++            auto it = std::find(th.rootMoves.begin(), th.rootMoves.end(), next);
++            if (it == th.rootMoves.end()) continue;
++            *it = plan.move;
++            std::iter_swap(th.rootMoves.begin(), it);
++            best = &th;
++            if (report)
++                MESSAGEL("Rescue change | Lost " << flat(choice) << " | New " << flat(next)
++                         << " | Depth " << plan.depth << " | Direct " << int(plan.counter));
++            return plan.depth;
++        }
++        return 0;
++    }
++};
++
++}  // namespace Search::AB::RescueProof
