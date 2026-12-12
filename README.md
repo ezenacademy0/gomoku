@@ -6,7 +6,7 @@
 
 렌주에서 놓쳤던 백의 유일한 승착을 복구하고, Pro·Long Pro의 셋째 수 제한을 두 번째 수부터 읽도록 했습니다. 신경망 계산과 여러 탐색 스레드의 수 선택도 수정했습니다.
 
-**[첫 표준룰 결과](docs/lab1-matches.md):** 단축 진단 1승 1패 6무, 20초 상한 예비 세트 A는 5승 5패입니다. A에서는 흑이 10판 모두 이겨 기력 비교에 한계가 있습니다. 9승 기준에는 미달했습니다. 추가 비교용 [B 규약](analysis/standard-b/protocol.md)과 [시드 해시](analysis/standard-b/registration.json)는 따로 고정했습니다.
+**[표준룰 B 20초 비교](docs/standard-b.md): 4승 3패 3무, 무효 0판.** 개량판이 흑일 때 2승 2패 1무, 백일 때 2승 1패 2무입니다. 10판 중 9승 기준에는 미달했습니다. [별도 단축 진단 1승 1패 6무와 흑이 모두 이긴 예비 세트 A 5승 5패](docs/lab1-matches.md)는 합치지 않습니다.
 
 | 비교 기준 | 버전 | 식별자 |
 |---|---|---|
@@ -29,7 +29,7 @@ Linux와 Python 3.11 이상에서 `python3 -B tools/verify_rapfi.py benchmarks/s
 
 [표준룰 A 사전 고정 및 흑 편향 주의](docs/standard-a.md) · [기보 독립 검증](docs/audit-and-openings.md) · [공식 배포판과 비교할 때](docs/rapfi-release-diagnostic.md)
 
-[표준룰 B의 사전 조건과 국면 선별](docs/standard-b.md) · [Lab 1 이후의 분리 실험](docs/experiments.md) · [자유룰 F1 사전 규약](analysis/freestyle-f1/protocol.md)
+[표준룰 B 기보·조건·국면 선별](docs/standard-b.md) · [Lab 1 이후의 분리 실험](docs/experiments.md) · [자유룰 F1 사전 규약](analysis/freestyle-f1/protocol.md)
 
 [공식 250615 상대 단축 진단](docs/rapfi-release-diagnostic.md)은 3승 0패 5무였습니다. 버전·컴파일러·고전 평가 파일이 달라 개량 자체의 효과로 판단하지 않습니다. [자유룰 F1 선별 결과와 사전 조건](docs/freestyle-f1.md)도 공개합니다.
 

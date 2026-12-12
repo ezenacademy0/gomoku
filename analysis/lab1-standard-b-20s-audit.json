@@ -1,0 +1,122 @@
+{
+  "audit": "consistent",
+  "baseline_sha256": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468",
+  "black": 5,
+  "candidate_sha256": "6600175b328f9b3cec60ef4f399b29545da3473c939dbd1f24524647e649d52b",
+  "checked_inputs": [
+    "baseline",
+    "candidate",
+    "code",
+    "assets"
+  ],
+  "completed": 10,
+  "draws": 3,
+  "execution_provenance_verified": false,
+  "external_pins_matched": true,
+  "games": [
+    {
+      "candidate_color": 1,
+      "game": 1,
+      "opening_id": "blind-B-01",
+      "peak_turn_ns": 19498991314,
+      "plies": 225,
+      "result": "draw"
+    },
+    {
+      "candidate_color": 2,
+      "game": 2,
+      "opening_id": "blind-B-01",
+      "peak_turn_ns": 19497601155,
+      "plies": 225,
+      "result": "draw"
+    },
+    {
+      "candidate_color": 1,
+      "game": 3,
+      "opening_id": "blind-B-02",
+      "peak_turn_ns": 19480851393,
+      "plies": 46,
+      "result": "loss"
+    },
+    {
+      "candidate_color": 2,
+      "game": 4,
+      "opening_id": "blind-B-02",
+      "peak_turn_ns": 19475193789,
+      "plies": 46,
+      "result": "win"
+    },
+    {
+      "candidate_color": 1,
+      "game": 5,
+      "opening_id": "blind-B-03",
+      "peak_turn_ns": 19477015264,
+      "plies": 47,
+      "result": "win"
+    },
+    {
+      "candidate_color": 2,
+      "game": 6,
+      "opening_id": "blind-B-03",
+      "peak_turn_ns": 19477287853,
+      "plies": 45,
+      "result": "loss"
+    },
+    {
+      "candidate_color": 1,
+      "game": 7,
+      "opening_id": "blind-B-04",
+      "peak_turn_ns": 18603535903,
+      "plies": 72,
+      "result": "loss"
+    },
+    {
+      "candidate_color": 2,
+      "game": 8,
+      "opening_id": "blind-B-04",
+      "peak_turn_ns": 19480459188,
+      "plies": 68,
+      "result": "win"
+    },
+    {
+      "candidate_color": 1,
+      "game": 9,
+      "opening_id": "blind-B-05",
+      "peak_turn_ns": 19488389724,
+      "plies": 85,
+      "result": "win"
+    },
+    {
+      "candidate_color": 2,
+      "game": 10,
+      "opening_id": "blind-B-05",
+      "peak_turn_ns": 19492606611,
+      "plies": 225,
+      "result": "draw"
+    }
+  ],
+  "invalid": 0,
+  "losses": 3,
+  "manifest_sha256": "e1fbcd26fdd41ff682c422d5354923245a41d544d0c76606a560cdafa3c27ca4",
+  "mode": "acceptance",
+  "openings_sha256": "3c764472f14d955878af2879893af464ce3677d3215fc25328f2580da23a2ece",
+  "pairs": {
+    "baseline_advantage": 0,
+    "black_sweeps": 1,
+    "both_drawn": 1,
+    "candidate_advantage": 1,
+    "white_sweeps": 2
+  },
+  "pinned_threshold_met": false,
+  "planned": 10,
+  "recorded_threshold_met": false,
+  "rule": "standard",
+  "summary_sha256": "abd498375844f23d0d838ff372d8521f9e0266569d83ca7fd2cec51c1ae820e7",
+  "unstarted": 0,
+  "versions": {
+    "baseline": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI)\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+    "candidate": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\""
+  },
+  "white": 5,
+  "wins": 4
+}
