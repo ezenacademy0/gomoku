@@ -34,3 +34,5 @@ Linux와 Python 3.11 이상에서 `python3 -B tools/verify_rapfi.py benchmarks/s
 [공식 250615 상대 단축 진단](docs/rapfi-release-diagnostic.md)은 3승 0패 5무였습니다. 버전·컴파일러·고전 평가 파일이 달라 개량 자체의 효과로 판단하지 않습니다. [자유룰 F1 선별 결과와 사전 조건](docs/freestyle-f1.md)도 공개합니다.
 
 [Pro·Long Pro·Swap2 빈 판 단축 진단 방법](docs/empty-diagnostics.md)에서는 첫 제안자와 실제 흑백을 구분합니다.
+
+[일반 렌주 R1 선별 전 등록](analysis/renju-r1/README.md) · [착수 대국 방법](docs/renju-moves.md) · [세 가지 판정 대조](docs/ordinary-renju-audit.md). 개국 교섭·패스가 없는 착수 비교로 한정합니다.
