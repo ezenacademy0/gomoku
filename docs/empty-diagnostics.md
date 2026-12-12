@@ -1,12 +1,26 @@
 # 빈 판에서 시작하는 Pro·Long Pro·Swap2 비교
 
-이 문서는 **대국 전 조건과 진단 방법**입니다. 승률 시험이 아닙니다. [세 명세](../analysis/empty-registration.json)를 미리 고정했습니다. 각 변형을 독립적으로 두 판만 두고 합산하지 않습니다. 두 엔진 모두 개발판 계열 0.44.01, 15×15, 정확히 5목, 동일한 설정·모델, 강도 100, 2스레드, 해시 128 MiB, 내부 350ms, 통신 포함 **한 결정에 최대 500ms**입니다. 시간 제한을 20초로 바꾸거나 같은 첫 수를 반복해도 이 도구는 정식 기준을 통과했다고 판정하지 않습니다.
+아래에 **사전 조건과 진단 결과**를 함께 남깁니다. 승률 시험이 아닙니다. [세 명세](../analysis/empty-registration.json)를 미리 고정했습니다. 각 변형을 독립적으로 두 판만 두고 합산하지 않습니다. 두 엔진 모두 개발판 계열 0.44.01, 15×15, 정확히 5목, 동일한 설정·모델, 강도 100, 2스레드, 해시 128 MiB, 내부 350ms, 통신 포함 **한 결정에 최대 500ms**입니다. 시간 제한을 20초로 바꾸거나 같은 첫 수를 반복해도 이 도구는 정식 기준을 통과했다고 판정하지 않습니다.
 
 | 변형 | 후보 | 상대·좌석 |
 |---|---|---|
 | Pro | [Lab 1](lab1.md)의 `YXPRO` | 수정 전 표준룰 + 외부 B3 제한, 흑백 교대 |
 | Long Pro | Lab 1의 `YXLONGPRO` | 수정 전 표준룰 + 외부 B3 제한, 흑백 교대 |
 | Swap2 | [Lab 1 + 제안 패치](swap2-native.md), 정책 켜기 | 수정 전 엔진의 `SWAP2BOARD`, 첫 제안자 교대 |
+
+## 실제 단축 결과
+
+[사전 등록](https://github.com/ezenacademy0/gomoku/commit/0d4c4b83)한 뒤 세 비교를 한 차례씩 실행했습니다. [사후 해시와 검사 기록](../analysis/empty-results.json) · [오프라인 검증표](scorecard.md). 실행 중 다른 검사는 별도 CPU에서 진행했으며 이 대국은 7·8번에 고정했습니다.
+
+| 비교 | 첫 판: 후보 색·결과 | 둘째 판: 후보 색·결과 | 최장 응답 | 무효 |
+|---|---|---|---:|---:|
+| [Pro](../benchmarks/lab1-pro-500-2t) | 흑, 73수 승 | 백, 79수 패 | 326.546ms | 0 |
+| [Long Pro](../benchmarks/lab1-long-pro-500-2t) | 흑, 55수 승 | 백, 43수 패 | 327.757ms | 0 |
+| [Swap2](../benchmarks/lab1-ranked-swap2-500-2t) | 백, 95수 패 | 흑, 118수 패 | 332.018ms | 0 |
+
+- Pro에서는 두 판의 첫 세 돌이 같았지만 Long Pro에서는 달랐습니다. 두 비교 모두 흑이 이겼습니다. 두 판씩만으로 개선이 입증되지는 않습니다.
+- Swap2에서는 첫 판의 후보가 실제로 순위 가중 제안을 사용했고, 둘째 판은 원본이 다른 세 돌을 제안했습니다. 두 판 모두 상대 좌석이 색을 바꿨습니다. 최종 흑백은 한 번씩이지만 **똑같은 국면의 흑백 반전은 아닙니다**. 이 두 판으로 제안 정책의 독립 효과를 추정하지 않습니다.
+- [Pro 재생](../analysis/lab1-pro-500-2t-audit.json) · [Long Pro 재생](../analysis/lab1-long-pro-500-2t-audit.json) · [Swap2 재생](../analysis/lab1-ranked-swap2-500-2t-audit.json). 별도 설정 확인: [Pro](../analysis/lab1-pro-500-2t-assets.json), [Long Pro](../analysis/lab1-long-pro-500-2t-assets.json), [Swap2](../analysis/lab1-ranked-swap2-500-2t-assets.json).
 
 ## 누가 수를 결정하는가
 

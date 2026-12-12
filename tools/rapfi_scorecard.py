@@ -59,13 +59,16 @@ SERIES = (
            "ade10752b2c1e1ced3b4b3351088f9cc6e7a8523cd8473e55758dcd1aaafe488"),
     Series("lab1-pro-500-2t", "Pro · 외부 제한", "empty", "pro",
            "9700c1cf8cd194e6535aba08707961d5780cd7c41a889609a10bb43c17f7862e",
-           "1b43619d348b768c19b364fa21d47864d2c0af683bf57de554643a99223c3e8f"),
+           "1b43619d348b768c19b364fa21d47864d2c0af683bf57de554643a99223c3e8f",
+           "f61c57d7eb925d031f2dd78e74f8324ee6b3554144e6e21063a1938ebdb0aaaf"),
     Series("lab1-long-pro-500-2t", "Long Pro · 외부 제한", "empty", "long-pro",
            "ad5119f9cdc28b620768e7e637b79d586f1791d22b37c9d117d06bbeb3b36be3",
-           "35189a96e2e2076b4ab203c94163e0196f8852db1514a51b3a0bda0362d30993"),
+           "35189a96e2e2076b4ab203c94163e0196f8852db1514a51b3a0bda0362d30993",
+           "525c4d3195f86de2b881aaeff5bca114857e6147f59d5947e169e7b534c1957d"),
     Series("lab1-ranked-swap2-500-2t", "Swap2 · 제안 패치", "empty", "swap2",
            "3e88c70f8868e3ac3dddc042dd462174c91c179472545d359881f16ff61df205",
-           "89cb54f7fd9de8b6fbb8348b3064c0471e2f0a62f595e35d06e77e85a8d7eae9"),
+           "89cb54f7fd9de8b6fbb8348b3064c0471e2f0a62f595e35d06e77e85a8d7eae9",
+           "fdea371faa8a646608a02dc061b572ee3930a5a7bdfda7d688d2f0cc5e8aaedb"),
 )
 
 

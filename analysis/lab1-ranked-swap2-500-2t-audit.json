@@ -1,0 +1,81 @@
+{
+  "audit": "consistent",
+  "candidate_black": 1,
+  "candidate_white": 1,
+  "mode": "swap2-native-diagnostic",
+  "variant": "swap2",
+  "manifest_sha256": "3e88c70f8868e3ac3dddc042dd462174c91c179472545d359881f16ff61df205",
+  "summary_sha256": "fdea371faa8a646608a02dc061b572ee3930a5a7bdfda7d688d2f0cc5e8aaedb",
+  "native_stock": true,
+  "qualification": false,
+  "execution_attested": false,
+  "checked_inputs": [
+    "baseline",
+    "candidate",
+    "code",
+    "assets"
+  ],
+  "games": [
+    {
+      "game": 1,
+      "candidate_color": 2,
+      "opening": [
+        [
+          5,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "result": "loss",
+      "plies": 95,
+      "peak_turn_ns": 327889096,
+      "candidate_seat": 1,
+      "decisions": [
+        "5,2 1,5 1,6",
+        "SWAP"
+      ],
+      "proposal": "ranked"
+    },
+    {
+      "game": 2,
+      "candidate_color": 1,
+      "opening": [
+        [
+          13,
+          12
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          10,
+          12
+        ]
+      ],
+      "result": "loss",
+      "plies": 118,
+      "peak_turn_ns": 332017755,
+      "candidate_seat": 2,
+      "decisions": [
+        "13,12 13,9 10,12",
+        "SWAP"
+      ],
+      "proposal": "stock"
+    }
+  ],
+  "wins": 0,
+  "losses": 2,
+  "draws": 0,
+  "invalid": 0,
+  "completed": 2,
+  "planned": 2,
+  "distinct_three_stone_shapes": 2
+}

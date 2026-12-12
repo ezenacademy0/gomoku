@@ -1,0 +1,69 @@
+{
+  "audit": "consistent",
+  "candidate_black": 1,
+  "candidate_white": 1,
+  "mode": "pro-adapter-diagnostic",
+  "variant": "pro",
+  "manifest_sha256": "9700c1cf8cd194e6535aba08707961d5780cd7c41a889609a10bb43c17f7862e",
+  "summary_sha256": "f61c57d7eb925d031f2dd78e74f8324ee6b3554144e6e21063a1938ebdb0aaaf",
+  "native_stock": false,
+  "qualification": false,
+  "execution_attested": false,
+  "checked_inputs": [
+    "baseline",
+    "candidate",
+    "code",
+    "assets"
+  ],
+  "games": [
+    {
+      "game": 1,
+      "candidate_color": 1,
+      "opening": [
+        [
+          7,
+          7
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "result": "win",
+      "plies": 73,
+      "peak_turn_ns": 323443751
+    },
+    {
+      "game": 2,
+      "candidate_color": 2,
+      "opening": [
+        [
+          7,
+          7
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "result": "loss",
+      "plies": 79,
+      "peak_turn_ns": 326546001
+    }
+  ],
+  "wins": 1,
+  "losses": 1,
+  "draws": 0,
+  "invalid": 0,
+  "completed": 2,
+  "planned": 2,
+  "distinct_three_stone_shapes": 1
+}

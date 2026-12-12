@@ -1,0 +1,23 @@
+[
+  {
+    "folder": "lab1-pro-500-2t",
+    "pre": "9700c1cf8cd194e6535aba08707961d5780cd7c41a889609a10bb43c17f7862e",
+    "post": "f61c57d7eb925d031f2dd78e74f8324ee6b3554144e6e21063a1938ebdb0aaaf",
+    "asset_probe_sha256": "1f706b5982ede1792ff3e2c51ded382ad06ab3b8b2c7aacdf9f6b25703434198",
+    "audit_sha256": "c1995ffec2d606665568550471387b0decbcbfc3503a6cb82b718d85acbd1a22"
+  },
+  {
+    "folder": "lab1-long-pro-500-2t",
+    "pre": "ad5119f9cdc28b620768e7e637b79d586f1791d22b37c9d117d06bbeb3b36be3",
+    "post": "525c4d3195f86de2b881aaeff5bca114857e6147f59d5947e169e7b534c1957d",
+    "asset_probe_sha256": "03e8b398023215ee2a35e11684a0ec5ce335af6406c3aa7340cb61804d732d7c",
+    "audit_sha256": "1ed55b4fdfadc707520c2e207e21a53a7577d9ebc40ae29afb23804ddc8a55df"
+  },
+  {
+    "folder": "lab1-ranked-swap2-500-2t",
+    "pre": "3e88c70f8868e3ac3dddc042dd462174c91c179472545d359881f16ff61df205",
+    "post": "fdea371faa8a646608a02dc061b572ee3930a5a7bdfda7d688d2f0cc5e8aaedb",
+    "asset_probe_sha256": "67cf13e3dea9e07c37d3e9b397b3104e7fd0d34e04fdf00f6fbe2aa8bdb1ed0d",
+    "audit_sha256": "8565bdd9fdd5551e27fc38df7096da50767cd10a5e12b12bf26f78897178eb8b"
+  }
+]
