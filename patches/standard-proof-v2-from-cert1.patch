@@ -1,0 +1,258 @@
+diff --git a/Rapfi/core/version.cpp b/Rapfi/core/version.cpp
+index 621f712..e1c69fc 100644
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -125,9 +125,11 @@ std::string getEngineInfo()
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+ #ifdef RAPFI_DISABLE_STANDARD_PROOF
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Cert-1 disabled\", ";
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Cert-2 disabled\", ";
++#elif defined(RAPFI_STANDARD_PRESSURE_AUDIT)
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Cert-2 audit\", ";
+ #else
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Cert-1\", ";
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Cert-2\", ";
+ #endif
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+diff --git a/Rapfi/search/ab/standardproof.h b/Rapfi/search/ab/standardproof.h
+index 646c421..9bf3c90 100644
+--- a/Rapfi/search/ab/standardproof.h
++++ b/Rapfi/search/ab/standardproof.h
+@@ -8,10 +8,12 @@
+ #include "../../game/scopedmove.h"
+ #include "../searchthread.h"
+ #include "standardgeometry.h"
++#include "standardpressure.h"
+ 
+ #include <algorithm>
+ #include <array>
+ #include <cstdint>
++#include <cstdlib>
+ #include <unordered_map>
+ #include <vector>
+ 
+@@ -53,6 +55,8 @@ class Solver : private Geometry
+     // ALL occupancy bits, not just the hash. Only defender-to-move positions
+     // enter this table, irrespective of the actual stone colors.
+     Key key {};
++    FourPressure initial;
++    bool pressureReady = false;
+     std::unordered_map<Key, int, Hash> memo;
+     int left = 0;
+     unsigned nodes = 0;
+@@ -116,13 +120,19 @@ class Solver : private Geometry
+         return false;
+     }
+ 
+-    bool shortLine(Line &line) {
++    bool shortLine(Line &line, const MayFour &attacks) {
++#ifdef RAPFI_STANDARD_PRESSURE_AUDIT
++        // Expensive shadow check, deliberately independent of NDEBUG.
++        for (int p : empty)
++            if (!cell[p] && !attacks.has(p) && threats(p, Us).one) std::abort();
++#endif
+         for (int p : priorities)
+             if (shortAt(p, line)) return true;
++        // Keep the exact same candidate order as the unaccelerated solver.
+         for (int p : empty)
+-            if (forkAt(p, line)) return true;
++            if (attacks.has(p) && forkAt(p, line)) return true;
+         for (int p : empty)
+-            if (shortAt(p, line)) return true;
++            if (attacks.has(p) && shortAt(p, line)) return true;
+         return false;
+     }
+ 
+@@ -138,50 +148,82 @@ class Solver : private Geometry
+         return !threats(line.block, Them).one;
+     }
+ 
+-    int reply(Threat danger, int left) {
++    // A defense can require work only if it creates a four, touches our
++    // concrete witness, or enables a counter-four at its mandatory block.
++    // In the last case the defender's stone and the block must share a new
++    // five-window: shortAt already ruled out a counter-four without that stone.
++    MayFour relevantDefenses(const Line &line, MayFour relevant) {
++        relevant.add(line.fork);
++        relevant.add(line.end1);
++        relevant.add(line.end2);
++        if (line.attack) {
++            relevant.add(line.attack);
++            relevant.add(line.block);
++            Play attack(*this, line.attack, Us);
++            Play block(*this, line.block, Them);
++            relevant.changed(*this, line.block, Them);
++        }
++        return relevant;
++    }
++
++    int reply(Threat danger, int left, const FourPressure &active, int defense) {
+         if (left < 3 || stop() || danger.two) return 0;
+         if (danger.one) {
+             Play parry(*this, danger.one, Us);
+             auto t = threats(danger.one, Us);
+-            int d = defend(t, left - 1);
++            int d = defend(t, left - 1, active, danger.one, defense);
+             return d ? 1 + d : 0;
+         }
+         Line line;
+-        if (shortLine(line) && line.length() <= left) return line.length();
++        // Since the last defender node only the defender moved, so it could
++        // only remove, not create, possible attacking fours.
++        if (shortLine(line, active.us) && line.length() <= left) return line.length();
+         for (int p : setups) {
+             if (aborted) break;
+             if (cell[p]) continue;
+             Play next(*this, p, Us);
+-            int d = defend(threats(p, Us), left - 1);
++            int d = defend(threats(p, Us), left - 1, active, p, defense);
+             if (d) return 1 + d;
+         }
+         return 0;
+     }
+ 
+-    int defend(Threat incoming, int left) {
++    int defend(Threat incoming, int left, const FourPressure &parent, int attack, int defense) {
+         if (left < 2 || stop()) return 0;
+         if (incoming.two) return 2;
+         auto hit = memo.find(key);
+         if (hit != memo.end()) return hit->second <= left ? hit->second : 0;
++        // Do no mask work on transpositions, completed forks, or cutoffs.
++        FourPressure active = parent;
++        active.descend(*this, attack, defense);
+         int worst = 0;
+         if (incoming.one) {
+             Play forced(*this, incoming.one, Them);
+-            int d = reply(threats(incoming.one, Them), left - 1);
++            int d = reply(threats(incoming.one, Them), left - 1, active, incoming.one);
+             if (!d) return 0;
+             worst = 1 + d;
+         }
+         else {
+             Line line;
+-            if (!shortLine(line)) return 0;
+-            // Every empty defender placement is checked. A move keeping the
+-            // witness intact loses within the known bound, unless it makes a
+-            // counter-four, in which case the attacker must handle it explicitly.
++            if (!shortLine(line, active.us)) return 0;
++            const MayFour relevant = relevantDefenses(line, active.them);
++            // Still count every empty square, including its bound and cutoff.
++            // A negative mask saves only the two local exact geometry probes.
+             for (int p : empty) {
+                 if (cell[p]) continue;
+-                Play defense(*this, p, Them);
+-                auto danger = threats(p, Them);
+-                int d = !danger.one && stillWorks(line, p)
+-                            ? line.length() : reply(danger, left - 1);
++                int d = line.length();
++                if (relevant.has(p)) {
++                    Play response(*this, p, Them);
++                    auto danger = threats(p, Them);
++                    if (danger.one || !stillWorks(line, p))
++                        d = reply(danger, left - 1, active, p);
++                }
++#ifdef RAPFI_STANDARD_PRESSURE_AUDIT
++                else {
++                    Play response(*this, p, Them);
++                    if (threats(p, Them).one || !stillWorks(line, p)) std::abort();
++                }
++#endif
+                 if (!d || 1 + d > left) return 0;
+                 worst = std::max(worst, 1 + d);
+             }
+@@ -252,8 +294,12 @@ public:
+         if (pat < L_FLEX2 || pat >= H_FLEX3 || !seed(b, root, us)) return 0;
+         int p = square(root);
+         if (threats(p, Us).one) return 0;
++        if (!pressureReady) {
++            initial.initialize(*this, empty);
++            pressureReady = true;
++        }
+         Play attack(*this, p, Us);
+-        int d = defend({}, left - 1);
++        int d = defend({}, left - 1, initial, p, 0);
+         return d && !done() ? d + 1 : 0;
+     }
+ };
+diff --git a/Rapfi/search/ab/standardpressure.h b/Rapfi/search/ab/standardpressure.h
+new file mode 100644
+index 0000000..ae18617
+--- /dev/null
++++ b/Rapfi/search/ab/standardpressure.h
+@@ -0,0 +1,74 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab, 2026-12-12. Conservative four-creation masks for StandardProof.
++#pragma once
++
++#include "standardgeometry.h"
++
++#include <array>
++#include <cstdint>
++
++namespace Search::AB::StandardProof {
++
++// MayFour is a SUPERSET. It can nominate a stale, blocked, or occupied point,
++// but an omitted empty point cannot create a four. The original exact detector
++// still checks every relevant branch. No result is inferred from a set bit.
++class MayFour {
++    std::array<uint64_t, 16> bits {};
++
++    // Look for exactly three own stones and two gaps, with no opposing stone
++    // or wall in the five and no overline outside. Either gap creates a four
++    // completed by the other. At least one stone in the window was just played.
++    void window(const Geometry &g, int first, int d, int c) {
++        int a = 0, b = 0;
++        for (int k = 0; k < 5; ++k) {
++            int i = first + k * d;
++            if (g.cell[i] == c) continue;
++            if (g.cell[i] || b) return;
++            if (!a) a = i;
++            else b = i;
++        }
++        if (b && g.cell[first - d] != c && g.cell[first + 5 * d] != c) {
++            add(a);
++            add(b);
++        }
++    }
++
++public:
++    void add(int p) { bits[p >> 6] |= uint64_t(1) << (p & 63); }
++    bool has(int p) const { return (bits[p >> 6] >> (p & 63)) & 1; }
++
++    // Moves add stones, never remove them down a branch. An opponent stone
++    // cannot turn an invalid window into a valid one. Our new stone can do
++    // so only INSIDE a window: on its outside it could only cause an overline.
++    // Therefore these 4 x 5 windows suffice. The caller copies the parent
++    // masks on descent; stale bits cost work but cannot hide a defense.
++    void changed(const Geometry &g, int stone, int c) {
++        for (int d : Geometry::Directions)
++            for (int k = 0; k < 5; ++k)
++                window(g, stone - k * d, d, c);
++    }
++};
++
++struct FourPressure {
++    MayFour us, them;
++
++    // Call once at the solver's immutable initial position. The exact detector
++    // used here is common to Cert-1; only descendant updates are incremental.
++    template<class Squares>
++    void initialize(const Geometry &g, const Squares &empty) {
++        for (int p : empty) {
++            if (g.threats(p, Geometry::Us).one) us.add(p);
++            if (g.threats(p, Geometry::Them).one) them.add(p);
++        }
++    }
++
++    // A descendant defender node differs from its predecessor by at most one
++    // new stone of each color. Computing both updates on the final position
++    // covers all live windows, even if the parry changed an opponent window.
++    void descend(const Geometry &g, int attack, int defense) {
++        us.changed(g, attack, Geometry::Us);
++        if (defense) them.changed(g, defense, Geometry::Them);
++    }
++};
++
++}  // namespace Search::AB::StandardProof

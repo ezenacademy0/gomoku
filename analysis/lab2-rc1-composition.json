@@ -1,0 +1,25 @@
+{
+  "base_tree": "4fa323e8b9d04193f994b6a90325d7d33fee9462",
+  "cert_sha256": "421c93a9409de120b54be9f2cb5f7311937b15bd350bd2e6eb07470710635216",
+  "components": [
+    "lab2-preview",
+    "tail-oracle",
+    "standard-proof-v2"
+  ],
+  "files": {
+    "core/version.cpp": "06243d550d33c830a50b0fdc30fe735d0d9dbbc97bfbaf755868138ab90d5f4f",
+    "eval/mix9svqnnue.cpp": "ecdc55dae39460cfb978cc72b187657a1a08debe842f0d2094a36686bfaa9015",
+    "game/wincheck.h": "f952a65f9d4c1590b7b571939ee0166f9f5d279c7ab380546f5bf54c1d670fad",
+    "search/ab/search.cpp": "fc03ba8c34e2a72d3fc0a8d26d11725daf94ff6fe841b3138102c0c74f5d4bd1",
+    "search/ab/standardgeometry.h": "1d2738e7f9f9682f534eda76a413ae86a5d2e8b8dc57c81f2a41de2793e6e332",
+    "search/ab/standardpressure.h": "3e06c8717777e49aeb58913543ac1a1659e028f5e7dfeb4fe3a368b56e7f7840",
+    "search/ab/standardproof.h": "d6bfe9365a1f4422322e4dd6a7e77affbcf154fef38a9ceb08866bb659338d93",
+    "search/ab/tailentry.h": "c999ca31b9903e2147369e4b2c7a7257b7451581180350f474a2a97e1b7756a8",
+    "search/ab/tailoracle.h": "81c2f2816f210ef4007b3a37e3dceb97529bbebd952ddea521eff36023ad5552"
+  },
+  "patch_sha256": "70d4f96d036cd7d310bf22b9a374c98e58f5bae79628c570210c3382a2ab5546",
+  "preview_patch_sha256": "8ff238db6fbf6b9f30ea328c34d48b6a45adb091b01114764a545fffcdeab75f",
+  "source_tree": "a48e99d8de28587bf5c6bc3659156d6e34fa8aeb",
+  "tail_patch_sha256": "fee1da4de6ebb57d914b35f4668a8b9982c5cf5bc6cf55ea3d7d78685ee0193d",
+  "variant": "Gomoku-Lab 2 RC1"
+}

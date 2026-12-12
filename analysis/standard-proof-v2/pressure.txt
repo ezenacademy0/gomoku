@@ -1,0 +1,1 @@
+line candidates=1259712 snapshots=4224 empty/color checks=1001088 real=124755 harmless stale=12375 block placements=345876 new checks=2518

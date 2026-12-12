@@ -1,0 +1,3295 @@
+{
+  "first_defenses": 6090,
+  "threads": 1,
+  "max_depth": 39,
+  "hash_kib": 131072,
+  "synthetic_sha256": "551706652f8cce0ce5088963d485e6e2f4f554adf182ace2b726941eab1ec7b1",
+  "binaries": {
+    "cert1": "47d8ef15ef1a0829332dbc5df308a31eec03a0e9373c29c6e2cd4b59645244c1",
+    "cert2": "054c6348f679be9fd74d5743615b160be7eea4813ea7ddec240eefaf604279f7",
+    "audit": "ed084eef5bb3f20a873ebe52776ca22db83d374b74067602fbfdeb720adf65ba"
+  },
+  "known": [
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert1",
+        "cert2"
+      ],
+      "target": [
+        8,
+        9
+      ],
+      "anchor_bound": 29,
+      "cert1": {
+        "move": [
+          3,
+          10
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 15433,
+          "ms": 10
+        },
+        "move": [
+          8,
+          9
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 0,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert2",
+        "cert1"
+      ],
+      "target": [
+        5,
+        8
+      ],
+      "anchor_bound": 29,
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 5
+        },
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 18
+        },
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 1,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert1",
+        "cert2"
+      ],
+      "target": [
+        6,
+        5
+      ],
+      "anchor_bound": 29,
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12167,
+          "ms": 19
+        },
+        "move": [
+          6,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12167,
+          "ms": 5
+        },
+        "move": [
+          6,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 2,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert2",
+        "cert1"
+      ],
+      "target": [
+        9,
+        6
+      ],
+      "anchor_bound": 29,
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 14444,
+          "ms": 9
+        },
+        "move": [
+          9,
+          6
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert1": {
+        "move": [
+          10,
+          7
+        ],
+        "target_chosen": false
+      },
+      "symmetry": 3,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert1",
+        "cert2"
+      ],
+      "target": [
+        6,
+        9
+      ],
+      "anchor_bound": 29,
+      "cert1": {
+        "move": [
+          6,
+          9
+        ],
+        "target_chosen": true
+      },
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 15416,
+          "ms": 9
+        },
+        "move": [
+          6,
+          9
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 4,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert2",
+        "cert1"
+      ],
+      "target": [
+        5,
+        6
+      ],
+      "anchor_bound": 29,
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 14573,
+          "ms": 10
+        },
+        "move": [
+          5,
+          6
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert1": {
+        "move": [
+          5,
+          6
+        ],
+        "target_chosen": true
+      },
+      "symmetry": 5,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert1",
+        "cert2"
+      ],
+      "target": [
+        8,
+        5
+      ],
+      "anchor_bound": 29,
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 18
+        },
+        "move": [
+          8,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 4
+        },
+        "move": [
+          8,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 6,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert2",
+        "cert1"
+      ],
+      "target": [
+        9,
+        8
+      ],
+      "anchor_bound": 29,
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 4
+        },
+        "move": [
+          9,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 19
+        },
+        "move": [
+          9,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 7,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert2",
+        "cert1"
+      ],
+      "target": [
+        8,
+        9
+      ],
+      "anchor_bound": 29,
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 15433,
+          "ms": 9
+        },
+        "move": [
+          8,
+          9
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert1": {
+        "move": [
+          3,
+          10
+        ],
+        "target_chosen": false
+      },
+      "symmetry": 0,
+      "repeat": 1
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert1",
+        "cert2"
+      ],
+      "target": [
+        5,
+        8
+      ],
+      "anchor_bound": 29,
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 22
+        },
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 5
+        },
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 1,
+      "repeat": 1
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert2",
+        "cert1"
+      ],
+      "target": [
+        6,
+        5
+      ],
+      "anchor_bound": 29,
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12167,
+          "ms": 5
+        },
+        "move": [
+          6,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12167,
+          "ms": 19
+        },
+        "move": [
+          6,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 2,
+      "repeat": 1
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert1",
+        "cert2"
+      ],
+      "target": [
+        9,
+        6
+      ],
+      "anchor_bound": 29,
+      "cert1": {
+        "move": [
+          10,
+          7
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 14444,
+          "ms": 9
+        },
+        "move": [
+          9,
+          6
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 3,
+      "repeat": 1
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert2",
+        "cert1"
+      ],
+      "target": [
+        6,
+        9
+      ],
+      "anchor_bound": 29,
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 15416,
+          "ms": 9
+        },
+        "move": [
+          6,
+          9
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert1": {
+        "move": [
+          6,
+          9
+        ],
+        "target_chosen": true
+      },
+      "symmetry": 4,
+      "repeat": 1
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert1",
+        "cert2"
+      ],
+      "target": [
+        5,
+        6
+      ],
+      "anchor_bound": 29,
+      "cert1": {
+        "move": [
+          5,
+          6
+        ],
+        "target_chosen": true
+      },
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 14573,
+          "ms": 9
+        },
+        "move": [
+          5,
+          6
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 5,
+      "repeat": 1
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert2",
+        "cert1"
+      ],
+      "target": [
+        8,
+        5
+      ],
+      "anchor_bound": 29,
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 4
+        },
+        "move": [
+          8,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 18
+        },
+        "move": [
+          8,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 6,
+      "repeat": 1
+    },
+    {
+      "turn_ms": 350,
+      "order": [
+        "cert1",
+        "cert2"
+      ],
+      "target": [
+        9,
+        8
+      ],
+      "anchor_bound": 29,
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 19
+        },
+        "move": [
+          9,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 5
+        },
+        "move": [
+          9,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 7,
+      "repeat": 1
+    },
+    {
+      "turn_ms": 3000,
+      "order": [
+        "cert1",
+        "cert2",
+        "audit"
+      ],
+      "target": [
+        8,
+        9
+      ],
+      "anchor_bound": 29,
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 15433,
+          "ms": 38
+        },
+        "move": [
+          8,
+          9
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 15433,
+          "ms": 10
+        },
+        "move": [
+          8,
+          9
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "audit": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 15433,
+          "ms": 47
+        },
+        "move": [
+          8,
+          9
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 0,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 3000,
+      "order": [
+        "cert2",
+        "cert1",
+        "audit"
+      ],
+      "target": [
+        5,
+        8
+      ],
+      "anchor_bound": 29,
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 5
+        },
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 30
+        },
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "audit": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 33
+        },
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 1,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 3000,
+      "order": [
+        "cert1",
+        "cert2",
+        "audit"
+      ],
+      "target": [
+        6,
+        5
+      ],
+      "anchor_bound": 29,
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12167,
+          "ms": 18
+        },
+        "move": [
+          6,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12167,
+          "ms": 5
+        },
+        "move": [
+          6,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "audit": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12167,
+          "ms": 32
+        },
+        "move": [
+          6,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 2,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 3000,
+      "order": [
+        "cert2",
+        "cert1",
+        "audit"
+      ],
+      "target": [
+        9,
+        6
+      ],
+      "anchor_bound": 29,
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 14444,
+          "ms": 10
+        },
+        "move": [
+          9,
+          6
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 14444,
+          "ms": 32
+        },
+        "move": [
+          9,
+          6
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "audit": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 14444,
+          "ms": 42
+        },
+        "move": [
+          9,
+          6
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 3,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 3000,
+      "order": [
+        "cert1",
+        "cert2",
+        "audit"
+      ],
+      "target": [
+        6,
+        9
+      ],
+      "anchor_bound": 29,
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 15416,
+          "ms": 36
+        },
+        "move": [
+          6,
+          9
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 15416,
+          "ms": 9
+        },
+        "move": [
+          6,
+          9
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "audit": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 15416,
+          "ms": 48
+        },
+        "move": [
+          6,
+          9
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 4,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 3000,
+      "order": [
+        "cert2",
+        "cert1",
+        "audit"
+      ],
+      "target": [
+        5,
+        6
+      ],
+      "anchor_bound": 29,
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 14573,
+          "ms": 9
+        },
+        "move": [
+          5,
+          6
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 14573,
+          "ms": 33
+        },
+        "move": [
+          5,
+          6
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "audit": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 14573,
+          "ms": 44
+        },
+        "move": [
+          5,
+          6
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 5,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 3000,
+      "order": [
+        "cert1",
+        "cert2",
+        "audit"
+      ],
+      "target": [
+        8,
+        5
+      ],
+      "anchor_bound": 29,
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 19
+        },
+        "move": [
+          8,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 4
+        },
+        "move": [
+          8,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "audit": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 31
+        },
+        "move": [
+          8,
+          5
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 6,
+      "repeat": 0
+    },
+    {
+      "turn_ms": 3000,
+      "order": [
+        "cert2",
+        "cert1",
+        "audit"
+      ],
+      "target": [
+        9,
+        8
+      ],
+      "anchor_bound": 29,
+      "cert2": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 5
+        },
+        "move": [
+          9,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "cert1": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 20
+        },
+        "move": [
+          9,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "audit": {
+        "proof": {
+          "plies_at_most": 29,
+          "nodes": 12213,
+          "ms": 34
+        },
+        "move": [
+          9,
+          8
+        ],
+        "target_chosen": true,
+        "independent_bound_covers_claim": true
+      },
+      "symmetry": 7,
+      "repeat": 0
+    }
+  ],
+  "synthetic": [
+    {
+      "id": 0,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          6,
+          6
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "move": [
+            3,
+            7
+          ],
+          "target_chosen": false
+        },
+        "cert2": {
+          "move": [
+            3,
+            7
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            3,
+            7
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            6
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            6
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "id": 1,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          10,
+          4
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            9,
+            5
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            9,
+            5
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            9,
+            5
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          8,
+          10
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "move": [
+            7,
+            9
+          ],
+          "target_chosen": false
+        },
+        "cert2": {
+          "move": [
+            7,
+            9
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            7,
+            9
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            0,
+            6
+          ]
+        },
+        "cert1": {
+          "move": [
+            0,
+            6
+          ]
+        },
+        "audit": {
+          "move": [
+            0,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          4,
+          7
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            2,
+            1
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            2,
+            1
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            2,
+            1
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            5,
+            1
+          ]
+        },
+        "cert2": {
+          "move": [
+            5,
+            1
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          4,
+          5
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "move": [
+            5,
+            6
+          ],
+          "target_chosen": false
+        },
+        "cert2": {
+          "move": [
+            5,
+            6
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            5,
+            6
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          8,
+          4
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            9,
+            5
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            9,
+            5
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            9,
+            5
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          6,
+          10
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "move": [
+            7,
+            9
+          ],
+          "target_chosen": false
+        },
+        "cert2": {
+          "move": [
+            7,
+            9
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            7,
+            9
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            1
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            1
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          10,
+          10
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            9,
+            9
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            9,
+            9
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            9,
+            9
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            0,
+            5
+          ]
+        },
+        "cert2": {
+          "move": [
+            0,
+            5
+          ]
+        },
+        "audit": {
+          "move": [
+            0,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "id": 8,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          6,
+          8
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "move": [
+            7,
+            9
+          ],
+          "target_chosen": false
+        },
+        "cert2": {
+          "move": [
+            7,
+            9
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            7,
+            9
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          4,
+          4
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            2,
+            4
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            2,
+            4
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            2,
+            4
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          7,
+          8
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "move": [
+            8,
+            9
+          ],
+          "target_chosen": false
+        },
+        "cert2": {
+          "move": [
+            8,
+            9
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            8,
+            9
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          6,
+          7
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            5,
+            4
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            5,
+            4
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            5,
+            4
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 12,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          8,
+          6
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "proof": {
+            "plies_at_most": 13,
+            "nodes": 78,
+            "ms": 1
+          },
+          "move": [
+            8,
+            0
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        },
+        "cert2": {
+          "proof": {
+            "plies_at_most": 13,
+            "nodes": 78,
+            "ms": 0
+          },
+          "move": [
+            8,
+            0
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        },
+        "audit": {
+          "proof": {
+            "plies_at_most": 13,
+            "nodes": 78,
+            "ms": 1
+          },
+          "move": [
+            8,
+            0
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 13,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          9,
+          9
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            6,
+            5
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            6,
+            5
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            6,
+            5
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 14,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          8,
+          4
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "move": [
+            9,
+            5
+          ],
+          "target_chosen": false
+        },
+        "cert2": {
+          "move": [
+            9,
+            5
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            9,
+            5
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 15,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          6,
+          6
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "proof": {
+            "plies_at_most": 21,
+            "nodes": 20758,
+            "ms": 13
+          },
+          "move": [
+            3,
+            3
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        },
+        "cert1": {
+          "move": [
+            6,
+            3
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            6,
+            3
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 16,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          4,
+          5
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "move": [
+            5,
+            6
+          ],
+          "target_chosen": false
+        },
+        "cert2": {
+          "move": [
+            5,
+            6
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            5,
+            6
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            1
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            1
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": 17,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          6,
+          4
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            7,
+            5
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            7,
+            5
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            7,
+            5
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 18,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          8,
+          4
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "move": [
+            9,
+            5
+          ],
+          "target_chosen": false
+        },
+        "cert2": {
+          "move": [
+            9,
+            5
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            9,
+            5
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 19,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          7,
+          8
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            6,
+            9
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            6,
+            9
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            6,
+            9
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 20,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          7,
+          7
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "proof": {
+            "plies_at_most": 21,
+            "nodes": 1464,
+            "ms": 15
+          },
+          "move": [
+            7,
+            1
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        },
+        "cert2": {
+          "proof": {
+            "plies_at_most": 21,
+            "nodes": 1464,
+            "ms": 3
+          },
+          "move": [
+            7,
+            1
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        },
+        "audit": {
+          "proof": {
+            "plies_at_most": 21,
+            "nodes": 1464,
+            "ms": 9
+          },
+          "move": [
+            7,
+            1
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 21,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          5,
+          6
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            9,
+            7
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            9,
+            7
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            9,
+            7
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            0,
+            5
+          ]
+        },
+        "cert2": {
+          "move": [
+            0,
+            5
+          ]
+        },
+        "audit": {
+          "move": [
+            0,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "id": 22,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          10,
+          10
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "move": [
+            5,
+            10
+          ],
+          "target_chosen": false
+        },
+        "cert2": {
+          "move": [
+            5,
+            10
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            5,
+            10
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 23,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          5,
+          6
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "proof": {
+            "plies_at_most": 27,
+            "nodes": 526,
+            "ms": 1
+          },
+          "move": [
+            5,
+            0
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        },
+        "cert1": {
+          "proof": {
+            "plies_at_most": 27,
+            "nodes": 526,
+            "ms": 3
+          },
+          "move": [
+            5,
+            0
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        },
+        "audit": {
+          "proof": {
+            "plies_at_most": 27,
+            "nodes": 526,
+            "ms": 2
+          },
+          "move": [
+            5,
+            0
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 24,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          4,
+          6
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "move": [
+            4,
+            11
+          ],
+          "target_chosen": false
+        },
+        "cert2": {
+          "move": [
+            4,
+            11
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            4,
+            11
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            0,
+            5
+          ]
+        },
+        "cert1": {
+          "move": [
+            0,
+            5
+          ]
+        },
+        "audit": {
+          "move": [
+            0,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "id": 25,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          6,
+          8
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            5,
+            7
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            5,
+            7
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            5,
+            7
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            0,
+            5
+          ]
+        },
+        "cert2": {
+          "move": [
+            0,
+            5
+          ]
+        },
+        "audit": {
+          "move": [
+            0,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "id": 26,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          7,
+          8
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "proof": {
+            "plies_at_most": 13,
+            "nodes": 114,
+            "ms": 1
+          },
+          "move": [
+            7,
+            2
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        },
+        "cert2": {
+          "proof": {
+            "plies_at_most": 13,
+            "nodes": 114,
+            "ms": 1
+          },
+          "move": [
+            7,
+            2
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        },
+        "audit": {
+          "proof": {
+            "plies_at_most": 13,
+            "nodes": 114,
+            "ms": 1
+          },
+          "move": [
+            7,
+            2
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 27,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          6,
+          4
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            7,
+            5
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            7,
+            5
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            7,
+            5
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 28,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          7,
+          8
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "move": [
+            5,
+            6
+          ],
+          "target_chosen": false
+        },
+        "cert2": {
+          "move": [
+            5,
+            6
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            5,
+            6
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 29,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          5,
+          8
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            8,
+            9
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            8,
+            9
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            8,
+            9
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            0,
+            5
+          ]
+        },
+        "cert2": {
+          "move": [
+            0,
+            5
+          ]
+        },
+        "audit": {
+          "move": [
+            0,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "id": 30,
+      "side": "black",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": [
+          7,
+          7
+        ],
+        "anchor_bound": 7,
+        "cert1": {
+          "proof": {
+            "plies_at_most": 17,
+            "nodes": 182,
+            "ms": 2
+          },
+          "move": [
+            4,
+            0
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        },
+        "cert2": {
+          "proof": {
+            "plies_at_most": 17,
+            "nodes": 182,
+            "ms": 1
+          },
+          "move": [
+            4,
+            0
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        },
+        "audit": {
+          "proof": {
+            "plies_at_most": 17,
+            "nodes": 182,
+            "ms": 1
+          },
+          "move": [
+            4,
+            0
+          ],
+          "target_chosen": false,
+          "independent_bound_covers_claim": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": 31,
+      "side": "white",
+      "positive": {
+        "turn_ms": 350,
+        "order": [
+          "cert2",
+          "cert1",
+          "audit"
+        ],
+        "target": [
+          8,
+          8
+        ],
+        "anchor_bound": 7,
+        "cert2": {
+          "move": [
+            9,
+            9
+          ],
+          "target_chosen": false
+        },
+        "cert1": {
+          "move": [
+            9,
+            9
+          ],
+          "target_chosen": false
+        },
+        "audit": {
+          "move": [
+            9,
+            9
+          ],
+          "target_chosen": false
+        }
+      },
+      "loss": {
+        "turn_ms": 350,
+        "order": [
+          "cert1",
+          "cert2",
+          "audit"
+        ],
+        "target": null,
+        "anchor_bound": null,
+        "cert1": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "cert2": {
+          "move": [
+            5,
+            0
+          ]
+        },
+        "audit": {
+          "move": [
+            5,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "coverage": {
+    "cert1": {
+      "black": {
+        "total": 16,
+        "declined": 12,
+        "supported": 0,
+        "needs_review": 4
+      },
+      "white": {
+        "total": 16,
+        "declined": 15,
+        "supported": 0,
+        "needs_review": 1
+      },
+      "both_sides_covered": false
+    },
+    "cert2": {
+      "black": {
+        "total": 16,
+        "declined": 12,
+        "supported": 0,
+        "needs_review": 4
+      },
+      "white": {
+        "total": 16,
+        "declined": 14,
+        "supported": 0,
+        "needs_review": 2
+      },
+      "both_sides_covered": false
+    },
+    "audit": {
+      "black": {
+        "total": 16,
+        "declined": 12,
+        "supported": 0,
+        "needs_review": 4
+      },
+      "white": {
+        "total": 16,
+        "declined": 15,
+        "supported": 0,
+        "needs_review": 1
+      },
+      "both_sides_covered": false
+    }
+  }
+}

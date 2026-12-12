@@ -1,0 +1,1031 @@
+{
+  "query_only": true,
+  "depth": 12,
+  "threads": 1,
+  "trials": [
+    {
+      "symmetry": 0,
+      "repeat": 0,
+      "turn_ms": 350,
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 19,
+        "cap_ms": 43,
+        "end_ms": 43,
+        "duration_ms": 24,
+        "overrun_ms": 0,
+        "bound": 0,
+        "accepted": false,
+        "reply": null
+      },
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 19,
+        "cap_ms": 43,
+        "end_ms": 29,
+        "duration_ms": 10,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "symmetry": 1,
+      "repeat": 0,
+      "turn_ms": 350,
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 30,
+        "cap_ms": 54,
+        "end_ms": 35,
+        "duration_ms": 5,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          5,
+          8
+        ]
+      },
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 31,
+        "cap_ms": 55,
+        "end_ms": 49,
+        "duration_ms": 18,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          5,
+          8
+        ]
+      }
+    },
+    {
+      "symmetry": 2,
+      "repeat": 0,
+      "turn_ms": 350,
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 25,
+        "cap_ms": 49,
+        "end_ms": 43,
+        "duration_ms": 18,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          6,
+          5
+        ]
+      },
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 24,
+        "cap_ms": 48,
+        "end_ms": 29,
+        "duration_ms": 5,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "symmetry": 3,
+      "repeat": 0,
+      "turn_ms": 350,
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 19,
+        "cap_ms": 43,
+        "end_ms": 29,
+        "duration_ms": 10,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          9,
+          6
+        ]
+      },
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 18,
+        "cap_ms": 42,
+        "end_ms": 42,
+        "duration_ms": 24,
+        "overrun_ms": 0,
+        "bound": 0,
+        "accepted": false,
+        "reply": null
+      }
+    },
+    {
+      "symmetry": 4,
+      "repeat": 0,
+      "turn_ms": 350,
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 23,
+        "cap_ms": 47,
+        "end_ms": 47,
+        "duration_ms": 24,
+        "overrun_ms": 0,
+        "bound": 0,
+        "accepted": false,
+        "reply": null
+      },
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 23,
+        "cap_ms": 47,
+        "end_ms": 33,
+        "duration_ms": 10,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "symmetry": 5,
+      "repeat": 0,
+      "turn_ms": 350,
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 23,
+        "cap_ms": 47,
+        "end_ms": 32,
+        "duration_ms": 9,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          5,
+          6
+        ]
+      },
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 24,
+        "cap_ms": 48,
+        "end_ms": 48,
+        "duration_ms": 24,
+        "overrun_ms": 0,
+        "bound": 0,
+        "accepted": false,
+        "reply": null
+      }
+    },
+    {
+      "symmetry": 6,
+      "repeat": 0,
+      "turn_ms": 350,
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 19,
+        "cap_ms": 43,
+        "end_ms": 37,
+        "duration_ms": 18,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          8,
+          5
+        ]
+      },
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 19,
+        "cap_ms": 43,
+        "end_ms": 23,
+        "duration_ms": 4,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          8,
+          5
+        ]
+      }
+    },
+    {
+      "symmetry": 7,
+      "repeat": 0,
+      "turn_ms": 350,
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 25,
+        "cap_ms": 49,
+        "end_ms": 30,
+        "duration_ms": 5,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          9,
+          8
+        ]
+      },
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 23,
+        "cap_ms": 47,
+        "end_ms": 42,
+        "duration_ms": 19,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "symmetry": 0,
+      "repeat": 1,
+      "turn_ms": 350,
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 20,
+        "cap_ms": 44,
+        "end_ms": 31,
+        "duration_ms": 11,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          8,
+          9
+        ]
+      },
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 20,
+        "cap_ms": 44,
+        "end_ms": 44,
+        "duration_ms": 24,
+        "overrun_ms": 0,
+        "bound": 0,
+        "accepted": false,
+        "reply": null
+      }
+    },
+    {
+      "symmetry": 1,
+      "repeat": 1,
+      "turn_ms": 350,
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 32,
+        "cap_ms": 56,
+        "end_ms": 51,
+        "duration_ms": 19,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          5,
+          8
+        ]
+      },
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 32,
+        "cap_ms": 56,
+        "end_ms": 37,
+        "duration_ms": 5,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          5,
+          8
+        ]
+      }
+    },
+    {
+      "symmetry": 2,
+      "repeat": 1,
+      "turn_ms": 350,
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 25,
+        "cap_ms": 49,
+        "end_ms": 29,
+        "duration_ms": 4,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          6,
+          5
+        ]
+      },
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 24,
+        "cap_ms": 48,
+        "end_ms": 43,
+        "duration_ms": 19,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "symmetry": 3,
+      "repeat": 1,
+      "turn_ms": 350,
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 20,
+        "cap_ms": 44,
+        "end_ms": 44,
+        "duration_ms": 24,
+        "overrun_ms": 0,
+        "bound": 0,
+        "accepted": false,
+        "reply": null
+      },
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 19,
+        "cap_ms": 43,
+        "end_ms": 28,
+        "duration_ms": 9,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          9,
+          6
+        ]
+      }
+    },
+    {
+      "symmetry": 4,
+      "repeat": 1,
+      "turn_ms": 350,
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 27,
+        "cap_ms": 51,
+        "end_ms": 38,
+        "duration_ms": 11,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          6,
+          9
+        ]
+      },
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 24,
+        "cap_ms": 48,
+        "end_ms": 48,
+        "duration_ms": 24,
+        "overrun_ms": 0,
+        "bound": 0,
+        "accepted": false,
+        "reply": null
+      }
+    },
+    {
+      "symmetry": 5,
+      "repeat": 1,
+      "turn_ms": 350,
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 24,
+        "cap_ms": 48,
+        "end_ms": 48,
+        "duration_ms": 24,
+        "overrun_ms": 0,
+        "bound": 0,
+        "accepted": false,
+        "reply": null
+      },
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 23,
+        "cap_ms": 47,
+        "end_ms": 32,
+        "duration_ms": 9,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "symmetry": 6,
+      "repeat": 1,
+      "turn_ms": 350,
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 19,
+        "cap_ms": 43,
+        "end_ms": 23,
+        "duration_ms": 4,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          8,
+          5
+        ]
+      },
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 19,
+        "cap_ms": 43,
+        "end_ms": 37,
+        "duration_ms": 18,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          8,
+          5
+        ]
+      }
+    },
+    {
+      "symmetry": 7,
+      "repeat": 1,
+      "turn_ms": 350,
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 23,
+        "cap_ms": 47,
+        "end_ms": 43,
+        "duration_ms": 20,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          9,
+          8
+        ]
+      },
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 23,
+        "cap_ms": 47,
+        "end_ms": 28,
+        "duration_ms": 5,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "symmetry": 0,
+      "repeat": 2,
+      "turn_ms": 350,
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 20,
+        "cap_ms": 44,
+        "end_ms": 44,
+        "duration_ms": 24,
+        "overrun_ms": 0,
+        "bound": 0,
+        "accepted": false,
+        "reply": null
+      },
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 20,
+        "cap_ms": 44,
+        "end_ms": 30,
+        "duration_ms": 10,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "symmetry": 1,
+      "repeat": 2,
+      "turn_ms": 350,
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 31,
+        "cap_ms": 55,
+        "end_ms": 36,
+        "duration_ms": 5,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          5,
+          8
+        ]
+      },
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 30,
+        "cap_ms": 54,
+        "end_ms": 49,
+        "duration_ms": 19,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          5,
+          8
+        ]
+      }
+    },
+    {
+      "symmetry": 2,
+      "repeat": 2,
+      "turn_ms": 350,
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 25,
+        "cap_ms": 49,
+        "end_ms": 44,
+        "duration_ms": 19,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          6,
+          5
+        ]
+      },
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 24,
+        "cap_ms": 48,
+        "end_ms": 29,
+        "duration_ms": 5,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "symmetry": 3,
+      "repeat": 2,
+      "turn_ms": 350,
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 19,
+        "cap_ms": 43,
+        "end_ms": 29,
+        "duration_ms": 10,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          9,
+          6
+        ]
+      },
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 18,
+        "cap_ms": 42,
+        "end_ms": 42,
+        "duration_ms": 24,
+        "overrun_ms": 0,
+        "bound": 0,
+        "accepted": false,
+        "reply": null
+      }
+    },
+    {
+      "symmetry": 4,
+      "repeat": 2,
+      "turn_ms": 350,
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 24,
+        "cap_ms": 48,
+        "end_ms": 48,
+        "duration_ms": 24,
+        "overrun_ms": 0,
+        "bound": 0,
+        "accepted": false,
+        "reply": null
+      },
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 23,
+        "cap_ms": 47,
+        "end_ms": 33,
+        "duration_ms": 10,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "symmetry": 5,
+      "repeat": 2,
+      "turn_ms": 350,
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 24,
+        "cap_ms": 48,
+        "end_ms": 33,
+        "duration_ms": 9,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          5,
+          6
+        ]
+      },
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 24,
+        "cap_ms": 48,
+        "end_ms": 48,
+        "duration_ms": 24,
+        "overrun_ms": 0,
+        "bound": 0,
+        "accepted": false,
+        "reply": null
+      }
+    },
+    {
+      "symmetry": 6,
+      "repeat": 2,
+      "turn_ms": 350,
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 20,
+        "cap_ms": 44,
+        "end_ms": 39,
+        "duration_ms": 19,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          8,
+          5
+        ]
+      },
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 19,
+        "cap_ms": 43,
+        "end_ms": 24,
+        "duration_ms": 5,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          8,
+          5
+        ]
+      }
+    },
+    {
+      "symmetry": 7,
+      "repeat": 2,
+      "turn_ms": 350,
+      "cert2": {
+        "budget_ms": 24,
+        "start_ms": 25,
+        "cap_ms": 49,
+        "end_ms": 30,
+        "duration_ms": 5,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          9,
+          8
+        ]
+      },
+      "cert1": {
+        "budget_ms": 24,
+        "start_ms": 23,
+        "cap_ms": 47,
+        "end_ms": 42,
+        "duration_ms": 19,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "symmetry": 0,
+      "repeat": 0,
+      "turn_ms": 3000,
+      "cert1": {
+        "budget_ms": 200,
+        "start_ms": 20,
+        "cap_ms": 220,
+        "end_ms": 57,
+        "duration_ms": 37,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          8,
+          9
+        ]
+      },
+      "cert2": {
+        "budget_ms": 200,
+        "start_ms": 20,
+        "cap_ms": 220,
+        "end_ms": 30,
+        "duration_ms": 10,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "symmetry": 1,
+      "repeat": 0,
+      "turn_ms": 3000,
+      "cert2": {
+        "budget_ms": 200,
+        "start_ms": 30,
+        "cap_ms": 230,
+        "end_ms": 35,
+        "duration_ms": 5,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          5,
+          8
+        ]
+      },
+      "cert1": {
+        "budget_ms": 200,
+        "start_ms": 31,
+        "cap_ms": 231,
+        "end_ms": 49,
+        "duration_ms": 18,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          5,
+          8
+        ]
+      }
+    },
+    {
+      "symmetry": 2,
+      "repeat": 0,
+      "turn_ms": 3000,
+      "cert1": {
+        "budget_ms": 200,
+        "start_ms": 25,
+        "cap_ms": 225,
+        "end_ms": 44,
+        "duration_ms": 19,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          6,
+          5
+        ]
+      },
+      "cert2": {
+        "budget_ms": 200,
+        "start_ms": 24,
+        "cap_ms": 224,
+        "end_ms": 28,
+        "duration_ms": 4,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "symmetry": 3,
+      "repeat": 0,
+      "turn_ms": 3000,
+      "cert2": {
+        "budget_ms": 200,
+        "start_ms": 18,
+        "cap_ms": 218,
+        "end_ms": 28,
+        "duration_ms": 10,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          9,
+          6
+        ]
+      },
+      "cert1": {
+        "budget_ms": 200,
+        "start_ms": 19,
+        "cap_ms": 219,
+        "end_ms": 51,
+        "duration_ms": 32,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          9,
+          6
+        ]
+      }
+    },
+    {
+      "symmetry": 4,
+      "repeat": 0,
+      "turn_ms": 3000,
+      "cert1": {
+        "budget_ms": 200,
+        "start_ms": 23,
+        "cap_ms": 223,
+        "end_ms": 59,
+        "duration_ms": 36,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          6,
+          9
+        ]
+      },
+      "cert2": {
+        "budget_ms": 200,
+        "start_ms": 23,
+        "cap_ms": 223,
+        "end_ms": 33,
+        "duration_ms": 10,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "symmetry": 5,
+      "repeat": 0,
+      "turn_ms": 3000,
+      "cert2": {
+        "budget_ms": 200,
+        "start_ms": 46,
+        "cap_ms": 246,
+        "end_ms": 57,
+        "duration_ms": 11,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          5,
+          6
+        ]
+      },
+      "cert1": {
+        "budget_ms": 200,
+        "start_ms": 23,
+        "cap_ms": 223,
+        "end_ms": 55,
+        "duration_ms": 32,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "symmetry": 6,
+      "repeat": 0,
+      "turn_ms": 3000,
+      "cert1": {
+        "budget_ms": 200,
+        "start_ms": 19,
+        "cap_ms": 219,
+        "end_ms": 37,
+        "duration_ms": 18,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          8,
+          5
+        ]
+      },
+      "cert2": {
+        "budget_ms": 200,
+        "start_ms": 18,
+        "cap_ms": 218,
+        "end_ms": 23,
+        "duration_ms": 5,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          8,
+          5
+        ]
+      }
+    },
+    {
+      "symmetry": 7,
+      "repeat": 0,
+      "turn_ms": 3000,
+      "cert2": {
+        "budget_ms": 200,
+        "start_ms": 23,
+        "cap_ms": 223,
+        "end_ms": 28,
+        "duration_ms": 5,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          9,
+          8
+        ]
+      },
+      "cert1": {
+        "budget_ms": 200,
+        "start_ms": 24,
+        "cap_ms": 224,
+        "end_ms": 43,
+        "duration_ms": 19,
+        "overrun_ms": 0,
+        "bound": 30,
+        "accepted": true,
+        "reply": [
+          9,
+          8
+        ]
+      }
+    }
+  ],
+  "test_builds": [
+    "54c4f3cda8df54e295b322b2f7058133c64890f64dfc464f78278e483ab649ad",
+    "f49fd5a2c2140f489c66a0adfc08152ae077877463f9ba7b5b8d94731eeb2450"
+  ]
+}

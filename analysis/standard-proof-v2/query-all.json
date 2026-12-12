@@ -1,0 +1,134 @@
+{
+  "audit_binary_sha256": "a5a8c330800b578bb7cbd779c99677adfb2da6f3b70d56cafdd59c8de469f42c",
+  "query_mode": "test-only, one root iteration, 1 thread",
+  "results": [
+    {
+      "symmetry": 0,
+      "restored": 155,
+      "expired_checks": 155,
+      "proofs": 102,
+      "elapsed_ms": 1021,
+      "witnessed_candidate": [
+        3,
+        11
+      ],
+      "witnessed_reply": [
+        8,
+        9
+      ],
+      "plies_at_most": 30
+    },
+    {
+      "symmetry": 1,
+      "restored": 155,
+      "expired_checks": 155,
+      "proofs": 102,
+      "elapsed_ms": 524,
+      "witnessed_candidate": [
+        3,
+        3
+      ],
+      "witnessed_reply": [
+        5,
+        8
+      ],
+      "plies_at_most": 30
+    },
+    {
+      "symmetry": 2,
+      "restored": 155,
+      "expired_checks": 155,
+      "proofs": 102,
+      "elapsed_ms": 546,
+      "witnessed_candidate": [
+        11,
+        3
+      ],
+      "witnessed_reply": [
+        6,
+        5
+      ],
+      "plies_at_most": 30
+    },
+    {
+      "symmetry": 3,
+      "restored": 155,
+      "expired_checks": 155,
+      "proofs": 102,
+      "elapsed_ms": 1014,
+      "witnessed_candidate": [
+        11,
+        11
+      ],
+      "witnessed_reply": [
+        9,
+        6
+      ],
+      "plies_at_most": 30
+    },
+    {
+      "symmetry": 4,
+      "restored": 155,
+      "expired_checks": 155,
+      "proofs": 102,
+      "elapsed_ms": 1005,
+      "witnessed_candidate": [
+        11,
+        11
+      ],
+      "witnessed_reply": [
+        6,
+        9
+      ],
+      "plies_at_most": 30
+    },
+    {
+      "symmetry": 5,
+      "restored": 155,
+      "expired_checks": 155,
+      "proofs": 102,
+      "elapsed_ms": 1050,
+      "witnessed_candidate": [
+        3,
+        11
+      ],
+      "witnessed_reply": [
+        5,
+        6
+      ],
+      "plies_at_most": 30
+    },
+    {
+      "symmetry": 6,
+      "restored": 155,
+      "expired_checks": 155,
+      "proofs": 102,
+      "elapsed_ms": 525,
+      "witnessed_candidate": [
+        3,
+        3
+      ],
+      "witnessed_reply": [
+        8,
+        5
+      ],
+      "plies_at_most": 30
+    },
+    {
+      "symmetry": 7,
+      "restored": 155,
+      "expired_checks": 155,
+      "proofs": 102,
+      "elapsed_ms": 527,
+      "witnessed_candidate": [
+        11,
+        3
+      ],
+      "witnessed_reply": [
+        9,
+        8
+      ],
+      "plies_at_most": 30
+    }
+  ]
+}

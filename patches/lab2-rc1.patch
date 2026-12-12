@@ -1,0 +1,1032 @@
+diff --git a/Rapfi/core/version.cpp b/Rapfi/core/version.cpp
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -1,4 +1,5 @@
+ /*
++ *  Gomoku-Lab RC identification updated 2026-12-12.
+  *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+  *  Copyright (C) 2022  Rapfi developers
+@@ -124,7 +125,7 @@
+ {
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1\", ";
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 2 RC1\", ";
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+     return ss.str();
+diff --git a/Rapfi/eval/mix9svqnnue.cpp b/Rapfi/eval/mix9svqnnue.cpp
+--- a/Rapfi/eval/mix9svqnnue.cpp
++++ b/Rapfi/eval/mix9svqnnue.cpp
+@@ -1,3 +1,4 @@
++// Gomoku-Lab derivative, 2026-12-12: process shared VNNI heads in parallel.
+ /*
+  *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+@@ -203,6 +204,18 @@
+     {
+         simd::preprocessLinear<OutSize * 2, InSize>(b.value_corner_up1.weight);
+         simd::preprocessLinear<OutSize * 2, InSize>(b.value_corner_up2.weight);
++#if defined(USE_AVX512) && defined(USE_VNNI)
++        // VNNI's dot-product consumes unsigned x signed bytes.  Correct the
++        // constant +128 input translation once, before rows are permuted.
++        auto &down = b.value_corner_down;
++        for (int row = 0; row < OutSize; ++row) {
++            int sum = 0;
++            for (int col = 0; col < OutSize; ++col)
++                sum += down.weight[row * OutSize + col];
++            uint32_t bits = uint32_t(down.bias[row]) - uint32_t(128 * sum);
++            std::memcpy(&down.bias[row], &bits, sizeof(bits));
++        }
++#endif
+         simd::preprocessLinear<OutSize, OutSize>(b.value_corner_down.weight);
+     }
+ };
+@@ -235,11 +248,85 @@
+     simd::dot2<OutSize, 128>(dotsum, up1, up2);
+ 
+     alignas(Alignment) int32_t outputi32[OutSize];
+-    simd::linear<OutSize, OutSize, true>(outputi32,
+-                                         dotsum,
+-                                         w.value_corner_down.weight,
+-                                         w.value_corner_down.bias);
++#if defined(USE_AVX512) && defined(USE_VNNI)
++    // x ^ 0x80 as an unsigned byte equals x + 128 as a signed integer.
++    static_assert(OutSize == 64);
++    I8LS::store(dotsum, _mm512_xor_si512(I8LS::load(dotsum), _mm512_set1_epi8(-128)));
++    constexpr bool SignedInput = false;
++#else
++    constexpr bool SignedInput = true;
++#endif
++    simd::linear<OutSize, OutSize, SignedInput>(outputi32,
++                                               dotsum,
++                                               w.value_corner_down.weight,
++                                               w.value_corner_down.bias);
+     simd::crelu<OutSize, 128>(output, outputi32);
++}
++
++#if defined(USE_AVX512) && defined(USE_VNNI)
++// Four inputs share each 64-byte load. Process 64 outputs (four vectors)
++// at a time to keep all 16 accumulators in registers. The weight layout is
++// preprocessLinear's: each chunk of four inputs spans all output channels.
++template <int Outputs>
++inline void linear4(int32_t (&out)[4][Outputs], const int8_t *const in[4],
++                    const FCWeight<Outputs, 64> &layer)
++{
++    static_assert(Outputs % 64 == 0);
++    for (int base = 0; base < Outputs; base += 64) {
++        __m512i acc[4][4];
++        for (int c = 0; c < 4; ++c) {
++            auto bias = I32LS::load(layer.bias + base + c * 16);
++            for (int i = 0; i < 4; ++i)
++                acc[i][c] = bias;
++        }
++        for (int k = 0; k < 64; k += 4) {
++            __m512i input[4];
++            for (int i = 0; i < 4; ++i) {
++                int32_t word;
++                std::memcpy(&word, in[i] + k, sizeof(word));
++                input[i] = _mm512_set1_epi32(word);
++            }
++            for (int c = 0; c < 4; ++c) {
++                auto w = I8LS::load(layer.weight + k * Outputs + 4 * base + 64 * c);
++                for (int i = 0; i < 4; ++i)
++                    acc[i][c] = _mm512_dpbusd_epi32(acc[i][c], input[i], w);
++            }
++        }
++        for (int i = 0; i < 4; ++i)
++            for (int c = 0; c < 4; ++c)
++                I32LS::store(out[i] + base + c * 16, acc[i][c]);
++    }
++}
++#endif
++
++inline void starBlock4(std::array<int8_t *, 4> out, std::array<int8_t *, 4> in,
++                       const StarBlockWeight<64, 64> &w)
++{
++#if defined(USE_AVX512) && defined(USE_VNNI)
++    alignas(Alignment) int32_t up[4][128];
++    alignas(Alignment) int8_t  up1[4][128], up2[4][128];
++    linear4(up, in.data(), w.value_corner_up1);
++    for (int i = 0; i < 4; ++i)
++        simd::crelu<128, 128>(up1[i], up[i]);
++    linear4(up, in.data(), w.value_corner_up2);
++    for (int i = 0; i < 4; ++i)
++        simd::crelu<128, 128, true>(up2[i], up[i]);
++
++    alignas(Alignment) int8_t  dot[4][64];
++    alignas(Alignment) int32_t down[4][64];
++    for (int i = 0; i < 4; ++i) {
++        simd::dot2<64, 128>(dot[i], up1[i], up2[i]);
++        // Same signed-to-unsigned shift as the single-input center block.
++        I8LS::store(dot[i], _mm512_xor_si512(I8LS::load(dot[i]), _mm512_set1_epi8(-128)));
++    }
++    const int8_t *inputs[4] {dot[0], dot[1], dot[2], dot[3]};
++    linear4(down, inputs, w.value_corner_down);
++    for (int i = 0; i < 4; ++i)
++        simd::crelu<64, 128>(out[i], down[i]);
++#else
++    for (int i = 0; i < 4; ++i)
++        starBlock<64, 64>(out[i], in[i], w);
++#endif
+ }
+ 
+ }  // namespace
+@@ -572,16 +659,12 @@
+     // group linear layer
+     alignas(Alignment) int8_t group1[ValueSumType::NGroup][ValueSumType::NGroup][ValueDim];
+ 
+-    starBlock<ValueDim, FeatureDim>(group1[0][0], group0[0][0], bucket.value_corner);
+-    starBlock<ValueDim, FeatureDim>(group1[0][2], group0[0][2], bucket.value_corner);
+-    starBlock<ValueDim, FeatureDim>(group1[2][0], group0[2][0], bucket.value_corner);
+-    starBlock<ValueDim, FeatureDim>(group1[2][2], group0[2][2], bucket.value_corner);
+-
+-    starBlock<ValueDim, FeatureDim>(group1[0][1], group0[0][1], bucket.value_edge);
+-    starBlock<ValueDim, FeatureDim>(group1[1][0], group0[1][0], bucket.value_edge);
+-    starBlock<ValueDim, FeatureDim>(group1[1][2], group0[1][2], bucket.value_edge);
+-    starBlock<ValueDim, FeatureDim>(group1[2][1], group0[2][1], bucket.value_edge);
+-
++    starBlock4({group1[0][0], group1[0][2], group1[2][0], group1[2][2]},
++               {group0[0][0], group0[0][2], group0[2][0], group0[2][2]},
++               bucket.value_corner);
++    starBlock4({group1[0][1], group1[1][0], group1[1][2], group1[2][1]},
++               {group0[0][1], group0[1][0], group0[1][2], group0[2][1]},
++               bucket.value_edge);
+     starBlock<ValueDim, FeatureDim>(group1[1][1], group0[1][1], bucket.value_center);
+ 
+     // average pooling
+@@ -610,18 +693,12 @@
+     }
+ 
+     // quadrant linear layer
+-    starBlock<ValueDim, ValueDim>(layer0 + FeatureDim + 0 * ValueDim,
+-                                  group2[0][0],
+-                                  bucket.value_quad);
+-    starBlock<ValueDim, ValueDim>(layer0 + FeatureDim + 1 * ValueDim,
+-                                  group2[0][1],
+-                                  bucket.value_quad);
+-    starBlock<ValueDim, ValueDim>(layer0 + FeatureDim + 2 * ValueDim,
+-                                  group2[1][0],
+-                                  bucket.value_quad);
+-    starBlock<ValueDim, ValueDim>(layer0 + FeatureDim + 3 * ValueDim,
+-                                  group2[1][1],
+-                                  bucket.value_quad);
++    starBlock4({layer0 + FeatureDim + 0 * ValueDim,
++                layer0 + FeatureDim + 1 * ValueDim,
++                layer0 + FeatureDim + 2 * ValueDim,
++                layer0 + FeatureDim + 3 * ValueDim},
++               {group2[0][0], group2[0][1], group2[1][0], group2[1][1]},
++               bucket.value_quad);
+ 
+     // linear 1
+     alignas(Alignment) int32_t layer1i32[ValueDim];
+diff --git a/Rapfi/game/wincheck.h b/Rapfi/game/wincheck.h
+--- a/Rapfi/game/wincheck.h
++++ b/Rapfi/game/wincheck.h
+@@ -1,3 +1,4 @@
++// Gomoku-Lab derivative, 2026-12-12: guard forced-win shortcut against double fours.
+ /*
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+  *  Copyright (C) 2022  Rapfi developers
+@@ -66,8 +67,10 @@
+     if (R != Rule::RENJU || mate_in(ply + 5) >= beta) {
+         // C_BLOCK4_FLEX3 winning type: a block four that simultaneously makes a flex three.
+         if (int c_count = board.p4Count(self, C_BLOCK4_FLEX3)) {
+-            // If the opponent has no block-four reply of their own, the threat is unstoppable.
+-            if ((R != Rule::RENJU || self == WHITE) && block4Count(oppo) == 0)
++            // A forced block can itself make a straight or double four. Those
++            // replies are counted as B_FLEX4, not among the single fours.
++            if ((R != Rule::RENJU || self == WHITE) && block4Count(oppo) == 0
++                && board.p4Count(oppo, B_FLEX4) == 0)
+                 return mate_in(ply + 5);
+ 
+             // Otherwise play out each C_BLOCK4_FLEX3 candidate and check statically whether the
+diff --git a/Rapfi/search/ab/search.cpp b/Rapfi/search/ab/search.cpp
+--- a/Rapfi/search/ab/search.cpp
++++ b/Rapfi/search/ab/search.cpp
+@@ -1,4 +1,5 @@
+ /*
++ *  Gomoku-Lab RC: mutually exclusive root proof passes, 2026-12-12.
+  *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+  *  Copyright (C) 2022  Rapfi developers
+@@ -36,6 +37,12 @@
+ #include "rootvote.h"
+ #include "searcher.h"
+ #include "searchstack.h"
++#ifndef RAPFI_DISABLE_TAIL
++    #include "tailentry.h"
++#endif
++#ifndef RAPFI_DISABLE_STANDARD_PROOF
++    #include "standardproof.h"
++#endif
+ 
+ #include <algorithm>
+ #include <array>
+@@ -331,6 +338,22 @@
+             return nullptr;
+         }
+     }
++
++#ifndef RAPFI_DISABLE_TAIL
++    // A failed exact proof carries no bound into the regular search.
++    if (RootMove *solved = Tail::trySolve(th))
++        return solved;
++#endif
++
++#ifndef RAPFI_DISABLE_STANDARD_PROOF
++    // Never stack two preliminary solvers on one move. Keep this
++    // one-sided, potentially expensive pass out of short controls.
++    if (th.board->movesLeft() > 14 && opts.timeLimit
++        && std::min(ctx.timectl.maximum(), ctx.timectl.optimum()) >= 1500) {
++        if (RootMove *win = StandardProof::tryWin(th))
++            return win;
++    }
++#endif
+ 
+     // Init transposition table generation
+     TT.incGeneration();
+diff --git a/Rapfi/search/ab/standardgeometry.h b/Rapfi/search/ab/standardgeometry.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/standardgeometry.h
+@@ -0,0 +1,61 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab, 2026-12-12. Local exact-five geometry, independent of the evaluator.
++#pragma once
++
++#include <array>
++#include <cstdint>
++
++namespace Search::AB::StandardProof {
++
++// Internal coordinates have an eight-cell, non-playable border. Zero denotes
++// an empty cell, and index zero is never playable.
++struct Geometry
++{
++    static constexpr int Us = 1, Them = 2, Wall = 3;
++    static constexpr int Stride = 32;
++    static constexpr int Directions[] = {1, Stride, Stride - 1, Stride + 1};
++    std::array<uint8_t, 1024> cell {};
++    struct Threat {
++        int one = 0, two = 0;
++    };
++
++    // At entry to every ply, the mover has no immediate win. Validate this once
++    // at the root. Subsequently the other color can only remove a winning square,
++    // and the recursion forces the single parry or recognizes two distinct wins.
++    bool exactFive(int p, int c) const {
++        for (int d : Directions) {
++            int n = 1;
++            for (int z = p + d; cell[z] == c; z += d) ++n;
++            for (int z = p - d; cell[z] == c; z -= d) ++n;
++            if (n == 5) return true;
++        }
++        return false;
++    }
++
++    // Winning squares after a hypothetical play of c at vacant p (or the stone
++    // just placed there). With no previous win, every new five must contain p.
++    // Scan the first empty gap on each ray, including both outer runs to reject
++    // overlines. More than two wins need not be distinguished.
++    Threat threats(int p, int c) const {
++        Threat t;
++        for (int d : Directions) {
++            for (int step : {-d, d}) {
++                int z = p + step, span = 1;
++                for (; cell[z] == c; z += step) ++span;
++                if (cell[z] || span > 4) continue;
++                ++span;
++                for (int j = z + step; cell[j] == c; j += step) ++span;
++                for (int j = p - step; cell[j] == c; j -= step) ++span;
++                if (span != 5) continue;
++                if (!t.one) t.one = z;
++                else if (t.one != z) {
++                    t.two = z;
++                    return t;
++                }
++            }
++        }
++        return t;
++    }
++};
++
++}  // namespace Search::AB::StandardProof
+diff --git a/Rapfi/search/ab/standardpressure.h b/Rapfi/search/ab/standardpressure.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/standardpressure.h
+@@ -0,0 +1,74 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab, 2026-12-12. Conservative four-creation masks for StandardProof.
++#pragma once
++
++#include "standardgeometry.h"
++
++#include <array>
++#include <cstdint>
++
++namespace Search::AB::StandardProof {
++
++// MayFour is a SUPERSET. It can nominate a stale, blocked, or occupied point,
++// but an omitted empty point cannot create a four. The original exact detector
++// still checks every relevant branch. No result is inferred from a set bit.
++class MayFour {
++    std::array<uint64_t, 16> bits {};
++
++    // Look for exactly three own stones and two gaps, with no opposing stone
++    // or wall in the five and no overline outside. Either gap creates a four
++    // completed by the other. At least one stone in the window was just played.
++    void window(const Geometry &g, int first, int d, int c) {
++        int a = 0, b = 0;
++        for (int k = 0; k < 5; ++k) {
++            int i = first + k * d;
++            if (g.cell[i] == c) continue;
++            if (g.cell[i] || b) return;
++            if (!a) a = i;
++            else b = i;
++        }
++        if (b && g.cell[first - d] != c && g.cell[first + 5 * d] != c) {
++            add(a);
++            add(b);
++        }
++    }
++
++public:
++    void add(int p) { bits[p >> 6] |= uint64_t(1) << (p & 63); }
++    bool has(int p) const { return (bits[p >> 6] >> (p & 63)) & 1; }
++
++    // Moves add stones, never remove them down a branch. An opponent stone
++    // cannot turn an invalid window into a valid one. Our new stone can do
++    // so only INSIDE a window: on its outside it could only cause an overline.
++    // Therefore these 4 x 5 windows suffice. The caller copies the parent
++    // masks on descent; stale bits cost work but cannot hide a defense.
++    void changed(const Geometry &g, int stone, int c) {
++        for (int d : Geometry::Directions)
++            for (int k = 0; k < 5; ++k)
++                window(g, stone - k * d, d, c);
++    }
++};
++
++struct FourPressure {
++    MayFour us, them;
++
++    // Call once at the solver's immutable initial position. The exact detector
++    // used here is common to Cert-1; only descendant updates are incremental.
++    template<class Squares>
++    void initialize(const Geometry &g, const Squares &empty) {
++        for (int p : empty) {
++            if (g.threats(p, Geometry::Us).one) us.add(p);
++            if (g.threats(p, Geometry::Them).one) them.add(p);
++        }
++    }
++
++    // A descendant defender node differs from its predecessor by at most one
++    // new stone of each color. Computing both updates on the final position
++    // covers all live windows, even if the parry changed an opponent window.
++    void descend(const Geometry &g, int attack, int defense) {
++        us.changed(g, attack, Geometry::Us);
++        if (defense) them.changed(g, defense, Geometry::Them);
++    }
++};
++
++}  // namespace Search::AB::StandardProof
+diff --git a/Rapfi/search/ab/standardproof.h b/Rapfi/search/ab/standardproof.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/standardproof.h
+@@ -0,0 +1,377 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab, 2026-12-12. Optional Standard root proof pass for Rapfi.
++#pragma once
++
++#include "../../config.h"
++#include "../../core/iohelper.h"
++#include "../../game/board.h"
++#include "../../game/scopedmove.h"
++#include "../searchthread.h"
++#include "standardgeometry.h"
++#include "standardpressure.h"
++
++#include <algorithm>
++#include <array>
++#include <cstdint>
++#include <cstdlib>
++#include <unordered_map>
++#include <vector>
++
++namespace Search::AB::StandardProof {
++
++// This is a one-sided proof search, not an evaluation. Zero ALWAYS means unknown.
++// Attack choices can be incomplete. A defense must either be searched or shown
++// to preserve a concrete forced line. No result is written into Rapfi's TT.
++class Solver : private Geometry
++{
++    static constexpr unsigned MaxNodes = 65536;
++    static constexpr unsigned MaxEntries = 8192;
++    static constexpr int MaxPlies = 39;
++
++    using Key = std::array<uint64_t, 8>;
++    struct Hash {
++        size_t operator()(const Key &key) const {
++            uint64_t h = 0;
++            for (uint64_t bits : key)
++                h ^= bits + UINT64_C(0x9e3779b97f4a7c15) + (h << 6) + (h >> 2);
++            return size_t(h);
++        }
++    };
++    struct Line {
++        int attack = 0, block = 0;
++        int fork = 0, end1 = 0, end2 = 0;
++
++        int length() const { return attack ? 5 : 3; }
++        bool uses(int p) const {
++            return p == attack || p == block || p == fork || p == end1 || p == end2;
++        }
++    };
++
++    SearchThread &th;
++    Time timeCap;
++    std::array<int, 1024> index {};
++    std::vector<int> empty, setups, priorities;
++    // Bits record both colors relative to this immutable root. Equality checks
++    // ALL occupancy bits, not just the hash. Only defender-to-move positions
++    // enter this table, irrespective of the actual stone colors.
++    Key key {};
++    FourPressure initial;
++    bool pressureReady = false;
++    std::unordered_map<Key, int, Hash> memo;
++    int left = 0;
++    unsigned nodes = 0;
++    bool aborted = false;
++
++    static int square(Pos p) { return (p.y() + 8) * Stride + p.x() + 8; }
++
++    struct Play {
++        Solver &s;
++        int p;
++        uint64_t &word;
++        uint64_t bit;
++        Play(Solver &s, int p, int color)
++            : s(s), p(p), word(s.key[4 * (color - 1) + s.index[p] / 64]),
++              bit(uint64_t(1) << (s.index[p] % 64)) {
++            assert(!s.cell[p]);
++            s.cell[p] = uint8_t(color);
++            word |= bit;
++        }
++        ~Play() {
++            word &= ~bit;
++            s.cell[p] = 0;
++        }
++        Play(const Play &) = delete;
++    };
++
++    bool expired() const {
++        return th.engine.isTerminating() || th.engine.ctx.timectl.elapsed() >= timeCap;
++    }
++    bool stop() {
++        if (aborted || ++nodes > MaxNodes || ((nodes & 15) == 0 && expired()))
++            aborted = true;
++        return aborted;
++    }
++
++    bool forkAt(int p, Line &line) const {
++        if (cell[p]) return false;
++        auto t = threats(p, Us);
++        if (!t.two) return false;
++        line.fork = p;
++        line.end1 = t.one;
++        line.end2 = t.two;
++        return true;
++    }
++
++    bool shortAt(int p, Line &line) {
++        if (cell[p]) return false;
++        auto t = threats(p, Us);
++        if (!t.one) return false;
++        if (t.two) return forkAt(p, line);
++        Play attack(*this, p, Us);
++        if (threats(t.one, Them).one) return false;
++        Play block(*this, t.one, Them);
++        for (int d : Directions)
++            for (int i = -4; i <= 4; ++i)
++                if (i && forkAt(p + i * d, line)) {
++                    line.attack = p;
++                    line.block = t.one;
++                    return true;
++                }
++        return false;
++    }
++
++    bool shortLine(Line &line, const MayFour &attacks) {
++#ifdef RAPFI_STANDARD_PRESSURE_AUDIT
++        // Expensive shadow check, deliberately independent of NDEBUG.
++        for (int p : empty)
++            if (!cell[p] && !attacks.has(p) && threats(p, Us).one) std::abort();
++#endif
++        for (int p : priorities)
++            if (shortAt(p, line)) return true;
++        // Keep the exact same candidate order as the unaccelerated solver.
++        for (int p : empty)
++            if (attacks.has(p) && forkAt(p, line)) return true;
++        for (int p : empty)
++            if (attacks.has(p) && shortAt(p, line)) return true;
++        return false;
++    }
++
++    // The plan's five squares are unchanged if the defender placed elsewhere.
++    // Check the ONE remaining danger: its mandatory block might now countercheck.
++    // A new countercheck involving that earlier stone must share a five-cell
++    // window with the block. Replaying the attack is cheap and also handles
++    // overline cases without geometric assumptions.
++    bool stillWorks(const Line &line, int p) {
++        if (line.uses(p)) return false;
++        if (!line.attack) return true;
++        Play attack(*this, line.attack, Us);
++        return !threats(line.block, Them).one;
++    }
++
++    // A defense can require work only if it creates a four, touches our
++    // concrete witness, or enables a counter-four at its mandatory block.
++    // In the last case the defender's stone and the block must share a new
++    // five-window: shortAt already ruled out a counter-four without that stone.
++    MayFour relevantDefenses(const Line &line, MayFour relevant) {
++        relevant.add(line.fork);
++        relevant.add(line.end1);
++        relevant.add(line.end2);
++        if (line.attack) {
++            relevant.add(line.attack);
++            relevant.add(line.block);
++            Play attack(*this, line.attack, Us);
++            Play block(*this, line.block, Them);
++            relevant.changed(*this, line.block, Them);
++        }
++        return relevant;
++    }
++
++    int reply(Threat danger, int left, const FourPressure &active, int defense) {
++        if (left < 3 || stop() || danger.two) return 0;
++        if (danger.one) {
++            Play parry(*this, danger.one, Us);
++            auto t = threats(danger.one, Us);
++            int d = defend(t, left - 1, active, danger.one, defense);
++            return d ? 1 + d : 0;
++        }
++        Line line;
++        // Since the last defender node only the defender moved, so it could
++        // only remove, not create, possible attacking fours.
++        if (shortLine(line, active.us) && line.length() <= left) return line.length();
++        for (int p : setups) {
++            if (aborted) break;
++            if (cell[p]) continue;
++            Play next(*this, p, Us);
++            int d = defend(threats(p, Us), left - 1, active, p, defense);
++            if (d) return 1 + d;
++        }
++        return 0;
++    }
++
++    int defend(Threat incoming, int left, const FourPressure &parent, int attack, int defense) {
++        if (left < 2 || stop()) return 0;
++        if (incoming.two) return 2;
++        auto hit = memo.find(key);
++        if (hit != memo.end()) return hit->second <= left ? hit->second : 0;
++        // Do no mask work on transpositions, completed forks, or cutoffs.
++        FourPressure active = parent;
++        active.descend(*this, attack, defense);
++        int worst = 0;
++        if (incoming.one) {
++            Play forced(*this, incoming.one, Them);
++            int d = reply(threats(incoming.one, Them), left - 1, active, incoming.one);
++            if (!d) return 0;
++            worst = 1 + d;
++        }
++        else {
++            Line line;
++            if (!shortLine(line, active.us)) return 0;
++            const MayFour relevant = relevantDefenses(line, active.them);
++            // Still count every empty square, including its bound and cutoff.
++            // A negative mask saves only the two local exact geometry probes.
++            for (int p : empty) {
++                if (cell[p]) continue;
++                int d = line.length();
++                if (relevant.has(p)) {
++                    Play response(*this, p, Them);
++                    auto danger = threats(p, Them);
++                    if (danger.one || !stillWorks(line, p))
++                        d = reply(danger, left - 1, active, p);
++                }
++#ifdef RAPFI_STANDARD_PRESSURE_AUDIT
++                else {
++                    Play response(*this, p, Them);
++                    if (threats(p, Them).one || !stillWorks(line, p)) std::abort();
++                }
++#endif
++                if (!d || 1 + d > left) return 0;
++                worst = std::max(worst, 1 + d);
++            }
++        }
++        if (worst && memo.size() < MaxEntries) memo.emplace(key, worst);
++        return worst;
++    }
++
++    // Rapfi pattern counts are hints ONLY: decline most positions cheaply.
++    // Eligible setups create both a fork and an additional four-three. The
++    // private, exact-five solver verifies every claim from scratch.
++    bool seed(Board &b, Pos root, Color us) {
++        ScopedMove<STANDARD> move(b, root);
++        int before = b.p4Count(us, C_BLOCK4_FLEX3);
++        if (!before || b.p4Count(us, A_FIVE)) return false;
++        setups.clear();
++        priorities.clear();
++        ScopedSwitchSide same(b, us);
++        FOR_EVERY_EMPTY_POS(&b, p) {
++            auto pat = b.pattern4(p, us);
++            if (pat == C_BLOCK4_FLEX3) priorities.push_back(square(p));
++            if (pat < H_FLEX3 || pat >= E_BLOCK4) continue;
++            ScopedMove<STANDARD> probe(b, p);
++            if (b.p4Count(us, B_FLEX4) && b.p4Count(us, C_BLOCK4_FLEX3) > before) {
++                setups.push_back(square(p));
++                Pos next = b.stateInfo().lastPattern4(us, C_BLOCK4_FLEX3);
++                if (b.isInBoard(next)) priorities.push_back(square(next));
++            }
++        }
++        return !setups.empty();
++    }
++
++public:
++    Solver(SearchThread &thread, Time cap) : th(thread), timeCap(cap) {}
++
++    unsigned visited() const { return nodes; }
++    bool done() const { return aborted || expired(); }
++
++    // One initialization per solver. The root is immutable between probes;
++    // reserve one search ply when invoked after a candidate has been played.
++    bool initialize(int reserve) {
++        auto &b = *th.board;
++        const Color us = b.sideToMove();
++        left = std::min({MaxPlies, b.movesLeft(), th.options().maxDepth - reserve,
++                         th.options().maxMoves - b.nonPassMoveCount()});
++        if (left < 7 || done()) return false;
++        cell.fill(Wall);
++        FOR_EVERY_POSITION(&b, p) {
++            int q = square(p);
++            index[q] = p.y() * 15 + p.x();
++            cell[q] = b.isEmpty(p) ? 0 : b.get(p) == us ? Us : Them;
++            if (!cell[q]) empty.push_back(q);
++        }
++        FOR_EVERY_POSITION(&b, p) {
++            int q = square(p);
++            if (cell[q] ? exactFive(q, cell[q]) : (exactFive(q, Us) || exactFive(q, Them)))
++                return false;
++        }
++        return !done();
++    }
++
++    // Return a proved upper bound in plies, including root, or zero (unknown).
++    int probe(Pos root) {
++        auto &b = *th.board;
++        const Color us = b.sideToMove();
++        if (done() || !b.isInBoard(root) || !b.isEmpty(root)) return 0;
++        auto pat = b.pattern4(root, us);
++        if (pat < L_FLEX2 || pat >= H_FLEX3 || !seed(b, root, us)) return 0;
++        int p = square(root);
++        if (threats(p, Us).one) return 0;
++        if (!pressureReady) {
++            initial.initialize(*this, empty);
++            pressureReady = true;
++        }
++        Play attack(*this, p, Us);
++        int d = defend({}, left - 1, initial, p, 0);
++        return d && !done() ? d + 1 : 0;
++    }
++};
++
++inline bool enabled(SearchThread &th) {
++#ifdef POLICY_TRAINING
++    if (th.engine.policyTraceSession()) return false;
++#endif
++    auto &o = th.options();
++    auto &b = *th.board;
++    auto &ctx = th.engine.ctx;
++    return o.rule.rule == STANDARD && o.rule.opRule == GameRule::FREEOPEN
++        && b.size() == 15 && b.nonPassMoveCount() >= 2 * b.size() && !b.passMoveCount()
++        && b.nonPassMoveCount() < o.maxMoves && o.maxDepth >= 7 && !o.proThirdDistance
++        && o.timeLimit && !o.maxNodes && !o.pondering && !ctx.inPonder.load(std::memory_order_relaxed)
++        && o.multiPV == 1 && o.strengthLevel == 100 && !o.balanceMode && !o.swapable
++        && !th.dbClient && o.blockMoves.empty();
++}
++
++inline bool possible(const Board &b) {
++    return !b.p4Count(b.sideToMove(), C_BLOCK4_FLEX3) && !b.p4Count(~b.sideToMove(), B_FLEX4);
++}
++
++// Optional query for a shield caller; never invoked by the attacking patch.
++// Call on the owner thread with its root board, before worker dispatch or
++// between completed root iterations, before signaling a stop. The absolute
++// cap is measured in timectl.elapsed() milliseconds.
++// Caller owns the shared budget across queries. Return zero without touching
++// reply on timeout, unsuitable mode or missing proof. On success the bound
++// counts both the proposed move and the opponent's first witnessed reply.
++// NO_EVAL probes undo every board change. No rootMoves, TT, counters or
++// engine evaluations are read or updated by the proof.
++inline int prove_after(SearchThread &th, Pos candidate, Pos &reply, Time absoluteCapMs) {
++    auto &b = *th.board;
++    if (!enabled(th) || !b.isInBoard(candidate) || !b.isEmpty(candidate)
++        || th.engine.isTerminating() || th.engine.ctx.timectl.elapsed() >= absoluteCapMs)
++        return 0;
++    ScopedMove<STANDARD> move(b, candidate);
++    if (!possible(b)) return 0;
++    Solver solver(th, absoluteCapMs);
++    if (!solver.initialize(1)) return 0;
++    FOR_EVERY_EMPTY_POS(&b, p) {
++        if (solver.done()) break;
++        if (int d = solver.probe(p)) {
++            reply = p;
++            return 1 + d;
++        }
++    }
++    return 0;
++}
++
++inline RootMove *tryWin(SearchThread &th) {
++    auto &ctx = th.engine.ctx;
++    if (!enabled(th) || th.rootMoves.size() < 2 || !possible(*th.board)) return nullptr;
++    const Time cap = std::min<Time>(200, std::min(ctx.timectl.maximum(), ctx.timectl.optimum()) / 12);
++    if (cap < 5 || ctx.timectl.elapsed() >= cap) return nullptr;
++    Solver solver(th, cap);
++    if (!solver.initialize(0)) return nullptr;
++    for (auto &rm : th.rootMoves) {
++        if (solver.done()) break;
++        if (int d = solver.probe(rm.pv[0])) {
++            rm.value = mate_in(d);
++            rm.numNodes = solver.visited();
++            th.numNodes.fetch_add(solver.visited(), std::memory_order_relaxed);
++            if (Config::GeneralCfg.messageMode == MsgMode::NORMAL)
++                MESSAGEL("Standard proof | Win within " << d << " plies | Nodes "
++                         << solver.visited() << " | Time " << ctx.timectl.elapsed() << "ms");
++            if (&rm != &th.rootMoves.front()) std::swap(rm, th.rootMoves.front());
++            return &th.rootMoves.front();
++        }
++    }
++    return nullptr;
++}
++
++}  // namespace Search::AB::StandardProof
+diff --git a/Rapfi/search/ab/tailentry.h b/Rapfi/search/ab/tailentry.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/tailentry.h
+@@ -0,0 +1,68 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab 2026-12-12. Optional Rapfi root adapter; no changes to AB or TT.
++#pragma once
++
++#include "../../config.h"
++#include "../../core/iohelper.h"
++#include "../../game/board.h"
++#include "../searchthread.h"
++#include "tailoracle.h"
++
++#include <algorithm>
++
++namespace Search::AB::Tail {
++
++inline RootMove *trySolve(SearchThread &th)
++{
++    const auto &o = th.options();
++    const Board &b = *th.board;
++    auto &ctx = th.engine.ctx;
++    const int holes = b.movesLeft();
++    if (holes < 1 || holes > Limit || b.size() != Size || b.passMoveCount()
++        || th.rootMoves.empty() || th.dbClient || !o.blockMoves.empty()
++        || (o.rule.rule != STANDARD && o.rule.rule != FREESTYLE)
++        || o.rule.opRule != GameRule::FREEOPEN || o.swapable || o.proThirdDistance
++        || o.maxMoves < Cells || o.drawResult != SearchOptions::RES_DRAW || o.maxDepth < holes
++        || !o.timeLimit || o.maxNodes || o.pondering || ctx.inPonder.load(std::memory_order_relaxed)
++        || o.strengthLevel != 100 || o.balanceMode || o.multiPV != 1) return nullptr;
++#ifdef POLICY_TRAINING
++    if (th.engine.policyTraceSession()) return nullptr;
++#endif
++    auto &clock = ctx.timectl;
++    const Time cap = std::min<Time>(250, std::min(clock.optimum(), clock.maximum()) / 8);
++    auto stop = [&]() { return th.engine.isTerminating() || clock.elapsed() >= cap; };
++    if (cap < 8 || stop()) return nullptr;
++
++    Grid grid {};
++    int balance = 0;
++    FOR_EVERY_POSITION(&b, p) {
++        if (b.isEmpty(p)) continue;
++        const Color c = b.get(p);
++        if (c != BLACK && c != WHITE) return nullptr;
++        balance += c == BLACK ? 1 : -1;
++        grid[p.y()*Size + p.x()] = c == BLACK ? 1 : 2;
++    }
++    if (balance != (b.sideToMove() == BLACK ? 0 : 1)) return nullptr;
++    std::vector<int> preferred;
++    for (const auto &rm : th.rootMoves) {
++        if (rm.pv.empty() || !b.isInBoard(rm.pv.front()) || !b.isEmpty(rm.pv.front()))
++            return nullptr;
++        preferred.push_back(rm.pv.front().y()*Size + rm.pv.front().x());
++    }
++    const auto r = Solver().solve(grid, o.rule.rule == STANDARD, preferred, stop);
++    if (r.cell < 0 || stop()) return nullptr;
++    const Pos p(r.cell % Size, r.cell / Size);
++    auto it = std::find(th.rootMoves.begin(), th.rootMoves.end(), p);
++    if (it == th.rootMoves.end()) return nullptr;  // Do not bypass a GUI restriction.
++    it->value = r.distance > 0 ? mate_in(r.distance)
++                               : r.distance < 0 ? mated_in(-r.distance) : VALUE_DRAW;
++    it->numNodes = r.visits;
++    th.numNodes.fetch_add(r.visits, std::memory_order_relaxed);
++    if (Config::GeneralCfg.messageMode == MsgMode::NORMAL)
++        MESSAGEL("Tail oracle | Empty " << holes << " | Distance " << r.distance
++                 << " | Calls " << r.visits << " | Time " << clock.elapsed() << "ms");
++    if (it != th.rootMoves.begin()) std::iter_swap(it, th.rootMoves.begin());
++    return &th.rootMoves.front();
++}
++
++}  // namespace Search::AB::Tail
+diff --git a/Rapfi/search/ab/tailoracle.h b/Rapfi/search/ab/tailoracle.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/tailoracle.h
+@@ -0,0 +1,178 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab 2026-12-12. A finite, board-only endgame solver.
++// No Rapfi move generator, neural evaluation, Zobrist table or search pruning.
++#pragma once
++
++#include <array>
++#include <cstdint>
++#include <vector>
++
++namespace Search::AB::Tail {
++
++inline constexpr int Size = 15;
++inline constexpr int Cells = Size * Size;
++inline constexpr int Limit = 14;
++inline constexpr int Unknown = -128;
++using Grid = std::array<uint8_t, Cells>;  // 0 empty, 1 Black, 2 White
++
++struct Result {
++    int cell = -1;      // No answer on timeout, invalid input or unsupported board.
++    int distance = Unknown;  // +k win in k, 0 draw, -k loss in k (delay it).
++    uint64_t visits = 0;
++};
++
++class Solver {
++    using Mask = unsigned;
++    std::array<Mask, Cells> bit {};
++    std::array<int, Limit> square {};
++    std::array<unsigned, Limit + 1> trit {};
++    std::vector<Mask> wins[2];
++    std::vector<uint8_t> possible[2];
++    std::vector<int8_t> table;
++    int count = 0;
++    Mask all = 0;
++    uint64_t visits = 0;
++
++    static bool inside(int x, int y) {
++        return x >= 0 && x < Size && y >= 0 && y < Size;
++    }
++
++    static int first(Mask x) {
++        int n = 0;
++        while (x > 1 && !(x & 1)) { x >>= 1; ++n; }
++        return n;
++    }
++
++    // The occupancy of the holes is represented exactly by two disjoint
++    // binary masks. A target can complete a five iff the other holes in its
++    // window are friendly and neither end extends the line in Standard.
++    // There is no restriction on the outer cells in Freestyle.
++    bool addWindow(const Grid &g, int x, int y, int dx, int dy, int side, bool exact) {
++        const int color = side + 1;
++        Mask need = 0, outside = 0;
++        for (int i = 0; i < 5; ++i) {
++            const int p = x + i*dx + Size*(y + i*dy);
++            if (g[p] && g[p] != color) return true;
++            need |= bit[p];
++        }
++        if (exact) {
++            for (int n : {-1, 5}) {
++                const int xx = x + n*dx, yy = y + n*dy;
++                if (!inside(xx, yy)) continue;
++                const int p = xx + Size*yy;
++                if (g[p] == color) return true;  // Always an overline.
++                outside |= bit[p];
++            }
++        }
++        if (!need) return false;  // Already terminal: never issue another move.
++        // A conservative "could still complete some line" table. Ignoring
++        // future self-extensions here can only miss an early draw shortcut.
++        const Mask other = all & ~need;
++        for (Mask rest = other;; rest = (rest-1) & other) {
++            possible[side][need | rest] = 1;
++            if (!rest) break;
++        }
++        const Mask optional = other & ~outside;
++        for (Mask pending = need; pending; pending &= pending-1) {
++            const Mask target = pending & (0u-pending);
++            const Mask fixed = need ^ target;
++            for (Mask rest = optional;; rest = (rest-1) & optional) {
++                wins[side][fixed | rest] |= target;
++                if (!rest) break;
++            }
++        }
++        return true;
++    }
++
++    static bool better(int a, int b) {
++        if (b == Unknown) return true;
++        if (a > 0 || b > 0) return a > 0 && (b <= 0 || a < b);
++        if (a == 0 || b == 0) return a == 0 && b != 0;
++        return a < b;  // e.g. -8 loses later than -4.
++    }
++
++    template <class Stop>
++    int search(int side, Mask own, Mask enemy, unsigned key, int *choice, Stop &stop) {
++        if ((++visits & 255u) == 0 && stop()) return Unknown;
++        const Mask free = all & ~(own | enemy);
++        if (!free) return 0;
++        auto &entry = table[key];  // Direct base-3 index, no hash collisions.
++        if (entry != Unknown) return entry;
++        auto finish = [&](int score, Mask moves) {
++            if (choice) *choice = first(moves);
++            entry = static_cast<int8_t>(score);
++            return score;
++        };
++        if (!possible[side][free | own] && !possible[side^1][free | enemy])
++            return finish(0, free);
++        if (Mask win = wins[side][own] & free) return finish(1, win);
++        const Mask block = wins[side^1][enemy] & free;
++        if (block & (block-1)) return finish(-2, block);
++        // Without a win now, only a direct block can stop a win next turn.
++        // Placing on any other empty cannot invalidate that opponent five.
++        const Mask moves = block ? block : free;
++        int best = Unknown;
++        Mask select = 0;
++        for (int i = 0; i < count; ++i) {
++            const Mask m = 1u << i;
++            if (!(moves & m)) continue;
++            const int child = search(side^1, enemy, own|m, key + (side+1)*trit[i],
++                                     nullptr, stop);
++            if (child == Unknown) return Unknown;
++            const int d = child < 0 ? 1-child : child > 0 ? -1-child : 0;
++            if (better(d, best)) { best = d; select = m; }
++            if (best == 3) break;  // No immediate win above; none can be faster.
++        }
++        return finish(best, select);
++    }
++
++public:
++    // One fresh object per invocation; no state is shared with the next turn.
++    // Preferred cells affect ties only. Never exclude any empty legal square.
++    template <class Stop>
++    Result solve(const Grid &g, bool exact, const std::vector<int> &preferred, Stop stop) {
++        if (count || stop()) return {};
++        int black = 0, white = 0;
++        for (auto c : g) {
++            if (c > 2) return {};
++            black += c == 1;
++            white += c == 2;
++        }
++        if (!(black == white || black == white + 1)
++            || Cells-black-white < 1 || Cells-black-white > Limit) return {};
++        auto add = [&](int p) {
++            if (p >= 0 && p < Cells && !g[p] && !bit[p]) {
++                bit[p] = 1u << count;
++                square[count++] = p;
++            }
++        };
++        for (int p : preferred) add(p);
++        for (int p = 0; p < Cells; ++p) add(p);
++        all = (1u << count) - 1;
++        trit[0] = 1;
++        for (int i = 0; i < count; ++i) trit[i+1] = 3*trit[i];
++        for (int side : {0, 1}) {
++            wins[side].assign(all+1, 0);
++            possible[side].assign(all+1, 0);
++        }
++        constexpr int delta[][2] = {{1,0},{0,1},{1,1},{1,-1}};
++        for (int y = 0; y < Size; ++y) {
++            if (stop()) return {};
++            for (int x = 0; x < Size; ++x)
++                for (const auto &d : delta)
++                    if (inside(x+4*d[0], y+4*d[1]))
++                        for (int side : {0, 1})
++                            if (!addWindow(g, x, y, d[0], d[1], side, exact)) return {};
++        }
++        if (stop()) return {};
++        if (!possible[0][all] && !possible[1][all]) return {square[0], 0, 1};
++        table.assign(trit[count], static_cast<int8_t>(Unknown));
++        if (stop()) return {};
++        int choice = -1;
++        const int d = search(black - white, 0, 0, 0, &choice, stop);
++        if (d == Unknown || choice < 0 || choice >= count || stop()) return {};
++        return {square[choice], d, visits};
++    }
++};
++
++}  // namespace Search::AB::Tail

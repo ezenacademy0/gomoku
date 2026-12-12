@@ -1,0 +1,106 @@
+{
+  "depth": 39,
+  "fixture": "D12-I10",
+  "hash_kib": 131072,
+  "outcomes": [
+    {
+      "identity": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 2 RC1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+      "move": [
+        8,
+        9
+      ],
+      "proof": {
+        "ms": 10,
+        "nodes": 15433,
+        "plies_at_most": 29
+      }
+    },
+    {
+      "identity": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 2 RC1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+      "move": [
+        5,
+        8
+      ],
+      "proof": {
+        "ms": 8,
+        "nodes": 12213,
+        "plies_at_most": 29
+      }
+    },
+    {
+      "identity": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 2 RC1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+      "move": [
+        6,
+        5
+      ],
+      "proof": {
+        "ms": 5,
+        "nodes": 12167,
+        "plies_at_most": 29
+      }
+    },
+    {
+      "identity": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 2 RC1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+      "move": [
+        9,
+        6
+      ],
+      "proof": {
+        "ms": 10,
+        "nodes": 14444,
+        "plies_at_most": 29
+      }
+    },
+    {
+      "identity": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 2 RC1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+      "move": [
+        6,
+        9
+      ],
+      "proof": {
+        "ms": 9,
+        "nodes": 15416,
+        "plies_at_most": 29
+      }
+    },
+    {
+      "identity": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 2 RC1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+      "move": [
+        5,
+        6
+      ],
+      "proof": {
+        "ms": 9,
+        "nodes": 14573,
+        "plies_at_most": 29
+      }
+    },
+    {
+      "identity": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 2 RC1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+      "move": [
+        8,
+        5
+      ],
+      "proof": {
+        "ms": 5,
+        "nodes": 12213,
+        "plies_at_most": 29
+      }
+    },
+    {
+      "identity": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 2 RC1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+      "move": [
+        9,
+        8
+      ],
+      "proof": {
+        "ms": 5,
+        "nodes": 12213,
+        "plies_at_most": 29
+      }
+    }
+  ],
+  "tested_games": 0,
+  "threads": 9,
+  "turn_ms": 3000
+}
