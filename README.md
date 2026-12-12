@@ -40,3 +40,5 @@ Linux와 Python 3.11 이상에서 `python3 -B tools/verify_rapfi.py benchmarks/s
 [일반 렌주 R1 선별 전 등록](analysis/renju-r1/README.md) · [착수 대국 방법](docs/renju-moves.md) · [세 가지 판정 대조](docs/ordinary-renju-audit.md). 개국 교섭·패스가 없는 착수 비교로 한정합니다.
 
 [종반 완전 탐색 실험](docs/tail-oracle.md)은 남은 칸이 14개 이하인 표준·자유룰을 다룹니다. 공개 기보의 무승부 종반에서 응답이 빨라졌지만, 수의 우열이나 승률 향상이 확인된 것은 아닙니다.
+
+[개국 교섭부터 종국까지 진행한 단축 대국](docs/renju-bridge.md#별도-단축-대국-결과)은 클래식 RIF·Yamaguchi·Soosõrv-8에서 각각 1승 1패, Taraguchi-10에서 1무 1패였습니다. 양쪽에 같은 외부 개국 어댑터를 붙였고 6수까지 서로 다른 수순은 두 가지뿐입니다.

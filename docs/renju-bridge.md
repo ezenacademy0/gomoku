@@ -51,3 +51,24 @@ python3 -B -m unittest discover -s tests -p 'test_renju_bridge.py'
 ## 이번 실행 전 등록
 
 [네 규칙의 등록 원본](../analysis/renju-bridge/registration)과 [사전 해시](../analysis/renju-bridge/registration/SHA256SUMS)는 실제 종국까지의 대국을 시작하기 전에 공개했습니다. [별도 개국 절차 점검](renju-negotiation.md)은 흑 7수까지 확인하는 검사로 승패에 포함하지 않습니다.
+
+## 별도 단축 대국 결과
+
+[실행 전 등록 커밋](https://github.com/ezenacademy0/gomoku/commit/8adebf3c043227562042a1f462543b0798da0ba5) 뒤에 각 규칙의 A·B 좌석을 한 번씩만 실행했습니다. 교섭은 한 결정당 20초 상한·탐색 깊이 3입니다. 흑 7수부터 일반 렌주로 넘겨 2스레드, 엔진 350ms, 통신 포함 500ms 상한으로 진행했습니다. 아래는 **후보가 처음 맡은 좌석**별 실제 색·총 착수·결과입니다.
+
+| 개국 | A 좌석 | B 좌석 | 흑 7수 이후 최장 응답 |
+|---|---|---|---:|
+| [클래식 RIF](../analysis/renju-bridge/rif) | 백, 27수 패 | 흑, 29수 승 | 324.801ms |
+| [Yamaguchi](../analysis/renju-bridge/yamaguchi) | 흑, 27수 승 | 백, 29수 패 | 324.466ms |
+| [Soosõrv-8](../analysis/renju-bridge/soosyrv8) | 흑, 29수 승 | 백, 29수 패 | 323.231ms |
+| [Taraguchi-10](../analysis/renju-bridge/taraguchi10) | 백, 45수 패 | 흑, 225수 무 | 327.810ms |
+
+8판 모두 무효 없이 재생 검증을 통과했습니다. 승패가 난 7판에서 모두 흑이 이겼습니다. RIF·Yamaguchi·Soosõrv-8은 서로 같은 여섯 돌에 도달했고 Taraguchi-10만 달랐습니다. 따라서 실제로는 **백 6수까지 서로 다른 수순이 두 가지**입니다. 규칙별로 통합하지 않으며, 통계적으로 독립인 8개 국면이나 승률 합격 자료로 해석하지 않습니다. 전용 개국 기능이 없는 원본을 위해 양쪽에 같은 외부 어댑터를 붙였습니다.
+
+[사후 요약 해시](../analysis/renju-bridge/summary-sha256.json)와 [사전 등록 지문](../analysis/renju-bridge/registration/SHA256SUMS)을 별도로 대조합니다. 예를 들어:
+
+```sh
+python3 -B tools/verify_renju_bridge.py analysis/renju-bridge/rif \
+  --registration-sha256 a6e6cf18ab0323867353c5d2840892ceb0dd716b0a63e644f4f77326d48ec365 \
+  --summary-sha256 c2563f282da4849a885bfa8eeb4a6e0bb7712fe3c0a869a45df3c613f1159259
+```
