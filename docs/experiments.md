@@ -1,0 +1,29 @@
+# Lab 1 이후의 분리 실험
+
+아래는 **Lab 1 바이너리에 들어 있지 않습니다.** [Lab 1 경기기록](lab1-matches.md)과 이 실험의 수치를 섞으면 안 됩니다. 동일 기준으로 새 후보를 시험하기 전까지 원본의 성능을 바꿨다고 간주하지 않습니다.
+
+| 실험 | 관측 | 해석 |
+|---|---|---|
+| [역공을 놓친 사삼 판정](standard-counterfour.md) | 표준룰에서 특정 흑 후보를 원본이 6수 패배로 읽었지만 실제로는 7수 안에 이기는 수였습니다. [별도 수정](../patches/standard-counterfour.patch) 후 대칭 8개에서 모두 7수 승리로 읽었습니다. | 원본과 수정본 모두 더 빠른 승착을 골랐습니다. 이 사례에서 실제 최종 착수는 바뀌지 않았습니다. |
+| [AVX-512 VNNI 경로](mix9-head4.md) | [두 번째 계산 최적화](../patches/mix9-head4-vnni.patch)와 첫 타일 최적화를 합쳐 원본과 비교했을 때 12개 혼합 국면에서 96쌍의 탐색 출력과 노드 수가 같았고 처리량이 7.29% 늘었습니다. | 첫 최적화 대비 두 번째 패치의 표준룰 한정 추가 이득은 뚜렷하지 않습니다. 기력이나 대국 속도의 일반적 배수로 해석할 수 없습니다. |
+| [Swap2 최초 제안](swap2-offer.md) | 새 국면을 생성하는 정책은 탈락했습니다. 기존 9개 중 3개로 좁히는 외부 정책은 깊이 20에서 평가 절댓값 평균이 30에서 24로 작아졌습니다. | 색 교환 뒤의 예상 불리함을 대신 측정한 지표입니다. 이미 본 9개 국면을 더 깊게 읽었고, 실제 대국이나 새로운 국면 검증이 아닙니다. |
+
+원본에서 한 가지 변경만 보는 실험은 [재현 안내](reproduce.md)의 기준 작업 트리를 복제하고 대상 패치만 한 번 적용합니다. Git 커밋 이전에 만든 시험 바이너리는 별도 코드나 새 릴리스가 아니라 문서화한 실험 기록입니다. 빌드와 측정의 해시, CPU 설정, 검사 방법을 각 문서에서 확인하세요.
+
+## 통합 예고판을 별도로 재현하기
+
+[Lab 2 예고판 패치](../patches/lab2-preview.patch)는 **Lab 1에만** 한 번 적용합니다. 위 사삼 판정과 VNNI 계산 변경 두 개를 합치고 식별 문자열을 바꾼 것입니다. Swap2 선택기나 추가 탐색 정책은 포함하지 않습니다. 개별 패치와 이 통합 패치를 동시에 적용하지 마세요.
+
+```sh
+git worktree add --detach ../rapfi-preview 4822c4812faaa5c6cfda48d677b050ef4db592d5
+git -C ../rapfi-preview apply "$PWD/patches/lab2-preview.patch"
+python3 -B tools/build_rapfi.py --source ../rapfi-preview --output build/lab2-preview --isa avx512vnni
+python3 -B tools/verify_standard_counterfour.py --base build/stock/pbrain-rapfi \
+ --candidate build/lab2-preview/pbrain-rapfi --config runtime/config.toml
+python3 -B tools/verify_renju_endpoint.py --base build/stock/pbrain-rapfi \
+ --candidate build/lab2-preview/pbrain-rapfi --config runtime/config.toml
+python3 -B tools/check_pro.py --stock build/stock/pbrain-rapfi \
+ --candidate build/lab2-preview/pbrain-rapfi --runtime runtime --all-replies
+```
+
+[빌드 명세](../analysis/build-lab2-preview.json)의 실행 파일을 위 도구로 확인했습니다. 표준룰 [역공 후보 평가](../analysis/standard-counterfour-results.json)와 렌주 [수비 후보 검사](../analysis/renju-endpoint-results.json)는 각각의 기존 JSON과 바이트가 같았고, [Pro·Long Pro 결과](../analysis/pro-opening-lab2-preview.json)는 Lab 1과 실행 파일 해시만 달랐습니다. 이 예고판은 **검사 전용**이며 Lab 1의 표준룰 A·B 및 배포판 진단 도중에 교체하지 않습니다.

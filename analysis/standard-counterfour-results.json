@@ -1,0 +1,147 @@
+{
+  "proof": {
+    "winning_black_move": [
+      7,
+      6
+    ],
+    "win_within_plies": 7,
+    "white_replies": [
+      204,
+      202
+    ],
+    "black_forks_after_move": 8,
+    "unique_win_claimed": false
+  },
+  "base": [
+    {
+      "target": "H7",
+      "score": "-M6",
+      "chosen_move": [
+        11,
+        6
+      ]
+    },
+    {
+      "target": "I8",
+      "score": "-M6",
+      "chosen_move": [
+        8,
+        11
+      ]
+    },
+    {
+      "target": "H9",
+      "score": "-M6",
+      "chosen_move": [
+        3,
+        8
+      ]
+    },
+    {
+      "target": "G8",
+      "score": "-M6",
+      "chosen_move": [
+        6,
+        9
+      ]
+    },
+    {
+      "target": "H7",
+      "score": "-M6",
+      "chosen_move": [
+        3,
+        6
+      ]
+    },
+    {
+      "target": "I8",
+      "score": "-M6",
+      "chosen_move": [
+        8,
+        3
+      ]
+    },
+    {
+      "target": "H9",
+      "score": "-M6",
+      "chosen_move": [
+        11,
+        8
+      ]
+    },
+    {
+      "target": "G8",
+      "score": "-M6",
+      "chosen_move": [
+        6,
+        5
+      ]
+    }
+  ],
+  "candidate": [
+    {
+      "target": "H7",
+      "score": "+M7",
+      "chosen_move": [
+        11,
+        6
+      ]
+    },
+    {
+      "target": "I8",
+      "score": "+M7",
+      "chosen_move": [
+        8,
+        11
+      ]
+    },
+    {
+      "target": "H9",
+      "score": "+M7",
+      "chosen_move": [
+        3,
+        8
+      ]
+    },
+    {
+      "target": "G8",
+      "score": "+M7",
+      "chosen_move": [
+        6,
+        9
+      ]
+    },
+    {
+      "target": "H7",
+      "score": "+M7",
+      "chosen_move": [
+        3,
+        6
+      ]
+    },
+    {
+      "target": "I8",
+      "score": "+M7",
+      "chosen_move": [
+        8,
+        3
+      ]
+    },
+    {
+      "target": "H9",
+      "score": "+M7",
+      "chosen_move": [
+        11,
+        8
+      ]
+    },
+    {
+      "target": "G8",
+      "score": "+M7",
+      "chosen_move": [
+        6,
+        5
+      ]
+    }
+  ]
+}

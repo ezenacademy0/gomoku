@@ -1,0 +1,198 @@
+diff --git a/Rapfi/core/version.cpp b/Rapfi/core/version.cpp
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -124,7 +124,7 @@
+ {
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1\", ";
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 2 preview\", ";
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+     return ss.str();
+diff --git a/Rapfi/eval/mix9svqnnue.cpp b/Rapfi/eval/mix9svqnnue.cpp
+--- a/Rapfi/eval/mix9svqnnue.cpp
++++ b/Rapfi/eval/mix9svqnnue.cpp
+@@ -1,3 +1,4 @@
++// Gomoku-Lab derivative, 2026-12-12: process shared VNNI heads in parallel.
+ /*
+  *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+@@ -203,6 +204,18 @@
+     {
+         simd::preprocessLinear<OutSize * 2, InSize>(b.value_corner_up1.weight);
+         simd::preprocessLinear<OutSize * 2, InSize>(b.value_corner_up2.weight);
++#if defined(USE_AVX512) && defined(USE_VNNI)
++        // VNNI's dot-product consumes unsigned x signed bytes.  Correct the
++        // constant +128 input translation once, before rows are permuted.
++        auto &down = b.value_corner_down;
++        for (int row = 0; row < OutSize; ++row) {
++            int sum = 0;
++            for (int col = 0; col < OutSize; ++col)
++                sum += down.weight[row * OutSize + col];
++            uint32_t bits = uint32_t(down.bias[row]) - uint32_t(128 * sum);
++            std::memcpy(&down.bias[row], &bits, sizeof(bits));
++        }
++#endif
+         simd::preprocessLinear<OutSize, OutSize>(b.value_corner_down.weight);
+     }
+ };
+@@ -235,11 +248,85 @@
+     simd::dot2<OutSize, 128>(dotsum, up1, up2);
+ 
+     alignas(Alignment) int32_t outputi32[OutSize];
+-    simd::linear<OutSize, OutSize, true>(outputi32,
+-                                         dotsum,
+-                                         w.value_corner_down.weight,
+-                                         w.value_corner_down.bias);
++#if defined(USE_AVX512) && defined(USE_VNNI)
++    // x ^ 0x80 as an unsigned byte equals x + 128 as a signed integer.
++    static_assert(OutSize == 64);
++    I8LS::store(dotsum, _mm512_xor_si512(I8LS::load(dotsum), _mm512_set1_epi8(-128)));
++    constexpr bool SignedInput = false;
++#else
++    constexpr bool SignedInput = true;
++#endif
++    simd::linear<OutSize, OutSize, SignedInput>(outputi32,
++                                               dotsum,
++                                               w.value_corner_down.weight,
++                                               w.value_corner_down.bias);
+     simd::crelu<OutSize, 128>(output, outputi32);
++}
++
++#if defined(USE_AVX512) && defined(USE_VNNI)
++// Four inputs share each 64-byte load. Process 64 outputs (four vectors)
++// at a time to keep all 16 accumulators in registers. The weight layout is
++// preprocessLinear's: each chunk of four inputs spans all output channels.
++template <int Outputs>
++inline void linear4(int32_t (&out)[4][Outputs], const int8_t *const in[4],
++                    const FCWeight<Outputs, 64> &layer)
++{
++    static_assert(Outputs % 64 == 0);
++    for (int base = 0; base < Outputs; base += 64) {
++        __m512i acc[4][4];
++        for (int c = 0; c < 4; ++c) {
++            auto bias = I32LS::load(layer.bias + base + c * 16);
++            for (int i = 0; i < 4; ++i)
++                acc[i][c] = bias;
++        }
++        for (int k = 0; k < 64; k += 4) {
++            __m512i input[4];
++            for (int i = 0; i < 4; ++i) {
++                int32_t word;
++                std::memcpy(&word, in[i] + k, sizeof(word));
++                input[i] = _mm512_set1_epi32(word);
++            }
++            for (int c = 0; c < 4; ++c) {
++                auto w = I8LS::load(layer.weight + k * Outputs + 4 * base + 64 * c);
++                for (int i = 0; i < 4; ++i)
++                    acc[i][c] = _mm512_dpbusd_epi32(acc[i][c], input[i], w);
++            }
++        }
++        for (int i = 0; i < 4; ++i)
++            for (int c = 0; c < 4; ++c)
++                I32LS::store(out[i] + base + c * 16, acc[i][c]);
++    }
++}
++#endif
++
++inline void starBlock4(std::array<int8_t *, 4> out, std::array<int8_t *, 4> in,
++                       const StarBlockWeight<64, 64> &w)
++{
++#if defined(USE_AVX512) && defined(USE_VNNI)
++    alignas(Alignment) int32_t up[4][128];
++    alignas(Alignment) int8_t  up1[4][128], up2[4][128];
++    linear4(up, in.data(), w.value_corner_up1);
++    for (int i = 0; i < 4; ++i)
++        simd::crelu<128, 128>(up1[i], up[i]);
++    linear4(up, in.data(), w.value_corner_up2);
++    for (int i = 0; i < 4; ++i)
++        simd::crelu<128, 128, true>(up2[i], up[i]);
++
++    alignas(Alignment) int8_t  dot[4][64];
++    alignas(Alignment) int32_t down[4][64];
++    for (int i = 0; i < 4; ++i) {
++        simd::dot2<64, 128>(dot[i], up1[i], up2[i]);
++        // Same signed-to-unsigned shift as the single-input center block.
++        I8LS::store(dot[i], _mm512_xor_si512(I8LS::load(dot[i]), _mm512_set1_epi8(-128)));
++    }
++    const int8_t *inputs[4] {dot[0], dot[1], dot[2], dot[3]};
++    linear4(down, inputs, w.value_corner_down);
++    for (int i = 0; i < 4; ++i)
++        simd::crelu<64, 128>(out[i], down[i]);
++#else
++    for (int i = 0; i < 4; ++i)
++        starBlock<64, 64>(out[i], in[i], w);
++#endif
+ }
+ 
+ }  // namespace
+@@ -572,16 +659,12 @@
+     // group linear layer
+     alignas(Alignment) int8_t group1[ValueSumType::NGroup][ValueSumType::NGroup][ValueDim];
+ 
+-    starBlock<ValueDim, FeatureDim>(group1[0][0], group0[0][0], bucket.value_corner);
+-    starBlock<ValueDim, FeatureDim>(group1[0][2], group0[0][2], bucket.value_corner);
+-    starBlock<ValueDim, FeatureDim>(group1[2][0], group0[2][0], bucket.value_corner);
+-    starBlock<ValueDim, FeatureDim>(group1[2][2], group0[2][2], bucket.value_corner);
+-
+-    starBlock<ValueDim, FeatureDim>(group1[0][1], group0[0][1], bucket.value_edge);
+-    starBlock<ValueDim, FeatureDim>(group1[1][0], group0[1][0], bucket.value_edge);
+-    starBlock<ValueDim, FeatureDim>(group1[1][2], group0[1][2], bucket.value_edge);
+-    starBlock<ValueDim, FeatureDim>(group1[2][1], group0[2][1], bucket.value_edge);
+-
++    starBlock4({group1[0][0], group1[0][2], group1[2][0], group1[2][2]},
++               {group0[0][0], group0[0][2], group0[2][0], group0[2][2]},
++               bucket.value_corner);
++    starBlock4({group1[0][1], group1[1][0], group1[1][2], group1[2][1]},
++               {group0[0][1], group0[1][0], group0[1][2], group0[2][1]},
++               bucket.value_edge);
+     starBlock<ValueDim, FeatureDim>(group1[1][1], group0[1][1], bucket.value_center);
+ 
+     // average pooling
+@@ -610,18 +693,12 @@
+     }
+ 
+     // quadrant linear layer
+-    starBlock<ValueDim, ValueDim>(layer0 + FeatureDim + 0 * ValueDim,
+-                                  group2[0][0],
+-                                  bucket.value_quad);
+-    starBlock<ValueDim, ValueDim>(layer0 + FeatureDim + 1 * ValueDim,
+-                                  group2[0][1],
+-                                  bucket.value_quad);
+-    starBlock<ValueDim, ValueDim>(layer0 + FeatureDim + 2 * ValueDim,
+-                                  group2[1][0],
+-                                  bucket.value_quad);
+-    starBlock<ValueDim, ValueDim>(layer0 + FeatureDim + 3 * ValueDim,
+-                                  group2[1][1],
+-                                  bucket.value_quad);
++    starBlock4({layer0 + FeatureDim + 0 * ValueDim,
++                layer0 + FeatureDim + 1 * ValueDim,
++                layer0 + FeatureDim + 2 * ValueDim,
++                layer0 + FeatureDim + 3 * ValueDim},
++               {group2[0][0], group2[0][1], group2[1][0], group2[1][1]},
++               bucket.value_quad);
+ 
+     // linear 1
+     alignas(Alignment) int32_t layer1i32[ValueDim];
+diff --git a/Rapfi/game/wincheck.h b/Rapfi/game/wincheck.h
+--- a/Rapfi/game/wincheck.h
++++ b/Rapfi/game/wincheck.h
+@@ -1,3 +1,4 @@
++// Gomoku-Lab derivative, 2026-12-12: guard forced-win shortcut against double fours.
+ /*
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+  *  Copyright (C) 2022  Rapfi developers
+@@ -66,8 +67,10 @@
+     if (R != Rule::RENJU || mate_in(ply + 5) >= beta) {
+         // C_BLOCK4_FLEX3 winning type: a block four that simultaneously makes a flex three.
+         if (int c_count = board.p4Count(self, C_BLOCK4_FLEX3)) {
+-            // If the opponent has no block-four reply of their own, the threat is unstoppable.
+-            if ((R != Rule::RENJU || self == WHITE) && block4Count(oppo) == 0)
++            // A forced block can itself make a straight or double four. Those
++            // replies are counted as B_FLEX4, not among the single fours.
++            if ((R != Rule::RENJU || self == WHITE) && block4Count(oppo) == 0
++                && board.p4Count(oppo, B_FLEX4) == 0)
+                 return mate_in(ply + 5);
+ 
+             // Otherwise play out each C_BLOCK4_FLEX3 candidate and check statically whether the

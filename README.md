@@ -28,3 +28,5 @@
 Linux와 Python 3.11 이상에서 `python3 -B tools/verify_rapfi.py benchmarks/selfplay-500-2t`로 동봉된 기록을 대조할 수 있습니다. 외부에서 고정한 해시까지 확인하려면 위 검증 문서의 전체 명령을 사용하세요. **이 4판은 수정 전 같은 엔진끼리의 진단**이며 개량판 승패나 정식 점수가 아닙니다.
 
 [표준룰 A 사전 고정 및 흑 편향 주의](docs/standard-a.md) · [기보 독립 검증](docs/audit-and-openings.md) · [공식 배포판과 비교할 때](docs/rapfi-release-diagnostic.md)
+
+[표준룰 B의 사전 조건과 국면 선별](docs/standard-b.md) · [Lab 1 이후의 분리 실험](docs/experiments.md) · [자유룰 F1 사전 규약](analysis/freestyle-f1/protocol.md)

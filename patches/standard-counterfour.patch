@@ -1,0 +1,17 @@
+diff --git a/Rapfi/game/wincheck.h b/Rapfi/game/wincheck.h
+index 8659d12..094ae8a 100644
+--- a/Rapfi/game/wincheck.h
++++ b/Rapfi/game/wincheck.h
+@@ -66,8 +66,10 @@ inline Value quickWinCheck(const Board &board, int ply, Value beta = VALUE_INFIN
+     if (R != Rule::RENJU || mate_in(ply + 5) >= beta) {
+         // C_BLOCK4_FLEX3 winning type: a block four that simultaneously makes a flex three.
+         if (int c_count = board.p4Count(self, C_BLOCK4_FLEX3)) {
+-            // If the opponent has no block-four reply of their own, the threat is unstoppable.
+-            if ((R != Rule::RENJU || self == WHITE) && block4Count(oppo) == 0)
++            // A forced block can itself make a straight or double four. Those
++            // replies are counted as B_FLEX4, not among the single fours.
++            if ((R != Rule::RENJU || self == WHITE) && block4Count(oppo) == 0
++                && board.p4Count(oppo, B_FLEX4) == 0)
+                 return mate_in(ply + 5);
+ 
+             // Otherwise play out each C_BLOCK4_FLEX3 candidate and check statically whether the
