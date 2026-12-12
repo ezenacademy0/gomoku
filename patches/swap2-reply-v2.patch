@@ -1,0 +1,545 @@
+diff --git a/Rapfi/core/version.cpp b/Rapfi/core/version.cpp
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -124,7 +124,7 @@
+ {
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1\", ";
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Swap2Reply-v2\", ";
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+     return ss.str();
+diff --git a/Rapfi/search/swap2reply.h b/Rapfi/search/swap2reply.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/swap2reply.h
+@@ -0,0 +1,120 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Native, opt-in Swap2 Reply v2 on Gomoku-Lab 1. No opponent-specific data.
++#pragma once
++
++#include "../core/pos.h"
++#include "../core/types.h"
++
++#include <algorithm>
++#include <array>
++#include <cstdint>
++#include <cstdlib>
++
++namespace Search::Swap2Reply {
++
++struct Sample
++{
++    int depth = 0, score = 0;    // Current side's score (White at H3/H5, Black at H4/H6)
++    Pos move = Pos::NONE, next = Pos::NONE;
++};
++
++using Window = std::array<Sample, 4>;
++
++inline void append(Window &w, Sample sample)
++{
++    for (std::size_t i = 1; i < w.size(); ++i)
++        w[i - 1] = w[i];
++    w.back() = sample;
++}
++
++inline bool complete(const Window &w, int depth)
++{
++    if (depth < 5)
++        return false;
++    for (int i = 0; i < 4; ++i) {
++        const auto &s = w[i];
++        if (s.depth != depth - 3 + i || !s.move.isInBoard(15, 15)
++            || s.score <= -VALUE_MATE_IN_MAX_PLY || s.score >= VALUE_MATE_IN_MAX_PLY)
++            return false;
++    }
++    return true;
++}
++
++// Only audit if the chosen White commitment was not evaluated throughout the
++// whole window or the direct valuations disagree on the preferred color.
++// Never merge "similar" moves by translation, reflection, or color exchange.
++inline bool audit(const Window &root, int depth)
++{
++    if (depth < 6 || !complete(root, depth))
++        return false;
++    bool positive = false, negative = false;
++    for (auto &s : root) {
++        if (s.move != root.back().move)
++            return true;
++        positive |= s.score > 0;
++        negative |= s.score < 0;
++    }
++    return positive && negative;
++}
++
++struct Plan
++{
++    bool swap;
++    int  whiteFloor, blackFloor;
++};
++
++// d complete at the direct root and d-1 at the exact committed W4 or W6.
++// A locked Black reply r prices keeping that White move at -r. An alternative
++// White root cannot simply be substituted for W*. A Black chooser, however,
++// must account for the opponent selecting either White move.
++inline Plan price(const Window &root, const Window &locked)
++{
++    int worstWhite = VALUE_INFINITE, worstBlack = VALUE_INFINITE;
++    int whiteVotes = 0, blackVotes = 0;
++    for (std::size_t i = 0; i < root.size(); ++i) {
++        const int bestWhite = root[i].score;
++        const int committed = -locked[i].score;
++        const int white = root[i].move == root.back().move ? std::min(bestWhite, committed)
++                                                          : committed;
++        const int black = -std::max(bestWhite, committed);
++        whiteVotes += white > black;
++        blackVotes += black > white;
++        worstWhite = std::min(worstWhite, white);
++        worstBlack = std::min(worstBlack, black);
++    }
++    Plan p {root.back().score < 0, worstWhite, worstBlack};
++    if (whiteVotes >= 3 && worstWhite > worstBlack)
++        p.swap = false;
++    if (blackVotes >= 3 && worstBlack > worstWhite)
++        p.swap = true;
++    return p;
++}
++
++inline bool mayGenerate(const Plan &p, int stones, int depth)
++{
++    return stones == 3 && depth >= 7 && p.whiteFloor < 0 && p.blackFloor < 0;
++}
++
++// Balance-one only proposes a move, never a utility estimate. The lower cap
++// ensures four complete observations; confirmation has its own normal root.
++inline int generatorDepth(int depth) { return std::max(5, depth / 2); }
++
++inline bool accept(const Plan &p, const Window &confirmed, int stones, int depth)
++{
++    if (!mayGenerate(p, stones, depth) || !complete(confirmed, depth - 2))
++        return false;
++    int worstPair = 0;
++    for (const auto &s : confirmed)
++        worstPair = std::min(worstPair, -std::abs(s.score));
++    return worstPair > std::max(p.whiteFloor, p.blackFloor);
++}
++
++// Monotone sub-budgets even if two clock reads land in the same millisecond.
++// A negative result means no search should start.
++inline std::int64_t residual(std::int64_t total, std::int64_t elapsed,
++                             std::int64_t reserve, std::int64_t previous)
++{
++    return std::min(total - elapsed - reserve, previous - 1);
++}
++
++}  // namespace Search::Swap2Reply
+diff --git a/Rapfi/search/searchcommon.h b/Rapfi/search/searchcommon.h
+--- a/Rapfi/search/searchcommon.h
++++ b/Rapfi/search/searchcommon.h
+@@ -132,6 +132,8 @@
+     /// YXPRO/YXLONGPRO only: minimum Chebyshev distance of B3 (the third
+     /// ply) from the center, including hypothetical replies to White's W2.
+     uint8_t proThirdDistance = 0;
++    /// Capture complete main-thread iterations only for the optional Swap2 receiver.
++    bool trackSwap2Reply = false;
+ 
+     // Time control
+     Time     turnTime   = 0;
+diff --git a/Rapfi/search/ab/searcher.h b/Rapfi/search/ab/searcher.h
+--- a/Rapfi/search/ab/searcher.h
++++ b/Rapfi/search/ab/searcher.h
+@@ -23,6 +23,7 @@
+ #include "../searcher.h"
+ #include "../searchoutput.h"
+ #include "../searchthread.h"
++#include "../swap2reply.h"
+ #include "../timecontrol.h"
+ #include "history.h"
+ 
+@@ -43,6 +44,8 @@
+ 
+     MainHistory        mainHistory;         /// Heuristic history table
+     CounterMoveHistory counterMoveHistory;  /// Counter move history table
++    Swap2Reply::Window swap2Window {};       /// Complete Swap2 iterations, oldest first
++    bool               swap2StableRoot = false;  // Final move came from this complete window
+ 
+     ~ABSearchData() = default;
+ 
+diff --git a/Rapfi/search/ab/search.cpp b/Rapfi/search/ab/search.cpp
+--- a/Rapfi/search/ab/search.cpp
++++ b/Rapfi/search/ab/search.cpp
+@@ -266,6 +266,8 @@
+     pvIdx           = 0;
+     rootDepth       = 0;
+     completedDepth  = 0;
++    swap2Window     = {};
++    swap2StableRoot = false;
+     bestMoveChanges = 0;
+     singularRoot    = false;
+     mainHistory.init(0);
+@@ -362,6 +364,15 @@
+         }
+     }
+ 
++    // Partial or dissenting worker scores cannot justify a change of color.
++    if (opts.trackSwap2Reply) {
++        auto *data = th.searchDataAs<ABSearchData>();
++        const auto &last = data->swap2Window.back();
++        data->swap2StableRoot = bestThread == &th && last.depth > 0
++                                && int(th.rootMoves[0].value) == last.score
++                                && th.rootMoves[0].pv[0] == last.move;
++    }
++
+     // Output search statistic information
+     ctx.printer.printSearchEnds(th,
+                                 ctx.timectl,
+@@ -446,6 +457,14 @@
+ 
+         // If search is complete, update completed depth.
+         if (!th.engine.isTerminating()) {
++            if (mainThread && options.trackSwap2Reply) {
++                const auto &root = th.rootMoves[0];
++                Swap2Reply::append(sd.swap2Window,
++                                   {sd.rootDepth,
++                                    int(root.value),
++                                    root.pv.empty() ? Pos::NONE : root.pv[0],
++                                    root.pv.size() > 1 ? root.pv[1] : Pos::NONE});
++            }
+             sd.completedDepth = sd.rootDepth;
+         }
+ 
+diff --git a/Rapfi/command/gomocup.cpp b/Rapfi/command/gomocup.cpp
+--- a/Rapfi/command/gomocup.cpp
++++ b/Rapfi/command/gomocup.cpp
+@@ -64,6 +64,8 @@
+ bool                          GUIMode   = false;
+ std::atomic_bool              thinking  = false;
+ std::atomic_bool              exiting   = false;
++bool                          replyEnabled = false;
++std::atomic_bool              cancelReply = false;
+ std::optional<CandidateRange> candRange = std::nullopt;
+ 
+ void sendActionAndUpdateBoard(ActionType action, Pos bestMove)
+@@ -341,6 +343,15 @@
+         std::cin >> val;
+         Database::DatabaseCfg.search.readonlyMode = val == 1;
+     }
++    else if (token == "SWAP2_REPLY") {
++        std::getline(std::cin, str);
++        std::istringstream arg(str);
++        std::string extra;
++        if (!(arg >> val) || (arg >> extra) || (val != 0 && val != 2))
++            ERRORL("Swap2 reply expects 0 or 2.");
++        else
++            replyEnabled = val == 2;
++    }
+     else if (token == "SWAPABLE") {
+         std::cin >> val;
+         options.swapable = val == 1;
+@@ -722,8 +733,295 @@
+     options.proThirdDistance = 0;
+ }
+ 
++namespace {
++namespace Response = Search::Swap2Reply;
++
++enum class Stage { Lock, Balance, Confirm };
++
++struct ReplyState
++{
++    Time             started, reserve;
++    Time             previous = 0;
++    int              depth = 0;
++    Pos              white = Pos::NONE, black = Pos::NONE;
++    bool             nativeSwap = true;
++    Response::Window root {};
++    Response::Plan   plan {true, 0, 0};
++
++    Time elapsed() const { return now() - started; }
++    Time left() const { return options.turnTime - elapsed(); }
++    bool timed() const { return options.timeLimit; }
++    bool detail() const { return options.infoMode & Search::SearchOptions::INFO_DETAIL; }
++
++    int target(Stage phase) const
++    {
++        return phase == Stage::Lock ? depth - 1
++               : phase == Stage::Balance ? Response::generatorDepth(depth)
++                                        : depth - 2;
++    }
++};
++
++int replyIndex(Pos p)
++{
++    return board->isInBoard(p) ? 15 * p.y() + p.x() : -1;
++}
++
++void printReplyWindow(const char *tag, int depth, const Response::Window &window)
++{
++    std::ostringstream text;
++    text << tag << ' ' << depth;
++    for (const auto &s : window)
++        text << ' ' << s.score << ' ' << replyIndex(s.move) << ' ' << replyIndex(s.next);
++    MESSAGEL(text.str());
++}
++
++bool freeReply(Pos p)
++{
++    return board->isInBoard(p) && board->isLegal(p);
++}
++
++// The protocol board changes once, after every scratch search and cache
++// clear has completed. Faults, timeout and STOP keep the original action.
++void finishReply(const ReplyState &state, const char *why, bool valid = false, bool pair = false)
++{
++    if (cancelReply || exiting) {
++        why   = "stopped";
++        valid = false;
++    }
++    else if (state.timed() && state.left() <= 0) {
++        why   = "clock";
++        valid = false;
++    }
++    const bool swap = valid ? state.plan.swap : state.nativeSwap;
++    const bool extend = valid && pair;
++    if (state.detail())
++        MESSAGEL("SWAP2_REPLY " << board->ply() << " " << why << " "
++                  << (extend ? "offer" : swap ? "swap" : "keep"));
++    if (extend) {
++        board->move(options.rule, state.white);
++        board->move(options.rule, state.black);
++        auto show = [](Pos p) { return CoordText {p, board->size(), Config::GeneralCfg.ioCoordMode}; };
++        std::cout << show(state.white) << ' ' << show(state.black) << std::endl;
++    }
++    else
++        sendActionAndUpdateBoard(swap ? ActionType::Swap : ActionType::Move, state.white);
++    thinking = false;
++}
++
++void startAddon(ReplyState state, Stage phase);
++
++void finishAddon(ReplyState state, Stage phase)
++{
++    auto *sd = Search::Engine.main()->searchDataAs<Search::AB::ABSearchData>();
++    const auto w = sd->swap2Window;
++    const int observed = sd->completedDepth;
++    const Pos best = Search::Engine.ctx.bestMove;
++    const bool full = sd->swap2StableRoot && observed == state.target(phase)
++                      && Response::complete(w, observed) && best == w.back().move
++                      && freeReply(best) && best != state.white && best != state.black;
++    if (state.detail())
++        printReplyWindow(phase == Stage::Lock      ? "SWAP2_LOCK"
++                         : phase == Stage::Balance ? "SWAP2_BALANCE"
++                                                   : "SWAP2_EXTRA",
++                         observed, w);
++
++    // On every path, including STOP: nothing from a speculative search
++    // survives into the next ordinary search, proposal or confirmation.
++    Search::Engine.clear(true);
++    if (cancelReply || exiting || !full)
++        return finishReply(state, "incomplete");
++
++    if (phase == Stage::Lock) {
++        state.plan = Response::price(state.root, w);
++        if (state.detail())
++            MESSAGEL("SWAP2_FLOORS " << state.plan.whiteFloor << " " << state.plan.blackFloor
++                      << " " << int(state.plan.swap));
++        if (!Response::mayGenerate(state.plan, board->ply(), state.depth))
++            return finishReply(state, "locked", true);
++        return startAddon(state, Stage::Balance);
++    }
++    if (phase == Stage::Balance) {
++        // Only take the generated B5 coordinate. Never compare an internal
++        // balanced score with ordinary values as if it were adjudication.
++        state.black = best;
++        return startAddon(state, Stage::Confirm);
++    }
++    const bool offer = Response::accept(state.plan, w, board->ply(), state.depth);
++    finishReply(state, offer ? "better" : "decline", true, offer);
++}
++
++void startAddon(ReplyState state, Stage phase)
++{
++    if (cancelReply || exiting)
++        return finishReply(state, "stopped");
++    if (state.timed() && state.left() <= 2 * state.reserve + 40)
++        return finishReply(state, "clock");
++
++    // H4/H6: cold ordinary continuation of the actual W4/W6. H4 again:
++    // cold zero-bias balance-one. H5: cold unrestricted confirmation.
++    auto scratch = std::make_unique<Board>(*board, nullptr);
++    scratch->move(options.rule, state.white);
++    if (phase == Stage::Confirm)
++        scratch->move(options.rule, state.black);
++    if (phase == Stage::Lock)
++        Search::Engine.clear(true);
++
++    auto trial                = options;
++    trial.trackSwap2Reply     = true;
++    trial.swapable            = false;
++    trial.disableOpeningQuery = true;
++    trial.infoMode            = Search::SearchOptions::INFO_NONE;
++    trial.balanceMode         = phase == Stage::Balance ? Search::SearchOptions::BALANCE_ONE
++                                                       : Search::SearchOptions::BALANCE_NONE;
++    trial.balanceBias         = 0;
++    trial.maxDepth            = state.target(phase);
++    const auto elapsed = state.elapsed();
++    if (state.timed()) {
++        Time remaining = Response::residual(options.turnTime, elapsed, state.reserve, state.previous);
++        if (remaining < 40)
++            return finishReply(state, "clock");
++        trial.setTimeControl(remaining, 0);
++        state.previous = remaining;
++    }
++    if (state.detail())
++        MESSAGEL("SWAP2_START " << (phase == Stage::Lock ? "lock"
++                                     : phase == Stage::Balance ? "balance" : "confirm")
++                  << " " << trial.maxDepth << " " << replyIndex(state.white) << " "
++                  << replyIndex(state.black) << " " << elapsed << " " << trial.turnTime);
++    if (cancelReply || exiting)
++        return finishReply(state, "stopped");
++
++    // startThinking makes a synchronous copy. The continuation is a tail
++    // task on the same pool; it is not an independent turn or clock.
++    Search::Engine.startThinking(*scratch, trial, false, [state, phase]() {
++#ifdef MULTI_THREADING
++        std::lock_guard<std::mutex> lock(protocolMutex);
++#endif
++        finishAddon(state, phase);
++    });
++    if (cancelReply || exiting)
++        Search::Engine.stopThinking();
++}
++
++void considerReply(ReplyState state)
++{
++    auto *sd = Search::Engine.main()->searchDataAs<Search::AB::ABSearchData>();
++    const auto &ctx = Search::Engine.ctx;
++    state.depth = sd->completedDepth;
++    state.white = ctx.bestMove;
++    state.nativeSwap = ctx.resultAction == ActionType::Swap || !freeReply(state.white);
++    state.root = sd->swap2Window;
++    if (state.detail())
++        printReplyWindow("SWAP2_DIRECT", state.depth, state.root);
++    if (cancelReply || exiting || !sd->swap2StableRoot || !Response::audit(state.root, state.depth)
++        || !freeReply(state.white) || state.root.back().move != state.white
++        || (state.root.back().score < 0) != state.nativeSwap)
++        return finishReply(state, "native");
++    startAddon(state, Stage::Lock);
++}
++
++void boundedSwap2()
++{
++    Time started = now();
++    std::vector<Pos> stones;
++    int firstTag = -1;
++    bool valid = true, done = false;
++    for (std::string token; std::cin >> token;) {
++        upperInplace(token);
++        if (token == "DONE") {
++            done = true;
++            break;
++        }
++        int x, y, tag = 0;
++        char comma;
++        std::istringstream ss(token);
++        if (stones.size() >= 5 || !(ss >> x >> comma >> y) || comma != ','
++            || (!ss.eof() && (!(ss >> comma >> tag) || comma != ',' || !ss.eof()
++                              || (tag != 1 && tag != 2)))) {
++            valid = false;
++            continue;
++        }
++        Pos p = inputCoordConvert(x, y, board->size(), Config::GeneralCfg.ioCoordMode);
++        if (firstTag < 0)
++            firstTag = tag;
++        if (!board->isInBoard(p) || std::count(stones.begin(), stones.end(), p)
++            || tag != (firstTag && stones.size() % 2 ? 3 - firstTag : firstTag))
++            valid = false;
++        stones.push_back(p);
++    }
++    if (!done || !valid || !(stones.empty() || stones.size() == 3 || stones.size() == 5)) {
++        ERRORL("Swap2 needs 0, 3 or 5 distinct chronological stones.");
++        return;
++    }
++    if (board->size() != 15 || options.rule.rule != STANDARD) {
++        ERRORL("Swap2 reply needs 15x15 Standard (INFO rule 1).");
++        return;
++    }
++    auto *ab = dynamic_cast<Search::AB::ABSearcher *>(Search::Engine.searcher());
++    if (!ab || Search::Engine.dbStorage() || !options.blockMoves.empty() || options.pondering
++        || Config::GeneralCfg.reloadConfigEachMove || options.strengthLevel != 100
++        || options.maxNodes || options.matchTime || options.startDepth != 2
++        || options.maxMoves < 225 || options.drawResult != Search::SearchOptions::RES_DRAW
++        || options.maxDepth < 5 || (!options.timeLimit && options.maxDepth > 20)
++        || (options.timeLimit && (options.turnTime < 100 || options.turnTime > 20000))
++        || ab->getMemoryLimit() > 128 * 1024) {
++        ERRORL("Swap2 reply needs bounded unrestricted full-skill AB, <=128 MiB TT.");
++        return;
++    }
++
++    options.rule.opRule = GameRule::SWAP2;
++    options.multiPV = 1;
++    options.balanceMode = Search::SearchOptions::BALANCE_NONE;
++    options.swapable = false;
++    board->newGame(options.rule);
++    for (Pos p : stones)
++        board->move(options.rule, p);
++
++    // Receiver experiment only. Empty board still uses the unranked stock book.
++    if (stones.empty()) {
++        ActionType action;
++        Pos first;
++        if (!Opening::probeOpening(*board, options.rule, action, first) || board->ply() != 3) {
++            ERRORL("Swap2 initial book unavailable.");
++            return;
++        }
++        auto show = [](Pos p) { return CoordText {p, board->size(), Config::GeneralCfg.ioCoordMode}; };
++        std::cout << show(board->getHistoryMove(0)) << ' ' << show(board->getHistoryMove(1))
++                  << ' ' << show(board->getHistoryMove(2)) << std::endl;
++        return;
++    }
++
++    // One original clock from entry, including parser and cache clearing.
++    // Do not reserve any fraction of the normal search for a speculative pair.
++    ReplyState state {started, std::max<Time>(15, Time(ab->getMemoryLimit() / 2048))};
++    auto trial = options;
++    trial.trackSwap2Reply = true;
++    trial.swapable = true;
++    trial.disableOpeningQuery = true;
++    thinking = true;
++    Search::Engine.clear(true);
++    if (state.timed()) {
++        Time remaining = state.left();
++        if (remaining < 40)
++            return finishReply(state, "clock");
++        trial.setTimeControl(remaining, 0);
++    }
++    state.previous = trial.turnTime;
++    Search::Engine.startThinking(*board, trial, false, [state]() {
++#ifdef MULTI_THREADING
++        std::lock_guard<std::mutex> lock(protocolMutex);
++#endif
++        considerReply(state);
++    });
++}
++}  // namespace
++
+ void swap2board()
+ {
++    if (replyEnabled) {
++        cancelReply = false;
++        return boundedSwap2();
++    }
+     options.rule.opRule = GameRule::SWAP2;
+     getPosition(false);
+ 
+@@ -861,6 +1159,8 @@
+     };
+ 
+     // clang-format off
++    if (cmd == "END" || cmd == "STOP" || cmd == "YXSTOP")
++        cancelReply = true;
+     if (cmd == "END")                          return Search::Engine.stopThinking(), true;
+     else if (cmd == "STOP" || cmd == "YXSTOP") {
+         // Raw stop first for minimal latency mid-search. A stop that races the

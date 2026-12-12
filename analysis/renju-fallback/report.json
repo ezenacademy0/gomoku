@@ -1,0 +1,252 @@
+{
+  "acceptance": false,
+  "counts": {
+    "baseline": {
+      "double_four": 2,
+      "legal": 7,
+      "map": 5,
+      "win": 1
+    },
+    "candidate": {
+      "explicit-error": 4,
+      "legal": 11,
+      "map": 5,
+      "win": 1
+    }
+  },
+  "games": 0,
+  "log_sha256": "61dd3bbc75d348429c6a3b3a1d24949a31e2ae9359f9dc8542d8b51d9b11a664",
+  "plan_sha256": "a66ddec8ebd345dc1422f289c9b37cc65c868379a3f74fd6299a4b802f05a9e3",
+  "proof": {
+    "black_choices": {
+      "double_four": 1,
+      "legal": 208
+    },
+    "every_legal_black_move_allows_immediate_white_win": true,
+    "white_wins": [
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "records": [
+    {
+      "case": "corner-0",
+      "label": "double_four",
+      "reply": "0,0",
+      "role": "baseline"
+    },
+    {
+      "case": "corner-0",
+      "label": "legal",
+      "reply": "4,0",
+      "role": "candidate"
+    },
+    {
+      "case": "corner-1",
+      "label": "legal",
+      "reply": "0,0",
+      "role": "baseline"
+    },
+    {
+      "case": "corner-1",
+      "label": "legal",
+      "reply": "0,0",
+      "role": "candidate"
+    },
+    {
+      "case": "corner-2",
+      "label": "legal",
+      "reply": "0,0",
+      "role": "baseline"
+    },
+    {
+      "case": "corner-2",
+      "label": "legal",
+      "reply": "0,0",
+      "role": "candidate"
+    },
+    {
+      "case": "corner-3",
+      "label": "legal",
+      "reply": "1,0",
+      "role": "baseline"
+    },
+    {
+      "case": "corner-3",
+      "label": "legal",
+      "reply": "1,0",
+      "role": "candidate"
+    },
+    {
+      "case": "corner-4",
+      "label": "double_four",
+      "reply": "0,0",
+      "role": "baseline"
+    },
+    {
+      "case": "corner-4",
+      "label": "legal",
+      "reply": "4,0",
+      "role": "candidate"
+    },
+    {
+      "case": "corner-5",
+      "label": "legal",
+      "reply": "1,0",
+      "role": "baseline"
+    },
+    {
+      "case": "corner-5",
+      "label": "legal",
+      "reply": "1,0",
+      "role": "candidate"
+    },
+    {
+      "case": "corner-6",
+      "label": "legal",
+      "reply": "0,0",
+      "role": "baseline"
+    },
+    {
+      "case": "corner-6",
+      "label": "legal",
+      "reply": "0,0",
+      "role": "candidate"
+    },
+    {
+      "case": "corner-7",
+      "label": "legal",
+      "reply": "0,0",
+      "role": "baseline"
+    },
+    {
+      "case": "corner-7",
+      "label": "legal",
+      "reply": "0,0",
+      "role": "candidate"
+    },
+    {
+      "case": "legal-block",
+      "label": "legal",
+      "reply": "0,0",
+      "role": "baseline"
+    },
+    {
+      "case": "legal-block",
+      "label": "legal",
+      "reply": "0,0",
+      "role": "candidate"
+    },
+    {
+      "case": "overline",
+      "label": "map",
+      "reply": null,
+      "role": "baseline"
+    },
+    {
+      "case": "overline",
+      "label": "map",
+      "reply": null,
+      "role": "candidate"
+    },
+    {
+      "case": "priority",
+      "label": "win",
+      "reply": "6,7",
+      "role": "baseline"
+    },
+    {
+      "case": "priority",
+      "label": "win",
+      "reply": "6,7",
+      "role": "candidate"
+    },
+    {
+      "case": "line-four",
+      "label": "map",
+      "reply": null,
+      "role": "baseline"
+    },
+    {
+      "case": "line-four",
+      "label": "map",
+      "reply": null,
+      "role": "candidate"
+    },
+    {
+      "case": "cross",
+      "label": "map",
+      "reply": null,
+      "role": "baseline"
+    },
+    {
+      "case": "cross",
+      "label": "map",
+      "reply": null,
+      "role": "candidate"
+    },
+    {
+      "case": "nested-fake",
+      "label": "map",
+      "reply": null,
+      "role": "baseline"
+    },
+    {
+      "case": "nested-fake",
+      "label": "map",
+      "reply": null,
+      "role": "candidate"
+    },
+    {
+      "case": "nested-real",
+      "label": "map",
+      "reply": null,
+      "role": "baseline"
+    },
+    {
+      "case": "nested-real",
+      "label": "map",
+      "reply": null,
+      "role": "candidate"
+    },
+    {
+      "case": "only-overline",
+      "label": "explicit-error",
+      "reply": "ERROR No eligible placement.",
+      "role": "candidate"
+    },
+    {
+      "case": "only-legal",
+      "label": "legal",
+      "reply": "4,0",
+      "role": "candidate"
+    },
+    {
+      "case": "only-remote",
+      "label": "legal",
+      "reply": "0,14",
+      "role": "candidate"
+    },
+    {
+      "case": "only-foul",
+      "label": "explicit-error",
+      "reply": "ERROR No eligible placement.",
+      "role": "candidate"
+    },
+    {
+      "case": "all-masked",
+      "label": "explicit-error",
+      "reply": "ERROR No eligible placement.",
+      "role": "candidate"
+    },
+    {
+      "case": "masked-center",
+      "label": "explicit-error",
+      "reply": "ERROR No eligible placement.",
+      "role": "candidate"
+    }
+  ],
+  "scope": "ordinary-renju-root-safety"
+}

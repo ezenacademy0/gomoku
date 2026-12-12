@@ -1,0 +1,227 @@
+diff --git a/Rapfi/core/version.cpp b/Rapfi/core/version.cpp
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -1,4 +1,5 @@
+ /*
++ *  Modified 2026-12-12: inspect completed root ballots for Gomoku Lab.
+  *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+  *  Copyright (C) 2022  Rapfi developers
+@@ -124,7 +125,11 @@
+ {
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1\", ";
++#ifdef GOMOKU_ROOT_AUDIT
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Commit-v1 audit\", ";
++#else
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Commit-v1\", ";
++#endif
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+     return ss.str();
+diff --git a/Rapfi/search/ab/search.cpp b/Rapfi/search/ab/search.cpp
+--- a/Rapfi/search/ab/search.cpp
++++ b/Rapfi/search/ab/search.cpp
+@@ -1,4 +1,5 @@
+ /*
++ *  Modified 2026-12-12: inspect completed root ballots for Gomoku Lab.
+  *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+  *  Copyright (C) 2022  Rapfi developers
+@@ -262,6 +263,7 @@
+ 
+ void ABSearchData::clearData(SearchThread &th)
+ {
++    commit.clear();
+     multiPv         = 1;
+     pvIdx           = 0;
+     rootDepth       = 0;
+@@ -385,6 +387,21 @@
+     int            firstMateDepth = 0, firstSingularDepth = 0;
+     SearchThread  *mainThread = (&th == th.engine.main() ? th.engine.main() : nullptr);
+ 
++    // Only ordinary, maximum-strength, multi-threaded single-PV searches.
++    // Skill selection, swaps, policy capture, pondering and database handling
++    // remain on their original path.
++    sd.commit.clear();
++    const bool trackCommit = th.engine.size() > 1 && options.multiPV == 1
++                          && options.strengthLevel == 100 && !options.balanceMode
++                          && !options.swapable && !options.proThirdDistance
++                          && options.rule.opRule == GameRule::FREEOPEN && !th.dbClient
++                          && !options.pondering && !ctx.inPonder.load(std::memory_order_relaxed)
++                          && options.blockMoves.empty()
++#ifdef POLICY_TRAINING
++                          && !th.engine.policyTraceSession()
++#endif
++                          ;
++
+     // Init search depth range
+     int maxDepth   = std::min(options.maxDepth, std::clamp(SearchCfg.maxSearchDepth, 2, MAX_DEPTH));
+     int startDepth = std::clamp(options.startDepth, 1, maxDepth);
+@@ -405,6 +422,8 @@
+         // Sync modifications in database client to database storage
+         if (th.dbClient && ctx.timectl.elapsed() > 5000)
+             th.dbClient->sync(false);
++
++        if (trackCommit) sd.commit.begin(sd.rootDepth);
+ 
+         // Age out PV variability metric when depth increases
+         totalBestMoveChanges *= 0.5;
+@@ -446,6 +465,7 @@
+ 
+         // If search is complete, update completed depth.
+         if (!th.engine.isTerminating()) {
++            if (trackCommit) sd.commit.finish(sd.rootDepth, th.rootMoves.front());
+             sd.completedDepth = sd.rootDepth;
+         }
+ 
+@@ -564,14 +584,44 @@
+     if (threads.size() == 1)
+         return bestThread;
+ 
+-    std::vector<RootBallot> ballots;
+-    ballots.reserve(threads.size());
++    std::vector<RootBallot> raw, stable;
++    raw.reserve(threads.size());
++    stable.reserve(threads.size());
++    bool usable = false;
+     for (const auto &th : threads) {
+         const RootMove &rm = th->rootMoves.front();
+-        ballots.push_back({rm.pv.front(), rm.value,
+-                           th->searchDataAs<ABSearchData>()->completedDepth.load()});
+-    }
+-    return threads[chooseRootBallot(ballots)].get();
++        const auto &sd = *th->searchDataAs<ABSearchData>();
++        int d = sd.completedDepth.load();
++        raw.push_back({rm.pv.front(), rm.value, d});
++        stable.push_back(sd.commit.ballot(d));
++        usable |= stable.back().depth > 0;
++    }
++
++    // An interruption before any completed iteration is not a reason to
++    // manufacture a fresh vote. Exactly preserve the Lab 1 fallback.
++    const size_t old = chooseRootBallot(raw);
++    if (!usable) return threads[old].get();
++    const size_t pick = chooseRootBallot(stable);
++    SearchThread *result = threads[pick].get();
++    const auto &snapshot = result->searchDataAs<ABSearchData>()->commit;
++    if (!snapshot.install(result->rootMoves, stable[pick].depth))
++        return threads[old].get();
++
++#ifdef GOMOKU_ROOT_AUDIT
++    // Compare decisions on this same search. The audit binary is not timed
++    // against another binary, and neither score is a proof of optimal play.
++    for (size_t i = 0; i < raw.size(); ++i) {
++        const auto &a = raw[i];
++        const auto &b = stable[i];
++        int active = threads[i]->searchDataAs<ABSearchData>()->commit.unfinished();
++        MESSAGEL("RootAudit " << i << " " << active << " " << a.depth << " " << int(a.score)
++                  << " " << a.move.x() << " " << a.move.y() << " " << b.depth << " "
++                  << int(b.score) << " " << (b.depth ? b.move.x() : -1) << " "
++                  << (b.depth ? b.move.y() : -1));
++    }
++    MESSAGEL("RootDecision " << old << " " << pick);
++#endif
++    return result;
+ }
+ 
+ namespace {
+diff --git a/Rapfi/search/ab/searcher.h b/Rapfi/search/ab/searcher.h
+--- a/Rapfi/search/ab/searcher.h
++++ b/Rapfi/search/ab/searcher.h
+@@ -1,4 +1,5 @@
+ /*
++ *  Modified 2026-12-12: inspect completed root ballots for Gomoku Lab.
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+  *  Copyright (C) 2022  Rapfi developers
+  *
+@@ -25,6 +26,7 @@
+ #include "../searchthread.h"
+ #include "../timecontrol.h"
+ #include "history.h"
++#include "rootcommit.h"
+ 
+ #include <atomic>
+ 
+@@ -43,6 +45,8 @@
+ 
+     MainHistory        mainHistory;         /// Heuristic history table
+     CounterMoveHistory counterMoveHistory;  /// Counter move history table
++
++    RootCommit commit;  // read by the main thread only after worker join
+ 
+     ~ABSearchData() = default;
+ 
+diff --git a/Rapfi/search/ab/rootcommit.h b/Rapfi/search/ab/rootcommit.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/rootcommit.h
+@@ -0,0 +1,67 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku Lab 2026-12-12: couple each ballot to a completed root iteration.
++#pragma once
++
++#include "../searchcommon.h"
++#include "rootvote.h"
++
++#include <algorithm>
++#include <optional>
++
++namespace Search::AB {
++
++// The worker owns this structure until runOnAllThreads joins. The atomic
++// completedDepth is still the only iteration state read by peer workers.
++class RootCommit
++{
++    std::optional<RootMove> last;
++    int depth = 0;
++    int started = 0;
++
++public:
++    void clear() {
++        last.reset();
++        depth = started = 0;
++    }
++
++    void begin(int d) { started = d; }
++
++    void finish(int d, const RootMove &best) {
++        depth = 0;
++        started = 0;
++        if (d <= 0 || best.pv.empty() || int(best.pv[0]) <= 0
++            || int(best.pv[0]) >= FULL_BOARD_CELL_COUNT
++            || best.value < -VALUE_MATE || best.value > VALUE_MATE) {
++            last.reset();
++            return;
++        }
++        last = best;
++        depth = d;
++    }
++
++    int unfinished() const { return started; }
++
++    RootBallot ballot(int completed) const {
++        if (!last || completed != depth || completed <= 0)
++            return {Pos::NONE, VALUE_NONE, 0};
++        return {last->pv[0], last->value, depth};
++    }
++
++    // Called once, only on the selected worker after join. Never replace a
++    // different move's record: find the matching root before moving it forward.
++    bool install(RootMoves &moves, int completed) const {
++        const auto b = ballot(completed);
++        if (!b.depth) return false;
++        auto at = std::find(moves.begin(), moves.end(), b.move);
++        if (at == moves.end()) return false;
++        // numNodes counts work including the cancelled attempt. Do not
++        // present the snapshot as having undone that search work.
++        const auto searched = at->numNodes;
++        *at = *last;
++        at->numNodes = searched;
++        if (at != moves.begin()) std::iter_swap(moves.begin(),at);
++        return true;
++    }
++};
++
++} // namespace Search::AB

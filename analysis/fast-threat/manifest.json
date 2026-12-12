@@ -1,0 +1,52 @@
+{
+  "scope": "FastThreat-1, synthetic diagnostics only; 48 boards, 96 rule/board calls and matched comparators, no engine games.",
+  "preregistered_at": "7b0712a1",
+  "source_lab1_rapfi_tree": "4fa323e8b9d04193f994b6a90325d7d33fee9462",
+  "compiler": "GCC 14.2, Lab 1 AVX512 VNNI flags and link order; recompiled only core/version.cpp and search/ab/search.cpp",
+  "identity_sha256": {
+    "fast": "c712b71d05597f56e4f25fade72007ea3d59f17c5be77ee6fb0c9d19bc0a5a46",
+    "lab": "6600175b328f9b3cec60ef4f399b29545da3473c939dbd1f24524647e649d52b",
+    "cert2": "054c6348f679be9fd74d5743615b160be7eea4813ea7ddec240eefaf604279f7",
+    "config": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c",
+    "manifest": "c5190e8cc810311a83558161011f06c858030d780d8f883f7bb3f33ecbf19186",
+    "checker": "6621ca877bd1574b6498216255ce649a062d3e40e7bb1ab5fee05ebf023bd9bd",
+    "off": "915e9902dfe1209b514057ab8a2ec07324bc9950c0e2def199388439b80fe920",
+    "standard": "46420617c0b48935131c15b566ac13776ca14e567d70473ff81d6fed8018e827"
+  },
+  "frozen_source_sha256": {
+    "patches/fast-threat.patch": "dcebfe4f316e9b5a2bb0796ffdfe7ed8af7e6e2509331c068882a1bb4482716b",
+    "Rapfi/search/ab/fastthreat.h": "279748d52a9b7db54b653c15e41ab7d4bbd280dffd1e18fa9b8d385f819ff174",
+    "Rapfi/search/ab/fastthreatentry.h": "dd1dfa6d4bb962b5480f76044f21bf0e4773e46226f4011007d0e85b62afe634",
+    "tests/verify_fast_threat.cpp": "5f385e7e6ff71255b5f8ba43817a3467dcbbc2925c86beea5a02620687466749",
+    "tests/fast_threat_stream.py": "5de145bc67cb9b22ad57086bdab6d7dbc8dcb86c529e9c556420a4fa259757e3",
+    "tests/verify_fast_threat_protocol.py": "4a6904f1878457553d08f2b163ed1091272bf525bd85c11350842640ee6fa66a",
+    "build_local.py": "f8edb2f41dcc2ea0f0ef96815d74110e5f1f7b3bec7b3257a1343dd532fa2446",
+    "docs/fast-threat.md": "ea8e5d410022970ee04cf59c2c193793b10be0dea7dde0e3f726a01cd0357f30"
+  },
+  "published_sha256": {
+    "analysis/fast-threat/cases-report.txt": "10b5e45c6b95c5eed6e8f90b28be47034164406d00649f5706bc875d6930d620",
+    "analysis/fast-threat/cases.jsonl": "e58051a4dfb16a83f5969666deab63fa3a46c39c113b57686c4bfb3899781057",
+    "analysis/fast-threat/earlier-forks.json": "c17e4c31cdf77a92709a1fb334760644169f98b9136d7b7298429adfb8cc105e",
+    "analysis/fast-threat/entry.json": "2bc1cc62e1eb85b9f6f378eadcd34e6e9fa1126b899d0a414802775af8a1d077",
+    "analysis/fast-threat/inputs.txt": "6a0035b68458d783ee6a3eed9a8ba49a211545b78b18e6674ace0bc1d97e2e38",
+    "analysis/fast-threat/ordinary-report.txt": "c30389c809f0fc2837f5ba0e25b2a885f621722375860ee363c8cb5d8899592e",
+    "analysis/fast-threat/ordinary.jsonl": "40106b688ad8fd1fdfadf6b9bb7f807a905585492a26b8c1a81473c97d582868",
+    "analysis/fast-threat/protocol.md": "ea8e5d410022970ee04cf59c2c193793b10be0dea7dde0e3f726a01cd0357f30",
+    "analysis/fast-threat/stream-report.txt": "e2a9a846beafcaf5b8c347ad25135c2a1d6f9a677a63799eaf6ba5ca63212519",
+    "analysis/fast-threat/stream.json": "c5190e8cc810311a83558161011f06c858030d780d8f883f7bb3f33ecbf19186",
+    "analysis/fast-threat/summary.json": "82eef06dbb21885ce835fb90d3579b16067d90cf96ea5d34498057949b41e489",
+    "docs/fast-threat-reproduce.md": "71fe537a1cc3dde93839add9be4968484d41fafecd2bb8135943c91b4d0ad9e6",
+    "docs/fast-threat.md": "74b3d5bb158ef74c401df768cad385cff0e454eefc607a8e480b218b255eb7a5",
+    "patches/fast-threat.patch": "dcebfe4f316e9b5a2bb0796ffdfe7ed8af7e6e2509331c068882a1bb4482716b",
+    "tests/explain_fast_threat.py": "60fbf97c9b2f5646f81c5ef0e867b1eabc80fa19b95abbb0fa4b8b5c8ea2c1f3",
+    "tests/fast_threat_stream.py": "5de145bc67cb9b22ad57086bdab6d7dbc8dcb86c529e9c556420a4fa259757e3",
+    "tests/summarize_fast_threat.py": "80f74e8b9b12eeafd56492bbb29b40e5b4a1a2600b21acde630314fdfbca8da9",
+    "tests/verify_fast_threat.cpp": "5f385e7e6ff71255b5f8ba43817a3467dcbbc2925c86beea5a02620687466749",
+    "tests/verify_fast_threat_protocol.py": "4a6904f1878457553d08f2b163ed1091272bf525bd85c11350842640ee6fa66a"
+  },
+  "existing_dependency_sha256": {
+    "patches/standard-proof-v2.patch": "421c93a9409de120b54be9f2cb5f7311937b15bd350bd2e6eb07470710635216"
+  },
+  "supplement": "earlier-forks.json and explain_fast_threat.py are post-hoc checks, not prespecified target hits. summary.json aggregates captured outcomes.",
+  "notes": "The local incremental build helper is identified in frozen_source_sha256 for provenance, not shipped. Source headers and changed translation units are included as a single patch. Reproduction uses tools/build_rapfi.py."
+}

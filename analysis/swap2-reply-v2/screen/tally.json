@@ -1,0 +1,112 @@
+{
+  "actual_pairs": [
+    {
+      "answer": "7,4 5,4",
+      "color": "white",
+      "continuation_command": "YXNBEST 1",
+      "group": "coverage",
+      "index": 88,
+      "opponent": "SWAP",
+      "seat": 2
+    }
+  ],
+  "changed_primary": [
+    {
+      "after": "SWAP",
+      "before": "6,10",
+      "delta13": 397,
+      "delta14": 643,
+      "group": "geometry",
+      "index": 20,
+      "stones": 3
+    },
+    {
+      "after": "SWAP",
+      "before": "10,6",
+      "delta13": 71,
+      "delta14": -49,
+      "group": "stock-balanced",
+      "index": 11,
+      "stones": 3
+    },
+    {
+      "after": "SWAP",
+      "before": "9,6",
+      "delta13": 16,
+      "delta14": 187,
+      "group": "stock-balanced",
+      "index": 17,
+      "stones": 3
+    },
+    {
+      "after": "10,10",
+      "before": "SWAP",
+      "delta13": 356,
+      "delta14": 245,
+      "group": "stock-balanced",
+      "index": 21,
+      "stones": 3
+    }
+  ],
+  "games": 0,
+  "lock_stop_observed": true,
+  "max_primary_ms": 217.343,
+  "positive_screen": true,
+  "primary_stop_ms": 8.605,
+  "qualification": false,
+  "receipt_sha256": "e8bc2dfd25f1964906836318db955c78c200ff0021b37e26a9681a1caf932ca5",
+  "short_clock_ms": [
+    474.977,
+    459.268
+  ],
+  "stages": {
+    "coverage": {
+      "balance": 46,
+      "confirmations": 46,
+      "locks": 84,
+      "n": 128,
+      "offers": 1,
+      "outcomes": {
+        "better": 1,
+        "decline": 45,
+        "locked": 38,
+        "native": 44
+      }
+    },
+    "familiar": {
+      "balance": 5,
+      "confirmations": 5,
+      "locks": 5,
+      "n": 9,
+      "offers": 0,
+      "outcomes": {
+        "decline": 5,
+        "native": 4
+      }
+    },
+    "geometry": {
+      "balance": 1,
+      "confirmations": 1,
+      "locks": 13,
+      "n": 32,
+      "offers": 0,
+      "outcomes": {
+        "decline": 1,
+        "locked": 12,
+        "native": 19
+      }
+    },
+    "stock-balanced": {
+      "balance": 8,
+      "confirmations": 8,
+      "locks": 18,
+      "n": 32,
+      "offers": 0,
+      "outcomes": {
+        "decline": 8,
+        "locked": 10,
+        "native": 14
+      }
+    }
+  }
+}

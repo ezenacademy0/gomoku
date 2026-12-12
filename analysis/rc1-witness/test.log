@@ -1,0 +1,5 @@
+RC1: 478232 line states, 78048 required pressure pairs; endpoint and alternate draw checks passed.
+
+real	0m0.064s
+user	0m0.059s
+sys	0m0.004s

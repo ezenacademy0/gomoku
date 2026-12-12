@@ -1,0 +1,1 @@
+ordinary=384 dual-rule evaluations=768 defenses replayed=2088

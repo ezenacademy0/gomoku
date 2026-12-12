@@ -1,0 +1,17 @@
+{
+  "rule":"caro-exact5-enemy-caps",
+  "size":15,
+  "kind":"constructed-defense",
+  "endings":[
+    {"id":"only-gap-draws", "column":8, "white_flips":[[9,2],[6,3],[0,0]], "draw":[8,4], "loses":[9,4]},
+    {"id":"only-cap-draws", "column":9, "white_flips":[[0,0],[0,8],[0,14]], "draw":[9,4], "loses":[8,4]}
+  ],
+  "openings":[
+    {"id":"preempt-three","moves":[[8,1],[7,1],[9,1],[13,1],[11,1],[5,9],[12,1],[6,9],[0,0],[8,9]],
+     "loses":[10,1], "plies":3},
+    {"id":"preempt-five","moves":[[3,7],[4,7],[1,1],[5,7],[14,14],[7,7],[12,12],[6,5],[1,12],[6,6],[8,1],[7,1],[9,1],[13,1],[11,1],[2,12],[12,1],[14,7]],
+     "loses":[10,1], "plies":5},
+    {"id":"quiet-center","moves":[[7,7],[6,6],[9,7],[8,7],[7,8],[8,9]]},
+    {"id":"quiet-wing","moves":[[4,5],[6,5],[6,6],[7,5],[5,4],[7,8],[9,5],[5,7]]}
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "distinct_boards": 48,
+  "engine_entries": 96,
+  "checked_first_defenses": 8070,
+  "opt_out_controls": 11,
+  "rules": {
+    "Standard": {
+      "comparator": "cert2",
+      "outcomes": {
+        "all": {
+          "n": 48,
+          "prespecified_n": 36,
+          "prespecified_chosen_fast": 5,
+          "prespecified_chosen_comparator": 3,
+          "target_only_positive": 19,
+          "any_fast_marker": 21,
+          "independently_replayed": 21,
+          "fast_proof_upper_bounds": {
+            "7": 21
+          },
+          "comparator_cert2_marker": 2,
+          "no_fast_marker": 27,
+          "post_hoc_direct_fork_matched_fallback": 27,
+          "post_hoc_direct_fork_matched_comparator": 27,
+          "uncovered_outputs": 0
+        },
+        "prespecified": {
+          "n": 36,
+          "prespecified_n": 36,
+          "prespecified_chosen_fast": 5,
+          "prespecified_chosen_comparator": 3,
+          "target_only_positive": 16,
+          "any_fast_marker": 16,
+          "independently_replayed": 16,
+          "fast_proof_upper_bounds": {
+            "7": 16
+          },
+          "comparator_cert2_marker": 2,
+          "no_fast_marker": 20,
+          "post_hoc_direct_fork_matched_fallback": 20,
+          "post_hoc_direct_fork_matched_comparator": 20,
+          "uncovered_outputs": 0
+        },
+        "targets_below_30": {
+          "n": 18,
+          "prespecified_n": 18,
+          "prespecified_chosen_fast": 5,
+          "prespecified_chosen_comparator": 3,
+          "target_only_positive": 8,
+          "any_fast_marker": 8,
+          "independently_replayed": 8,
+          "fast_proof_upper_bounds": {
+            "7": 8
+          },
+          "comparator_cert2_marker": 0,
+          "no_fast_marker": 10,
+          "post_hoc_direct_fork_matched_fallback": 10,
+          "post_hoc_direct_fork_matched_comparator": 10,
+          "uncovered_outputs": 0
+        },
+        "targets_above_40": {
+          "n": 18,
+          "prespecified_n": 18,
+          "prespecified_chosen_fast": 0,
+          "prespecified_chosen_comparator": 0,
+          "target_only_positive": 8,
+          "any_fast_marker": 8,
+          "independently_replayed": 8,
+          "fast_proof_upper_bounds": {
+            "7": 8
+          },
+          "comparator_cert2_marker": 2,
+          "no_fast_marker": 10,
+          "post_hoc_direct_fork_matched_fallback": 10,
+          "post_hoc_direct_fork_matched_comparator": 10,
+          "uncovered_outputs": 0
+        },
+        "cross": {
+          "n": 12,
+          "prespecified_n": 12,
+          "prespecified_chosen_fast": 1,
+          "prespecified_chosen_comparator": 1,
+          "target_only_positive": 5,
+          "any_fast_marker": 5,
+          "independently_replayed": 5,
+          "fast_proof_upper_bounds": {
+            "7": 5
+          },
+          "comparator_cert2_marker": 1,
+          "no_fast_marker": 7,
+          "post_hoc_direct_fork_matched_fallback": 7,
+          "post_hoc_direct_fork_matched_comparator": 7,
+          "uncovered_outputs": 0
+        },
+        "fork": {
+          "n": 12,
+          "prespecified_n": 12,
+          "prespecified_chosen_fast": 3,
+          "prespecified_chosen_comparator": 2,
+          "target_only_positive": 9,
+          "any_fast_marker": 9,
+          "independently_replayed": 9,
+          "fast_proof_upper_bounds": {
+            "7": 9
+          },
+          "comparator_cert2_marker": 1,
+          "no_fast_marker": 3,
+          "post_hoc_direct_fork_matched_fallback": 3,
+          "post_hoc_direct_fork_matched_comparator": 3,
+          "uncovered_outputs": 0
+        },
+        "split": {
+          "n": 12,
+          "prespecified_n": 12,
+          "prespecified_chosen_fast": 1,
+          "prespecified_chosen_comparator": 0,
+          "target_only_positive": 2,
+          "any_fast_marker": 2,
+          "independently_replayed": 2,
+          "fast_proof_upper_bounds": {
+            "7": 2
+          },
+          "comparator_cert2_marker": 0,
+          "no_fast_marker": 10,
+          "post_hoc_direct_fork_matched_fallback": 10,
+          "post_hoc_direct_fork_matched_comparator": 10,
+          "uncovered_outputs": 0
+        },
+        "overline": {
+          "n": 12,
+          "prespecified_n": 0,
+          "prespecified_chosen_fast": 0,
+          "prespecified_chosen_comparator": 0,
+          "target_only_positive": 3,
+          "any_fast_marker": 5,
+          "independently_replayed": 5,
+          "fast_proof_upper_bounds": {
+            "7": 5
+          },
+          "comparator_cert2_marker": 0,
+          "no_fast_marker": 7,
+          "post_hoc_direct_fork_matched_fallback": 7,
+          "post_hoc_direct_fork_matched_comparator": 7,
+          "uncovered_outputs": 0
+        }
+      },
+      "workload_all": {
+        "count": 384,
+        "median_ns": 11663.0,
+        "p95_ns": 262287,
+        "max_ns": 585185,
+        "budget_declines": 0,
+        "certificates": 5
+      },
+      "workload_with_candidates": {
+        "count": 160,
+        "median_ns": 134203.0,
+        "p95_ns": 296769,
+        "max_ns": 585185,
+        "budget_declines": 0,
+        "certificates": 5
+      }
+    },
+    "Freestyle": {
+      "comparator": "lab",
+      "outcomes": {
+        "all": {
+          "n": 48,
+          "prespecified_n": 48,
+          "prespecified_chosen_fast": 8,
+          "prespecified_chosen_comparator": 6,
+          "target_only_positive": 21,
+          "any_fast_marker": 21,
+          "independently_replayed": 21,
+          "fast_proof_upper_bounds": {
+            "7": 21
+          },
+          "comparator_cert2_marker": null,
+          "no_fast_marker": 27,
+          "post_hoc_direct_fork_matched_fallback": 27,
+          "post_hoc_direct_fork_matched_comparator": 27,
+          "uncovered_outputs": 0
+        },
+        "prespecified": {
+          "n": 48,
+          "prespecified_n": 48,
+          "prespecified_chosen_fast": 8,
+          "prespecified_chosen_comparator": 6,
+          "target_only_positive": 21,
+          "any_fast_marker": 21,
+          "independently_replayed": 21,
+          "fast_proof_upper_bounds": {
+            "7": 21
+          },
+          "comparator_cert2_marker": null,
+          "no_fast_marker": 27,
+          "post_hoc_direct_fork_matched_fallback": 27,
+          "post_hoc_direct_fork_matched_comparator": 27,
+          "uncovered_outputs": 0
+        },
+        "targets_below_30": {
+          "n": 24,
+          "prespecified_n": 24,
+          "prespecified_chosen_fast": 7,
+          "prespecified_chosen_comparator": 5,
+          "target_only_positive": 12,
+          "any_fast_marker": 12,
+          "independently_replayed": 12,
+          "fast_proof_upper_bounds": {
+            "7": 12
+          },
+          "comparator_cert2_marker": null,
+          "no_fast_marker": 12,
+          "post_hoc_direct_fork_matched_fallback": 12,
+          "post_hoc_direct_fork_matched_comparator": 12,
+          "uncovered_outputs": 0
+        },
+        "targets_above_40": {
+          "n": 24,
+          "prespecified_n": 24,
+          "prespecified_chosen_fast": 1,
+          "prespecified_chosen_comparator": 1,
+          "target_only_positive": 9,
+          "any_fast_marker": 9,
+          "independently_replayed": 9,
+          "fast_proof_upper_bounds": {
+            "7": 9
+          },
+          "comparator_cert2_marker": null,
+          "no_fast_marker": 15,
+          "post_hoc_direct_fork_matched_fallback": 15,
+          "post_hoc_direct_fork_matched_comparator": 15,
+          "uncovered_outputs": 0
+        },
+        "cross": {
+          "n": 12,
+          "prespecified_n": 12,
+          "prespecified_chosen_fast": 1,
+          "prespecified_chosen_comparator": 1,
+          "target_only_positive": 5,
+          "any_fast_marker": 5,
+          "independently_replayed": 5,
+          "fast_proof_upper_bounds": {
+            "7": 5
+          },
+          "comparator_cert2_marker": null,
+          "no_fast_marker": 7,
+          "post_hoc_direct_fork_matched_fallback": 7,
+          "post_hoc_direct_fork_matched_comparator": 7,
+          "uncovered_outputs": 0
+        },
+        "fork": {
+          "n": 12,
+          "prespecified_n": 12,
+          "prespecified_chosen_fast": 3,
+          "prespecified_chosen_comparator": 4,
+          "target_only_positive": 9,
+          "any_fast_marker": 9,
+          "independently_replayed": 9,
+          "fast_proof_upper_bounds": {
+            "7": 9
+          },
+          "comparator_cert2_marker": null,
+          "no_fast_marker": 3,
+          "post_hoc_direct_fork_matched_fallback": 3,
+          "post_hoc_direct_fork_matched_comparator": 3,
+          "uncovered_outputs": 0
+        },
+        "split": {
+          "n": 12,
+          "prespecified_n": 12,
+          "prespecified_chosen_fast": 1,
+          "prespecified_chosen_comparator": 0,
+          "target_only_positive": 2,
+          "any_fast_marker": 2,
+          "independently_replayed": 2,
+          "fast_proof_upper_bounds": {
+            "7": 2
+          },
+          "comparator_cert2_marker": null,
+          "no_fast_marker": 10,
+          "post_hoc_direct_fork_matched_fallback": 10,
+          "post_hoc_direct_fork_matched_comparator": 10,
+          "uncovered_outputs": 0
+        },
+        "overline": {
+          "n": 12,
+          "prespecified_n": 12,
+          "prespecified_chosen_fast": 3,
+          "prespecified_chosen_comparator": 1,
+          "target_only_positive": 5,
+          "any_fast_marker": 5,
+          "independently_replayed": 5,
+          "fast_proof_upper_bounds": {
+            "7": 5
+          },
+          "comparator_cert2_marker": null,
+          "no_fast_marker": 7,
+          "post_hoc_direct_fork_matched_fallback": 7,
+          "post_hoc_direct_fork_matched_comparator": 7,
+          "uncovered_outputs": 0
+        }
+      },
+      "workload_all": {
+        "count": 384,
+        "median_ns": 10956.5,
+        "p95_ns": 242807,
+        "max_ns": 348537,
+        "budget_declines": 0,
+        "certificates": 6
+      },
+      "workload_with_candidates": {
+        "count": 152,
+        "median_ns": 124073.0,
+        "p95_ns": 299213,
+        "max_ns": 348537,
+        "budget_declines": 0,
+        "certificates": 6
+      }
+    }
+  }
+}

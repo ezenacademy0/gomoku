@@ -1,0 +1,18 @@
+{
+  "candidate_probes_before_seal": 0,
+  "candidate_sha256": "f6e9198208de5c909abfa60b2e04a8b78c8d4ebad77348262249fa4bd50d415e",
+  "counts": {
+    "coverage-H3": 128,
+    "geometry-H3": 24,
+    "geometry-H5": 8,
+    "stock-balanced-H3": 24,
+    "stock-balanced-H5": 8
+  },
+  "games": 0,
+  "inputs_sha256": "73b6ceb3bad6e5d1f186cb565a17d3c8f1dfdf8f2022730be4fdaac6eaf187f4",
+  "qualification": false,
+  "registration_commit": "7b0712a15ab4bf7489ec6163c016718fbafc17ef",
+  "registration_sha256": "7de7059bac9e17efc6dedf2bd5d6cfecb5c3066a1341d1f23da6fca0cd0fc664",
+  "source_tree": "70f5a6271fae695467ae0a82c4c5e47414ae698b",
+  "stock_queries": 176
+}

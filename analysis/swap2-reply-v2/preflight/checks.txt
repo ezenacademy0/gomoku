@@ -1,0 +1,13 @@
+Swap2 reply v2 controller, legal phases, floors and clock passed.
+test_clocks_and_resets (__main__.Cases.test_clocks_and_resets) ... ok
+test_complete_design_without_engines (__main__.Cases.test_complete_design_without_engines) ... ok
+test_downstream_ownership_not_seat (__main__.Cases.test_downstream_ownership_not_seat) ... ok
+test_only_a_real_commitment_or_sign_conflict_triggers (__main__.Cases.test_only_a_real_commitment_or_sign_conflict_triggers) ... ok
+test_ties_and_wrong_roots (__main__.Cases.test_ties_and_wrong_roots) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.036s
+
+OK
+{"coverage":128,"games":0,"primary":64,"sha256":"73b6ceb3bad6e5d1f186cb565a17d3c8f1dfdf8f2022730be4fdaac6eaf187f4","t":"sealed"}
+{"games":0,"inputs":192,"sha256":"73b6ceb3bad6e5d1f186cb565a17d3c8f1dfdf8f2022730be4fdaac6eaf187f4"}

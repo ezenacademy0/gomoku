@@ -1,0 +1,89 @@
+diff --git a/Rapfi/search/searchengine.cpp b/Rapfi/search/searchengine.cpp
+--- a/Rapfi/search/searchengine.cpp
++++ b/Rapfi/search/searchengine.cpp
+@@ -1,4 +1,5 @@
+ /*
++ *  Gomoku-Lab, 2026-12-12: respect Renju legality on empty-root fallback.
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+  *  Copyright (C) 2022  Rapfi developers
+  *
+@@ -43,6 +44,18 @@
+ 
+ namespace {
+ 
++// Both fallback loops visit empty points directly, bypassing MovePicker.
++// This is only a filter; it does not authorize passes, swaps or forced wins.
++bool allowRenjuFallback(const Board &board, const SearchOptions &opts, Pos p)
++{
++    if (opts.rule.rule != RENJU || opts.rule.opRule != GameRule::FREEOPEN
++        || opts.balanceMode || opts.swapable || opts.proThirdDistance)
++        return true;  // Outside ordinary Renju: preserve existing selection.
++
++    return !std::count(opts.blockMoves.begin(), opts.blockMoves.end(), p)
++           && (board.sideToMove() != BLACK || !board.checkForbiddenPoint(p));
++}
++
+ /// Generate the root move list for the main thread from the current board
+ /// position and options: applies block-move filtering, balance2 move pair
+ /// expansion, and root symmetry filtering.
+@@ -92,7 +105,8 @@
+         std::unordered_set<Pos> cands;
+         FOR_EVERY_CAND_POS(th.board, pos)
+         {
+-            cands.insert(pos);
++            if (allowRenjuFallback(*th.board, th.options(), pos))
++                cands.insert(pos);
+         }
+ 
+         for (const auto &m : cands) {
+@@ -370,6 +384,12 @@
+ {
+     SearchOptions &opts = ctx.options;
+ 
++    // The center-only opener runs before the empty-root fallback. A masked
++    // opening center is not permission to ignore the mask or change B1.
++    if (!main.board->nonPassMoveCount()
++        && !allowRenjuFallback(*main.board, opts, main.board->centerPos()))
++        return true;  // ctx.bestMove was reset to NONE.
++
+     // Probe opening database and find if there is a prepared opening
+     if (!opts.disableOpeningQuery
+         && Opening::probeOpening(*main.board, opts.rule, ctx.resultAction, ctx.bestMove)) {
+@@ -386,16 +406,17 @@
+             return true;
+         }
+ 
+-        // Return the first empty position if we might find a forced forbidden
+-        // point mate in Renju, or all legal points have been blocked.
+-        FOR_EVERY_EMPTY_POS(main.board, pos)
+-        {
++        // An unavoidable loss is not permission to play a forbidden move.
++        FOR_EVERY_EMPTY_POS(main.board, pos)
++        {
++            if (!allowRenjuFallback(*main.board, opts, pos))
++                continue;
+             ctx.bestMove = pos;
+             ctx.printer.printBestmoveWithoutSearch(main, pos, mated_in(0), 0, nullptr);
+             return true;
+         }
+ 
+-        return true;  // abnormal case: GUI might have a bug
++        return true;  // No eligible placement: leave NONE, never invent a pass.
+     }
+     // If we are winning, return directly. The winning square can be absent
+     // from the root move list (e.g. filtered by blockMoves), in which case
+diff --git a/Rapfi/command/gomocup.cpp b/Rapfi/command/gomocup.cpp
+--- a/Rapfi/command/gomocup.cpp
++++ b/Rapfi/command/gomocup.cpp
+@@ -69,6 +69,11 @@
+ void sendActionAndUpdateBoard(ActionType action, Pos bestMove)
+ {
+     if (action == ActionType::Move) {
++        // NONE is a boundary sentinel, not a pass or a playable coordinate.
++        if (bestMove == Pos::NONE) {
++            ERRORL("No eligible placement.");
++            return;
++        }
+         board->move(options.rule, bestMove);
+         std::cout << CoordText {bestMove, board->size(), Config::GeneralCfg.ioCoordMode} << std::endl;
+     }

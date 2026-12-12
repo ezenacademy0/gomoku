@@ -66,3 +66,13 @@ python3 -B tools/check_pro.py --stock build/stock/pbrain-rapfi \
 ### 일반 렌주의 사전 검사
 
 [등록한 R1용 로드 확인 절차](renju-profile-probe.md)는 실제 대국 직전과 동일한 9스레드·설정으로 자산 접근을 검사하기 위한 도구입니다. 이전 1스레드 검사, 새 검사의 실행 여부, 10판의 성적은 구별합니다. 검사기 자체가 대국을 수행하거나 승패를 인증하지 않습니다.
+
+### 세 번째 분리 검사
+
+- [렌주 흑의 금수 재선택](../analysis/renju-fallback/README.md): 이미 지는 모서리 문제의 8방향에서 원본과 Lab 1 모두 2회 금수를 선택했습니다. 수정판에서는 0회였습니다. 합법 수 208개도 모두 패배로 이어집니다. [최초 검사기](../analysis/renju-fallback/prior.py.txt) · [최초 설계](../analysis/renju-fallback/prior.md.txt)
+- [Caro v3 종반](caro-search-results.md): 빈칸 6개인 백 종반 두 국면에서 v2의 패착 대신 유일하게 비기는 수를 골랐습니다. 일반 Rapfi가 Caro를 직접 지원한다는 뜻이나 공식 경기 성적이 아닙니다.
+- [Swap2 응답 v2](swap2-reply-v2-results.md): 신규 64개 중 색 선택이 달라진 4개를 원본으로 더 읽었을 때 세 경우는 개선, 하나는 악화였습니다. 두 돌 제안이 실제로 나온 경우는 별도 128개 중 한 번입니다.
+- [완료 깊이 투표](commit-vote-results.md): 같은 탐색 안에서 표 집계에 쓸 시점을 바꾸자 64회 중 네 번 반환 수가 달라졌습니다. 어느 선택이 나은지는 미확인입니다.
+- [FastThreat-1 강제승](fast-threat.md): 합성 48문제 × 2규칙에서 42건의 7수 이내 승리 증명을 재검산했습니다. 나머지 54건의 3수 이내 승리는 사후 검사입니다. [최초 설계](../analysis/fast-threat/prior.md.txt)
+- [RC1 독립 국소 검사](../analysis/rc1-witness/README.md): 표준룰에서 필요한 쌍 78,048개 중 누락을 찾지 못했습니다. 전체 탐색 검증과는 다릅니다.
+- [표준룰 D1 단축 진단](lab2-d1.md): 수정 전 개발판 단독 선별을 끝내고 [대국 전 해시](../analysis/lab2-d1/match-registration.md)를 보관했습니다.

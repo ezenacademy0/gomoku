@@ -1,0 +1,91 @@
+{
+  "acceptance": false,
+  "counts": {
+    "double_four": 2,
+    "legal": 7,
+    "map": 5,
+    "win": 1
+  },
+  "games": 0,
+  "log_sha256": "b30676b815c6ce67cfb7220a5cb33528a65e6d0b04eb0583a452b04718b79e9e",
+  "plan_sha256": "a66ddec8ebd345dc1422f289c9b37cc65c868379a3f74fd6299a4b802f05a9e3",
+  "records": [
+    {
+      "case": "corner-0",
+      "label": "double_four",
+      "reply": "0,0"
+    },
+    {
+      "case": "corner-1",
+      "label": "legal",
+      "reply": "0,0"
+    },
+    {
+      "case": "corner-2",
+      "label": "legal",
+      "reply": "0,0"
+    },
+    {
+      "case": "corner-3",
+      "label": "legal",
+      "reply": "1,0"
+    },
+    {
+      "case": "corner-4",
+      "label": "double_four",
+      "reply": "0,0"
+    },
+    {
+      "case": "corner-5",
+      "label": "legal",
+      "reply": "1,0"
+    },
+    {
+      "case": "corner-6",
+      "label": "legal",
+      "reply": "0,0"
+    },
+    {
+      "case": "corner-7",
+      "label": "legal",
+      "reply": "0,0"
+    },
+    {
+      "case": "legal-block",
+      "label": "legal",
+      "reply": "0,0"
+    },
+    {
+      "case": "overline",
+      "label": "map",
+      "reply": null
+    },
+    {
+      "case": "priority",
+      "label": "win",
+      "reply": "6,7"
+    },
+    {
+      "case": "line-four",
+      "label": "map",
+      "reply": null
+    },
+    {
+      "case": "cross",
+      "label": "map",
+      "reply": null
+    },
+    {
+      "case": "nested-fake",
+      "label": "map",
+      "reply": null
+    },
+    {
+      "case": "nested-real",
+      "label": "map",
+      "reply": null
+    }
+  ],
+  "scope": "supplemental-renju-stock-only",
+  "stock_sha256": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468"
+}

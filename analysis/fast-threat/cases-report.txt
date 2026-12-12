@@ -1,0 +1,1 @@
+positions=96 geometry=944784 negatives=44 individual defenses replayed=15742

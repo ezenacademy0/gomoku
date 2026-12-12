@@ -1,0 +1,423 @@
+diff --git a/Rapfi/core/version.cpp b/Rapfi/core/version.cpp
+index c09f32a..5ddf8f0 100644
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -124,7 +124,13 @@ std::string getEngineInfo()
+ {
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1\", ";
++#ifdef RAPFI_DISABLE_FAST_THREAT
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 FastThreat-1 disabled\", ";
++#elif defined(RAPFI_FAST_THREAT_FREESTYLE)
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 FastThreat-1SF\", ";
++#else
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 FastThreat-1S\", ";
++#endif
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+     return ss.str();
+diff --git a/Rapfi/search/ab/search.cpp b/Rapfi/search/ab/search.cpp
+index bd046a9..168cd68 100644
+--- a/Rapfi/search/ab/search.cpp
++++ b/Rapfi/search/ab/search.cpp
+@@ -35,6 +35,9 @@
+ #include "parameter.h"
+ #include "rootvote.h"
+ #include "searcher.h"
++#ifndef RAPFI_DISABLE_FAST_THREAT
++    #include "fastthreatentry.h"
++#endif
+ #include "searchstack.h"
+ 
+ #include <algorithm>
+@@ -332,6 +335,11 @@ const RootMove *ABSearcher::searchMain(SearchThread &th)
+         }
+     }
+ 
++#ifndef RAPFI_DISABLE_FAST_THREAT
++    if (RootMove *win = FastThreat::tryWin(th))
++        return win;
++#endif
++
+     // Init transposition table generation
+     TT.incGeneration();
+ 
+diff --git a/Rapfi/search/ab/fastthreat.h b/Rapfi/search/ab/fastthreat.h
+new file mode 100644
+index 0000000..8b18d56
+--- /dev/null
++++ b/Rapfi/search/ab/fastthreat.h
+@@ -0,0 +1,296 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab 2026-12-12. Bounded quiet setup + forced four/fork certificates.
++// Standalone: no Rapfi, evaluator, TT, abbreviated opponent move list or book.
++#pragma once
++#include <algorithm>
++#include <array>
++#include <cstdint>
++
++namespace Search::AB::FastThreat {
++
++constexpr int Size = 15, Area = Size * Size, Stride = Size + 2, Full = Stride * Stride;
++constexpr int Us = 1, Them = 2, Wall = 3;
++constexpr int Axes[] = {1, Stride, Stride - 1, Stride + 1};
++constexpr int pad(int i) { return (i / Size + 1) * Stride + i % Size + 1; }
++constexpr int flat(int p) { return (p / Stride - 1) * Size + p % Stride - 1; }
++
++using Cells = std::array<uint8_t, Area>;
++using Roots = std::array<bool, Area>;
++struct Two { int a = 0, b = 0; };
++struct Route {
++    int attack = -1, block = -1, fork = -1, end1 = -1, end2 = -1;
++    int length() const { return block < 0 ? 5 : 7; } // Includes root + first defense.
++};
++struct Certificate {
++    // Only the empty cells after a successful root contain valid routes.
++    std::array<Route, Area> routes {};
++};
++struct Result {
++    int move = -1, bound = 0, candidates = 0, defenses = 0;
++    unsigned probes = 0;
++    bool stopped = false;
++};
++
++// Compile separate Standard and Freestyle predicates. No approximation of
++// exact five by a Freestyle overline, or vice versa.
++template<bool Exact>
++struct Position {
++    std::array<uint8_t, Full> cell {};
++    static bool wins(int length) { return Exact ? length == 5 : length >= 5; }
++
++    bool load(const Cells &src) {
++        cell.fill(Wall);
++        for (int i = 0; i < Area; ++i) {
++            if (src[i] > Them) return false;
++            cell[pad(i)] = src[i];
++        }
++        return true;
++    }
++
++    bool terminal(int p, int c) const {
++        for (int d : Axes) {
++            int n = 1;
++            for (int q = p - d; cell[q] == c; q -= d) ++n;
++            for (int q = p + d; cell[q] == c; q += d) ++n;
++            if (wins(n)) return true;
++        }
++        return false;
++    }
++
++    // The mover had no immediate win before p. Every new completion must
++    // therefore include p. On each ray only its first gap can complete that
++    // run. Count all stones on both sides of the gap to handle overlines.
++    Two after(int p, int c) const {
++        Two ret;
++        for (int d : Axes) {
++            int lo = p - d, hi = p + d, n = 1;
++            for (; cell[lo] == c; lo -= d) ++n;
++            for (; cell[hi] == c; hi += d) ++n;
++            for (int step : {-d, d}) {
++                int q = step < 0 ? lo : hi;
++                if (cell[q]) continue;
++                int length = n + 1;
++                for (int z = q + step; cell[z] == c; z += step) ++length;
++                if (!wins(length)) continue;
++                if (!ret.a) ret.a = q;
++                else if (q != ret.a) { ret.b = q; return ret; }
++            }
++        }
++        return ret;
++    }
++};
++
++template<bool Exact, class Stop>
++class Searcher {
++    Position<Exact> b;
++    Stop &expired;
++    unsigned maxProbes;
++    Result result;
++    Certificate *proof;
++    struct Stone {
++        uint8_t &slot;
++        Stone(Position<Exact> &b, int p, int color) : slot(b.cell[p]) { slot = uint8_t(color); }
++        ~Stone() { slot = 0; }
++        Stone(const Stone &) = delete;
++    };
++    struct Pivot { int point = 0, favorite = 0; };
++    struct Choice { int point, score; };
++    std::array<int, Area> empty {}, forks {};
++    std::array<Pivot, Area> hot {};
++    int count = 0, nHot = 0, nForks = 0;
++
++    bool tick() {
++        if (result.stopped || result.probes >= maxProbes ||
++            (!(result.probes & 31u) && expired())) {
++            result.stopped = true;
++            return false;
++        }
++        ++result.probes;
++        return true;
++    }
++
++    // A fork is sufficient only after all opposing winning points are gone.
++    // Its two exact completions are distinct, so one reply cannot occupy both.
++    bool tryFork(int p, int a, int q, Pivot &item, Route &out) {
++        if (!p || b.cell[p] || !tick()) return false;
++        Stone f(b, p, Us);
++        Two t = b.after(p, Us);
++        if (!t.b) return false;
++        item.favorite = p;
++        out = {flat(a), flat(q), flat(p), flat(t.a), flat(t.b)};
++        return true;
++    }
++
++    bool tryAttack(Pivot &item, Route &out) {
++        int a = item.point;
++        if (b.cell[a] || !tick()) return false;
++        Stone play(b, a, Us);
++        Two t = b.after(a, Us);
++        if (t.b) {
++            out = {flat(a), -1, -1, flat(t.a), flat(t.b)};
++            return true;
++        }
++        if (!t.a) return false;
++        // All other defenses concede the immediate winning point t.a. The
++        // caller has already ruled out an earlier counter-win by Them.
++        Stone mandatory(b, t.a, Them);
++        Two counter = b.after(t.a, Them);
++        if (counter.b) return false;
++        if (counter.a) return tryFork(counter.a, a, t.a, item, out);
++        if (tryFork(item.favorite, a, t.a, item, out)) return true;
++        // A previously available fork can survive far from a. A newly
++        // created fork has a completion on a five-cell segment through a.
++        // Freestyle: if the winning run were farther away, some five-cell
++        // segment containing the fork would already have existed without a.
++        for (int k = 0; k < nForks; ++k)
++            if (tryFork(forks[k], a, t.a, item, out)) return true;
++        for (int d : Axes)
++            for (int step : {-d, d}) {
++                int p = a;
++                for (int i = 0; i < 4; ++i) {
++                    p += step;
++                    if (b.cell[p] == Wall) break;
++                    if (tryFork(p, a, t.a, item, out)) return true;
++                }
++            }
++        return false;
++    }
++
++    bool respond(int d, int &preferred, Route &out) {
++        if (!tick()) return false;
++        Stone defense(b, d, Them);
++        Two danger = b.after(d, Them);
++        if (danger.b) return false;
++        // This quiet setup gives Us no immediate win. The opposing single
++        // winning square, if any, must be occupied by our very next stone.
++        for (int i = -1; i < nHot && !result.stopped; ++i) {
++            if (i == preferred) continue;
++            int j = i < 0 ? preferred : i;
++            if (j < 0 || (danger.a && hot[j].point != danger.a)) continue;
++            if (tryAttack(hot[j], out)) { preferred = j; return true; }
++        }
++        return false;
++    }
++
++    int prove(int root) {
++        Stone setup(b, root, Us);
++        nHot = nForks = 0;
++        std::array<bool, Full> pivot {};
++        for (int i = 0; i < count; ++i) {
++            int a = empty[i];
++            if (a == root) continue;
++            if (!tick()) return 0;
++            Two t = b.after(a, Us);
++            if (!t.a) continue;
++            // A defense can only remove attacking completions. It cannot
++            // create a new one. The list restricts OUR moves, not theirs.
++            hot[nHot++] = {a, 0};
++            pivot[a] = true;
++            if (t.b) forks[nForks++] = a;
++        }
++        if (nHot < 2) return 0;
++        int longest = 0, checked = 0, preferred = -1;
++        // Challenge the likely attacks first for a fast refutation, then
++        // every other empty point. Each branch is replayed on its own board.
++        for (int phase : {1, 0}) for (int i = 0; i < count; ++i) {
++            int d = empty[i];
++            if (d == root || int(pivot[d]) != phase) continue;
++            Route line;
++            if (!respond(d, preferred, line)) return 0;
++            if (proof) proof->routes[flat(d)] = line;
++            longest = std::max(longest, line.length());
++            ++checked;
++        }
++        if (checked != count - 1) return 0;
++        result.defenses = checked;
++        return longest;
++    }
++
++public:
++    Searcher(Stop &stop, unsigned budget, Certificate *witness)
++        : expired(stop), maxProbes(budget), proof(witness) {}
++
++    Result run(const Cells &src, const Roots &allowed) {
++        if (!b.load(src)) return result;
++        std::array<bool, Full> quiet {};
++        for (int i = 0; i < Area; ++i) {
++            if (!tick()) return result;
++            int p = pad(i), c = b.cell[p];
++            if (c) {
++                if (b.terminal(p, c)) return result;
++                continue;
++            }
++            if (b.terminal(p, Us) || b.terminal(p, Them)) return result;
++            Two t = b.after(p, Us);
++            if (t.b) return result; // Leave a direct fork to normal play.
++            quiet[p] = !t.a && allowed[i];
++            empty[count++] = p;
++        }
++        if (count < 7) return result;
++
++        // Rank empty roots by distinct axes and count of open 2+3 windows.
++        // This is an attack selection heuristic ONLY: a missing opportunity
++        // means unknown, never a conclusion about a defender.
++        std::array<unsigned, Full> directions {}, windows {};
++        for (int i = 0; i < Area; ++i) {
++            if (!tick()) return result;
++            int first = pad(i), axis = 0;
++            for (int d : Axes) {
++                ++axis;
++                int gaps[3], n = 0;
++                bool valid = true;
++                for (int j = 0; j < 5; ++j) {
++                    int p = first + j * d, c = b.cell[p];
++                    if (c == Us) continue;
++                    if (c || n == 3) { valid = false; break; }
++                    gaps[n++] = p;
++                }
++                if (!valid || n != 3 || (Exact &&
++                    (b.cell[first - d] == Us || b.cell[first + 5 * d] == Us))) continue;
++                for (int p : gaps) {
++                    directions[p] |= 1u << axis;
++                    ++windows[p];
++                }
++            }
++        }
++        std::array<Choice, Area> choices;
++        int n = 0;
++        for (int i = 0; i < count; ++i) {
++            int p = empty[i];
++            if (!quiet[p] || !windows[p]) continue;
++            int score = int(windows[p]);
++            for (unsigned w = directions[p]; w; w &= w - 1) score += 32;
++            choices[n++] = {p, score};
++        }
++        std::sort(choices.begin(), choices.begin() + n, [](Choice x, Choice y) {
++            return x.score != y.score ? x.score > y.score : x.point < y.point;
++        });
++        for (int i = 0; i < n && i < 24 && !result.stopped; ++i) {
++            if (expired()) { result.stopped = true; break; }
++            ++result.candidates;
++            int length = prove(choices[i].point);
++            if (length) {
++                if (result.stopped || expired()) {
++                    result.stopped = true;
++                    result.defenses = 0;
++                }
++                else {
++                    result.bound = length;
++                    result.move = flat(choices[i].point);
++                }
++                break;
++            }
++        }
++        return result;
++    }
++};
++
++// A zero bound or negative move is always "no proof". A certificate is
++// meaningful only if the query succeeded; no move is made on the caller.
++template<bool Exact, class Stop>
++Result solve(const Cells &src, const Roots &allowed, Stop stop, Certificate *witness = nullptr,
++             unsigned maxProbes = 65536) {
++    return Searcher<Exact, Stop>(stop, maxProbes, witness).run(src, allowed);
++}
++
++}  // namespace Search::AB::FastThreat
+diff --git a/Rapfi/search/ab/fastthreatentry.h b/Rapfi/search/ab/fastthreatentry.h
+new file mode 100644
+index 0000000..9e8bb85
+--- /dev/null
++++ b/Rapfi/search/ab/fastthreatentry.h
+@@ -0,0 +1,70 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Optional, bounded PBrain root hook. Not integrated in the baseline.
++#pragma once
++#include "../../config.h"
++#include "../../core/iohelper.h"
++#include "../../game/board.h"
++#include "../searchthread.h"
++#include "fastthreat.h"
++
++namespace Search::AB::FastThreat {
++
++inline RootMove *tryWin(SearchThread &th) {
++#ifdef POLICY_TRAINING
++    if (th.engine.policyTraceSession()) return nullptr;
++#endif
++    auto &o = th.options();
++    auto &b = *th.board;
++    auto &ctx = th.engine.ctx;
++    if (o.rule.rule != STANDARD
++#ifdef RAPFI_FAST_THREAT_FREESTYLE
++        && o.rule.rule != FREESTYLE
++#endif
++    ) return nullptr;
++    if (o.rule.opRule != GameRule::FREEOPEN || b.size() != Size || b.nonPassMoveCount() < 12
++        || b.passMoveCount() || b.movesLeft() < 7 || o.maxMoves < b.nonPassMoveCount() + 7
++        || o.maxDepth < 7 || o.proThirdDistance || !o.timeLimit || o.maxNodes
++        || o.pondering || ctx.inPonder.load(std::memory_order_relaxed) || o.multiPV != 1
++        || o.strengthLevel != 100 || o.balanceMode || o.swapable || th.dbClient
++        || !o.blockMoves.empty() || th.rootMoves.size() < 2)
++        return nullptr;
++    auto &clock = ctx.timectl;
++    const Time deadline = std::min<Time>(10, std::min(clock.maximum(), clock.optimum()) / 24);
++    auto expired = [&]() { return th.engine.isTerminating() || clock.elapsed() >= deadline; };
++    if (deadline < 2 || expired()) return nullptr;
++    Cells src {};
++    Roots allowed {};
++    auto index = [](Pos p) { return p.y() * Size + p.x(); };
++    FOR_EVERY_POSITION(&b, p) {
++        src[index(p)] = b.isEmpty(p) ? 0 : b.get(p) == b.sideToMove() ? Us : Them;
++    }
++    for (auto &rm : th.rootMoves) {
++        if (rm.pv.empty()) continue;
++        Pos p = rm.pv.front();
++        if (b.isInBoard(p) && b.isEmpty(p)) allowed[index(p)] = true;
++    }
++    Result r;
++    if (o.rule.rule == STANDARD) r = solve<true>(src, allowed, expired);
++#ifdef RAPFI_FAST_THREAT_FREESTYLE
++    else r = solve<false>(src, allowed, expired);
++#endif
++    if (!r.bound || r.move < 0 || r.stopped || expired()) return nullptr;
++    Pos selected(r.move % Size, r.move / Size);
++    for (auto &rm : th.rootMoves) {
++        if (rm.pv.empty() || rm.pv.front() != selected) continue;
++        if (expired()) return nullptr;
++        rm.value = mate_in(r.bound); // proved upper bound, not shortest mate
++        rm.numNodes = r.probes;
++        th.numNodes.fetch_add(r.probes, std::memory_order_relaxed);
++        if (Config::GeneralCfg.messageMode == MsgMode::NORMAL)
++            MESSAGEL("Quiet proof | " << (o.rule.rule == STANDARD ? "Standard" : "Freestyle")
++                     << " | Within " << r.bound << " | Defenses " << r.defenses
++                     << " | Candidates " << r.candidates << " | Probes " << r.probes
++                     << " | Time " << clock.elapsed() << "ms");
++        if (&rm != &th.rootMoves.front()) std::swap(rm, th.rootMoves.front());
++        return &th.rootMoves.front();
++    }
++    return nullptr;
++}
++
++}  // namespace Search::AB::FastThreat

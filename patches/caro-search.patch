@@ -1,0 +1,388 @@
+--- /dev/null
++++ b/Rapfi/command/carosearch.h
+@@ -0,0 +1,290 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku Lab, 2026-12-12. See docs/caro-search.md.
++#pragma once
++
++#include "caroproof.h"
++#include <chrono>
++#include <sstream>
++
++namespace Command::CaroGuard {
++
++// No Rapfi Board, neural evaluator, search context, or transposition table.
++// The private position and all terminal tests use exact-five Caro.
++class CaroSearch
++{
++public:
++    static constexpr int MaxNodes = 2048, MaxMillis = 100;
++    static constexpr int RootWidth = 12, Width = 6, SelectiveDepth = 3, ExactEmpty = 6;
++    static constexpr int ReplyBudget = 24;
++
++    struct Result
++    {
++        int            point = -1, seed = -1, nodes = 0, depth = 0, wdl = 0;
++        bool           exact = false;
++        const char    *mode = "idle", *stop = "ok";
++        Prover::Result guard;
++        std::string    screen;
++
++        std::string json() const
++        {
++            std::ostringstream s;
++            s << "{\"point\":" << point << ",\"seed\":" << seed << ",\"guard\":" << guard.choice.point
++              << ",\"reason\":\"" << guard.choice.reason << "\",\"work\":" << guard.work
++              << ",\"guard_status\":\"" << guard.status << "\",\"plies\":" << guard.plies
++              << ",\"proof\":" << guard.proof << ",\"mode\":\"" << mode << "\",\"stop\":\"" << stop
++              << "\",\"nodes\":" << nodes << ",\"depth\":" << depth << ",\"wdl\":"
++              << (exact ? std::to_string(wdl) : "null") << ",\"screen\":[" << screen << "]}";
++            return s.str();
++        }
++    };
++
++private:
++    using Clock = std::chrono::steady_clock;
++    static constexpr int Mate = 10000000, Inf = 2 * Mate;
++
++    struct List
++    {
++        int points[RootWidth] {}, n = 0;
++    };
++
++    struct Scores
++    {
++        std::array<int, Cells> key {};
++        int                    value = 0;
++
++        List best(const Position &pos, const Mask &allowed, int width) const
++        {
++            List list;
++            for (int p = 0; p < Cells; ++p) {
++                if (pos.stones[p] || !allowed[p])
++                    continue;
++                int i = list.n;
++                while (i && key[p] > key[list.points[i-1]]) {
++                    if (i < width)
++                        list.points[i] = list.points[i-1];
++                    --i;
++                }
++                if (i < width) {
++                    list.points[i] = p;
++                    if (list.n < width)
++                        ++list.n;
++                }
++            }
++            return list;
++        }
++    };
++
++    // Order all board cells and score only line segments that can still
++    // become an exact, uncapped five. A remote endcap is a defensive move.
++    static Scores scores(const Position &pos)
++    {
++        Scores s;
++        for (int p = 0; p < Cells; ++p) {
++            int x = p % Size - 7, y = p / Size - 7;
++            s.key[p] = 100 - x*x - y*y;
++        }
++        constexpr int Weight[] = {0, 2, 22, 180, 1800};
++        for (int p = 0; p < Cells; ++p) {
++            for (const auto &axis : Axes) {
++                auto step = [&](int k) {
++                    return Position::at(p % Size + k * axis[0], p / Size + k * axis[1]);
++                };
++                if (step(4) < 0)
++                    continue;
++                int color = 0, n = 0;
++                for (int k = 0; k < 5; ++k) {
++                    int c = pos.stones[step(k)];
++                    if (!c)
++                        continue;
++                    if (color && color != c) {
++                        color = 0;
++                        break;
++                    }
++                    color = c;
++                    ++n;
++                }
++                if (!color || n == 5)
++                    continue;
++                int a = step(-1), b = step(5);
++                int l = pos.occupant(a), r = pos.occupant(b);
++                if (l == color || r == color || (l == 3-color && r == 3-color))
++                    continue;
++                const bool ours = (color == pos.side());
++                int score = Weight[n] * ((l == 3-color || r == 3-color) ? 1 : 2);
++                s.value += ours ? score : -score;
++                for (int k = 0; k < 5; ++k) {
++                    int q = step(k);
++                    if (!pos.stones[q])
++                        s.key[q] += score * (ours ? 9 : 10);
++                }
++                if (!ours && l == 3-color && r == 0)
++                    s.key[b] += 6 * score;
++                if (!ours && r == 3-color && l == 0)
++                    s.key[a] += 6 * score;
++            }
++        }
++        return s;
++    }
++
++    Result            out;
++    Clock::time_point until;
++    int               maxNodes;
++    bool              ended = false;
++
++    CaroSearch(int nodes, int ms)
++        : until(Clock::now() + std::chrono::milliseconds(ms)), maxNodes(nodes) {}
++
++    bool expired()
++    {
++        if (!ended && Clock::now() >= until) {
++            ended = true;
++            out.stop = "clock";
++        }
++        return ended;
++    }
++
++    // Terminal checks always examine ALL legal cells, even at a leaf. If
++    // the opponent threatens, all moves outside the per-line intersection
++    // lose next turn. This pruning is exact, including a shared outer cap.
++    int search(const Position &pos, int left, int alpha, int beta, int distance)
++    {
++        if (expired())
++            return 0;
++        if (out.nodes == maxNodes) {
++            out.stop = "nodes";
++            ended = true;
++            return 0;
++        }
++        ++out.nodes;
++        if (pos.threats(pos.side()).gaps.any())
++            return Mate - distance - 1;
++        if (pos.ply == Cells - 1)
++            return 0;  // No winning move and only one empty cell.
++        auto danger = pos.threats(3 - pos.side());
++        if (danger.replies.none())
++            return -Mate + distance + 2;
++        Scores eval = scores(pos);
++        if (!left)
++            return eval.value;
++
++        List next = eval.best(pos, danger.replies, Width);
++        int best = -Inf;
++        for (int i = 0; i < next.n; ++i) {
++            Position child = pos;
++            if (!child.append(next.points[i])) {
++                ended = true;
++                out.stop = "invalid";
++                return 0;
++            }
++            int value = -search(child, left-1, -beta, -alpha, distance+1);
++            if (ended)
++                return 0;
++            best = std::max(best, value);
++            alpha = std::max(alpha, value);
++            if (alpha >= beta)
++                break;
++        }
++        return best;
++    }
++
++    void choose(const Position &pos)
++    {
++        const int empty = Cells - pos.ply;
++        auto danger = pos.threats(3 - pos.side());
++        Mask allowed = danger.replies;
++        if (allowed.none())
++            allowed.set();  // Either our own win or an unavoidable next threat.
++        List roots = scores(pos).best(pos, allowed, RootWidth);
++        if (!roots.n)
++            return;
++        out.seed = roots.points[0];
++        out.guard = Prover::solve(pos, out.seed);
++        out.point = out.guard.choice.point;
++        out.mode = "guard";
++        if (out.point < 0 || out.guard.plies || danger.replies.none())
++            return;
++        if (empty == 1) {
++            out.mode = "exact";
++            out.depth = 1;
++            out.exact = true;
++            return;
++        }
++
++        // Screen the opponent's whole forcing tree up to five plies per
++        // candidate. A proof excludes a move; "open"/"limit" are NOT safety
++        // proofs. Only erase proven losses if another candidate remains.
++        List kept;
++        for (int i = 0; i < roots.n; ++i) {
++            if (expired()) {
++                out.point = kept.n ? kept.points[0] : roots.points[i];
++                out.mode = "partial";
++                return;
++            }
++            int p = roots.points[i];
++            Position child = pos;
++            if (!child.append(p)) {
++                out.point = -1;
++                return;
++            }
++            int q = 0;
++            while (q < Cells && child.stones[q])
++                ++q;
++            auto reply = Prover::solve(child, q, 5, ReplyBudget);
++            if (reply.choice.point < 0) {
++                out.point = -1;
++                return;
++            }
++            if (!out.screen.empty())
++                out.screen += ',';
++            out.screen += "[" + std::to_string(p) + "," + std::to_string(reply.work)
++                       + ",\"" + reply.status + "\"," + reply.proof + "]";
++            if (!reply.plies)
++                kept.points[kept.n++] = p;
++        }
++        if (!kept.n)
++            kept = roots;
++        out.point = kept.points[0];
++        out.mode = "screen";
++        // Up to six empty cells: width covers every remaining move. All
++        // reductions above are WDL-preserving. No static leaf is reachable.
++        const bool exact = empty <= ExactEmpty;
++        for (int depth = exact ? empty : 2; depth <= (exact ? empty : SelectiveDepth); ++depth) {
++            int best = -Inf, selected = -1;
++            for (int i = 0; i < kept.n; ++i) {
++                int p = kept.points[i];
++                Position child = pos;
++                if (!child.append(p)) {
++                    out.point = -1;
++                    return;
++                }
++                int value = -search(child, depth-1, -Inf, -best, 1);
++                if (ended) {
++                    if (std::string(out.stop) == "invalid")
++                        out.point = -1;
++                    return;  // Discard the entire unfinished iteration.
++                }
++                if (value > best) {
++                    best = value;
++                    selected = p;
++                }
++            }
++            out.point = selected;
++            out.depth = depth;
++            out.mode = exact ? "exact" : "selective";
++            out.exact = exact;
++            out.wdl = (best > 0) - (best < 0);
++        }
++    }
++
++public:
++    static Result select(const Position &pos, int maxNodes = MaxNodes, int ms = MaxMillis)
++    {
++        if (maxNodes < 0 || maxNodes > MaxNodes || ms < 0 || ms > MaxMillis)
++            return {};
++        CaroSearch s(maxNodes, ms);
++        s.choose(pos);
++        return s.out;
++    }
++};
++
++}  // namespace Command::CaroGuard
+--- a/Rapfi/command/caroguard.h
++++ b/Rapfi/command/caroguard.h
+@@ -28,6 +28,7 @@
+ class Position
+ {
+     friend class Prover;
++    friend class CaroSearch;
+     // This small private board uses 0 = empty, 1 = Black and 2 = White.
+     std::array<int, Cells> stones {};
+     int                    ply = 0;
+--- a/Rapfi/command/gomocup.cpp
++++ b/Rapfi/command/gomocup.cpp
+@@ -32,7 +32,7 @@
+ #include "../search/searcher.h"
+ #include "../search/searchthread.h"
+ #include "../tuning/tunemap.h"
+-#include "caroproof.h"
++#include "carosearch.h"
+ #include "command.h"
+ #include "dbcommand.h"
+ 
+@@ -800,6 +800,54 @@
+     think<sendCaroAction<UseProof>>(*board);
+ }
+ 
++/// A bounded, synchronous Caro command. No Standard proposal, search
++/// threads, evaluation, opening book or TT are consulted for this choice.
++void caroSearch()
++{
++    std::vector<int> history;
++    if (!CaroGuard::readHistory(std::cin, history)) {
++        ERRORL("YXCAROSEARCH: expected complete chronological nonterminal history.");
++        return;
++    }
++    if (!board || board->size() != CaroGuard::Size || options.rule.rule != STANDARD
++        || options.rule.opRule != GameRule::FREEOPEN
++        || Config::GeneralCfg.ioCoordMode != CoordConversionMode::NONE) {
++        ERRORL("YXCAROSEARCH needs START 15, INFO rule 1 and unconverted coordinates.");
++        return;
++    }
++    if (Search::Engine.dbStorage() || !options.blockMoves.empty() || options.pondering
++        || Search::Engine.ctx.inPonder || options.proThirdDistance || options.maxMoves < 225
++        || Config::GeneralCfg.reloadConfigEachMove || options.strengthLevel != 100
++        || options.maxNodes || options.maxDepth < 3 || options.matchTime
++        || options.drawResult != Search::SearchOptions::RES_DRAW
++        || (options.turnTime && options.turnTime < 200)) {
++        ERRORL("YXCAROSEARCH needs ordinary settings, no match clock and >=200 ms or no clock.");
++        return;
++    }
++    CaroGuard::Position pos;
++    for (int p : history) {
++        if (!pos.append(p)) {
++            ERRORL("YXCAROSEARCH: bad history.");
++            return;
++        }
++    }
++    auto answer = CaroGuard::CaroSearch::select(pos);
++    int p = answer.point;
++    if (p < 0 || p >= CaroGuard::Cells
++        || std::find(history.begin(), history.end(), p) != history.end()) {
++        ERRORL("YXCAROSEARCH: invalid selection.");
++        return;
++    }
++    // Standard here only stores the chronological stones for further
++    // ordinary protocol commands. Its pattern labels never enter select().
++    board->newGame(options.rule);
++    for (int q : history)
++        board->move(options.rule, Pos(q % CaroGuard::Size, q / CaroGuard::Size));
++    Pos chosen(p % CaroGuard::Size, p / CaroGuard::Size);
++    MESSAGEL("CARO search-v3 " << answer.json());
++    sendActionAndUpdateBoard(ActionType::Move, chosen);
++}
++
+ void swap2board()
+ {
+     options.rule.opRule = GameRule::SWAP2;
+@@ -1018,6 +1066,7 @@
+     else if (cmd == "YXDBMERGE")           CheckBoardOK([] { auto ctx = dbCommandContext(); mergeDatabase(ctx); });
+     else if (cmd == "YXCARO")              caroRoot<false>();
+     else if (cmd == "YXCAROPROOF")         caroRoot<true>();
++    else if (cmd == "YXCAROSEARCH")        caroSearch();
+     else if (cmd == "YXPRO")               CheckBoardOK([] { proOpening(3); });
+     else if (cmd == "YXLONGPRO")           CheckBoardOK([] { proOpening(4); });
+     else if (cmd == "SWAP2BOARD")          CheckBoardOK(swap2board);
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -124,7 +124,7 @@
+ {
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Caro-proof-v2\", ";
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Caro-search-v3\", ";
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+     return ss.str();

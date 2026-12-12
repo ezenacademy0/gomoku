@@ -1,0 +1,3036 @@
+{
+  "rule": "caro-exact5-enemy-caps",
+  "qualification": false,
+  "games": 0,
+  "standard_search": false,
+  "threads": 1,
+  "turn_ms": 500,
+  "cases": {
+    "capped-gap": {
+      "point": [
+        5,
+        5
+      ],
+      "elapsed_ns": 4088144,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 80,
+        "seed": 98,
+        "guard": 98,
+        "reason": "proposal",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 189,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            98,
+            1,
+            "open",
+            null
+          ],
+          [
+            128,
+            1,
+            "open",
+            null
+          ],
+          [
+            94,
+            1,
+            "open",
+            null
+          ],
+          [
+            124,
+            1,
+            "open",
+            null
+          ],
+          [
+            82,
+            1,
+            "open",
+            null
+          ],
+          [
+            142,
+            1,
+            "open",
+            null
+          ],
+          [
+            80,
+            1,
+            "open",
+            null
+          ],
+          [
+            140,
+            1,
+            "open",
+            null
+          ],
+          [
+            99,
+            1,
+            "open",
+            null
+          ],
+          [
+            129,
+            1,
+            "open",
+            null
+          ],
+          [
+            93,
+            1,
+            "open",
+            null
+          ],
+          [
+            97,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    },
+    "after-capped-five": {
+      "point": [
+        4,
+        6
+      ],
+      "elapsed_ns": 5068357,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 94,
+        "seed": 97,
+        "guard": 97,
+        "reason": "proposal",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 252,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            97,
+            1,
+            "open",
+            null
+          ],
+          [
+            127,
+            1,
+            "open",
+            null
+          ],
+          [
+            96,
+            1,
+            "open",
+            null
+          ],
+          [
+            126,
+            1,
+            "open",
+            null
+          ],
+          [
+            95,
+            1,
+            "open",
+            null
+          ],
+          [
+            125,
+            1,
+            "open",
+            null
+          ],
+          [
+            98,
+            1,
+            "open",
+            null
+          ],
+          [
+            128,
+            1,
+            "open",
+            null
+          ],
+          [
+            94,
+            1,
+            "open",
+            null
+          ],
+          [
+            124,
+            1,
+            "open",
+            null
+          ],
+          [
+            81,
+            1,
+            "open",
+            null
+          ],
+          [
+            141,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    },
+    "false-win-must-defend": {
+      "point": [
+        3,
+        6
+      ],
+      "elapsed_ns": 1868357,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 93,
+        "seed": 93,
+        "guard": 93,
+        "reason": "parry",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 38,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            93,
+            1,
+            "open",
+            null
+          ],
+          [
+            78,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    },
+    "gap-or-outer-cap": {
+      "point": [
+        8,
+        7
+      ],
+      "elapsed_ns": 2149381,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 113,
+        "seed": 110,
+        "guard": 110,
+        "reason": "parry",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 65,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            110,
+            1,
+            "open",
+            null
+          ],
+          [
+            113,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    },
+    "unique-shared-cap": {
+      "point": [
+        8,
+        7
+      ],
+      "elapsed_ns": 1566610,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 113,
+        "seed": 113,
+        "guard": 113,
+        "reason": "parry",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 25,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            113,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    },
+    "board-edge": {
+      "point": [
+        4,
+        7
+      ],
+      "elapsed_ns": 1148317,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 109,
+        "seed": 109,
+        "guard": 109,
+        "reason": "win-now",
+        "work": 0,
+        "guard_status": "proved",
+        "plies": 1,
+        "proof": [
+          109,
+          []
+        ],
+        "mode": "guard",
+        "stop": "ok",
+        "nodes": 0,
+        "depth": 0,
+        "wdl": null,
+        "screen": []
+      }
+    },
+    "overline-gap": {
+      "point": [
+        10,
+        7
+      ],
+      "elapsed_ns": 4775845,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 115,
+        "seed": 107,
+        "guard": 107,
+        "reason": "proposal",
+        "work": 15,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 210,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            107,
+            1,
+            "open",
+            null
+          ],
+          [
+            106,
+            1,
+            "open",
+            null
+          ],
+          [
+            177,
+            1,
+            "open",
+            null
+          ],
+          [
+            162,
+            1,
+            "open",
+            null
+          ],
+          [
+            132,
+            1,
+            "open",
+            null
+          ],
+          [
+            115,
+            1,
+            "open",
+            null
+          ],
+          [
+            116,
+            1,
+            "open",
+            null
+          ],
+          [
+            114,
+            1,
+            "open",
+            null
+          ],
+          [
+            124,
+            1,
+            "open",
+            null
+          ],
+          [
+            94,
+            1,
+            "open",
+            null
+          ],
+          [
+            207,
+            1,
+            "open",
+            null
+          ],
+          [
+            144,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    },
+    "real-fork": {
+      "point": [
+        7,
+        7
+      ],
+      "elapsed_ns": 1251274,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 112,
+        "seed": 112,
+        "guard": 112,
+        "reason": "forced-win-in-three",
+        "work": 0,
+        "guard_status": "proved",
+        "plies": 3,
+        "proof": [
+          112,
+          []
+        ],
+        "mode": "guard",
+        "stop": "ok",
+        "nodes": 0,
+        "depth": 0,
+        "wdl": null,
+        "screen": []
+      }
+    },
+    "false-fork": {
+      "point": [
+        7,
+        6
+      ],
+      "elapsed_ns": 7002472,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 97,
+        "seed": 112,
+        "guard": 112,
+        "reason": "proposal",
+        "work": 21,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 228,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            112,
+            1,
+            "open",
+            null
+          ],
+          [
+            114,
+            1,
+            "open",
+            null
+          ],
+          [
+            109,
+            1,
+            "open",
+            null
+          ],
+          [
+            83,
+            1,
+            "open",
+            null
+          ],
+          [
+            143,
+            1,
+            "open",
+            null
+          ],
+          [
+            99,
+            1,
+            "open",
+            null
+          ],
+          [
+            129,
+            1,
+            "open",
+            null
+          ],
+          [
+            94,
+            1,
+            "open",
+            null
+          ],
+          [
+            124,
+            1,
+            "open",
+            null
+          ],
+          [
+            97,
+            1,
+            "open",
+            null
+          ],
+          [
+            127,
+            1,
+            "open",
+            null
+          ],
+          [
+            96,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    },
+    "no-parry": {
+      "point": [
+        9,
+        7
+      ],
+      "elapsed_ns": 1201067,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 114,
+        "seed": 114,
+        "guard": 114,
+        "reason": "no-parry",
+        "work": 0,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "guard",
+        "stop": "ok",
+        "nodes": 0,
+        "depth": 0,
+        "wdl": null,
+        "screen": []
+      }
+    },
+    "live-and-capped": {
+      "point": [
+        4,
+        8
+      ],
+      "elapsed_ns": 1188518,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 124,
+        "seed": 124,
+        "guard": 124,
+        "reason": "win-now",
+        "work": 0,
+        "guard_status": "proved",
+        "plies": 1,
+        "proof": [
+          124,
+          []
+        ],
+        "mode": "guard",
+        "stop": "ok",
+        "nodes": 0,
+        "depth": 0,
+        "wdl": null,
+        "screen": []
+      }
+    },
+    "same-gap-two-lines": {
+      "point": [
+        5,
+        7
+      ],
+      "elapsed_ns": 1924672,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 110,
+        "seed": 110,
+        "guard": 110,
+        "reason": "parry",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 26,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            110,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    },
+    "capped-race-synthetic": {
+      "point": [
+        7,
+        10
+      ],
+      "elapsed_ns": 1298144,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 157,
+        "seed": 97,
+        "guard": 157,
+        "reason": "forced-win-in-three",
+        "work": 0,
+        "guard_status": "proved",
+        "plies": 3,
+        "proof": [
+          157,
+          []
+        ],
+        "mode": "guard",
+        "stop": "ok",
+        "nodes": 0,
+        "depth": 0,
+        "wdl": null,
+        "screen": []
+      }
+    },
+    "two-replies-five": {
+      "point": [
+        6,
+        7
+      ],
+      "elapsed_ns": 1410143,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 111,
+        "seed": 111,
+        "guard": 111,
+        "reason": "forced-vcf",
+        "work": 6,
+        "guard_status": "proved",
+        "plies": 5,
+        "proof": [
+          111,
+          [
+            [
+              113,
+              [
+                126,
+                []
+              ]
+            ],
+            [
+              114,
+              [
+                126,
+                []
+              ]
+            ]
+          ]
+        ],
+        "mode": "guard",
+        "stop": "ok",
+        "nodes": 0,
+        "depth": 0,
+        "wdl": null,
+        "screen": []
+      }
+    },
+    "countercheck-five": {
+      "point": [
+        6,
+        7
+      ],
+      "elapsed_ns": 1359497,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 111,
+        "seed": 66,
+        "guard": 111,
+        "reason": "forced-vcf",
+        "work": 6,
+        "guard_status": "proved",
+        "plies": 5,
+        "proof": [
+          111,
+          [
+            [
+              113,
+              [
+                126,
+                []
+              ]
+            ],
+            [
+              114,
+              [
+                66,
+                []
+              ]
+            ]
+          ]
+        ],
+        "mode": "guard",
+        "stop": "ok",
+        "nodes": 0,
+        "depth": 0,
+        "wdl": null,
+        "screen": []
+      }
+    },
+    "outer-cap-refutes": {
+      "point": [
+        9,
+        7
+      ],
+      "elapsed_ns": 3719818,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 114,
+        "seed": 114,
+        "guard": 114,
+        "reason": "proposal",
+        "work": 21,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 60,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            114,
+            1,
+            "open",
+            null
+          ],
+          [
+            144,
+            5,
+            "open",
+            null
+          ],
+          [
+            69,
+            5,
+            "open",
+            null
+          ],
+          [
+            111,
+            0,
+            "proved",
+            [
+              114,
+              []
+            ]
+          ],
+          [
+            113,
+            0,
+            "proved",
+            [
+              114,
+              []
+            ]
+          ],
+          [
+            80,
+            0,
+            "proved",
+            [
+              114,
+              []
+            ]
+          ],
+          [
+            124,
+            0,
+            "proved",
+            [
+              114,
+              []
+            ]
+          ],
+          [
+            95,
+            0,
+            "proved",
+            [
+              114,
+              []
+            ]
+          ],
+          [
+            82,
+            0,
+            "proved",
+            [
+              114,
+              []
+            ]
+          ],
+          [
+            128,
+            0,
+            "proved",
+            [
+              114,
+              []
+            ]
+          ],
+          [
+            66,
+            0,
+            "proved",
+            [
+              114,
+              []
+            ]
+          ],
+          [
+            126,
+            0,
+            "proved",
+            [
+              114,
+              []
+            ]
+          ]
+        ]
+      }
+    },
+    "two-bridges-seven": {
+      "point": [
+        6,
+        7
+      ],
+      "elapsed_ns": 1617788,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 111,
+        "seed": 128,
+        "guard": 111,
+        "reason": "forced-vcf",
+        "work": 21,
+        "guard_status": "proved",
+        "plies": 7,
+        "proof": [
+          111,
+          [
+            [
+              113,
+              [
+                126,
+                [
+                  [
+                    141,
+                    [
+                      128,
+                      []
+                    ]
+                  ],
+                  [
+                    156,
+                    [
+                      128,
+                      []
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              114,
+              [
+                126,
+                [
+                  [
+                    141,
+                    [
+                      128,
+                      []
+                    ]
+                  ],
+                  [
+                    156,
+                    [
+                      128,
+                      []
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "mode": "guard",
+        "stop": "ok",
+        "nodes": 0,
+        "depth": 0,
+        "wdl": null,
+        "screen": []
+      }
+    },
+    "three-bridges-nine": {
+      "point": [
+        6,
+        7
+      ],
+      "elapsed_ns": 2031864,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 111,
+        "seed": 111,
+        "guard": 111,
+        "reason": "forced-vcf",
+        "work": 48,
+        "guard_status": "proved",
+        "plies": 9,
+        "proof": [
+          111,
+          [
+            [
+              113,
+              [
+                126,
+                [
+                  [
+                    141,
+                    [
+                      128,
+                      [
+                        [
+                          130,
+                          [
+                            80,
+                            []
+                          ]
+                        ],
+                        [
+                          131,
+                          [
+                            80,
+                            []
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    156,
+                    [
+                      128,
+                      [
+                        [
+                          130,
+                          [
+                            80,
+                            []
+                          ]
+                        ],
+                        [
+                          131,
+                          [
+                            80,
+                            []
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              114,
+              [
+                126,
+                [
+                  [
+                    141,
+                    [
+                      128,
+                      [
+                        [
+                          130,
+                          [
+                            80,
+                            []
+                          ]
+                        ],
+                        [
+                          131,
+                          [
+                            80,
+                            []
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    156,
+                    [
+                      128,
+                      [
+                        [
+                          130,
+                          [
+                            80,
+                            []
+                          ]
+                        ],
+                        [
+                          131,
+                          [
+                            80,
+                            []
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "mode": "guard",
+        "stop": "ok",
+        "nodes": 0,
+        "depth": 0,
+        "wdl": null,
+        "screen": []
+      }
+    },
+    "overline-cross-wins": {
+      "point": [
+        7,
+        7
+      ],
+      "elapsed_ns": 1211713,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 112,
+        "seed": 112,
+        "guard": 112,
+        "reason": "win-now",
+        "work": 0,
+        "guard_status": "proved",
+        "plies": 1,
+        "proof": [
+          112,
+          []
+        ],
+        "mode": "guard",
+        "stop": "ok",
+        "nodes": 0,
+        "depth": 0,
+        "wdl": null,
+        "screen": []
+      }
+    },
+    "overline-cross-capped": {
+      "point": [
+        8,
+        6
+      ],
+      "elapsed_ns": 6261632,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 98,
+        "seed": 107,
+        "guard": 107,
+        "reason": "proposal",
+        "work": 15,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 186,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            107,
+            1,
+            "open",
+            null
+          ],
+          [
+            108,
+            1,
+            "open",
+            null
+          ],
+          [
+            83,
+            1,
+            "open",
+            null
+          ],
+          [
+            143,
+            1,
+            "open",
+            null
+          ],
+          [
+            129,
+            1,
+            "open",
+            null
+          ],
+          [
+            99,
+            1,
+            "open",
+            null
+          ],
+          [
+            141,
+            1,
+            "open",
+            null
+          ],
+          [
+            125,
+            1,
+            "open",
+            null
+          ],
+          [
+            81,
+            1,
+            "open",
+            null
+          ],
+          [
+            96,
+            1,
+            "open",
+            null
+          ],
+          [
+            98,
+            1,
+            "open",
+            null
+          ],
+          [
+            128,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    },
+    "edge-not-enemy": {
+      "point": [
+        2,
+        7
+      ],
+      "elapsed_ns": 1325325,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 107,
+        "seed": 107,
+        "guard": 107,
+        "reason": "win-now",
+        "work": 0,
+        "guard_status": "proved",
+        "plies": 1,
+        "proof": [
+          107,
+          []
+        ],
+        "mode": "guard",
+        "stop": "ok",
+        "nodes": 0,
+        "depth": 0,
+        "wdl": null,
+        "screen": []
+      }
+    },
+    "defender-ends-first": {
+      "point": [
+        6,
+        2
+      ],
+      "elapsed_ns": 1164221,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 36,
+        "seed": 36,
+        "guard": 36,
+        "reason": "no-parry",
+        "work": 0,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "guard",
+        "stop": "ok",
+        "nodes": 0,
+        "depth": 0,
+        "wdl": null,
+        "screen": []
+      }
+    },
+    "only-gap-draws-white-0": {
+      "point": [
+        8,
+        4
+      ],
+      "elapsed_ns": 1542053,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 68,
+        "seed": 68,
+        "guard": 68,
+        "reason": "parry",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "exact",
+        "stop": "ok",
+        "nodes": 54,
+        "depth": 6,
+        "wdl": 0,
+        "screen": [
+          [
+            68,
+            1,
+            "open",
+            null
+          ],
+          [
+            69,
+            0,
+            "proved",
+            [
+              68,
+              []
+            ]
+          ]
+        ]
+      }
+    },
+    "only-gap-draws-black-0": {
+      "point": [
+        8,
+        4
+      ],
+      "elapsed_ns": 1523935,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 68,
+        "seed": 68,
+        "guard": 68,
+        "reason": "parry",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "exact",
+        "stop": "ok",
+        "nodes": 21,
+        "depth": 5,
+        "wdl": 0,
+        "screen": [
+          [
+            68,
+            1,
+            "open",
+            null
+          ],
+          [
+            69,
+            0,
+            "proved",
+            [
+              68,
+              []
+            ]
+          ]
+        ]
+      }
+    },
+    "only-cap-draws-white-0": {
+      "point": [
+        9,
+        4
+      ],
+      "elapsed_ns": 1382631,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 69,
+        "seed": 68,
+        "guard": 68,
+        "reason": "parry",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "exact",
+        "stop": "ok",
+        "nodes": 54,
+        "depth": 6,
+        "wdl": 0,
+        "screen": [
+          [
+            68,
+            0,
+            "proved",
+            [
+              69,
+              []
+            ]
+          ],
+          [
+            69,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    },
+    "only-cap-draws-black-0": {
+      "point": [
+        9,
+        4
+      ],
+      "elapsed_ns": 1363263,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 69,
+        "seed": 68,
+        "guard": 68,
+        "reason": "parry",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "exact",
+        "stop": "ok",
+        "nodes": 21,
+        "depth": 5,
+        "wdl": 0,
+        "screen": [
+          [
+            68,
+            0,
+            "proved",
+            [
+              69,
+              []
+            ]
+          ],
+          [
+            69,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    },
+    "preempt-three-black-0": {
+      "point": [
+        9,
+        9
+      ],
+      "elapsed_ns": 3035471,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 144,
+        "seed": 142,
+        "guard": 142,
+        "reason": "proposal",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 82,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            142,
+            1,
+            "open",
+            null
+          ],
+          [
+            139,
+            5,
+            "open",
+            null
+          ],
+          [
+            144,
+            5,
+            "open",
+            null
+          ],
+          [
+            138,
+            7,
+            "open",
+            null
+          ],
+          [
+            137,
+            0,
+            "proved",
+            [
+              142,
+              []
+            ]
+          ],
+          [
+            127,
+            0,
+            "proved",
+            [
+              142,
+              []
+            ]
+          ],
+          [
+            126,
+            0,
+            "proved",
+            [
+              142,
+              []
+            ]
+          ],
+          [
+            125,
+            0,
+            "proved",
+            [
+              142,
+              []
+            ]
+          ],
+          [
+            157,
+            0,
+            "proved",
+            [
+              142,
+              []
+            ]
+          ],
+          [
+            156,
+            0,
+            "proved",
+            [
+              142,
+              []
+            ]
+          ],
+          [
+            155,
+            0,
+            "proved",
+            [
+              142,
+              []
+            ]
+          ],
+          [
+            111,
+            0,
+            "proved",
+            [
+              142,
+              []
+            ]
+          ]
+        ]
+      }
+    },
+    "preempt-five-black-0": {
+      "point": [
+        6,
+        7
+      ],
+      "elapsed_ns": 3634268,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 111,
+        "seed": 111,
+        "guard": 111,
+        "reason": "proposal",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 89,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            111,
+            1,
+            "open",
+            null
+          ],
+          [
+            113,
+            1,
+            "open",
+            null
+          ],
+          [
+            80,
+            6,
+            "proved",
+            [
+              111,
+              [
+                [
+                  113,
+                  [
+                    126,
+                    []
+                  ]
+                ],
+                [
+                  114,
+                  [
+                    126,
+                    []
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            82,
+            6,
+            "proved",
+            [
+              111,
+              [
+                [
+                  113,
+                  [
+                    126,
+                    []
+                  ]
+                ],
+                [
+                  114,
+                  [
+                    126,
+                    []
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            95,
+            6,
+            "proved",
+            [
+              111,
+              [
+                [
+                  113,
+                  [
+                    126,
+                    []
+                  ]
+                ],
+                [
+                  114,
+                  [
+                    126,
+                    []
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            124,
+            6,
+            "proved",
+            [
+              111,
+              [
+                [
+                  113,
+                  [
+                    126,
+                    []
+                  ]
+                ],
+                [
+                  114,
+                  [
+                    126,
+                    []
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            66,
+            7,
+            "open",
+            null
+          ],
+          [
+            128,
+            6,
+            "proved",
+            [
+              111,
+              [
+                [
+                  113,
+                  [
+                    126,
+                    []
+                  ]
+                ],
+                [
+                  114,
+                  [
+                    126,
+                    []
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            126,
+            7,
+            "open",
+            null
+          ],
+          [
+            114,
+            1,
+            "open",
+            null
+          ],
+          [
+            64,
+            6,
+            "proved",
+            [
+              111,
+              [
+                [
+                  113,
+                  [
+                    126,
+                    []
+                  ]
+                ],
+                [
+                  114,
+                  [
+                    126,
+                    []
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            67,
+            6,
+            "proved",
+            [
+              111,
+              [
+                [
+                  113,
+                  [
+                    126,
+                    []
+                  ]
+                ],
+                [
+                  114,
+                  [
+                    126,
+                    []
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "quiet-center-black-0": {
+      "point": [
+        7,
+        6
+      ],
+      "elapsed_ns": 3664423,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 97,
+        "seed": 128,
+        "guard": 128,
+        "reason": "proposal",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 153,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            128,
+            1,
+            "open",
+            null
+          ],
+          [
+            97,
+            1,
+            "open",
+            null
+          ],
+          [
+            142,
+            1,
+            "open",
+            null
+          ],
+          [
+            98,
+            1,
+            "open",
+            null
+          ],
+          [
+            82,
+            1,
+            "open",
+            null
+          ],
+          [
+            157,
+            1,
+            "open",
+            null
+          ],
+          [
+            158,
+            1,
+            "open",
+            null
+          ],
+          [
+            129,
+            1,
+            "open",
+            null
+          ],
+          [
+            83,
+            1,
+            "open",
+            null
+          ],
+          [
+            173,
+            1,
+            "open",
+            null
+          ],
+          [
+            126,
+            1,
+            "open",
+            null
+          ],
+          [
+            67,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    },
+    "quiet-wing-black-0": {
+      "point": [
+        3,
+        6
+      ],
+      "elapsed_ns": 3598764,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 93,
+        "seed": 112,
+        "guard": 112,
+        "reason": "proposal",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 160,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            112,
+            1,
+            "open",
+            null
+          ],
+          [
+            93,
+            1,
+            "open",
+            null
+          ],
+          [
+            51,
+            1,
+            "open",
+            null
+          ],
+          [
+            97,
+            1,
+            "open",
+            null
+          ],
+          [
+            37,
+            1,
+            "open",
+            null
+          ],
+          [
+            107,
+            1,
+            "open",
+            null
+          ],
+          [
+            67,
+            1,
+            "open",
+            null
+          ],
+          [
+            142,
+            1,
+            "open",
+            null
+          ],
+          [
+            95,
+            1,
+            "open",
+            null
+          ],
+          [
+            98,
+            1,
+            "open",
+            null
+          ],
+          [
+            126,
+            1,
+            "open",
+            null
+          ],
+          [
+            94,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    }
+  },
+  "hashes": {
+    "v2": "058d982f57a73e88777fd8ccbb7bde1c26f1731db22804287a37219bf9b3e3c1",
+    "v3": "bf4a7e74656ef609ba8c9cf9933ca2150370f8649a6dbee3a77f7dd9e5f06c2a",
+    "config.toml": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c",
+    "model210901.bin": "b3425ab5dbb73b25aad6f1c816e4700438c1fca265bf7a9c42aa3c2c006444af",
+    "mix9svqfreestyle_bsmix.bin.lz4": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+    "mix9svqrenju_bs15_black.bin.lz4": "7ab8c974c30da07717ce6a504616a62ac8c981500503f0ced0fadefd3f46c5ec",
+    "mix9svqrenju_bs15_white.bin.lz4": "a31f318518d3b5630489054d9eb013fd5353c553999640c2bcfd8d95e6fe4e4e",
+    "mix9svqstandard_bs15.bin.lz4": "84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d"
+  },
+  "v2": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 1 Caro-proof-v2\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+  "ordinary_v2": {
+    "standard": {
+      "xy": [
+        8,
+        6
+      ],
+      "trace_sha256": "00adc758892a955233ec2acf1e478256f9536cd265611eb125f94d6716194b6b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "pro": {
+      "xy": [
+        4,
+        3
+      ],
+      "trace_sha256": "cda58664ba8a1b1c383c4f9d4846ba8e8cc7a7aeb1da5a54e9279b6ab7da241a",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "long-pro": {
+      "xy": [
+        11,
+        6
+      ],
+      "trace_sha256": "0537f86d50994eda9e384d9c79ebf2225643702d7f367840a25e10d920ceb8aa",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "freestyle": {
+      "xy": [
+        8,
+        9
+      ],
+      "trace_sha256": "e1a84240343006915d7db6ddb248e9233a5b6b6725eb1660b23f90b6e526305b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "renju": {
+      "xy": [
+        8,
+        9
+      ],
+      "trace_sha256": "103bef694d022d9413641f75905542814a706fd20779f3795ba7606acb282c9e",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "standard-after": {
+      "xy": [
+        8,
+        6
+      ],
+      "trace_sha256": "00adc758892a955233ec2acf1e478256f9536cd265611eb125f94d6716194b6b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "legacy": {
+    "two-replies-five": {
+      "raw": [
+        10,
+        1
+      ],
+      "xy": [
+        6,
+        7
+      ],
+      "reason": "forced-vcf",
+      "win": false,
+      "work": 6,
+      "plies": 5,
+      "status": "proved",
+      "proof": [
+        111,
+        [
+          [
+            113,
+            [
+              126,
+              []
+            ]
+          ],
+          [
+            114,
+            [
+              126,
+              []
+            ]
+          ]
+        ]
+      ],
+      "trace_sha256": "579a89ace6c69d7e209b3134233cf5f0e6ab1c281e1ac26847abe1c8e7bddfd2",
+      "depths": [
+        1
+      ]
+    },
+    "three-bridges-nine": {
+      "raw": [
+        8,
+        8
+      ],
+      "xy": [
+        6,
+        7
+      ],
+      "reason": "forced-vcf",
+      "win": false,
+      "work": 48,
+      "plies": 9,
+      "status": "proved",
+      "proof": [
+        111,
+        [
+          [
+            113,
+            [
+              126,
+              [
+                [
+                  141,
+                  [
+                    128,
+                    [
+                      [
+                        130,
+                        [
+                          80,
+                          []
+                        ]
+                      ],
+                      [
+                        131,
+                        [
+                          80,
+                          []
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  156,
+                  [
+                    128,
+                    [
+                      [
+                        130,
+                        [
+                          80,
+                          []
+                        ]
+                      ],
+                      [
+                        131,
+                        [
+                          80,
+                          []
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            114,
+            [
+              126,
+              [
+                [
+                  141,
+                  [
+                    128,
+                    [
+                      [
+                        130,
+                        [
+                          80,
+                          []
+                        ]
+                      ],
+                      [
+                        131,
+                        [
+                          80,
+                          []
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  156,
+                  [
+                    128,
+                    [
+                      [
+                        130,
+                        [
+                          80,
+                          []
+                        ]
+                      ],
+                      [
+                        131,
+                        [
+                          80,
+                          []
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "trace_sha256": "30489e45c0481d0288d187fe128e71d78bab00e1b253d4d09db9c9d3a6fbbb07",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "preempt-three-black-0": {
+      "raw": [
+        10,
+        1
+      ],
+      "xy": [
+        10,
+        1
+      ],
+      "reason": "proposal",
+      "win": false,
+      "work": 3,
+      "plies": 0,
+      "status": "open",
+      "proof": null,
+      "trace_sha256": "579a89ace6c69d7e209b3134233cf5f0e6ab1c281e1ac26847abe1c8e7bddfd2",
+      "depths": [
+        1
+      ]
+    },
+    "preempt-five-black-0": {
+      "raw": [
+        10,
+        1
+      ],
+      "xy": [
+        10,
+        1
+      ],
+      "reason": "proposal",
+      "win": false,
+      "work": 3,
+      "plies": 0,
+      "status": "open",
+      "proof": null,
+      "trace_sha256": "579a89ace6c69d7e209b3134233cf5f0e6ab1c281e1ac26847abe1c8e7bddfd2",
+      "depths": [
+        1
+      ]
+    },
+    "only-gap-draws-white-0": {
+      "raw": [
+        9,
+        4
+      ],
+      "xy": [
+        9,
+        4
+      ],
+      "reason": "parry",
+      "win": false,
+      "work": 3,
+      "plies": 0,
+      "status": "open",
+      "proof": null,
+      "trace_sha256": "29c83cf947f95e47c421ad0c61664b7b6051e10c4c8d37f825302eda34112fab",
+      "depths": [
+        1
+      ]
+    },
+    "only-cap-draws-white-0": {
+      "raw": [
+        8,
+        4
+      ],
+      "xy": [
+        8,
+        4
+      ],
+      "reason": "parry",
+      "win": false,
+      "work": 3,
+      "plies": 0,
+      "status": "open",
+      "proof": null,
+      "trace_sha256": "bc974875b19149aadd6d9d97bf8ee256917769975f0f2635b5a0619c030e7d58",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "v3": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 1 Caro-search-v3\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+  "ordinary_before": {
+    "standard": {
+      "xy": [
+        8,
+        6
+      ],
+      "trace_sha256": "00adc758892a955233ec2acf1e478256f9536cd265611eb125f94d6716194b6b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "pro": {
+      "xy": [
+        4,
+        3
+      ],
+      "trace_sha256": "cda58664ba8a1b1c383c4f9d4846ba8e8cc7a7aeb1da5a54e9279b6ab7da241a",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "long-pro": {
+      "xy": [
+        11,
+        6
+      ],
+      "trace_sha256": "0537f86d50994eda9e384d9c79ebf2225643702d7f367840a25e10d920ceb8aa",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "freestyle": {
+      "xy": [
+        8,
+        9
+      ],
+      "trace_sha256": "e1a84240343006915d7db6ddb248e9233a5b6b6725eb1660b23f90b6e526305b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "renju": {
+      "xy": [
+        8,
+        9
+      ],
+      "trace_sha256": "103bef694d022d9413641f75905542814a706fd20779f3795ba7606acb282c9e",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "standard-after": {
+      "xy": [
+        8,
+        6
+      ],
+      "trace_sha256": "00adc758892a955233ec2acf1e478256f9536cd265611eb125f94d6716194b6b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "legacy_v3": {
+    "two-replies-five": {
+      "raw": [
+        10,
+        1
+      ],
+      "xy": [
+        6,
+        7
+      ],
+      "reason": "forced-vcf",
+      "win": false,
+      "work": 6,
+      "plies": 5,
+      "status": "proved",
+      "proof": [
+        111,
+        [
+          [
+            113,
+            [
+              126,
+              []
+            ]
+          ],
+          [
+            114,
+            [
+              126,
+              []
+            ]
+          ]
+        ]
+      ],
+      "trace_sha256": "579a89ace6c69d7e209b3134233cf5f0e6ab1c281e1ac26847abe1c8e7bddfd2",
+      "depths": [
+        1
+      ]
+    },
+    "three-bridges-nine": {
+      "raw": [
+        8,
+        8
+      ],
+      "xy": [
+        6,
+        7
+      ],
+      "reason": "forced-vcf",
+      "win": false,
+      "work": 48,
+      "plies": 9,
+      "status": "proved",
+      "proof": [
+        111,
+        [
+          [
+            113,
+            [
+              126,
+              [
+                [
+                  141,
+                  [
+                    128,
+                    [
+                      [
+                        130,
+                        [
+                          80,
+                          []
+                        ]
+                      ],
+                      [
+                        131,
+                        [
+                          80,
+                          []
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  156,
+                  [
+                    128,
+                    [
+                      [
+                        130,
+                        [
+                          80,
+                          []
+                        ]
+                      ],
+                      [
+                        131,
+                        [
+                          80,
+                          []
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            114,
+            [
+              126,
+              [
+                [
+                  141,
+                  [
+                    128,
+                    [
+                      [
+                        130,
+                        [
+                          80,
+                          []
+                        ]
+                      ],
+                      [
+                        131,
+                        [
+                          80,
+                          []
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  156,
+                  [
+                    128,
+                    [
+                      [
+                        130,
+                        [
+                          80,
+                          []
+                        ]
+                      ],
+                      [
+                        131,
+                        [
+                          80,
+                          []
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "trace_sha256": "30489e45c0481d0288d187fe128e71d78bab00e1b253d4d09db9c9d3a6fbbb07",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "preempt-three-black-0": {
+      "raw": [
+        10,
+        1
+      ],
+      "xy": [
+        10,
+        1
+      ],
+      "reason": "proposal",
+      "win": false,
+      "work": 3,
+      "plies": 0,
+      "status": "open",
+      "proof": null,
+      "trace_sha256": "579a89ace6c69d7e209b3134233cf5f0e6ab1c281e1ac26847abe1c8e7bddfd2",
+      "depths": [
+        1
+      ]
+    },
+    "preempt-five-black-0": {
+      "raw": [
+        10,
+        1
+      ],
+      "xy": [
+        10,
+        1
+      ],
+      "reason": "proposal",
+      "win": false,
+      "work": 3,
+      "plies": 0,
+      "status": "open",
+      "proof": null,
+      "trace_sha256": "579a89ace6c69d7e209b3134233cf5f0e6ab1c281e1ac26847abe1c8e7bddfd2",
+      "depths": [
+        1
+      ]
+    },
+    "only-gap-draws-white-0": {
+      "raw": [
+        9,
+        4
+      ],
+      "xy": [
+        9,
+        4
+      ],
+      "reason": "parry",
+      "win": false,
+      "work": 3,
+      "plies": 0,
+      "status": "open",
+      "proof": null,
+      "trace_sha256": "29c83cf947f95e47c421ad0c61664b7b6051e10c4c8d37f825302eda34112fab",
+      "depths": [
+        1
+      ]
+    },
+    "only-cap-draws-white-0": {
+      "raw": [
+        8,
+        4
+      ],
+      "xy": [
+        8,
+        4
+      ],
+      "reason": "parry",
+      "win": false,
+      "work": 3,
+      "plies": 0,
+      "status": "open",
+      "proof": null,
+      "trace_sha256": "bc974875b19149aadd6d9d97bf8ee256917769975f0f2635b5a0619c030e7d58",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "recovery": {
+    "warm": {
+      "point": [
+        7,
+        6
+      ],
+      "elapsed_ns": 3941132,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 97,
+        "seed": 128,
+        "guard": 128,
+        "reason": "proposal",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 153,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            128,
+            1,
+            "open",
+            null
+          ],
+          [
+            97,
+            1,
+            "open",
+            null
+          ],
+          [
+            142,
+            1,
+            "open",
+            null
+          ],
+          [
+            98,
+            1,
+            "open",
+            null
+          ],
+          [
+            82,
+            1,
+            "open",
+            null
+          ],
+          [
+            157,
+            1,
+            "open",
+            null
+          ],
+          [
+            158,
+            1,
+            "open",
+            null
+          ],
+          [
+            129,
+            1,
+            "open",
+            null
+          ],
+          [
+            83,
+            1,
+            "open",
+            null
+          ],
+          [
+            173,
+            1,
+            "open",
+            null
+          ],
+          [
+            126,
+            1,
+            "open",
+            null
+          ],
+          [
+            67,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    },
+    "invalid": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "occupied": "ERROR Coord is not valid or empty.",
+    "fresh": {
+      "point": [
+        7,
+        6
+      ],
+      "elapsed_ns": 4603504,
+      "before": "MESSAGE Transposition table full: 0.0%",
+      "after": "MESSAGE Transposition table full: 0.0%",
+      "answer": {
+        "point": 97,
+        "seed": 128,
+        "guard": 128,
+        "reason": "proposal",
+        "work": 3,
+        "guard_status": "open",
+        "plies": 0,
+        "proof": null,
+        "mode": "selective",
+        "stop": "ok",
+        "nodes": 153,
+        "depth": 3,
+        "wdl": null,
+        "screen": [
+          [
+            128,
+            1,
+            "open",
+            null
+          ],
+          [
+            97,
+            1,
+            "open",
+            null
+          ],
+          [
+            142,
+            1,
+            "open",
+            null
+          ],
+          [
+            98,
+            1,
+            "open",
+            null
+          ],
+          [
+            82,
+            1,
+            "open",
+            null
+          ],
+          [
+            157,
+            1,
+            "open",
+            null
+          ],
+          [
+            158,
+            1,
+            "open",
+            null
+          ],
+          [
+            129,
+            1,
+            "open",
+            null
+          ],
+          [
+            83,
+            1,
+            "open",
+            null
+          ],
+          [
+            173,
+            1,
+            "open",
+            null
+          ],
+          [
+            126,
+            1,
+            "open",
+            null
+          ],
+          [
+            67,
+            1,
+            "open",
+            null
+          ]
+        ]
+      }
+    }
+  },
+  "rejections": {
+    "bad-packet-0": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-1": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-2": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-3": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-4": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-5": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-6": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-7": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-8": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-9": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-10": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-11": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-12": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-13": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "bad-packet-14": "ERROR YXCAROSEARCH: expected complete chronological nonterminal history.",
+    "freestyle": "ERROR YXCAROSEARCH needs START 15, INFO rule 1 and unconverted coordinates.",
+    "renju": "ERROR YXCAROSEARCH needs START 15, INFO rule 1 and unconverted coordinates.",
+    "mask": "ERROR YXCAROSEARCH needs ordinary settings, no match clock and >=200 ms or no clock.",
+    "ponder": "ERROR YXCAROSEARCH needs ordinary settings, no match clock and >=200 ms or no clock.",
+    "cutoff": "ERROR YXCAROSEARCH needs ordinary settings, no match clock and >=200 ms or no clock.",
+    "short": "ERROR YXCAROSEARCH needs ordinary settings, no match clock and >=200 ms or no clock.",
+    "match": "ERROR YXCAROSEARCH needs ordinary settings, no match clock and >=200 ms or no clock.",
+    "nodes": "ERROR YXCAROSEARCH needs ordinary settings, no match clock and >=200 ms or no clock.",
+    "depth": "ERROR YXCAROSEARCH needs ordinary settings, no match clock and >=200 ms or no clock.",
+    "strength": "ERROR YXCAROSEARCH needs ordinary settings, no match clock and >=200 ms or no clock.",
+    "draw": "ERROR YXCAROSEARCH needs ordinary settings, no match clock and >=200 ms or no clock.",
+    "wrong-size": "ERROR YXCAROSEARCH needs START 15, INFO rule 1 and unconverted coordinates."
+  },
+  "ordinary_after": {
+    "standard": {
+      "xy": [
+        8,
+        6
+      ],
+      "trace_sha256": "00adc758892a955233ec2acf1e478256f9536cd265611eb125f94d6716194b6b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "pro": {
+      "xy": [
+        4,
+        3
+      ],
+      "trace_sha256": "cda58664ba8a1b1c383c4f9d4846ba8e8cc7a7aeb1da5a54e9279b6ab7da241a",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "long-pro": {
+      "xy": [
+        11,
+        6
+      ],
+      "trace_sha256": "0537f86d50994eda9e384d9c79ebf2225643702d7f367840a25e10d920ceb8aa",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "freestyle": {
+      "xy": [
+        8,
+        9
+      ],
+      "trace_sha256": "e1a84240343006915d7db6ddb248e9233a5b6b6725eb1660b23f90b6e526305b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "renju": {
+      "xy": [
+        8,
+        9
+      ],
+      "trace_sha256": "103bef694d022d9413641f75905542814a706fd20779f3795ba7606acb282c9e",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "standard-after": {
+      "xy": [
+        8,
+        6
+      ],
+      "trace_sha256": "00adc758892a955233ec2acf1e478256f9536cd265611eb125f94d6716194b6b",
+      "depths": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "summary": {
+    "cases": 30,
+    "rejected": 27,
+    "modes": {
+      "selective": 14,
+      "guard": 12,
+      "exact": 4
+    },
+    "peak_nodes": 252,
+    "peak_wire_ns": 7002472,
+    "proved_losing_candidates": 28,
+    "exact_endings": {
+      "only-gap-draws-white-0": {
+        "[8, 0]": -1,
+        "[8, 4]": 0,
+        "[9, 4]": -1,
+        "[8, 5]": -1,
+        "[8, 6]": -1,
+        "[14, 14]": -1
+      },
+      "only-gap-draws-black-0": {
+        "[8, 0]": -1,
+        "[8, 4]": 0,
+        "[9, 4]": -1,
+        "[8, 5]": -1,
+        "[8, 6]": -1
+      },
+      "only-cap-draws-white-0": {
+        "[9, 0]": -1,
+        "[8, 4]": -1,
+        "[9, 4]": 0,
+        "[9, 5]": -1,
+        "[9, 6]": -1,
+        "[14, 14]": -1
+      },
+      "only-cap-draws-black-0": {
+        "[9, 0]": -1,
+        "[8, 4]": -1,
+        "[9, 4]": 0,
+        "[9, 5]": -1,
+        "[9, 6]": -1
+      }
+    }
+  }
+}

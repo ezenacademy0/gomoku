@@ -1,0 +1,1461 @@
+{
+  "by_rule": {
+    "freestyle-2": {
+      "changed_worker_moves": 4,
+      "changed_worker_records": 22,
+      "decision_changed": 2,
+      "observed": 16,
+      "pending_workers": 32,
+      "planned": 16,
+      "unobserved": 0,
+      "worker_changed": 3,
+      "workers": 32
+    },
+    "freestyle-9": {
+      "changed_worker_moves": 6,
+      "changed_worker_records": 95,
+      "decision_changed": 1,
+      "observed": 16,
+      "pending_workers": 140,
+      "planned": 16,
+      "unobserved": 0,
+      "worker_changed": 4,
+      "workers": 144
+    },
+    "standard-2": {
+      "changed_worker_moves": 1,
+      "changed_worker_records": 26,
+      "decision_changed": 0,
+      "observed": 16,
+      "pending_workers": 30,
+      "planned": 16,
+      "unobserved": 0,
+      "worker_changed": 2,
+      "workers": 32
+    },
+    "standard-9": {
+      "changed_worker_moves": 11,
+      "changed_worker_records": 107,
+      "decision_changed": 1,
+      "observed": 16,
+      "pending_workers": 136,
+      "planned": 16,
+      "unobserved": 0,
+      "worker_changed": 5,
+      "workers": 144
+    }
+  },
+  "cases": [
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "standard",
+      "start": "stock-07-00005",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 1,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "standard",
+      "start": "stock-10-00144",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        5,
+        7
+      ],
+      "prior_move": [
+        5,
+        7
+      ],
+      "rule": "standard",
+      "start": "stock-11-00123",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "standard",
+      "start": "stock-14-00050",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "standard",
+      "start": "stock-14-00050",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        5,
+        7
+      ],
+      "prior_move": [
+        5,
+        7
+      ],
+      "rule": "standard",
+      "start": "stock-11-00123",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "standard",
+      "start": "stock-10-00144",
+      "threads": 2,
+      "worker_changed": true
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 1,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "standard",
+      "start": "stock-07-00005",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 1,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "standard",
+      "start": "stock-07-00005",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "standard",
+      "start": "stock-10-00144",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 1,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        9,
+        4
+      ],
+      "prior_move": [
+        9,
+        4
+      ],
+      "rule": "standard",
+      "start": "stock-11-00123",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "standard",
+      "start": "stock-14-00050",
+      "threads": 2,
+      "worker_changed": true
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "standard",
+      "start": "stock-14-00050",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 1,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        9,
+        4
+      ],
+      "prior_move": [
+        9,
+        4
+      ],
+      "rule": "standard",
+      "start": "stock-11-00123",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 1,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 1,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "standard",
+      "start": "stock-10-00144",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 1,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 1,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "standard",
+      "start": "stock-07-00005",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 1,
+      "changed_worker_records": 1,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        7,
+        6
+      ],
+      "prior_move": [
+        7,
+        6
+      ],
+      "rule": "freestyle",
+      "start": "stock-07-00005",
+      "threads": 2,
+      "worker_changed": true
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "freestyle",
+      "start": "stock-10-00144",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 1,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        5,
+        7
+      ],
+      "prior_move": [
+        5,
+        7
+      ],
+      "rule": "freestyle",
+      "start": "stock-11-00123",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "freestyle",
+      "start": "stock-14-00050",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "freestyle",
+      "start": "stock-14-00050",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        9,
+        4
+      ],
+      "prior_move": [
+        9,
+        4
+      ],
+      "rule": "freestyle",
+      "start": "stock-11-00123",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 0,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "freestyle",
+      "start": "stock-10-00144",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "freestyle",
+      "start": "stock-07-00005",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "freestyle",
+      "start": "stock-07-00005",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 0,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "freestyle",
+      "start": "stock-10-00144",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 1,
+      "changed_worker_records": 2,
+      "decision_changed": true,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        9,
+        4
+      ],
+      "rule": "freestyle",
+      "start": "stock-11-00123",
+      "threads": 2,
+      "worker_changed": true
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 0,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "freestyle",
+      "start": "stock-14-00050",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 0,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "freestyle",
+      "start": "stock-14-00050",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 1,
+      "changed_worker_records": 1,
+      "decision_changed": true,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        9,
+        4
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "freestyle",
+      "start": "stock-11-00123",
+      "threads": 2,
+      "worker_changed": true
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "freestyle",
+      "start": "stock-10-00144",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 2,
+      "picked_move": [
+        9,
+        6
+      ],
+      "prior_move": [
+        9,
+        6
+      ],
+      "rule": "freestyle",
+      "start": "stock-07-00005",
+      "threads": 2,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 7,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 7,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "standard",
+      "start": "stock-07-00005",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 1,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 8,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "standard",
+      "start": "stock-10-00144",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 7,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 7,
+      "picked_move": [
+        9,
+        4
+      ],
+      "prior_move": [
+        9,
+        4
+      ],
+      "rule": "standard",
+      "start": "stock-11-00123",
+      "threads": 9,
+      "worker_changed": true
+    },
+    {
+      "changed_worker_moves": 5,
+      "changed_worker_records": 6,
+      "decision_changed": true,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 8,
+      "picked_move": [
+        9,
+        9
+      ],
+      "prior_move": [
+        7,
+        11
+      ],
+      "rule": "standard",
+      "start": "stock-14-00050",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 3,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "standard",
+      "start": "stock-14-00050",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 3,
+      "changed_worker_records": 9,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        9,
+        4
+      ],
+      "prior_move": [
+        9,
+        4
+      ],
+      "rule": "standard",
+      "start": "stock-11-00123",
+      "threads": 9,
+      "worker_changed": true
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 8,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "standard",
+      "start": "stock-10-00144",
+      "threads": 9,
+      "worker_changed": true
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 8,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        7,
+        6
+      ],
+      "prior_move": [
+        7,
+        6
+      ],
+      "rule": "standard",
+      "start": "stock-07-00005",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 9,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "standard",
+      "start": "stock-07-00005",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 7,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "standard",
+      "start": "stock-10-00144",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 5,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "standard",
+      "start": "stock-11-00123",
+      "threads": 9,
+      "worker_changed": true
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 9,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "standard",
+      "start": "stock-14-00050",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 6,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 8,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "standard",
+      "start": "stock-14-00050",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 3,
+      "changed_worker_records": 9,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        9,
+        4
+      ],
+      "prior_move": [
+        9,
+        4
+      ],
+      "rule": "standard",
+      "start": "stock-11-00123",
+      "threads": 9,
+      "worker_changed": true
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 4,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 8,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "standard",
+      "start": "stock-10-00144",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 9,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "standard",
+      "start": "stock-07-00005",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 1,
+      "changed_worker_records": 8,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 8,
+      "picked_move": [
+        7,
+        6
+      ],
+      "prior_move": [
+        7,
+        6
+      ],
+      "rule": "freestyle",
+      "start": "stock-07-00005",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 7,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 8,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "freestyle",
+      "start": "stock-10-00144",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 6,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "freestyle",
+      "start": "stock-11-00123",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 5,
+      "decision_changed": true,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 4096,
+      "observed": true,
+      "pending_workers": 7,
+      "picked_move": [
+        3,
+        7
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "freestyle",
+      "start": "stock-14-00050",
+      "threads": 9,
+      "worker_changed": true
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 2,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "freestyle",
+      "start": "stock-14-00050",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 1,
+      "changed_worker_records": 9,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "freestyle",
+      "start": "stock-11-00123",
+      "threads": 9,
+      "worker_changed": true
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 5,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "freestyle",
+      "start": "stock-10-00144",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 1,
+      "changed_worker_records": 8,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 32768,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "freestyle",
+      "start": "stock-07-00005",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 8,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "freestyle",
+      "start": "stock-07-00005",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 6,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "freestyle",
+      "start": "stock-10-00144",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 9,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "freestyle",
+      "start": "stock-11-00123",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 4,
+      "decision_changed": false,
+      "external_ms": 3000,
+      "internal_ms": 2850,
+      "nodes": 262144,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "freestyle",
+      "start": "stock-14-00050",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 4,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        6,
+        10
+      ],
+      "prior_move": [
+        6,
+        10
+      ],
+      "rule": "freestyle",
+      "start": "stock-14-00050",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 3,
+      "changed_worker_records": 8,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "freestyle",
+      "start": "stock-11-00123",
+      "threads": 9,
+      "worker_changed": true
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 1,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        5,
+        9
+      ],
+      "prior_move": [
+        5,
+        9
+      ],
+      "rule": "freestyle",
+      "start": "stock-10-00144",
+      "threads": 9,
+      "worker_changed": false
+    },
+    {
+      "changed_worker_moves": 0,
+      "changed_worker_records": 5,
+      "decision_changed": false,
+      "external_ms": 500,
+      "internal_ms": 350,
+      "nodes": 0,
+      "observed": true,
+      "pending_workers": 9,
+      "picked_move": [
+        8,
+        5
+      ],
+      "prior_move": [
+        8,
+        5
+      ],
+      "rule": "freestyle",
+      "start": "stock-07-00005",
+      "threads": 9,
+      "worker_changed": true
+    }
+  ],
+  "games": 0,
+  "log_sha256": "8cee30890d19c3b41623773e1e9874648dffb01f0e0e43daf1b638e1acadc665",
+  "qualification": false
+}

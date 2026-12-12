@@ -1,0 +1,36 @@
+{
+  "rule": "caro-exact5-enemy-caps",
+  "qualification": false,
+  "games": 0,
+  "standard_search": false,
+  "total": 135,
+  "invalid": 20,
+  "modes": {
+    "selective": 44,
+    "guard": 13,
+    "exact": 52,
+    "screen": 5,
+    "partial": 1
+  },
+  "stops": {
+    "ok": 109,
+    "nodes": 5,
+    "clock": 1
+  },
+  "defenses": {
+    "sole_draw": 32,
+    "preempt_3": 16,
+    "preempt_5": 16,
+    "random_ending": 20
+  },
+  "proved_losing_candidates": 281,
+  "max_nodes": 252,
+  "sanitizer": true,
+  "input_sha256": "c1248accfc119afbe84868a6ae899c742b7f1d1007bbcaff52b860340a23dc8b",
+  "output_sha256": "d24822346fa611c687a81b7832b7df631380d67b08c4898885c2e1588dc1ce21",
+  "headers": {
+    "caroguard.h": "5ee6cbff8855432540c674c5b29137875b8540fec7770c7522ea8e76f8188f7a",
+    "caroproof.h": "468ac830391d036ebf2e537b87610da6da6ad3556b719bf56f4e8c883e7fdbe7",
+    "carosearch.h": "4e75a78c0777327afa5c5947fa89938e114c367b07327ad65af0085d5c272227"
+  }
+}

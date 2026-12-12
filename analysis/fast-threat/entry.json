@@ -1,0 +1,3313 @@
+{
+  "hashes": {
+    "fast": "c712b71d05597f56e4f25fade72007ea3d59f17c5be77ee6fb0c9d19bc0a5a46",
+    "lab": "6600175b328f9b3cec60ef4f399b29545da3473c939dbd1f24524647e649d52b",
+    "cert2": "054c6348f679be9fd74d5743615b160be7eea4813ea7ddec240eefaf604279f7",
+    "config": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c",
+    "manifest": "c5190e8cc810311a83558161011f06c858030d780d8f883f7bb3f33ecbf19186",
+    "checker": "6621ca877bd1574b6498216255ce649a062d3e40e7bb1ab5fee05ebf023bd9bd",
+    "off": "915e9902dfe1209b514057ab8a2ec07324bc9950c0e2def199388439b80fe920",
+    "standard": "46420617c0b48935131c15b566ac13776ca14e567d70473ff81d6fed8018e827"
+  },
+  "time_ms": 350,
+  "threads": 1,
+  "max_depth": 39,
+  "hash_kib": 131072,
+  "nonvacuous": true,
+  "trials": [
+    {
+      "id": 0,
+      "rule": 1,
+      "family": "cross",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 0,
+      "rule": 0,
+      "family": "cross",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 1,
+      "rule": 1,
+      "family": "cross",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          3,
+          6
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          3,
+          6
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 1,
+      "rule": 0,
+      "family": "cross",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          3,
+          6
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          3,
+          6
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 2,
+      "rule": 1,
+      "family": "cross",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          3,
+          9
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          3,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 2,
+      "rule": 0,
+      "family": "cross",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          3,
+          9
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          3,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 3,
+      "rule": 1,
+      "family": "cross",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          6,
+          11
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 177,
+          "candidates": 1,
+          "probes": 1146,
+          "ms": 0
+        },
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 3,
+      "rule": 0,
+      "family": "cross",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 177,
+          "candidates": 1,
+          "probes": 1146,
+          "ms": 0
+        },
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          6,
+          11
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 4,
+      "rule": 1,
+      "family": "cross",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 204,
+          "candidates": 1,
+          "probes": 1271,
+          "ms": 0
+        },
+        "move": [
+          6,
+          6
+        ],
+        "target_chosen": true
+      },
+      "cert2": {
+        "move": [
+          6,
+          6
+        ],
+        "target_chosen": true
+      }
+    },
+    {
+      "id": 4,
+      "rule": 0,
+      "family": "cross",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          6,
+          6
+        ],
+        "target_chosen": true
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 204,
+          "candidates": 1,
+          "probes": 1271,
+          "ms": 0
+        },
+        "move": [
+          6,
+          6
+        ],
+        "target_chosen": true
+      }
+    },
+    {
+      "id": 5,
+      "rule": 1,
+      "family": "cross",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          7,
+          6
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          7,
+          6
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 5,
+      "rule": 0,
+      "family": "cross",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          7,
+          6
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          7,
+          6
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 6,
+      "rule": 1,
+      "family": "cross",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          2,
+          9
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          2,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 6,
+      "rule": 0,
+      "family": "cross",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          6,
+          5
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          6,
+          5
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 7,
+      "rule": 1,
+      "family": "cross",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 181,
+          "candidates": 1,
+          "probes": 1213,
+          "ms": 0
+        },
+        "move": [
+          9,
+          5
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 7,
+      "rule": 0,
+      "family": "cross",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 181,
+          "candidates": 1,
+          "probes": 1214,
+          "ms": 0
+        },
+        "move": [
+          9,
+          5
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 8,
+      "rule": 1,
+      "family": "cross",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          5,
+          4
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          5,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 8,
+      "rule": 0,
+      "family": "cross",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          5,
+          4
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          5,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 9,
+      "rule": 1,
+      "family": "cross",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          6,
+          12
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          6,
+          12
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 9,
+      "rule": 0,
+      "family": "cross",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          6,
+          12
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          6,
+          12
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 10,
+      "rule": 1,
+      "family": "cross",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 180,
+          "candidates": 1,
+          "probes": 1173,
+          "ms": 0
+        },
+        "move": [
+          9,
+          4
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "cert2_diagnostic": "MESSAGE Standard proof | Win within 11 plies | Nodes 48 | Time 0ms",
+        "move": [
+          5,
+          1
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 10,
+      "rule": 0,
+      "family": "cross",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          11,
+          8
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 180,
+          "candidates": 1,
+          "probes": 1173,
+          "ms": 0
+        },
+        "move": [
+          9,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 11,
+      "rule": 1,
+      "family": "cross",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          6,
+          6
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 177,
+          "candidates": 1,
+          "probes": 1197,
+          "ms": 0
+        },
+        "move": [
+          7,
+          2
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 11,
+      "rule": 0,
+      "family": "cross",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 177,
+          "candidates": 1,
+          "probes": 1197,
+          "ms": 0
+        },
+        "move": [
+          7,
+          2
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          8,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 12,
+      "rule": 1,
+      "family": "fork",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 202,
+          "candidates": 1,
+          "probes": 1294,
+          "ms": 0
+        },
+        "move": [
+          5,
+          6
+        ],
+        "target_chosen": true
+      },
+      "cert2": {
+        "move": [
+          5,
+          6
+        ],
+        "target_chosen": true
+      }
+    },
+    {
+      "id": 12,
+      "rule": 0,
+      "family": "fork",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          5,
+          6
+        ],
+        "target_chosen": true
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 202,
+          "candidates": 1,
+          "probes": 1294,
+          "ms": 0
+        },
+        "move": [
+          5,
+          6
+        ],
+        "target_chosen": true
+      }
+    },
+    {
+      "id": 13,
+      "rule": 1,
+      "family": "fork",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          6,
+          6
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 197,
+          "candidates": 1,
+          "probes": 1250,
+          "ms": 0
+        },
+        "move": [
+          5,
+          3
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 13,
+      "rule": 0,
+      "family": "fork",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 197,
+          "candidates": 1,
+          "probes": 1250,
+          "ms": 0
+        },
+        "move": [
+          5,
+          3
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          6,
+          6
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 14,
+      "rule": 1,
+      "family": "fork",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 178,
+          "candidates": 1,
+          "probes": 1038,
+          "ms": 0
+        },
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "cert2_diagnostic": "MESSAGE Standard proof | Win within 13 plies | Nodes 1227 | Time 1ms",
+        "move": [
+          9,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 14,
+      "rule": 0,
+      "family": "fork",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 178,
+          "candidates": 1,
+          "probes": 1038,
+          "ms": 0
+        },
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 15,
+      "rule": 1,
+      "family": "fork",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          11,
+          6
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 181,
+          "candidates": 1,
+          "probes": 1236,
+          "ms": 0
+        },
+        "move": [
+          9,
+          5
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 15,
+      "rule": 0,
+      "family": "fork",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 181,
+          "candidates": 1,
+          "probes": 1236,
+          "ms": 0
+        },
+        "move": [
+          9,
+          5
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          11,
+          6
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 16,
+      "rule": 1,
+      "family": "fork",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 196,
+          "candidates": 1,
+          "probes": 1237,
+          "ms": 0
+        },
+        "move": [
+          4,
+          9
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          4,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 16,
+      "rule": 0,
+      "family": "fork",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          4,
+          9
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 196,
+          "candidates": 1,
+          "probes": 1237,
+          "ms": 0
+        },
+        "move": [
+          4,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 17,
+      "rule": 1,
+      "family": "fork",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          2,
+          5
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 207,
+          "candidates": 1,
+          "probes": 1120,
+          "ms": 0
+        },
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 17,
+      "rule": 0,
+      "family": "fork",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 207,
+          "candidates": 1,
+          "probes": 1120,
+          "ms": 0
+        },
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          4,
+          6
+        ],
+        "target_chosen": true
+      }
+    },
+    {
+      "id": 18,
+      "rule": 1,
+      "family": "fork",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 182,
+          "candidates": 1,
+          "probes": 1219,
+          "ms": 0
+        },
+        "move": [
+          6,
+          6
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 18,
+      "rule": 0,
+      "family": "fork",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          5,
+          6
+        ],
+        "target_chosen": true
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 182,
+          "candidates": 1,
+          "probes": 1185,
+          "ms": 1
+        },
+        "move": [
+          3,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 19,
+      "rule": 1,
+      "family": "fork",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          5,
+          12
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          5,
+          12
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 19,
+      "rule": 0,
+      "family": "fork",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          5,
+          12
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          5,
+          12
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 20,
+      "rule": 1,
+      "family": "fork",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 206,
+          "candidates": 1,
+          "probes": 1109,
+          "ms": 0
+        },
+        "move": [
+          9,
+          6
+        ],
+        "target_chosen": true
+      },
+      "cert2": {
+        "move": [
+          9,
+          6
+        ],
+        "target_chosen": true
+      }
+    },
+    {
+      "id": 20,
+      "rule": 0,
+      "family": "fork",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          9,
+          6
+        ],
+        "target_chosen": true
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 206,
+          "candidates": 1,
+          "probes": 1109,
+          "ms": 0
+        },
+        "move": [
+          9,
+          6
+        ],
+        "target_chosen": true
+      }
+    },
+    {
+      "id": 21,
+      "rule": 1,
+      "family": "fork",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          1,
+          6
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 207,
+          "candidates": 1,
+          "probes": 1110,
+          "ms": 0
+        },
+        "move": [
+          4,
+          8
+        ],
+        "target_chosen": true
+      }
+    },
+    {
+      "id": 21,
+      "rule": 0,
+      "family": "fork",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 207,
+          "candidates": 1,
+          "probes": 1110,
+          "ms": 0
+        },
+        "move": [
+          4,
+          8
+        ],
+        "target_chosen": true
+      },
+      "lab": {
+        "move": [
+          2,
+          8
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 22,
+      "rule": 1,
+      "family": "fork",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          5,
+          11
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          5,
+          11
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 22,
+      "rule": 0,
+      "family": "fork",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          5,
+          11
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          5,
+          11
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 23,
+      "rule": 1,
+      "family": "fork",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          7,
+          1
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          7,
+          1
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 23,
+      "rule": 0,
+      "family": "fork",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          3,
+          1
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          3,
+          1
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 24,
+      "rule": 1,
+      "family": "split",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          6,
+          3
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          6,
+          3
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 24,
+      "rule": 0,
+      "family": "split",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          6,
+          3
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          6,
+          3
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 25,
+      "rule": 1,
+      "family": "split",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          4,
+          9
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          4,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 25,
+      "rule": 0,
+      "family": "split",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          4,
+          9
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          4,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 26,
+      "rule": 1,
+      "family": "split",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          6,
+          9
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          6,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 26,
+      "rule": 0,
+      "family": "split",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          6,
+          9
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          6,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 27,
+      "rule": 1,
+      "family": "split",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          5,
+          11
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          5,
+          11
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 27,
+      "rule": 0,
+      "family": "split",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          5,
+          11
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          5,
+          11
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 28,
+      "rule": 1,
+      "family": "split",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          8,
+          2
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          8,
+          2
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 28,
+      "rule": 0,
+      "family": "split",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          8,
+          2
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          8,
+          2
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 29,
+      "rule": 1,
+      "family": "split",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          8,
+          9
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 203,
+          "candidates": 1,
+          "probes": 1145,
+          "ms": 1
+        },
+        "move": [
+          4,
+          7
+        ],
+        "target_chosen": true
+      }
+    },
+    {
+      "id": 29,
+      "rule": 0,
+      "family": "split",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 203,
+          "candidates": 1,
+          "probes": 1145,
+          "ms": 0
+        },
+        "move": [
+          4,
+          7
+        ],
+        "target_chosen": true
+      },
+      "lab": {
+        "move": [
+          8,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 30,
+      "rule": 1,
+      "family": "split",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          10,
+          3
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          10,
+          3
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 30,
+      "rule": 0,
+      "family": "split",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          10,
+          3
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          10,
+          3
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 31,
+      "rule": 1,
+      "family": "split",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          8,
+          9
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          8,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 31,
+      "rule": 0,
+      "family": "split",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          8,
+          9
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          8,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 32,
+      "rule": 1,
+      "family": "split",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          9,
+          7
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          9,
+          7
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 32,
+      "rule": 0,
+      "family": "split",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          9,
+          7
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          9,
+          7
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 33,
+      "rule": 1,
+      "family": "split",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          3,
+          10
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          3,
+          10
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 33,
+      "rule": 0,
+      "family": "split",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          3,
+          10
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          3,
+          10
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 34,
+      "rule": 1,
+      "family": "split",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          10,
+          7
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          10,
+          7
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 34,
+      "rule": 0,
+      "family": "split",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          10,
+          7
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          10,
+          7
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 35,
+      "rule": 1,
+      "family": "split",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": true,
+      "cert2": {
+        "move": [
+          10,
+          9
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 177,
+          "candidates": 1,
+          "probes": 1162,
+          "ms": 0
+        },
+        "move": [
+          10,
+          7
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 35,
+      "rule": 0,
+      "family": "split",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 177,
+          "candidates": 1,
+          "probes": 1162,
+          "ms": 0
+        },
+        "move": [
+          10,
+          7
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          10,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 36,
+      "rule": 1,
+      "family": "overline",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": false,
+      "fast": {
+        "move": [
+          10,
+          9
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          10,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 36,
+      "rule": 0,
+      "family": "overline",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          10,
+          9
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          10,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 37,
+      "rule": 1,
+      "family": "overline",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": false,
+      "cert2": {
+        "move": [
+          8,
+          7
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 201,
+          "candidates": 1,
+          "probes": 1231,
+          "ms": 0
+        },
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 37,
+      "rule": 0,
+      "family": "overline",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 201,
+          "candidates": 1,
+          "probes": 1093,
+          "ms": 0
+        },
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          8,
+          7
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 38,
+      "rule": 1,
+      "family": "overline",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": false,
+      "fast": {
+        "move": [
+          3,
+          5
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          3,
+          5
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 38,
+      "rule": 0,
+      "family": "overline",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          3,
+          5
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          3,
+          5
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 39,
+      "rule": 1,
+      "family": "overline",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": false,
+      "cert2": {
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 181,
+          "candidates": 1,
+          "probes": 1049,
+          "ms": 0
+        },
+        "move": [
+          8,
+          7
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 39,
+      "rule": 0,
+      "family": "overline",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 181,
+          "candidates": 1,
+          "probes": 1082,
+          "ms": 0
+        },
+        "move": [
+          5,
+          6
+        ],
+        "target_chosen": true
+      },
+      "lab": {
+        "move": [
+          5,
+          8
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 40,
+      "rule": 1,
+      "family": "overline",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": false,
+      "fast": {
+        "move": [
+          6,
+          2
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          6,
+          2
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 40,
+      "rule": 0,
+      "family": "overline",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          6,
+          2
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          6,
+          2
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 41,
+      "rule": 1,
+      "family": "overline",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": false,
+      "cert2": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 197,
+          "candidates": 1,
+          "probes": 1260,
+          "ms": 0
+        },
+        "move": [
+          4,
+          5
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 41,
+      "rule": 0,
+      "family": "overline",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 197,
+          "candidates": 1,
+          "probes": 1260,
+          "ms": 0
+        },
+        "move": [
+          4,
+          5
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 42,
+      "rule": 1,
+      "family": "overline",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": false,
+      "fast": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 42,
+      "rule": 0,
+      "family": "overline",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 43,
+      "rule": 1,
+      "family": "overline",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": false,
+      "cert2": {
+        "move": [
+          8,
+          10
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          8,
+          10
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 43,
+      "rule": 0,
+      "family": "overline",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          8,
+          10
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          8,
+          10
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 44,
+      "rule": 1,
+      "family": "overline",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": false,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 204,
+          "candidates": 1,
+          "probes": 1464,
+          "ms": 1
+        },
+        "move": [
+          6,
+          8
+        ],
+        "target_chosen": true
+      },
+      "cert2": {
+        "move": [
+          9,
+          11
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 44,
+      "rule": 0,
+      "family": "overline",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          9,
+          11
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 204,
+          "candidates": 1,
+          "probes": 1129,
+          "ms": 0
+        },
+        "move": [
+          6,
+          8
+        ],
+        "target_chosen": true
+      }
+    },
+    {
+      "id": 45,
+      "rule": 1,
+      "family": "overline",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": false,
+      "cert2": {
+        "move": [
+          8,
+          6
+        ],
+        "target_chosen": true
+      },
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 197,
+          "candidates": 2,
+          "probes": 1512,
+          "ms": 0
+        },
+        "move": [
+          9,
+          5
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 45,
+      "rule": 0,
+      "family": "overline",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "proof": {
+          "bound": 7,
+          "defenses": 197,
+          "candidates": 1,
+          "probes": 1278,
+          "ms": 0
+        },
+        "move": [
+          8,
+          6
+        ],
+        "target_chosen": true
+      },
+      "lab": {
+        "move": [
+          8,
+          6
+        ],
+        "target_chosen": true
+      }
+    },
+    {
+      "id": 46,
+      "rule": 1,
+      "family": "overline",
+      "side": "black",
+      "order": [
+        "fast",
+        "cert2"
+      ],
+      "target_certified": false,
+      "fast": {
+        "move": [
+          7,
+          4
+        ],
+        "target_chosen": false
+      },
+      "cert2": {
+        "move": [
+          7,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 46,
+      "rule": 0,
+      "family": "overline",
+      "side": "black",
+      "order": [
+        "lab",
+        "fast"
+      ],
+      "target_certified": true,
+      "lab": {
+        "move": [
+          7,
+          4
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          7,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 47,
+      "rule": 1,
+      "family": "overline",
+      "side": "white",
+      "order": [
+        "cert2",
+        "fast"
+      ],
+      "target_certified": false,
+      "cert2": {
+        "move": [
+          6,
+          7
+        ],
+        "target_chosen": false
+      },
+      "fast": {
+        "move": [
+          6,
+          7
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 47,
+      "rule": 0,
+      "family": "overline",
+      "side": "white",
+      "order": [
+        "fast",
+        "lab"
+      ],
+      "target_certified": true,
+      "fast": {
+        "move": [
+          6,
+          7
+        ],
+        "target_chosen": false
+      },
+      "lab": {
+        "move": [
+          6,
+          7
+        ],
+        "target_chosen": false
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": 0,
+      "rule": 1,
+      "kind": "depth",
+      "result": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 0,
+      "rule": 1,
+      "kind": "nodes",
+      "result": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 0,
+      "rule": 1,
+      "kind": "limit",
+      "result": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 0,
+      "rule": 1,
+      "kind": "blocked",
+      "result": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 0,
+      "rule": 1,
+      "kind": "disabled",
+      "result": {
+        "move": [
+          4,
+          4
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 36,
+      "rule": 0,
+      "kind": "depth",
+      "result": {
+        "move": [
+          10,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 36,
+      "rule": 0,
+      "kind": "nodes",
+      "result": {
+        "move": [
+          10,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 36,
+      "rule": 0,
+      "kind": "limit",
+      "result": {
+        "move": [
+          10,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 36,
+      "rule": 0,
+      "kind": "blocked",
+      "result": {
+        "move": [
+          10,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 36,
+      "rule": 0,
+      "kind": "disabled",
+      "result": {
+        "move": [
+          10,
+          9
+        ],
+        "target_chosen": false
+      }
+    },
+    {
+      "id": 36,
+      "rule": 0,
+      "kind": "freestyle_off",
+      "result": {
+        "move": [
+          10,
+          9
+        ],
+        "target_chosen": false
+      }
+    }
+  ],
+  "independent_replay": [
+    {
+      "id": 3,
+      "rule": 1,
+      "mode": "entry",
+      "move": 125,
+      "bound": 7,
+      "defenses": 177,
+      "probes": 1146,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 3,
+      "rule": 0,
+      "mode": "entry",
+      "move": 125,
+      "bound": 7,
+      "defenses": 177,
+      "probes": 1146,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 4,
+      "rule": 1,
+      "mode": "entry",
+      "move": 96,
+      "bound": 7,
+      "defenses": 204,
+      "probes": 1271,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 4,
+      "rule": 0,
+      "mode": "entry",
+      "move": 96,
+      "bound": 7,
+      "defenses": 204,
+      "probes": 1271,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 7,
+      "rule": 1,
+      "mode": "entry",
+      "move": 84,
+      "bound": 7,
+      "defenses": 181,
+      "probes": 1213,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 7,
+      "rule": 0,
+      "mode": "entry",
+      "move": 84,
+      "bound": 7,
+      "defenses": 181,
+      "probes": 1214,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 10,
+      "rule": 1,
+      "mode": "entry",
+      "move": 69,
+      "bound": 7,
+      "defenses": 180,
+      "probes": 1173,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 10,
+      "rule": 0,
+      "mode": "entry",
+      "move": 69,
+      "bound": 7,
+      "defenses": 180,
+      "probes": 1173,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 11,
+      "rule": 1,
+      "mode": "entry",
+      "move": 37,
+      "bound": 7,
+      "defenses": 177,
+      "probes": 1197,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 11,
+      "rule": 0,
+      "mode": "entry",
+      "move": 37,
+      "bound": 7,
+      "defenses": 177,
+      "probes": 1197,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 12,
+      "rule": 1,
+      "mode": "entry",
+      "move": 95,
+      "bound": 7,
+      "defenses": 202,
+      "probes": 1294,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 12,
+      "rule": 0,
+      "mode": "entry",
+      "move": 95,
+      "bound": 7,
+      "defenses": 202,
+      "probes": 1294,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 13,
+      "rule": 1,
+      "mode": "entry",
+      "move": 50,
+      "bound": 7,
+      "defenses": 197,
+      "probes": 1250,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 13,
+      "rule": 0,
+      "mode": "entry",
+      "move": 50,
+      "bound": 7,
+      "defenses": 197,
+      "probes": 1250,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 14,
+      "rule": 1,
+      "mode": "entry",
+      "move": 125,
+      "bound": 7,
+      "defenses": 178,
+      "probes": 1038,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 14,
+      "rule": 0,
+      "mode": "entry",
+      "move": 125,
+      "bound": 7,
+      "defenses": 178,
+      "probes": 1038,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 15,
+      "rule": 1,
+      "mode": "entry",
+      "move": 84,
+      "bound": 7,
+      "defenses": 181,
+      "probes": 1236,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 15,
+      "rule": 0,
+      "mode": "entry",
+      "move": 84,
+      "bound": 7,
+      "defenses": 181,
+      "probes": 1236,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 16,
+      "rule": 1,
+      "mode": "entry",
+      "move": 139,
+      "bound": 7,
+      "defenses": 196,
+      "probes": 1237,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 16,
+      "rule": 0,
+      "mode": "entry",
+      "move": 139,
+      "bound": 7,
+      "defenses": 196,
+      "probes": 1237,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 17,
+      "rule": 1,
+      "mode": "entry",
+      "move": 64,
+      "bound": 7,
+      "defenses": 207,
+      "probes": 1120,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 17,
+      "rule": 0,
+      "mode": "entry",
+      "move": 64,
+      "bound": 7,
+      "defenses": 207,
+      "probes": 1120,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 18,
+      "rule": 1,
+      "mode": "entry",
+      "move": 96,
+      "bound": 7,
+      "defenses": 182,
+      "probes": 1219,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 18,
+      "rule": 0,
+      "mode": "entry",
+      "move": 138,
+      "bound": 7,
+      "defenses": 182,
+      "probes": 1185,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 20,
+      "rule": 1,
+      "mode": "entry",
+      "move": 99,
+      "bound": 7,
+      "defenses": 206,
+      "probes": 1109,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 20,
+      "rule": 0,
+      "mode": "entry",
+      "move": 99,
+      "bound": 7,
+      "defenses": 206,
+      "probes": 1109,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 21,
+      "rule": 1,
+      "mode": "entry",
+      "move": 124,
+      "bound": 7,
+      "defenses": 207,
+      "probes": 1110,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 21,
+      "rule": 0,
+      "mode": "entry",
+      "move": 124,
+      "bound": 7,
+      "defenses": 207,
+      "probes": 1110,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 29,
+      "rule": 1,
+      "mode": "entry",
+      "move": 109,
+      "bound": 7,
+      "defenses": 203,
+      "probes": 1145,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 29,
+      "rule": 0,
+      "mode": "entry",
+      "move": 109,
+      "bound": 7,
+      "defenses": 203,
+      "probes": 1145,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 35,
+      "rule": 1,
+      "mode": "entry",
+      "move": 115,
+      "bound": 7,
+      "defenses": 177,
+      "probes": 1162,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 35,
+      "rule": 0,
+      "mode": "entry",
+      "move": 115,
+      "bound": 7,
+      "defenses": 177,
+      "probes": 1162,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 37,
+      "rule": 1,
+      "mode": "entry",
+      "move": 64,
+      "bound": 7,
+      "defenses": 201,
+      "probes": 1231,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 37,
+      "rule": 0,
+      "mode": "entry",
+      "move": 64,
+      "bound": 7,
+      "defenses": 201,
+      "probes": 1093,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 39,
+      "rule": 1,
+      "mode": "entry",
+      "move": 113,
+      "bound": 7,
+      "defenses": 181,
+      "probes": 1049,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 39,
+      "rule": 0,
+      "mode": "entry",
+      "move": 95,
+      "bound": 7,
+      "defenses": 181,
+      "probes": 1082,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 41,
+      "rule": 1,
+      "mode": "entry",
+      "move": 79,
+      "bound": 7,
+      "defenses": 197,
+      "probes": 1260,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 41,
+      "rule": 0,
+      "mode": "entry",
+      "move": 79,
+      "bound": 7,
+      "defenses": 197,
+      "probes": 1260,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 44,
+      "rule": 1,
+      "mode": "entry",
+      "move": 126,
+      "bound": 7,
+      "defenses": 204,
+      "probes": 1464,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 44,
+      "rule": 0,
+      "mode": "entry",
+      "move": 126,
+      "bound": 7,
+      "defenses": 204,
+      "probes": 1129,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 45,
+      "rule": 1,
+      "mode": "entry",
+      "move": 84,
+      "bound": 7,
+      "defenses": 197,
+      "probes": 1149,
+      "candidates": 1,
+      "stopped": 0
+    },
+    {
+      "id": 45,
+      "rule": 0,
+      "mode": "entry",
+      "move": 98,
+      "bound": 7,
+      "defenses": 197,
+      "probes": 1278,
+      "candidates": 1,
+      "stopped": 0
+    }
+  ]
+}
