@@ -38,3 +38,5 @@ Linux와 Python 3.11 이상에서 `python3 -B tools/verify_rapfi.py benchmarks/s
 [렌주 개국 교섭 4종](docs/renju-negotiation.md)은 좌석을 바꿔 8건 모두 흑 7수까지 확인했습니다. [개국에서 종국까지의 별도 진단](docs/renju-bridge.md)과 구분합니다.
 
 [일반 렌주 R1 선별 전 등록](analysis/renju-r1/README.md) · [착수 대국 방법](docs/renju-moves.md) · [세 가지 판정 대조](docs/ordinary-renju-audit.md). 개국 교섭·패스가 없는 착수 비교로 한정합니다.
+
+[종반 완전 탐색 실험](docs/tail-oracle.md)은 남은 칸이 14개 이하인 표준·자유룰을 다룹니다. 공개 기보의 무승부 종반에서 응답이 빨라졌지만, 수의 우열이나 승률 향상이 확인된 것은 아닙니다.

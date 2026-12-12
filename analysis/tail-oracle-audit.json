@@ -1,0 +1,927 @@
+{
+  "builds": {
+    "baseline": "6600175b328f9b3cec60ef4f399b29545da3473c939dbd1f24524647e649d52b",
+    "candidate": "036c6d30d4d0f160ba397a138dbd4208861b38a84f4f60f71aa8d903026eec34"
+  },
+  "engine_calls": 48,
+  "games": 0,
+  "reference_sha256": "a2aac840b6f6a8fcf02a4d8050191a22a464e0568e8b25202531faa0b95d8eb2",
+  "rules": {
+    "freestyle": {
+      "cases": [
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 309481116,
+            "oracle": false,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 25813085,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "14": 0,
+            "179": 0,
+            "180": 0,
+            "194": 0,
+            "195": 0,
+            "209": 0,
+            "210": 0,
+            "211": 0,
+            "222": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0,
+            "74": 0
+          },
+          "distance": 0,
+          "game": 1,
+          "holes": 14
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 289433692,
+            "oracle": false,
+            "xy": [
+              13,
+              14
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1544707,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "195": 0,
+            "209": 0,
+            "210": 0,
+            "211": 0,
+            "222": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0
+          },
+          "distance": 0,
+          "game": 1,
+          "holes": 9
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 317914518,
+            "oracle": false,
+            "xy": [
+              14,
+              12
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1633561,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "194": 0,
+            "195": 0,
+            "209": 0,
+            "210": 0,
+            "211": 0,
+            "212": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0
+          },
+          "distance": 0,
+          "game": 2,
+          "holes": 14
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 290727003,
+            "oracle": false,
+            "xy": [
+              0,
+              13
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1506368,
+            "oracle": true,
+            "xy": [
+              1,
+              0
+            ]
+          },
+          "choices": {
+            "1": 0,
+            "13": 0,
+            "15": 0,
+            "195": 0,
+            "209": 0,
+            "210": 0,
+            "211": 0,
+            "223": 0,
+            "224": 0
+          },
+          "distance": 0,
+          "game": 2,
+          "holes": 9
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 291844525,
+            "oracle": false,
+            "xy": [
+              13,
+              14
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 11687769,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "180": 0,
+            "195": 0,
+            "209": 0,
+            "210": 0,
+            "211": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0,
+            "60": 0
+          },
+          "distance": 0,
+          "game": 3,
+          "holes": 14
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 289117700,
+            "oracle": false,
+            "xy": [
+              14,
+              13
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1520350,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "195": 0,
+            "209": 0,
+            "210": 0,
+            "211": 0
+          },
+          "distance": 0,
+          "game": 3,
+          "holes": 9
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 311978844,
+            "oracle": false,
+            "xy": [
+              14,
+              11
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1544667,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "14": 0,
+            "15": 0,
+            "179": 0,
+            "195": 0,
+            "2": 0,
+            "210": 0,
+            "211": 0,
+            "222": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0,
+            "30": 0
+          },
+          "distance": 0,
+          "game": 4,
+          "holes": 14
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 289819605,
+            "oracle": false,
+            "xy": [
+              14,
+              0
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1209830,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "14": 0,
+            "15": 0,
+            "195": 0,
+            "2": 0,
+            "211": 0,
+            "223": 0,
+            "29": 0,
+            "30": 0
+          },
+          "distance": 0,
+          "game": 4,
+          "holes": 9
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 322645969,
+            "oracle": false,
+            "xy": [
+              2,
+              0
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1605208,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "195": 0,
+            "2": 0,
+            "209": 0,
+            "210": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0,
+            "44": 0,
+            "7": 0
+          },
+          "distance": 0,
+          "game": 6,
+          "holes": 14
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 292848928,
+            "oracle": false,
+            "xy": [
+              14,
+              1
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1479348,
+            "oracle": true,
+            "xy": [
+              1,
+              0
+            ]
+          },
+          "choices": {
+            "1": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "195": 0,
+            "209": 0,
+            "224": 0,
+            "29": 0,
+            "7": 0
+          },
+          "distance": 0,
+          "game": 6,
+          "holes": 9
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 321809383,
+            "oracle": false,
+            "xy": [
+              6,
+              14
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 12725980,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "195": 0,
+            "210": 0,
+            "211": 0,
+            "212": 0,
+            "216": 0,
+            "217": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0
+          },
+          "distance": 0,
+          "game": 8,
+          "holes": 14
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 292738350,
+            "oracle": false,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1532138,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "15": 0,
+            "195": 0,
+            "210": 0,
+            "211": 0,
+            "217": 0,
+            "223": 0,
+            "29": 0
+          },
+          "distance": 0,
+          "game": 8,
+          "holes": 9
+        }
+      ],
+      "literal_children": 33977742,
+      "median_ms": {
+        "baseline": 292.794,
+        "candidate": 1.545
+      },
+      "optimal_distance": {
+        "baseline": 12,
+        "candidate": 12
+      },
+      "oracle_hits": 12,
+      "outcomes": {
+        "draw": 12
+      },
+      "positions": 12,
+      "same": 2
+    },
+    "standard": {
+      "cases": [
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 311962209,
+            "oracle": false,
+            "xy": [
+              14,
+              4
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 12681812,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "14": 0,
+            "179": 0,
+            "180": 0,
+            "194": 0,
+            "195": 0,
+            "209": 0,
+            "210": 0,
+            "211": 0,
+            "222": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0,
+            "74": 0
+          },
+          "distance": 0,
+          "game": 1,
+          "holes": 14
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 293780127,
+            "oracle": false,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1549564,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "195": 0,
+            "209": 0,
+            "210": 0,
+            "211": 0,
+            "222": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0
+          },
+          "distance": 0,
+          "game": 1,
+          "holes": 9
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 294975384,
+            "oracle": false,
+            "xy": [
+              0,
+              13
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1722846,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "194": 0,
+            "195": 0,
+            "209": 0,
+            "210": 0,
+            "211": 0,
+            "212": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0
+          },
+          "distance": 0,
+          "game": 2,
+          "holes": 14
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 294026258,
+            "oracle": false,
+            "xy": [
+              14,
+              14
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1553820,
+            "oracle": true,
+            "xy": [
+              1,
+              0
+            ]
+          },
+          "choices": {
+            "1": 0,
+            "13": 0,
+            "15": 0,
+            "195": 0,
+            "209": 0,
+            "210": 0,
+            "211": 0,
+            "223": 0,
+            "224": 0
+          },
+          "distance": 0,
+          "game": 2,
+          "holes": 9
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 323417966,
+            "oracle": false,
+            "xy": [
+              14,
+              13
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 14104995,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "180": 0,
+            "195": 0,
+            "209": 0,
+            "210": 0,
+            "211": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0,
+            "60": 0
+          },
+          "distance": 0,
+          "game": 3,
+          "holes": 14
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 291295468,
+            "oracle": false,
+            "xy": [
+              14,
+              0
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1541421,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "195": 0,
+            "209": 0,
+            "210": 0,
+            "211": 0
+          },
+          "distance": 0,
+          "game": 3,
+          "holes": 9
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 293733295,
+            "oracle": false,
+            "xy": [
+              14,
+              11
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1806693,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "14": 0,
+            "15": 0,
+            "179": 0,
+            "195": 0,
+            "2": 0,
+            "210": 0,
+            "211": 0,
+            "222": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0,
+            "30": 0
+          },
+          "distance": 0,
+          "game": 4,
+          "holes": 14
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 294119359,
+            "oracle": false,
+            "xy": [
+              14,
+              0
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1588934,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "14": 0,
+            "15": 0,
+            "195": 0,
+            "2": 0,
+            "211": 0,
+            "223": 0,
+            "29": 0,
+            "30": 0
+          },
+          "distance": 0,
+          "game": 4,
+          "holes": 9
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 323246447,
+            "oracle": false,
+            "xy": [
+              7,
+              0
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 2158865,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "195": 0,
+            "2": 0,
+            "209": 0,
+            "210": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0,
+            "44": 0,
+            "7": 0
+          },
+          "distance": 0,
+          "game": 6,
+          "holes": 14
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 289933056,
+            "oracle": false,
+            "xy": [
+              14,
+              14
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1618068,
+            "oracle": true,
+            "xy": [
+              1,
+              0
+            ]
+          },
+          "choices": {
+            "1": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "195": 0,
+            "209": 0,
+            "224": 0,
+            "29": 0,
+            "7": 0
+          },
+          "distance": 0,
+          "game": 6,
+          "holes": 9
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 312671651,
+            "oracle": false,
+            "xy": [
+              6,
+              14
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 12785760,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "195": 0,
+            "210": 0,
+            "211": 0,
+            "212": 0,
+            "216": 0,
+            "217": 0,
+            "223": 0,
+            "224": 0,
+            "29": 0
+          },
+          "distance": 0,
+          "game": 8,
+          "holes": 14
+        },
+        {
+          "baseline": {
+            "distance": 0,
+            "elapsed_ns": 292021331,
+            "oracle": false,
+            "xy": [
+              0,
+              14
+            ]
+          },
+          "candidate": {
+            "distance": 0,
+            "elapsed_ns": 1633560,
+            "oracle": true,
+            "xy": [
+              0,
+              0
+            ]
+          },
+          "choices": {
+            "0": 0,
+            "1": 0,
+            "15": 0,
+            "195": 0,
+            "210": 0,
+            "211": 0,
+            "217": 0,
+            "223": 0,
+            "29": 0
+          },
+          "distance": 0,
+          "game": 8,
+          "holes": 9
+        }
+      ],
+      "literal_children": 33977742,
+      "median_ms": {
+        "baseline": 294.073,
+        "candidate": 1.678
+      },
+      "optimal_distance": {
+        "baseline": 12,
+        "candidate": 12
+      },
+      "oracle_hits": 12,
+      "outcomes": {
+        "draw": 12
+      },
+      "positions": 12,
+      "same": 1
+    }
+  },
+  "scope": "historical-position-diagnostic",
+  "study_sha256": "04b8f523201cf75353a30d3407ad51f05302e0f9d2c0037a4070b4b588f5033d"
+}

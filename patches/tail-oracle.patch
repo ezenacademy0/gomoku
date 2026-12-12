@@ -1,0 +1,306 @@
+diff --git a/Rapfi/core/version.cpp b/Rapfi/core/version.cpp
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -1,4 +1,5 @@
+ /*
++ *  Optional exact tail search, 2026-12-12.
+  *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+  *  Copyright (C) 2022  Rapfi developers
+@@ -124,7 +125,7 @@
+ {
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1\", ";
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Tail-1\", ";
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+     return ss.str();
+diff --git a/Rapfi/search/ab/search.cpp b/Rapfi/search/ab/search.cpp
+--- a/Rapfi/search/ab/search.cpp
++++ b/Rapfi/search/ab/search.cpp
+@@ -1,4 +1,5 @@
+ /*
++ *  Optional exact tail search, 2026-12-12.
+  *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
+  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
+  *  Copyright (C) 2022  Rapfi developers
+@@ -36,6 +37,9 @@
+ #include "rootvote.h"
+ #include "searcher.h"
+ #include "searchstack.h"
++#ifndef RAPFI_DISABLE_TAIL
++    #include "tailentry.h"
++#endif
+ 
+ #include <algorithm>
+ #include <array>
+@@ -331,6 +335,12 @@
+             return nullptr;
+         }
+     }
++
++#ifndef RAPFI_DISABLE_TAIL
++    // Optional exact, finite root result; an incomplete computation is ignored.
++    if (RootMove *solved = Tail::trySolve(th))
++        return solved;
++#endif
+ 
+     // Init transposition table generation
+     TT.incGeneration();
+diff --git a/Rapfi/search/ab/tailentry.h b/Rapfi/search/ab/tailentry.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/tailentry.h
+@@ -0,0 +1,68 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab 2026-12-12. Optional Rapfi root adapter; no changes to AB or TT.
++#pragma once
++
++#include "../../config.h"
++#include "../../core/iohelper.h"
++#include "../../game/board.h"
++#include "../searchthread.h"
++#include "tailoracle.h"
++
++#include <algorithm>
++
++namespace Search::AB::Tail {
++
++inline RootMove *trySolve(SearchThread &th)
++{
++    const auto &o = th.options();
++    const Board &b = *th.board;
++    auto &ctx = th.engine.ctx;
++    const int holes = b.movesLeft();
++    if (holes < 1 || holes > Limit || b.size() != Size || b.passMoveCount()
++        || th.rootMoves.empty() || th.dbClient || !o.blockMoves.empty()
++        || (o.rule.rule != STANDARD && o.rule.rule != FREESTYLE)
++        || o.rule.opRule != GameRule::FREEOPEN || o.swapable || o.proThirdDistance
++        || o.maxMoves < Cells || o.drawResult != SearchOptions::RES_DRAW || o.maxDepth < holes
++        || !o.timeLimit || o.maxNodes || o.pondering || ctx.inPonder.load(std::memory_order_relaxed)
++        || o.strengthLevel != 100 || o.balanceMode || o.multiPV != 1) return nullptr;
++#ifdef POLICY_TRAINING
++    if (th.engine.policyTraceSession()) return nullptr;
++#endif
++    auto &clock = ctx.timectl;
++    const Time cap = std::min<Time>(250, std::min(clock.optimum(), clock.maximum()) / 8);
++    auto stop = [&]() { return th.engine.isTerminating() || clock.elapsed() >= cap; };
++    if (cap < 8 || stop()) return nullptr;
++
++    Grid grid {};
++    int balance = 0;
++    FOR_EVERY_POSITION(&b, p) {
++        if (b.isEmpty(p)) continue;
++        const Color c = b.get(p);
++        if (c != BLACK && c != WHITE) return nullptr;
++        balance += c == BLACK ? 1 : -1;
++        grid[p.y()*Size + p.x()] = c == BLACK ? 1 : 2;
++    }
++    if (balance != (b.sideToMove() == BLACK ? 0 : 1)) return nullptr;
++    std::vector<int> preferred;
++    for (const auto &rm : th.rootMoves) {
++        if (rm.pv.empty() || !b.isInBoard(rm.pv.front()) || !b.isEmpty(rm.pv.front()))
++            return nullptr;
++        preferred.push_back(rm.pv.front().y()*Size + rm.pv.front().x());
++    }
++    const auto r = Solver().solve(grid, o.rule.rule == STANDARD, preferred, stop);
++    if (r.cell < 0 || stop()) return nullptr;
++    const Pos p(r.cell % Size, r.cell / Size);
++    auto it = std::find(th.rootMoves.begin(), th.rootMoves.end(), p);
++    if (it == th.rootMoves.end()) return nullptr;  // Do not bypass a GUI restriction.
++    it->value = r.distance > 0 ? mate_in(r.distance)
++                               : r.distance < 0 ? mated_in(-r.distance) : VALUE_DRAW;
++    it->numNodes = r.visits;
++    th.numNodes.fetch_add(r.visits, std::memory_order_relaxed);
++    if (Config::GeneralCfg.messageMode == MsgMode::NORMAL)
++        MESSAGEL("Tail oracle | Empty " << holes << " | Distance " << r.distance
++                 << " | Calls " << r.visits << " | Time " << clock.elapsed() << "ms");
++    if (it != th.rootMoves.begin()) std::iter_swap(it, th.rootMoves.begin());
++    return &th.rootMoves.front();
++}
++
++}  // namespace Search::AB::Tail
+diff --git a/Rapfi/search/ab/tailoracle.h b/Rapfi/search/ab/tailoracle.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/ab/tailoracle.h
+@@ -0,0 +1,178 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku-Lab 2026-12-12. A finite, board-only endgame solver.
++// No Rapfi move generator, neural evaluation, Zobrist table or search pruning.
++#pragma once
++
++#include <array>
++#include <cstdint>
++#include <vector>
++
++namespace Search::AB::Tail {
++
++inline constexpr int Size = 15;
++inline constexpr int Cells = Size * Size;
++inline constexpr int Limit = 14;
++inline constexpr int Unknown = -128;
++using Grid = std::array<uint8_t, Cells>;  // 0 empty, 1 Black, 2 White
++
++struct Result {
++    int cell = -1;      // No answer on timeout, invalid input or unsupported board.
++    int distance = Unknown;  // +k win in k, 0 draw, -k loss in k (delay it).
++    uint64_t visits = 0;
++};
++
++class Solver {
++    using Mask = unsigned;
++    std::array<Mask, Cells> bit {};
++    std::array<int, Limit> square {};
++    std::array<unsigned, Limit + 1> trit {};
++    std::vector<Mask> wins[2];
++    std::vector<uint8_t> possible[2];
++    std::vector<int8_t> table;
++    int count = 0;
++    Mask all = 0;
++    uint64_t visits = 0;
++
++    static bool inside(int x, int y) {
++        return x >= 0 && x < Size && y >= 0 && y < Size;
++    }
++
++    static int first(Mask x) {
++        int n = 0;
++        while (x > 1 && !(x & 1)) { x >>= 1; ++n; }
++        return n;
++    }
++
++    // The occupancy of the holes is represented exactly by two disjoint
++    // binary masks. A target can complete a five iff the other holes in its
++    // window are friendly and neither end extends the line in Standard.
++    // There is no restriction on the outer cells in Freestyle.
++    bool addWindow(const Grid &g, int x, int y, int dx, int dy, int side, bool exact) {
++        const int color = side + 1;
++        Mask need = 0, outside = 0;
++        for (int i = 0; i < 5; ++i) {
++            const int p = x + i*dx + Size*(y + i*dy);
++            if (g[p] && g[p] != color) return true;
++            need |= bit[p];
++        }
++        if (exact) {
++            for (int n : {-1, 5}) {
++                const int xx = x + n*dx, yy = y + n*dy;
++                if (!inside(xx, yy)) continue;
++                const int p = xx + Size*yy;
++                if (g[p] == color) return true;  // Always an overline.
++                outside |= bit[p];
++            }
++        }
++        if (!need) return false;  // Already terminal: never issue another move.
++        // A conservative "could still complete some line" table. Ignoring
++        // future self-extensions here can only miss an early draw shortcut.
++        const Mask other = all & ~need;
++        for (Mask rest = other;; rest = (rest-1) & other) {
++            possible[side][need | rest] = 1;
++            if (!rest) break;
++        }
++        const Mask optional = other & ~outside;
++        for (Mask pending = need; pending; pending &= pending-1) {
++            const Mask target = pending & (0u-pending);
++            const Mask fixed = need ^ target;
++            for (Mask rest = optional;; rest = (rest-1) & optional) {
++                wins[side][fixed | rest] |= target;
++                if (!rest) break;
++            }
++        }
++        return true;
++    }
++
++    static bool better(int a, int b) {
++        if (b == Unknown) return true;
++        if (a > 0 || b > 0) return a > 0 && (b <= 0 || a < b);
++        if (a == 0 || b == 0) return a == 0 && b != 0;
++        return a < b;  // e.g. -8 loses later than -4.
++    }
++
++    template <class Stop>
++    int search(int side, Mask own, Mask enemy, unsigned key, int *choice, Stop &stop) {
++        if ((++visits & 255u) == 0 && stop()) return Unknown;
++        const Mask free = all & ~(own | enemy);
++        if (!free) return 0;
++        auto &entry = table[key];  // Direct base-3 index, no hash collisions.
++        if (entry != Unknown) return entry;
++        auto finish = [&](int score, Mask moves) {
++            if (choice) *choice = first(moves);
++            entry = static_cast<int8_t>(score);
++            return score;
++        };
++        if (!possible[side][free | own] && !possible[side^1][free | enemy])
++            return finish(0, free);
++        if (Mask win = wins[side][own] & free) return finish(1, win);
++        const Mask block = wins[side^1][enemy] & free;
++        if (block & (block-1)) return finish(-2, block);
++        // Without a win now, only a direct block can stop a win next turn.
++        // Placing on any other empty cannot invalidate that opponent five.
++        const Mask moves = block ? block : free;
++        int best = Unknown;
++        Mask select = 0;
++        for (int i = 0; i < count; ++i) {
++            const Mask m = 1u << i;
++            if (!(moves & m)) continue;
++            const int child = search(side^1, enemy, own|m, key + (side+1)*trit[i],
++                                     nullptr, stop);
++            if (child == Unknown) return Unknown;
++            const int d = child < 0 ? 1-child : child > 0 ? -1-child : 0;
++            if (better(d, best)) { best = d; select = m; }
++            if (best == 3) break;  // No immediate win above; none can be faster.
++        }
++        return finish(best, select);
++    }
++
++public:
++    // One fresh object per invocation; no state is shared with the next turn.
++    // Preferred cells affect ties only. Never exclude any empty legal square.
++    template <class Stop>
++    Result solve(const Grid &g, bool exact, const std::vector<int> &preferred, Stop stop) {
++        if (count || stop()) return {};
++        int black = 0, white = 0;
++        for (auto c : g) {
++            if (c > 2) return {};
++            black += c == 1;
++            white += c == 2;
++        }
++        if (!(black == white || black == white + 1)
++            || Cells-black-white < 1 || Cells-black-white > Limit) return {};
++        auto add = [&](int p) {
++            if (p >= 0 && p < Cells && !g[p] && !bit[p]) {
++                bit[p] = 1u << count;
++                square[count++] = p;
++            }
++        };
++        for (int p : preferred) add(p);
++        for (int p = 0; p < Cells; ++p) add(p);
++        all = (1u << count) - 1;
++        trit[0] = 1;
++        for (int i = 0; i < count; ++i) trit[i+1] = 3*trit[i];
++        for (int side : {0, 1}) {
++            wins[side].assign(all+1, 0);
++            possible[side].assign(all+1, 0);
++        }
++        constexpr int delta[][2] = {{1,0},{0,1},{1,1},{1,-1}};
++        for (int y = 0; y < Size; ++y) {
++            if (stop()) return {};
++            for (int x = 0; x < Size; ++x)
++                for (const auto &d : delta)
++                    if (inside(x+4*d[0], y+4*d[1]))
++                        for (int side : {0, 1})
++                            if (!addWindow(g, x, y, d[0], d[1], side, exact)) return {};
++        }
++        if (stop()) return {};
++        if (!possible[0][all] && !possible[1][all]) return {square[0], 0, 1};
++        table.assign(trit[count], static_cast<int8_t>(Unknown));
++        if (stop()) return {};
++        int choice = -1;
++        const int d = search(black - white, 0, 0, 0, &choice, stop);
++        if (d == Unknown || choice < 0 || choice >= count || stop()) return {};
++        return {square[choice], d, visits};
++    }
++};
++
++}  // namespace Search::AB::Tail
