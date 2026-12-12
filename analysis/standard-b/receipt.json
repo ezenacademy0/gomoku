@@ -1,0 +1,31 @@
+{
+  "black_favored": 2,
+  "black_to_move": 2,
+  "blocked_prefixes": 1948,
+  "candidate_used": false,
+  "counts": {
+    "mate_indicator": 224,
+    "missing_depth": 0,
+    "out_of_range": 54,
+    "qualified": 13
+  },
+  "execution_attested": false,
+  "journal_sha256": "77f17840e5bca25e740d943738bccd6fcc6a4296f45c69519f994bc7599d30d1",
+  "max_abs_d13": 198,
+  "min_abs_d13": 134,
+  "observed_timing": {
+    "cpu": 6,
+    "elapsed_ns": 26452744231,
+    "exit_code": 0,
+    "start_utc": "2026-12-12T05:24:14.095813+00:00",
+    "stop_utc": "2026-12-12T05:24:40.548398+00:00"
+  },
+  "probes": 291,
+  "registration_commit": "b607559f8e4e7add1208ac3280880880146e624e",
+  "registration_sha256": "adffca9801649e9fe3d719ac128d232e020d224530019bcffcbd37932fc9b0b3",
+  "scope": "supplemental-stock-screen-only",
+  "seed_sha256": "49b62c53d6e27041dcfd0d5446d39b927b2007eb9df1a328e04d8ac54c06b6c3",
+  "selected": 5,
+  "split_sha256": "3c764472f14d955878af2879893af464ce3677d3215fc25328f2580da23a2ece",
+  "stock_sha256": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468"
+}
