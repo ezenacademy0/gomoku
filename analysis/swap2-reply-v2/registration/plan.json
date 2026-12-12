@@ -1,0 +1,63 @@
+{
+  "id": "swap2-reply-v2",
+  "status": "protocol-only",
+  "parent_commit": "4822c4812faaa5c6cfda48d677b050ef4db592d5",
+  "stock_revision": "1387d11312190ec66665d361ff07a7c70221b78a",
+  "stock_sha256": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468",
+  "lab1_sha256": "6600175b328f9b3cec60ef4f399b29545da3473c939dbd1f24524647e649d52b",
+  "networks": "7eeb19b55219a48138756293f92211a1539bab4d",
+  "official_games": 0,
+  "qualification": false,
+  "profile": {
+    "board_size": 15,
+    "rule_id": 1,
+    "rule": "Standard exact-five; SWAP2BOARD, not rule 6 Freestyle",
+    "threads": 1,
+    "strength": 100,
+    "tt_kib": 16384,
+    "fresh_tt_per_root": true,
+    "enabled_option": "INFO swap2_reply 2",
+    "primary_turn_ms": 20000,
+    "target_depth": 10,
+    "committed_white_child_depth": 9,
+    "black_generator_depth": 5,
+    "black_generator_mode": "BALANCE_ONE bias 0; move only, no value admission",
+    "unrestricted_pair_child_depth": 8,
+    "cold_replay": "Lab 1 d9/d5/d8 for each stage reached; no speculative TT sharing",
+    "direct_correction": "at least 3/4 paired horizon votes AND better empirical floor",
+    "accept_pair": "H3 only, both direct floors negative and -max(abs(q)) strictly exceeds both",
+    "fallback": "native on incomplete, dissenting worker, STOP or insufficient time"
+  },
+  "seed_protocol": {
+    "domain": "gomoku-lab/swap2-reply-v2/",
+    "primary": [
+      {"name":"geometry","H3":24,"H5":8,"generator":"SHAKE256 coordinates"},
+      {"name":"stock-balanced","H3":24,"H5":8,"generator":"SHAKE256 B1/W2; stock BALANCE_ONE d7 B3; H5 adds stock normal d8 W4, BALANCE_ONE d7 B5"}
+    ],
+    "H3_exclusions": "D4 with colors, no translation; exclude 9 native book, 64+128 v1, all earlier v2. Before a generated B3 exclude either existing Black paired with existing White. Never reject on stock score.",
+    "novel_coverage": {"cap":128,"generator":"stock-balanced H3 only","stop":"first occurrence of both actual pair-proposer colors across primary and coverage, or cap"},
+    "familiar_anchors": {"n":9,"included_in_score":false,"included_in_coverage_stop":false},
+    "order": "prepare all 192 and close stock; pin seeds and binary; separate screen: 64 primary, 9 familiar, bounded coverage",
+    "real_pair_handoff": "Every actual pair to stock SWAP2BOARD H5 d6; retained board TURN W6 or YXNBEST 1 d6 vs fresh BOARD, no forced opponent color",
+    "ordinary_handoff": "First occurrence of each observed (input length, action) within primary",
+    "seat": "H3 actor is initial seat 2; H5 actor is initial seat 1. Final color follows actual actions."
+  },
+  "grading": {
+    "scope": "64 primary; no anchors or supplemental rows",
+    "unchanged_delta": 0,
+    "assessor": "cold stock d14 and d13 with committed plies subtracted",
+    "utility": "swap: -white(h); keep: -black(h+W); pair: -abs(white(h+W+B))",
+    "positive_screen_only_if": ["changed>=4","better14>worse14","net14>0","net13>=0","geometry net14>=0"],
+    "no_strength_claim": true
+  },
+  "safety": {
+    "first_lock_STOP_injection": "separate non-scoring, 1 attempt, log if late",
+    "short_clock": "H3 and H5 350ms internal / 500ms external, including protocol fence",
+    "primary_STOP": "on depth 3, 1500ms external",
+    "turn_limit_ms": 20000,
+    "build_cap_s": 240,
+    "stock_seed_cap_s": 180,
+    "screen_cap_s": 300,
+    "technical_failure": "preserve incomplete receipt, stop, no retries or cherry-picked replacement"
+  }
+}

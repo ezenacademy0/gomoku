@@ -1,0 +1,64 @@
+{
+  "base_tree": "4fa323e8b9d04193f994b6a90325d7d33fee9462",
+  "created_utc": "2026-12-12T09:15:51.303733+00:00",
+  "format": "candidate-priors-v1",
+  "official_games": 0,
+  "preflight_only": true,
+  "programs": {
+    "caro-search": {
+      "inputs": {
+        "docs/caro-search.md": "df1ae32a966f2cd8e77e3a84c7f8c1240efe7e621879f41337dd956bddee9710",
+        "openings/caro-search.json": "0c821b101694d7fe94e0e608c6934b289bd13bbed05f5b4ed99509c57aa78ae3",
+        "patches/caro-search.patch": "263a41ac7229c88d5f03f224d58f037dfe4b55cb3c20d3e92f2a17d1e834ac74",
+        "tests/test_caro_search.py": "74914b735ca9c2c78ee1d58c6f4eeac3e43d3eabc8f62d9514c109e638841189",
+        "tools/check_caro_search.py": "d84d0271bdb92c9960ee5f70b91bc62354458b30a5d32c86da5d7680a9ec9154",
+        "tools/check_caro_search_native.py": "c585e29fb9b7377ba102924a13a9216e5eedf8c3e1e55347c9f1fd620067f0eb",
+        "tools/verify_caro_search.py": "31f49e5b38c84b3424906cc18fea063f1f62ac015b103a1f54fef9cc05afa1ed"
+      },
+      "scope": "Caro-specific search on top of root and proof variants. Evaluate terminal exactness, defensive counterexamples, bounds, previous protocol controls."
+    },
+    "commit-vote": {
+      "inputs": {
+        "docs/commit-vote.md": "d8d37d40c4782021f44f76ae133ff43183ae3fbadb85e5fc52f5d5240a2c39db",
+        "patches/commit-vote.patch": "55d16e0030b32ae7745c18351e276b74ec3b349232878912555c93a4125caca0",
+        "tests/commit_vote.cpp": "f9951e842f11b30c6c10c2dcea90bcff757e568f8c09d239b9722fc8e5cb9e34",
+        "tests/test_commit_vote.py": "c0f0c968d7b997b7a9674085fa71eb98b80c0a2ce33ce001d56b6a19dbe22b47",
+        "tools/commit_vote_probe.py": "13821d38fd799b8beef70bc87f1bfa4c4b9816104bd626056c6aeddff90cfe64"
+      },
+      "scope": "Same search, two counterfactual votes; fixed development v3 across Standard and Freestyle, four starts x 2 and 9 workers x 3 node caps plus one short wall clock. No efficacy or adoption criterion."
+    },
+    "fast-threat": {
+      "inputs": {
+        "docs/fast-threat.md": "ea8e5d410022970ee04cf59c2c193793b10be0dea7dde0e3f726a01cd0357f30",
+        "patches/fast-threat.patch": "dcebfe4f316e9b5a2bb0796ffdfe7ed8af7e6e2509331c068882a1bb4482716b",
+        "tests/fast_threat_stream.py": "5de145bc67cb9b22ad57086bdab6d7dbc8dcb86c529e9c556420a4fa259757e3",
+        "tests/verify_fast_threat.cpp": "5f385e7e6ff71255b5f8ba43817a3467dcbbc2925c86beea5a02620687466749",
+        "tests/verify_fast_threat_protocol.py": "4a6904f1878457553d08f2b163ed1091272bf525bd85c11350842640ee6fa66a"
+      },
+      "scope": "7-ply Standard/Freestyle attacking solver; 48 generated boards, independent first-response and control checks; 384-board cost study. Not part of RC1."
+    },
+    "lab2-d1": {
+      "inputs": {
+        "docs/lab2-d1.md": "66e55d7bfa0a477ee30f88d66109aa5f3d474cb18fa9220379befbf9d8806017",
+        "tests/test_lab2_d1.py": "f09380b1f03dc90d6aab28419ef48e6905033dc08161c50396d4289b975e0a66",
+        "tools/lab2_d1.py": "8dcf89b260029f5558309c570ceefdd35dbf09f79829a5b055ee3db469d7d761"
+      },
+      "scope": "Protocol/code only. A new, separate seed receipt is required before any stock screening. Never pool with B, F1, or R1."
+    },
+    "swap2-reply-v2": {
+      "inputs": {
+        "analysis/swap2-reply-v2/registration/SHA256SUMS": "7de7059bac9e17efc6dedf2bd5d6cfecb5c3066a1341d1f23da6fca0cd0fc664",
+        "analysis/swap2-reply-v2/registration/plan.json": "901a0b55f3f137d741036c7193d897a6cf18330c41ebafef781135058c766a8a",
+        "docs/swap2-reply-v2.md": "ca1fa9ab34a33d9dcd80a0b0045824c3fa8da425fc01ac1b27daa8a46600c339",
+        "patches/swap2-reply-v2.patch": "2b20e6e1e17c124aaec37c0052893ea65f232db9675b03176350cc663a183e84",
+        "tests/swap2_reply2_synthetic.cpp": "9e2dae2a75ead4c5c422542758c839f14c8f64c1c9c77299c4dd9d4680c28970",
+        "tests/test_swap2_reply2.py": "898188317a2d957e36c543bfd291c698b382255379a1545c696163d2709fa30a",
+        "tools/check_swap2_reply2.py": "fe8fd7ca16cabba3d7fba9aafce2c221e7e4b526c688b013f1c3a8f4caa632f1",
+        "tools/swap2_reply2_policy.py": "b4f0c497a8baa483d4b9cc4465f0dca9b1aa39ae2a65aa4b8dca5a997c557abc",
+        "tools/verify_swap2_reply2.py": "2e65142f3c9821ba3f7185f5005176a0cd6e3d0c611b43a73964622615ee9080"
+      },
+      "scope": "First freeze the plan. Separate stock-only preparation and executable pins must precede candidate probes. No forcing final colors."
+    }
+  },
+  "qualification": false
+}
