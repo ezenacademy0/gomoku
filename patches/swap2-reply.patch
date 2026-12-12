@@ -1,0 +1,475 @@
+diff --git a/Rapfi/core/version.cpp b/Rapfi/core/version.cpp
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -124,7 +124,7 @@
+ {
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1\", ";
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Swap2Reply-v1\", ";
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+     return ss.str();
+diff --git a/Rapfi/search/swap2reply.h b/Rapfi/search/swap2reply.h
+new file mode 100644
+--- /dev/null
++++ b/Rapfi/search/swap2reply.h
+@@ -0,0 +1,107 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Optional one-probe Swap2 response policy for the Rapfi/Gomoku-Lab 1 base.
++#pragma once
++
++#include "../core/pos.h"
++#include "../core/types.h"
++
++#include <algorithm>
++#include <array>
++#include <cstddef>
++#include <cstdlib>
++
++namespace Search::Swap2Reply {
++
++struct Sample
++{
++    int depth = 0;
++    int score = 0;       // White-to-move POV at both 3 and 5 stones.
++    Pos white = Pos::NONE;
++    Pos black = Pos::NONE;
++};
++
++using Window = std::array<Sample, 4>;
++
++inline void append(Window &w, Sample sample)
++{
++    for (std::size_t i = 1; i < w.size(); ++i)
++        w[i - 1] = w[i];
++    w.back() = sample;
++}
++
++// Never mix roots from incomplete iterations, gaps, or search sentinels.
++// The first search iteration in this profile is D2.
++inline bool complete(const Window &w, int depth)
++{
++    if (depth < 5)
++        return false;
++    for (int i = 0; i < 4; ++i) {
++        if (w[i].depth != depth - 3 + i || !w[i].white.isInBoard(15, 15)
++            || w[i].score <= -VALUE_MATE_IN_MAX_PLY || w[i].score >= VALUE_MATE_IN_MAX_PLY)
++            return false;
++    }
++    return true;
++}
++
++struct Plan
++{
++    bool   swap;
++    int    directFloor;
++    Sample probe;  // depth==0 means no probe
++};
++
++// Called only with four complete principal variations. We do not transform
++// or canonicalize coordinates: the board, its edges, and W4/B5 order matter.
++inline Plan choose(const Window &w, int ply)
++{
++    int low = w.back().score, high = low, positive = 0, negative = 0;
++    bool sameWhite = true;
++    for (const auto &s : w) {
++        low       = std::min(low, s.score);
++        high      = std::max(high, s.score);
++        positive += s.score > 0;
++        negative += s.score < 0;
++        sameWhite &= s.white == w.back().white;
++    }
++
++    // Keep means commit to a particular White move; Swap does not. Only
++    // overrule the newest sign with BOTH a strict vote and a better floor.
++    // If older best moves differ, low is an optimistic bound on the floor
++    // of any one fixed White choice, not a claim that its value is known.
++    Plan p {w.back().score < 0, std::max(low, -high), {}};
++    if (negative >= 3 && -high > low)
++        p.swap = true;
++    else if (positive >= 3 && low > -high && sameWhite)
++        p.swap = false;
++
++    // A perfectly valued color choice earns |v|; a pair instead hands the
++    // opponent that choice and earns -|q|. Consider this only under disagreement.
++    if (ply == 3 && w.back().depth >= 7 && low < 0 && high > 0) {
++        for (const auto &s : w) {
++            // One ordered pair from an actual PV, closest to zero. On equal
++            // absolute score prefer the more recently completed iteration.
++            if (s.black.isInBoard(15, 15) && s.black != s.white
++                && (!p.probe.depth || std::abs(s.score) <= std::abs(p.probe.score)))
++                p.probe = s;
++        }
++    }
++    return p;
++}
++
++inline int pairFloor(const Window &w)
++{
++    int floor = 0;
++    for (const auto &s : w)
++        floor = std::min(floor, -std::abs(s.score));
++    return floor;
++}
++
++inline bool preferPair(const Plan &p, const Window &afterPair, int directDepth)
++{
++    // Same nominal horizon: H3+D and H5+(D-2). Extensions and reductions
++    // can still differ; this is an empirical comparison, not a proof.
++    return p.probe.depth && complete(afterPair, directDepth - 2)
++           && pairFloor(afterPair) > p.directFloor;
++}
++
++}  // namespace Search::Swap2Reply
+diff --git a/Rapfi/search/searchcommon.h b/Rapfi/search/searchcommon.h
+--- a/Rapfi/search/searchcommon.h
++++ b/Rapfi/search/searchcommon.h
+@@ -132,6 +132,8 @@
+     /// YXPRO/YXLONGPRO only: minimum Chebyshev distance of B3 (the third
+     /// ply) from the center, including hypothetical replies to White's W2.
+     uint8_t proThirdDistance = 0;
++    /// Capture complete main-thread iterations only for the optional Swap2 receiver.
++    bool trackSwap2Reply = false;
+ 
+     // Time control
+     Time     turnTime   = 0;
+diff --git a/Rapfi/search/ab/searcher.h b/Rapfi/search/ab/searcher.h
+--- a/Rapfi/search/ab/searcher.h
++++ b/Rapfi/search/ab/searcher.h
+@@ -23,6 +23,7 @@
+ #include "../searcher.h"
+ #include "../searchoutput.h"
+ #include "../searchthread.h"
++#include "../swap2reply.h"
+ #include "../timecontrol.h"
+ #include "history.h"
+ 
+@@ -43,6 +44,8 @@
+ 
+     MainHistory        mainHistory;         /// Heuristic history table
+     CounterMoveHistory counterMoveHistory;  /// Counter move history table
++    Swap2Reply::Window swap2Window {};       /// Complete Swap2 iterations, oldest first
++    bool               swap2StableRoot = false;  // Final move came from this complete window
+ 
+     ~ABSearchData() = default;
+ 
+diff --git a/Rapfi/search/ab/search.cpp b/Rapfi/search/ab/search.cpp
+--- a/Rapfi/search/ab/search.cpp
++++ b/Rapfi/search/ab/search.cpp
+@@ -266,6 +266,8 @@
+     pvIdx           = 0;
+     rootDepth       = 0;
+     completedDepth  = 0;
++    swap2Window     = {};
++    swap2StableRoot = false;
+     bestMoveChanges = 0;
+     singularRoot    = false;
+     mainHistory.init(0);
+@@ -362,6 +364,15 @@
+         }
+     }
+ 
++    // Partial or dissenting worker scores cannot justify a change of color.
++    if (opts.trackSwap2Reply) {
++        auto *data = th.searchDataAs<ABSearchData>();
++        const auto &last = data->swap2Window.back();
++        data->swap2StableRoot = bestThread == &th && last.depth > 0
++                                && int(th.rootMoves[0].value) == last.score
++                                && th.rootMoves[0].pv[0] == last.white;
++    }
++
+     // Output search statistic information
+     ctx.printer.printSearchEnds(th,
+                                 ctx.timectl,
+@@ -446,6 +457,14 @@
+ 
+         // If search is complete, update completed depth.
+         if (!th.engine.isTerminating()) {
++            if (mainThread && options.trackSwap2Reply) {
++                const auto &root = th.rootMoves[0];
++                Swap2Reply::append(sd.swap2Window,
++                                   {sd.rootDepth,
++                                    int(root.value),
++                                    root.pv.empty() ? Pos::NONE : root.pv[0],
++                                    root.pv.size() > 1 ? root.pv[1] : Pos::NONE});
++            }
+             sd.completedDepth = sd.rootDepth;
+         }
+ 
+diff --git a/Rapfi/command/gomocup.cpp b/Rapfi/command/gomocup.cpp
+--- a/Rapfi/command/gomocup.cpp
++++ b/Rapfi/command/gomocup.cpp
+@@ -64,6 +64,8 @@
+ bool                          GUIMode   = false;
+ std::atomic_bool              thinking  = false;
+ std::atomic_bool              exiting   = false;
++bool                          replyEnabled = false;
++std::atomic_bool              cancelReply = false;
+ std::optional<CandidateRange> candRange = std::nullopt;
+ 
+ void sendActionAndUpdateBoard(ActionType action, Pos bestMove)
+@@ -341,6 +343,15 @@
+         std::cin >> val;
+         Database::DatabaseCfg.search.readonlyMode = val == 1;
+     }
++    else if (token == "SWAP2_REPLY") {
++        std::getline(std::cin, str);
++        std::istringstream arg(str);
++        std::string extra;
++        if (!(arg >> val) || (arg >> extra) || (val != 0 && val != 1))
++            ERRORL("Swap2 reply expects 0 or 1.");
++        else
++            replyEnabled = val == 1;
++    }
+     else if (token == "SWAPABLE") {
+         std::cin >> val;
+         options.swapable = val == 1;
+@@ -722,8 +733,238 @@
+     options.proThirdDistance = 0;
+ }
+ 
++namespace {
++namespace Response = Search::Swap2Reply;
++
++struct ReplyState
++{
++    Time           started;
++    Time           reserve;
++    int            depth = 0;
++    Pos            white = Pos::NONE;
++    Response::Plan plan {true, 0, {}};
++
++    Time left() const { return options.turnTime - (now() - started); }
++    bool timed() const { return options.timeLimit; }
++    bool detail() const { return options.infoMode & Search::SearchOptions::INFO_DETAIL; }
++};
++
++int replyIndex(Pos p)
++{
++    return board->isInBoard(p) ? 15 * p.y() + p.x() : -1;
++}
++
++void printReplyWindow(const char *tag, int depth, const Response::Window &window)
++{
++    std::ostringstream text;
++    text << tag << ' ' << depth;
++    for (const auto &s : window)
++        text << ' ' << s.score << ' ' << replyIndex(s.white) << ' ' << replyIndex(s.black);
++    MESSAGEL(text.str());
++}
++
++bool freeReply(Pos p)
++{
++    return board->isInBoard(p) && board->isLegal(p);
++}
++
++// Commit exactly one answer to the protocol board. No hypothetical move is
++// ever installed on it before this function. A stopped probe cannot commit.
++void finishReply(const ReplyState &state, bool extend, const char *why)
++{
++    const auto &pair = state.plan.probe;
++    if (cancelReply || exiting) {
++        extend = false;
++        why    = "stopped";
++    }
++    if (state.detail())
++        MESSAGEL("SWAP2_REPLY " << board->ply() << " " << why << " "
++                  << (extend ? "offer" : state.plan.swap ? "swap" : "keep"));
++    if (extend) {
++        board->move(options.rule, pair.white);
++        board->move(options.rule, pair.black);
++        auto show = [](Pos p) { return CoordText {p, board->size(), Config::GeneralCfg.ioCoordMode}; };
++        std::cout << show(pair.white) << ' ' << show(pair.black) << std::endl;
++    }
++    else
++        sendActionAndUpdateBoard(state.plan.swap ? ActionType::Swap : ActionType::Move,
++                                 state.white);
++    thinking = false;
++}
++
++void considerPair(ReplyState state)
++{
++    auto *sd = Search::Engine.main()->searchDataAs<Search::AB::ABSearchData>();
++    const auto &ctx = Search::Engine.ctx;
++    state.depth = sd->completedDepth;
++    state.white = ctx.bestMove;
++    state.plan.swap = ctx.resultAction == ActionType::Swap || !freeReply(state.white);
++    const auto w = sd->swap2Window;
++    if (state.detail())
++        printReplyWindow("SWAP2_DIRECT", state.depth, w);
++
++    // Never replace a stronger worker's different PV or a tactical result.
++    if (cancelReply || exiting || !sd->swap2StableRoot || !Response::complete(w, state.depth)
++        || w.back().white != state.white || (w.back().score < 0) != state.plan.swap)
++        return finishReply(state, false, "native");
++    state.plan = Response::choose(w, board->ply());
++    const auto pair = state.plan.probe;
++    if (!pair.depth || !freeReply(pair.white) || !freeReply(pair.black) || pair.white == pair.black)
++        return finishReply(state, false, "direct");
++    if (state.timed() && state.left() <= 2 * state.reserve + 40)
++        return finishReply(state, false, "clock");
++
++    // A single scratch position. These are normal unrestricted Alpha-Beta
++    // roots, never balance-mode keys or artificial walls. Clear on both sides
++    // of the probe so it can neither read nor leave an adjudication shortcut.
++    auto scratch = std::make_unique<Board>(*board, nullptr);
++    scratch->move(options.rule, pair.white);
++    scratch->move(options.rule, pair.black);
++    Search::Engine.clear(true);
++    auto trial                 = options;
++    trial.trackSwap2Reply      = true;
++    trial.swapable             = false;
++    trial.disableOpeningQuery  = true;
++    trial.infoMode             = Search::SearchOptions::INFO_NONE;
++    trial.maxDepth             = state.depth - 2;
++    if (state.timed()) {
++        Time remaining = state.left() - state.reserve;
++        if (remaining < 40)
++            return finishReply(state, false, "clock");
++        trial.setTimeControl(remaining, 0);
++    }
++    if (state.detail())
++        MESSAGEL("SWAP2_PROBE " << trial.maxDepth << " " << replyIndex(pair.white) << " "
++                  << replyIndex(pair.black) << " " << trial.turnTime);
++    if (cancelReply || exiting)
++        return finishReply(state, false, "stopped");
++
++    // startThinking synchronously copies scratch to the main thread. Its
++    // completion is a tail task, not a second independent turn or pool.
++    Search::Engine.startThinking(*scratch, trial, false, [state]() {
++#ifdef MULTI_THREADING
++        std::lock_guard<std::mutex> lock(protocolMutex);
++#endif
++        auto *sd = Search::Engine.main()->searchDataAs<Search::AB::ABSearchData>();
++        int observed = sd->completedDepth;
++        const auto q = sd->swap2Window;
++        bool full = sd->swap2StableRoot && observed == state.depth - 2
++                    && Response::complete(q, observed)
++                    && Search::Engine.ctx.bestMove == q.back().white;
++        if (state.detail())
++            printReplyWindow("SWAP2_EXTRA", observed, q);
++        Search::Engine.clear(true);
++        if (state.timed() && state.left() <= 0)
++            return finishReply(state, false, "clock");
++        bool offer = full && Response::preferPair(state.plan, q, state.depth);
++        finishReply(state, offer, !full ? "incomplete" : offer ? "better" : "decline");
++    });
++    // STOP/END can race the nested reset of the engine termination flag.
++    if (cancelReply || exiting)
++        Search::Engine.stopThinking();
++}
++
++void boundedSwap2()
++{
++    Time started = now();
++    std::vector<Pos> stones;
++    int firstTag = -1;
++    bool valid = true, done = false;
++    for (std::string token; std::cin >> token;) {
++        upperInplace(token);
++        if (token == "DONE") {
++            done = true;
++            break;
++        }
++        int x, y, tag = 0;
++        char comma;
++        std::istringstream ss(token);
++        if (stones.size() >= 5 || !(ss >> x >> comma >> y) || comma != ','
++            || (!ss.eof() && (!(ss >> comma >> tag) || comma != ',' || !ss.eof()
++                              || (tag != 1 && tag != 2)))) {
++            valid = false;
++            continue;
++        }
++        Pos p = inputCoordConvert(x, y, board->size(), Config::GeneralCfg.ioCoordMode);
++        if (firstTag < 0)
++            firstTag = tag;
++        if (!board->isInBoard(p) || std::count(stones.begin(), stones.end(), p)
++            || tag != (firstTag && stones.size() % 2 ? 3 - firstTag : firstTag))
++            valid = false;
++        stones.push_back(p);
++    }
++    if (!done || !valid || !(stones.empty() || stones.size() == 3 || stones.size() == 5)) {
++        ERRORL("Swap2 needs 0, 3 or 5 distinct chronological stones.");
++        return;
++    }
++    if (board->size() != 15 || options.rule.rule != STANDARD) {
++        ERRORL("Swap2 reply needs 15x15 Standard (INFO rule 1).");
++        return;
++    }
++    auto *ab = dynamic_cast<Search::AB::ABSearcher *>(Search::Engine.searcher());
++    if (!ab || Search::Engine.dbStorage() || !options.blockMoves.empty() || options.pondering
++        || Config::GeneralCfg.reloadConfigEachMove || options.strengthLevel != 100
++        || options.maxNodes || options.matchTime || options.startDepth != 2
++        || options.maxMoves < 225 || options.drawResult != Search::SearchOptions::RES_DRAW
++        || options.maxDepth < 5 || (!options.timeLimit && options.maxDepth > 20)
++        || (options.timeLimit && (options.turnTime < 100 || options.turnTime > 20000))
++        || ab->getMemoryLimit() > 128 * 1024) {
++        ERRORL("Swap2 reply needs bounded unrestricted full-skill AB, <=128 MiB TT.");
++        return;
++    }
++
++    options.rule.opRule = GameRule::SWAP2;
++    options.multiPV = 1;
++    options.balanceMode = Search::SearchOptions::BALANCE_NONE;
++    options.swapable = false;
++    board->newGame(options.rule);
++    for (Pos p : stones)
++        board->move(options.rule, p);
++
++    // Receiver experiment only. Empty board still uses the unranked stock book.
++    if (stones.empty()) {
++        ActionType action;
++        Pos first;
++        if (!Opening::probeOpening(*board, options.rule, action, first) || board->ply() != 3) {
++            ERRORL("Swap2 initial book unavailable.");
++            return;
++        }
++        auto show = [](Pos p) { return CoordText {p, board->size(), Config::GeneralCfg.ioCoordMode}; };
++        std::cout << show(board->getHistoryMove(0)) << ' ' << show(board->getHistoryMove(1))
++                  << ' ' << show(board->getHistoryMove(2)) << std::endl;
++        return;
++    }
++
++    // One original clock from entry, including parser and cache clearing.
++    // Do not reserve any fraction of the normal search for a speculative pair.
++    ReplyState state {started, std::max<Time>(15, Time(ab->getMemoryLimit() / 2048))};
++    auto trial = options;
++    trial.trackSwap2Reply = true;
++    trial.swapable = true;
++    trial.disableOpeningQuery = true;
++    thinking = true;
++    Search::Engine.clear(true);
++    if (state.timed()) {
++        Time remaining = state.left();
++        if (remaining < 40)
++            return finishReply(state, false, "clock");
++        trial.setTimeControl(remaining, 0);
++    }
++    Search::Engine.startThinking(*board, trial, false, [state]() {
++#ifdef MULTI_THREADING
++        std::lock_guard<std::mutex> lock(protocolMutex);
++#endif
++        considerPair(state);
++    });
++}
++}  // namespace
++
+ void swap2board()
+ {
++    if (replyEnabled) {
++        cancelReply = false;
++        return boundedSwap2();
++    }
+     options.rule.opRule = GameRule::SWAP2;
+     getPosition(false);
+ 
+@@ -861,6 +1102,8 @@
+     };
+ 
+     // clang-format off
++    if (cmd == "END" || cmd == "STOP" || cmd == "YXSTOP")
++        cancelReply = true;
+     if (cmd == "END")                          return Search::Engine.stopThinking(), true;
+     else if (cmd == "STOP" || cmd == "YXSTOP") {
+         // Raw stop first for minimal latency mid-search. A stop that races the

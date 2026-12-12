@@ -1,0 +1,296 @@
+--- /dev/null
++++ b/Rapfi/command/caroproof.h
+@@ -0,0 +1,195 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Gomoku Lab, 2026-12-12. See docs/caro-proof.md.
++#pragma once
++
++#include "caroguard.h"
++#include <algorithm>
++#include <string>
++
++namespace Command::CaroGuard {
++
++// A proof-only Caro search. Neither the Standard PV nor its evaluations or
++// hash entries serve as evidence. Unproved positions keep the v1 selection.
++class Prover
++{
++public:
++    static constexpr int MaxPly  = 9;
++    static constexpr int MaxWork = 160;
++
++    struct Result
++    {
++        Choice      choice;
++        int         work = 0, plies = 0;
++        const char *status = "open";
++        std::string proof = "null";
++    };
++
++private:
++    struct Certificate
++    {
++        int         first = -1, plies = 0;
++        std::string tree;
++    };
++
++    int  used = 0, bound;
++    bool aborted = false;
++
++    explicit Prover(int limit) : bound(limit) {}
++
++    // Deterministic work units: one attacker node or one candidate expansion.
++    bool charge()
++    {
++        if (used == bound) {
++            aborted = true;
++            return false;
++        }
++        ++used;
++        return true;
++    }
++
++    static std::string encode(int first, const std::string &children = {})
++    {
++        return "[" + std::to_string(first) + ",[" + children + "]]";
++    }
++
++    // No immediate win exists. Any new winning line must use the chosen
++    // stone and a second empty point, so enumerate every 3+2 window. This
++    // is only an ordering/filtering optimization: recheck threats by rays.
++    static Mask starts(const Position &pos)
++    {
++        Mask seed;
++        const int us = pos.side();
++        for (int p = 0; p < Cells; ++p) {
++            for (const auto &axis : Axes) {
++                auto step = [&](int k) {
++                    return Position::at(p % Size + k * axis[0], p / Size + k * axis[1]);
++                };
++                if (step(4) < 0)
++                    continue;
++                int l = pos.occupant(step(-1)), r = pos.occupant(step(5));
++                if (l == us || r == us || (l == 3 - us && r == 3 - us))
++                    continue;
++                int gaps[2] {}, n = 0;
++                for (int k = 0; k < 5; ++k) {
++                    int q = step(k);
++                    if (pos.stones[q] == us)
++                        continue;
++                    if (pos.stones[q] || n == 2) {
++                        n = -1;
++                        break;
++                    }
++                    gaps[n++] = q;
++                }
++                if (n == 2)
++                    seed.set(gaps[0]).set(gaps[1]);
++            }
++        }
++        return seed;
++    }
++
++    // OR over attack moves. The same player is to move at every invocation.
++    Certificate prove(const Position &pos, int left, int prefer)
++    {
++        if (!charge())
++            return {};
++        const int us = pos.side(), them = 3 - us;
++        auto now = pos.threats(us);
++        if (now.gaps.any()) {
++            int first = Position::pick(now.gaps, prefer);
++            return {first, 1, encode(first)};
++        }
++        if (left < 3 || Cells - pos.ply < 3 || pos.ply / 2 < 3)
++            return {};
++
++        // An attacking stone cannot create a new opponent completion in
++        // exact-five Caro. Still check the opponent's whole board after play.
++        Mask moves = starts(pos) & pos.threats(them).replies;
++        while (moves.any()) {
++            if (!charge())
++                return {};
++            int a = Position::pick(moves, prefer);
++            moves.reset(a);
++            Position after = pos;
++            if (!after.append(a) || after.threats(them).gaps.any())
++                continue;
++            auto check = after.threats(us);
++            if (!check.gaps.any())
++                continue;
++
++            // AND over all moves neutralizing every winning line. A defender
++            // outside this intersection loses on the very next move. This
++            // includes the non-obvious defense of closing a line's other end.
++            if (check.replies.none())
++                return {a, 3, encode(a)};
++            if (left < 5)
++                continue;
++
++            int         plies = 3;
++            bool        all = true;
++            std::string children;
++            for (int b = 0; b < Cells; ++b) {
++                if (!check.replies[b])
++                    continue;
++                Position child = after;
++                if (!child.append(b)) {
++                    all = false;  // Never skip an inconsistent branch.
++                    break;
++                }
++                auto sub = prove(child, left - 2, Cells / 2);
++                if (aborted)
++                    return {};
++                if (sub.first < 0) {
++                    all = false;
++                    break;
++                }
++                if (!children.empty())
++                    children += ',';
++                children += "[" + std::to_string(b) + "," + sub.tree + "]";
++                plies = std::max(plies, sub.plies + 2);
++            }
++            if (all && !children.empty())
++                return {a, plies, encode(a, children)};
++        }
++        return {};
++    }
++
++public:
++    static Result solve(Position pos, int raw, int depth = MaxPly, int limit = MaxWork)
++    {
++        Result result;
++        if (depth < 3 || depth > MaxPly || depth % 2 == 0 || limit < 0 || limit > MaxWork)
++            return result;
++        result.choice = pos.decide(raw);
++        if (result.choice.point < 0)
++            return result;
++        const std::string reason = result.choice.reason;
++        if (result.choice.wins || reason == "forced-win-in-three") {
++            result.plies  = result.choice.wins ? 1 : 3;
++            result.status = "proved";
++            result.proof  = encode(result.choice.point);
++            return result;
++        }
++        if (reason == "no-parry")
++            return result;
++
++        Prover solver(limit);
++        for (int horizon = 5; horizon <= depth; horizon += 2) {
++            auto cert = solver.prove(pos, horizon, result.choice.point);
++            result.work = solver.used;
++            if (solver.aborted) {
++                result.status = "limit";
++                break;
++            }
++            if (cert.first >= 0) {
++                result.choice = {cert.first, "forced-vcf", false};
++                result.plies  = cert.plies;
++                result.status = "proved";
++                result.proof  = cert.tree;
++                break;
++            }
++        }
++        return result;
++    }
++};
++
++}  // namespace Command::CaroGuard
+--- a/Rapfi/command/caroguard.h
++++ b/Rapfi/command/caroguard.h
+@@ -27,6 +27,7 @@
+ 
+ class Position
+ {
++    friend class Prover;
+     // This small private board uses 0 = empty, 1 = Black and 2 = White.
+     std::array<int, Cells> stones {};
+     int                    ply = 0;
+--- a/Rapfi/command/gomocup.cpp
++++ b/Rapfi/command/gomocup.cpp
+@@ -32,7 +32,7 @@
+ #include "../search/searcher.h"
+ #include "../search/searchthread.h"
+ #include "../tuning/tunemap.h"
+-#include "caroguard.h"
++#include "caroproof.h"
+ #include "command.h"
+ #include "dbcommand.h"
+ 
+@@ -726,6 +726,7 @@
+ 
+ /// The Standard principal variation and value describe the proposal only.
+ /// Commit exactly one corrected move, under the normal protocol callback lock.
++template <bool UseProof>
+ void sendCaroAction(ActionType action, Pos raw)
+ {
+     if (action != ActionType::Move || !board->isInBoard(raw) || !board->isLegal(raw)) {
+@@ -741,7 +742,13 @@
+             return;
+         }
+     }
+-    auto pick = position.decide(raw.y() * CaroGuard::Size + raw.x());
++    const int index = raw.y() * CaroGuard::Size + raw.x();
++    CaroGuard::Prover::Result result;
++    if constexpr (UseProof)
++        result = CaroGuard::Prover::solve(position, index);
++    else
++        result.choice = position.decide(index);
++    auto pick = result.choice;
+     if (pick.point < 0 || pick.point >= CaroGuard::Cells) {
+         ERRORL("YXCARO: invalid root decision.");
+         return;
+@@ -751,12 +758,21 @@
+         ERRORL("YXCARO: occupied root decision.");
+         return;
+     }
+-    MESSAGEL("CARO root-v1 standard " << raw.x() << ',' << raw.y() << ' ' << pick.reason
+-                                     << ' ' << (pick.wins ? 1 : 0));
++    if constexpr (UseProof) {
++        MESSAGEL("CARO proof-v2 standard " << raw.x() << ',' << raw.y() << " " << pick.reason
++                                         << " " << (pick.wins ? 1 : 0) << " " << result.work
++                                         << " " << result.plies << " " << result.status
++                                         << " " << result.proof);
++    }
++    else {
++        MESSAGEL("CARO root-v1 standard " << raw.x() << "," << raw.y() << " " << pick.reason
++                                         << " " << (pick.wins ? 1 : 0));
++    }
+     sendActionAndUpdateBoard(ActionType::Move, selected);
+ }
+ 
+ /// One request, not a persistent rule switch. Read through DONE even on error.
++template <bool UseProof>
+ void caroRoot()
+ {
+     std::vector<int> history;
+@@ -781,7 +797,7 @@
+     for (int p : history)
+         board->move(options.rule, Pos(p % CaroGuard::Size, p / CaroGuard::Size));
+ 
+-    think<sendCaroAction>(*board);
++    think<sendCaroAction<UseProof>>(*board);
+ }
+ 
+ void swap2board()
+@@ -1000,7 +1016,8 @@
+     else if (cmd == "YXSEARCHDEFEND")      CheckBoardOK(searchDefend);
+     else if (cmd == "YXDBSPLIT")           CheckBoardOK([] { auto ctx = dbCommandContext(); splitDatabase(ctx); });
+     else if (cmd == "YXDBMERGE")           CheckBoardOK([] { auto ctx = dbCommandContext(); mergeDatabase(ctx); });
+-    else if (cmd == "YXCARO")              caroRoot();
++    else if (cmd == "YXCARO")              caroRoot<false>();
++    else if (cmd == "YXCAROPROOF")         caroRoot<true>();
+     else if (cmd == "YXPRO")               CheckBoardOK([] { proOpening(3); });
+     else if (cmd == "YXLONGPRO")           CheckBoardOK([] { proOpening(4); });
+     else if (cmd == "SWAP2BOARD")          CheckBoardOK(swap2board);
+--- a/Rapfi/core/version.cpp
++++ b/Rapfi/core/version.cpp
+@@ -124,7 +124,7 @@
+ {
+     std::stringstream ss;
+     ss << "name=\"Rapfi\", ";
+-    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Caro-root-v1\", ";
++    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1 Caro-proof-v2\", ";
+     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
+     ss << "country=\"China\"";
+     return ss.str();

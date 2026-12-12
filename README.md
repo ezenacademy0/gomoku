@@ -46,3 +46,5 @@ Linux와 Python 3.11 이상에서 `python3 -B tools/verify_rapfi.py benchmarks/s
 [표준룰 강제승 증명](docs/standard-proof.md)은 한 국면의 백 승착을 3초 제한에서 여덟 방향 모두 찾았습니다. 짧은 제한에서 퇴행한 방향도 있어 선택 패치로 남겼습니다. [Caro 엔진 실험](docs/caro-root.md)은 13개 국면 중 4개 착수를 교정했지만 깊은 탐색은 여전히 표준룰입니다.
 
 [일반 렌주 R1 매치 조건](analysis/renju-r1/match-registration.md)은 수정 전 엔진으로 608개를 검사하고 5개를 선별한 뒤 고정했습니다. [국면 선별과 모델 확인](analysis/renju-r1/audit.md)은 개량판 상대 승패가 아닙니다.
+
+[규칙별 추가 실험](docs/experiments.md#선택적으로-검증한-규칙별-실험): [Caro 연속 사 검증](docs/caro-proof.md)은 22개 중 4개 국면에서 강제승을 확인했습니다. [합성 종반 C1](analysis/tail-challenge/c1/README.md)은 양쪽 모두 24개 정답, Swap2 응답 실험은 64개 모두 선택이 같았습니다. 셋 다 실전 승률은 아닙니다.

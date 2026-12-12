@@ -1,0 +1,12 @@
+Swap2 reply synthetic decision checks passed.
+test_decisions (__main__.Cases.test_decisions) ... ok
+test_geometric_distinctions (__main__.Cases.test_geometric_distinctions) ... ok
+test_offer (__main__.Cases.test_offer) ... ok
+test_ownership (__main__.Cases.test_ownership) ... ok
+test_receipt_replay_and_mutations (__main__.Cases.test_receipt_replay_and_mutations) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.078s
+
+OK
+{"by_depth":{"13":{"better":0,"equal":64,"mean_delta":0.0,"net":0,"worse":0},"14":{"better":0,"equal":64,"mean_delta":0.0,"net":0,"worse":0}},"changed":0,"coverage":128,"games":0,"kinds":["keep","swap"],"paired":64,"positive_screen":false,"probes":0,"qualification":false,"sha256":"20d528c48647e0798b787d75c8886f5534d35fbda36981c52df6d22484433416","t":"result"}

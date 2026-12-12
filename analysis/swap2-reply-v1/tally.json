@@ -1,0 +1,86 @@
+{
+  "action_counts": {
+    "H3:black->black": 17,
+    "H3:white->white": 31,
+    "H5:black->black": 6,
+    "H5:white->white": 10
+  },
+  "changes": [],
+  "coverage": 128,
+  "coverage_probe_count": 6,
+  "elapsed_diagnostic_only": {
+    "base": {
+      "max_ms": 190.844,
+      "median_ms": 161.577
+    },
+    "off": {
+      "max_ms": 190.358,
+      "median_ms": 162.1
+    },
+    "on": {
+      "max_ms": 206.502,
+      "median_ms": 161.429
+    }
+  },
+  "games": 0,
+  "grades": {
+    "13": {
+      "better": 0,
+      "equal": 64,
+      "mean_delta": 0.0,
+      "net": 0,
+      "worse": 0
+    },
+    "14": {
+      "better": 0,
+      "equal": 64,
+      "mean_delta": 0.0,
+      "net": 0,
+      "worse": 0
+    }
+  },
+  "handoffs": [
+    {
+      "action": "keep",
+      "actor": "second_seat",
+      "continued_from_retained_board": "TURN 8,8",
+      "final_color": "white",
+      "index": 0,
+      "initial_stones": 3,
+      "opponent_answer": "8,8",
+      "stream": "paired"
+    },
+    {
+      "action": "swap",
+      "actor": "second_seat",
+      "continued_from_retained_board": "TURN 4,6",
+      "final_color": "black",
+      "index": 1,
+      "initial_stones": 3,
+      "opponent_answer": "4,6",
+      "stream": "paired"
+    },
+    {
+      "action": "keep",
+      "actor": "first_seat",
+      "continued_from_retained_board": "TURN 10,10",
+      "final_color": "white",
+      "index": 48,
+      "initial_stones": 5,
+      "opponent_answer": "10,10",
+      "stream": "paired"
+    }
+  ],
+  "native_book_draws_checked_separately": 1,
+  "paired": 64,
+  "paired_book_prefixes": 0,
+  "paired_probe_count": 0,
+  "positive_screen": false,
+  "qualification": false,
+  "receipt_sha256": "20d528c48647e0798b787d75c8886f5534d35fbda36981c52df6d22484433416",
+  "smoke_ms": [
+    474.221,
+    473.467
+  ],
+  "stop_ms": 9.34
+}

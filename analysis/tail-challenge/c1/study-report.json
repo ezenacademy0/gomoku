@@ -1,0 +1,770 @@
+{
+  "acceptance": false,
+  "execution_attested": false,
+  "games": 0,
+  "journal_sha256": "32c95cfd4e03f97829aaf247c2f7e4d1653a5cd6c9bffd0d77dc7d8a48121d03",
+  "physical_boards": 22,
+  "program_calls": 48,
+  "records": {
+    "freestyle-chain7-1-freestyle": {
+      "baseline": {
+        "distance": 7,
+        "elapsed_ns": 10429726,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          8,
+          5
+        ]
+      },
+      "best": 7,
+      "candidate": {
+        "distance": 7,
+        "elapsed_ns": 2168710,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          8,
+          5
+        ]
+      },
+      "geometry": "3191c3b8343f11f2aca6ed11332f334ceb9c2e6e7c970b5a7b5c5a8188bacadf",
+      "kind": "chain7",
+      "rule": "freestyle",
+      "side": 1
+    },
+    "freestyle-chain7-2-freestyle": {
+      "baseline": {
+        "distance": 7,
+        "elapsed_ns": 10311937,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          8,
+          6
+        ]
+      },
+      "best": 7,
+      "candidate": {
+        "distance": 7,
+        "elapsed_ns": 3511111,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          8,
+          6
+        ]
+      },
+      "geometry": "1a88829677bbb0e1bbe2d52c3119bfb7b091fbf3c79a446260789f852946ffd9",
+      "kind": "chain7",
+      "rule": "freestyle",
+      "side": 2
+    },
+    "freestyle-check9-1-freestyle": {
+      "baseline": {
+        "distance": 9,
+        "elapsed_ns": 7846409,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          3,
+          4
+        ]
+      },
+      "best": 9,
+      "candidate": {
+        "distance": 9,
+        "elapsed_ns": 1561893,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          3,
+          4
+        ]
+      },
+      "geometry": "92f434739c897d18a0d5d994e4421cb69a9b97f49fb45f398d7f203f156a78a1",
+      "kind": "check9",
+      "rule": "freestyle",
+      "side": 1
+    },
+    "freestyle-check9-2-freestyle": {
+      "baseline": {
+        "distance": 9,
+        "elapsed_ns": 8916206,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          10,
+          3
+        ]
+      },
+      "best": 9,
+      "candidate": {
+        "distance": 9,
+        "elapsed_ns": 1926023,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          10,
+          3
+        ]
+      },
+      "geometry": "afddac35d1a2a5b86cfb352ae61fd3dcbfbb50197bc287102615847e65933354",
+      "kind": "check9",
+      "rule": "freestyle",
+      "side": 2
+    },
+    "freestyle-delay-1-freestyle": {
+      "baseline": {
+        "distance": -6,
+        "elapsed_ns": 3051696,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          4,
+          4
+        ]
+      },
+      "best": -6,
+      "candidate": {
+        "distance": -6,
+        "elapsed_ns": 3682189,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          4,
+          4
+        ]
+      },
+      "geometry": "10c2fb1c1d2aa42eaef716e00df4fbdfbbcf7eab9b31523316c6f01756304537",
+      "kind": "delay",
+      "rule": "freestyle",
+      "side": 1
+    },
+    "freestyle-delay-2-freestyle": {
+      "baseline": {
+        "distance": -6,
+        "elapsed_ns": 3211518,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          4,
+          10
+        ]
+      },
+      "best": -6,
+      "candidate": {
+        "distance": -6,
+        "elapsed_ns": 9374570,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          4,
+          10
+        ]
+      },
+      "geometry": "d3aae0c952a6747ca80360539f4d905245aa7fa104ac76f26e255a7c8bfef29e",
+      "kind": "delay",
+      "rule": "freestyle",
+      "side": 2
+    },
+    "freestyle-quiet5-1-freestyle": {
+      "baseline": {
+        "distance": 5,
+        "elapsed_ns": 5496153,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          10,
+          4
+        ]
+      },
+      "best": 5,
+      "candidate": {
+        "distance": 5,
+        "elapsed_ns": 2302202,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          10,
+          4
+        ]
+      },
+      "geometry": "4277615cce3b6c946c372c21885428dc3f2ee9ec8a636573269616ef0b0bcbdb",
+      "kind": "quiet5",
+      "rule": "freestyle",
+      "side": 1
+    },
+    "freestyle-quiet5-2-freestyle": {
+      "baseline": {
+        "distance": 5,
+        "elapsed_ns": 5503375,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          4,
+          10
+        ]
+      },
+      "best": 5,
+      "candidate": {
+        "distance": 5,
+        "elapsed_ns": 3623721,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          4,
+          10
+        ]
+      },
+      "geometry": "797936b4eba38c368bbf81f01fc8457a41b904af3615eb5aba72073058897ae1",
+      "kind": "quiet5",
+      "rule": "freestyle",
+      "side": 2
+    },
+    "freestyle-save-1-freestyle": {
+      "baseline": {
+        "distance": 0,
+        "elapsed_ns": 46659436,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          4,
+          10
+        ]
+      },
+      "best": 0,
+      "candidate": {
+        "distance": 0,
+        "elapsed_ns": 1598037,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          4,
+          10
+        ]
+      },
+      "geometry": "a885d448f8d479c82bcacf6b52cb1c6feb29d8016b6baca7af8577a39a666f43",
+      "kind": "save",
+      "rule": "freestyle",
+      "side": 1
+    },
+    "freestyle-save-2-freestyle": {
+      "baseline": {
+        "distance": 0,
+        "elapsed_ns": 114989471,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          4,
+          4
+        ]
+      },
+      "best": 0,
+      "candidate": {
+        "distance": 0,
+        "elapsed_ns": 1952273,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          4,
+          4
+        ]
+      },
+      "geometry": "cf22b9a330dd50fef556e0839eeeb354b762002cdc7263ff404c7537c87c6d13",
+      "kind": "save",
+      "rule": "freestyle",
+      "side": 2
+    },
+    "paired-edge-1-freestyle": {
+      "baseline": {
+        "distance": 1,
+        "elapsed_ns": 1453328,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          2,
+          0
+        ]
+      },
+      "best": 1,
+      "candidate": {
+        "distance": 1,
+        "elapsed_ns": 1456574,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          2,
+          0
+        ]
+      },
+      "geometry": "5e273030828f3016a5a209398c53823a591b98bedb70dcf6cf7b5ed5c7edc3fd",
+      "kind": "edge",
+      "rule": "freestyle",
+      "side": 1
+    },
+    "paired-edge-1-standard": {
+      "baseline": {
+        "distance": 0,
+        "elapsed_ns": 41188166,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          10,
+          10
+        ]
+      },
+      "best": 0,
+      "candidate": {
+        "distance": 0,
+        "elapsed_ns": 1667763,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          10,
+          10
+        ]
+      },
+      "geometry": "5e273030828f3016a5a209398c53823a591b98bedb70dcf6cf7b5ed5c7edc3fd",
+      "kind": "edge",
+      "rule": "standard",
+      "side": 1
+    },
+    "paired-edge-2-freestyle": {
+      "baseline": {
+        "distance": 1,
+        "elapsed_ns": 1451606,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          12,
+          0
+        ]
+      },
+      "best": 1,
+      "candidate": {
+        "distance": 1,
+        "elapsed_ns": 1437574,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          12,
+          0
+        ]
+      },
+      "geometry": "95c186687c2d75b00ca8dc27762cbdcbe04dc4bc56826a9fbbc9e1d85d118e72",
+      "kind": "edge",
+      "rule": "freestyle",
+      "side": 2
+    },
+    "paired-edge-2-standard": {
+      "baseline": {
+        "distance": 0,
+        "elapsed_ns": 55123339,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          4,
+          10
+        ]
+      },
+      "best": 0,
+      "candidate": {
+        "distance": 0,
+        "elapsed_ns": 1805642,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          4,
+          10
+        ]
+      },
+      "geometry": "95c186687c2d75b00ca8dc27762cbdcbe04dc4bc56826a9fbbc9e1d85d118e72",
+      "kind": "edge",
+      "rule": "standard",
+      "side": 2
+    },
+    "standard-chain7-1-standard": {
+      "baseline": {
+        "distance": 7,
+        "elapsed_ns": 11949554,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          9,
+          8
+        ]
+      },
+      "best": 7,
+      "candidate": {
+        "distance": 7,
+        "elapsed_ns": 2269162,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          8,
+          8
+        ]
+      },
+      "geometry": "e2a6ae9d91c211f41c724e46add25826986e3bbfc05768e14563b1bd448d9801",
+      "kind": "chain7",
+      "rule": "standard",
+      "side": 1
+    },
+    "standard-chain7-2-standard": {
+      "baseline": {
+        "distance": 7,
+        "elapsed_ns": 13722346,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          8,
+          6
+        ]
+      },
+      "best": 7,
+      "candidate": {
+        "distance": 7,
+        "elapsed_ns": 4463141,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          8,
+          5
+        ]
+      },
+      "geometry": "8825339e34a8f36540e03b2257fb8fd7b2c41cce332f2fe6c935d71c3e1f2bfa",
+      "kind": "chain7",
+      "rule": "standard",
+      "side": 2
+    },
+    "standard-check9-1-standard": {
+      "baseline": {
+        "distance": 9,
+        "elapsed_ns": 19918148,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          4,
+          11
+        ]
+      },
+      "best": 9,
+      "candidate": {
+        "distance": 9,
+        "elapsed_ns": 1708204,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          4,
+          11
+        ]
+      },
+      "geometry": "69469532dbd93470eb2297f1f1c9ba477a67c424018a89c23be1044dda4690d6",
+      "kind": "check9",
+      "rule": "standard",
+      "side": 1
+    },
+    "standard-check9-2-standard": {
+      "baseline": {
+        "distance": 9,
+        "elapsed_ns": 11264699,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          10,
+          3
+        ]
+      },
+      "best": 9,
+      "candidate": {
+        "distance": 9,
+        "elapsed_ns": 1971953,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          10,
+          3
+        ]
+      },
+      "geometry": "2499801e9e42d46edbf94b6e57524def607f10f9e3c195d00229de9474a30d89",
+      "kind": "check9",
+      "rule": "standard",
+      "side": 2
+    },
+    "standard-delay-1-standard": {
+      "baseline": {
+        "distance": -6,
+        "elapsed_ns": 2997624,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          10,
+          4
+        ]
+      },
+      "best": -6,
+      "candidate": {
+        "distance": -6,
+        "elapsed_ns": 4434998,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          10,
+          4
+        ]
+      },
+      "geometry": "9792fe7992a23fb8448a4be5fd6b0a6f0e885c99ad298e61ca97ce08a807d6c9",
+      "kind": "delay",
+      "rule": "standard",
+      "side": 1
+    },
+    "standard-delay-2-standard": {
+      "baseline": {
+        "distance": -6,
+        "elapsed_ns": 3450374,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          4,
+          4
+        ]
+      },
+      "best": -6,
+      "candidate": {
+        "distance": -6,
+        "elapsed_ns": 9932434,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          4,
+          4
+        ]
+      },
+      "geometry": "01c92abf6d11a55391491dfb542413d059e35862c0f2de9a092a608f4c2c484b",
+      "kind": "delay",
+      "rule": "standard",
+      "side": 2
+    },
+    "standard-quiet5-1-standard": {
+      "baseline": {
+        "distance": 5,
+        "elapsed_ns": 22991226,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          10,
+          4
+        ]
+      },
+      "best": 5,
+      "candidate": {
+        "distance": 5,
+        "elapsed_ns": 2361633,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          10,
+          4
+        ]
+      },
+      "geometry": "2ea6c0b811c09d3378ca58d4536d7633c3b52755429f9ef4ef84d5fd7cc90353",
+      "kind": "quiet5",
+      "rule": "standard",
+      "side": 1
+    },
+    "standard-quiet5-2-standard": {
+      "baseline": {
+        "distance": 5,
+        "elapsed_ns": 28943464,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          10,
+          4
+        ]
+      },
+      "best": 5,
+      "candidate": {
+        "distance": 5,
+        "elapsed_ns": 3876884,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          10,
+          4
+        ]
+      },
+      "geometry": "39b33068a88e1f06cd4794ecf01c911cf10568ce08159bb109013f70b9b3ac39",
+      "kind": "quiet5",
+      "rule": "standard",
+      "side": 2
+    },
+    "standard-save-1-standard": {
+      "baseline": {
+        "distance": 0,
+        "elapsed_ns": 40615895,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          4,
+          4
+        ]
+      },
+      "best": 0,
+      "candidate": {
+        "distance": 0,
+        "elapsed_ns": 1670657,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          4,
+          4
+        ]
+      },
+      "geometry": "19c344d6c6faa0a9a7fd0fc648b9d9eba8c641be6b2b6cbd8bdab747e9594e81",
+      "kind": "save",
+      "rule": "standard",
+      "side": 1
+    },
+    "standard-save-2-standard": {
+      "baseline": {
+        "distance": 0,
+        "elapsed_ns": 57821259,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": null,
+        "xy": [
+          4,
+          10
+        ]
+      },
+      "best": 0,
+      "candidate": {
+        "distance": 0,
+        "elapsed_ns": 2031002,
+        "optimal_distance": true,
+        "optimal_outcome": true,
+        "oracle_agrees": true,
+        "xy": [
+          4,
+          10
+        ]
+      },
+      "geometry": "063a34b09e7e9198f411ca63fa27b8481ae682c39234c3eec646c8973972ad09",
+      "kind": "save",
+      "rule": "standard",
+      "side": 2
+    }
+  },
+  "rule_cases": 24,
+  "rules": {
+    "freestyle": {
+      "arms": {
+        "baseline": {
+          "max_ms": 114.989471,
+          "median_ms": 6.675,
+          "optimal_distance": 12,
+          "optimal_outcome": 12,
+          "oracle_conflicts": 0,
+          "oracle_markers": 0
+        },
+        "candidate": {
+          "max_ms": 9.37457,
+          "median_ms": 2.06,
+          "optimal_distance": 12,
+          "optimal_outcome": 12,
+          "oracle_conflicts": 0,
+          "oracle_markers": 10
+        }
+      },
+      "cases": 12,
+      "comparisons": {
+        "distance": {
+          "equal": 12
+        },
+        "outcome": {
+          "equal": 12
+        }
+      }
+    },
+    "standard": {
+      "arms": {
+        "baseline": {
+          "max_ms": 57.821259,
+          "median_ms": 21.455,
+          "optimal_distance": 12,
+          "optimal_outcome": 12,
+          "oracle_conflicts": 0,
+          "oracle_markers": 0
+        },
+        "candidate": {
+          "max_ms": 9.932434,
+          "median_ms": 2.15,
+          "optimal_distance": 12,
+          "optimal_outcome": 12,
+          "oracle_conflicts": 0,
+          "oracle_markers": 12
+        }
+      },
+      "cases": 12,
+      "comparisons": {
+        "distance": {
+          "equal": 12
+        },
+        "outcome": {
+          "equal": 12
+        }
+      }
+    }
+  },
+  "scope": "C1-synthetic-decisions-only",
+  "split_sha256": "ec2bf62091fb5600964a94f75362b2edf266f65366d2b5e7085f374941c289af",
+  "study_sha256": "df9609b6af9a6923359c3e1ed9113e216f8b6593fabd0afc8f7cafb3cc3bd4a2"
+}
