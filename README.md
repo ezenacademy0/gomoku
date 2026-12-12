@@ -44,3 +44,5 @@ Linux와 Python 3.11 이상에서 `python3 -B tools/verify_rapfi.py benchmarks/s
 [개국 교섭부터 종국까지 진행한 단축 대국](docs/renju-bridge.md#별도-단축-대국-결과)은 클래식 RIF·Yamaguchi·Soosõrv-8에서 각각 1승 1패, Taraguchi-10에서 1무 1패였습니다. 양쪽에 같은 외부 개국 어댑터를 붙였고 6수까지 서로 다른 수순은 두 가지뿐입니다.
 
 [표준룰 강제승 증명](docs/standard-proof.md)은 한 국면의 백 승착을 3초 제한에서 여덟 방향 모두 찾았습니다. 짧은 제한에서 퇴행한 방향도 있어 선택 패치로 남겼습니다. [Caro 엔진 실험](docs/caro-root.md)은 13개 국면 중 4개 착수를 교정했지만 깊은 탐색은 여전히 표준룰입니다.
+
+[일반 렌주 R1 매치 조건](analysis/renju-r1/match-registration.md)은 수정 전 엔진으로 608개를 검사하고 5개를 선별한 뒤 고정했습니다. [국면 선별과 모델 확인](analysis/renju-r1/audit.md)은 개량판 상대 승패가 아닙니다.

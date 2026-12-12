@@ -1,0 +1,42 @@
+{
+  "arbiters": [
+    "span",
+    "window",
+    "padded-line"
+  ],
+  "black_favored": 3,
+  "black_to_move": 2,
+  "candidate_used": false,
+  "competitive_plies": 0,
+  "counts": {
+    "early": 0,
+    "eligible": 11,
+    "mate": 522,
+    "outside": 75
+  },
+  "cpus": [
+    2
+  ],
+  "excluded_additional": 413,
+  "excluded_prior": 1948,
+  "execution_attested": false,
+  "journal_sha256": "5320c57bc06e14c3e4fb4d10fbfa335d4f0e9d3b046c04ac577ad9644fa93bd9",
+  "max_abs_d13": 198,
+  "min_abs_d13": 76,
+  "openings_sha256": "7c3cdbfc5e4bcee6f69da1de466dbd9e097ecc767e4f89ef936d54b16966142e",
+  "receipt_sha256": "0526319a20df6f2e8e6390ae95d12396e3c64127808fafa19925e8e471287abd",
+  "registration_commit": "73e810b91979c5a677824cd8d5b38423bb7c454f",
+  "registration_sha256": "a9012c5e63cfc3704f79d93da3d676532d6bbc7a230c051dd04f4bd82644126f",
+  "rif_acceptance": false,
+  "scope": "renju-r1-stock-only",
+  "selected": 5,
+  "stock_replay": "consistent",
+  "stock_sha256": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468",
+  "strata": 4,
+  "trials": 608,
+  "verifier_sha256": {
+    "audit_renju_screen.py": "3513e1996d982f82107326631ad68356b2bf036e32af0aef35282d58e9a1acd7",
+    "renju_trace.py": "92f79598921ff0e56797f07c33ce2064574554ffd0256f04d5ccd8c126367210",
+    "verify_renju_match.py": "cc035c90d0984a0a4b47afdff267693537317f4df16b5bae7c25112290ce971a"
+  }
+}

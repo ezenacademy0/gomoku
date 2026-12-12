@@ -1,0 +1,36 @@
+{
+  "also_read": [
+    "mix9svqfreestyle_bsmix.bin.lz4",
+    "mix9svqstandard_bs15.bin.lz4"
+  ],
+  "board_size_supported": 15,
+  "both_evaluations": {
+    "black": "MESSAGE Evaluator Eval[Black]: 380 WR: 0.8167 LR: 0.0761 DR: 0.1072",
+    "white": "MESSAGE Evaluator Eval[Black]: 448 WR: 0.8723 LR: 0.0640 DR: 0.0637"
+  },
+  "competitive_plies": 0,
+  "cpus": [
+    6
+  ],
+  "exclusive_access": false,
+  "hash_kib": 131072,
+  "per_game_attestation": false,
+  "probe_sha256": "30ab86f663984ddb6e44024401f52a7289d78c9dabc553632df318e944cc512f",
+  "r1_registration_sha256": "a9012c5e63cfc3704f79d93da3d676532d6bbc7a230c051dd04f4bd82644126f",
+  "receipts": {
+    "baseline": "5f6455ba45704de507af3deec1560b1ddb14077e470a17f770aaf484daeb0823",
+    "candidate": "861c2cb247e9113200ebe3b39fb6ff263ac1ed04aedfd60e3650057c787816df"
+  },
+  "reported_renju_networks": [
+    "mix9svqrenju_bs15_black.bin.lz4",
+    "mix9svqrenju_bs15_white.bin.lz4"
+  ],
+  "rule_masks": {
+    "mix9svqfreestyle_bsmix.bin.lz4": 1,
+    "mix9svqrenju_bs15_black.bin.lz4": 4,
+    "mix9svqrenju_bs15_white.bin.lz4": 4,
+    "mix9svqstandard_bs15.bin.lz4": 2
+  },
+  "scope": "standalone-setup-only",
+  "threads": 1
+}
