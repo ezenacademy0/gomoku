@@ -1,0 +1,185 @@
+diff --git a/Rapfi/search/searchcommon.h b/Rapfi/search/searchcommon.h
+--- a/Rapfi/search/searchcommon.h
++++ b/Rapfi/search/searchcommon.h
+@@ -128,6 +128,10 @@
+         INFO_REALTIME_AND_DETAIL = 0b11,
+     } infoMode = INFO_NONE;
+ 
++    /// YXPRO/YXLONGPRO only: minimum Chebyshev distance of B3 (the third
++    /// ply) from the center, including hypothetical replies to White's W2.
++    uint8_t proThirdDistance = 0;
++
+     // Time control
+     Time     turnTime   = 0;
+     Time     matchTime  = 0;
+diff --git a/Rapfi/command/gomocup.cpp b/Rapfi/command/gomocup.cpp
+--- a/Rapfi/command/gomocup.cpp
++++ b/Rapfi/command/gomocup.cpp
+@@ -24,6 +24,7 @@
+ #include "../eval/evalconfig.h"
+ #include "../eval/evaluator.h"
+ #include "../game/board.h"
++#include "../search/ab/searcher.h"
+ #include "../search/hashtable.h"
+ #include "../search/movepick.h"
+ #include "../search/opening.h"
+@@ -693,6 +694,31 @@
+ {
+     options.multiPV = board->movesLeft();
+     think(*board, std::max<uint16_t>(options.multiPV, 1));
++}
++
++/// One-shot 15x15 exact-five Pro/Long Pro decision after B1 or W2.
++/// B1 itself is the ordinary Standard BEGIN. Continue with ordinary BOARD
++/// or TURN after B3. Do not silently substitute unrestricted search.
++void proOpening(uint8_t distance)
++{
++    if (board->size() != 15 || options.rule.rule != STANDARD
++        || options.rule.opRule != GameRule::FREEOPEN || board->passMoveCount()
++        || (board->ply() != 1 && board->ply() != 2)
++        || board->getHistoryMove(0) != board->centerPos()) {
++        ERRORL("Pro needs 15x15 Standard with center B1 and optionally W2.");
++        return;
++    }
++    if (!dynamic_cast<Search::AB::ABSearcher *>(Search::Engine.searcher())
++        || Search::Engine.dbStorage() || !options.blockMoves.empty() || options.pondering
++        || Config::GeneralCfg.reloadConfigEachMove) {
++        ERRORL("Pro needs alpha-beta without database, masks, pondering or auto reload.");
++        return;
++    }
++
++    // startThinking copies the options to the search context before returning.
++    options.proThirdDistance = distance;
++    think(*board, 1, Search::SearchOptions::BALANCE_NONE, false, true);
++    options.proThirdDistance = 0;
+ }
+ 
+ void swap2board()
+@@ -911,6 +937,8 @@
+     else if (cmd == "YXSEARCHDEFEND")      CheckBoardOK(searchDefend);
+     else if (cmd == "YXDBSPLIT")           CheckBoardOK([] { auto ctx = dbCommandContext(); splitDatabase(ctx); });
+     else if (cmd == "YXDBMERGE")           CheckBoardOK([] { auto ctx = dbCommandContext(); mergeDatabase(ctx); });
++    else if (cmd == "YXPRO")               CheckBoardOK([] { proOpening(3); });
++    else if (cmd == "YXLONGPRO")           CheckBoardOK([] { proOpening(4); });
+     else if (cmd == "SWAP2BOARD")          CheckBoardOK(swap2board);
+     else if (cmd == "TRACEBOARD")          CheckBoardOK(traceBoard);
+     else if (cmd == "TRACESEARCH")         CheckBoardOK(traceSearch);
+diff --git a/Rapfi/search/movepick.cpp b/Rapfi/search/movepick.cpp
+--- a/Rapfi/search/movepick.cpp
++++ b/Rapfi/search/movepick.cpp
+@@ -32,6 +32,27 @@
+ 
+ namespace {
+ 
++/// During Pro opening decisions the play area is a rule, not the normal
++/// neighborhood heuristic. Use all empty points for W2, and only points
++/// outside the central square for B3, even when B3 is not the root.
++int proDistance(const Board &board)
++{
++    if (board.ply() > 2 || !board.thisThread())
++        return 0;
++    return board.thisThread()->options().proThirdDistance;
++}
++
++ScoredMove *generateQuietMoves(const Board &board, ScoredMove *out)
++{
++    if (int distance = proDistance(board)) {
++        FOR_EVERY_EMPTY_POS(&board, pos)
++            if (board.ply() == 1 || Pos::distance(pos, board.centerPos()) >= distance)
++                *out++ = pos;
++        return out;
++    }
++    return generate<ALL>(board, out);
++}
++
+ /// Move picking stages.
+ /// Usual procedure: X_TT -> X_MOVES -> ALLMOVES.
+ enum Stages {
+@@ -162,7 +183,7 @@
+             scoreAllMoves<POLICY>();
+     }
+     else {
+-        endMove = generate<ALL>(board, curMove);
++        endMove = generateQuietMoves(board, curMove);
+         if (useNormalizedPolicy)
+             scoreAllMoves<POLICY>();
+     }
+@@ -215,8 +236,10 @@
+         ttmValid = true;
+     }
+ 
+-    // check legality for defence ttmove
++    // A cached move may bypass the normal generator. Validate B3 here too.
+     ttmValid = ttmValid && board.isLegal(args.ttMove);
++    if (board.ply() == 2 && ttmValid)
++        ttmValid = Pos::distance(args.ttMove, board.centerPos()) >= proDistance(board);
+ 
+     stage += !ttmValid;
+     ttMove = ttmValid ? args.ttMove : Pos::NONE;
+@@ -453,7 +476,7 @@
+         assert(!board.p4Count(~board.sideToMove(), B_FLEX4));
+ 
+         curMove = moves;
+-        endMove = generate<ALL>(board, curMove);
++        endMove = generateQuietMoves(board, curMove);
+         scoreAndSortMoves<ScoreType(MAIN_HISTORY | COUNTER_MOVE)>();
+ 
+         stage = ALLMOVES;
+diff --git a/Rapfi/search/ab/search.cpp b/Rapfi/search/ab/search.cpp
+--- a/Rapfi/search/ab/search.cpp
++++ b/Rapfi/search/ab/search.cpp
+@@ -51,6 +51,22 @@
+ namespace {
+ 
+ enum NodeType { Root, PV, NonPV };
++
++/// Standard, Pro and Long Pro have different legal continuations through
++/// B3. Separate TT scores and moves until then; share all later positions.
++template <Rule R>
++HashKey searchKey(const Board &board)
++{
++    HashKey key = board.zobristKey();
++    if constexpr (R == STANDARD) {
++        if (board.ply() <= 2) {
++            uint8_t distance = board.thisThread()->options().proThirdDistance;
++            if (distance)
++                key ^= Hash::LCHash(0x50524f00ULL + distance);
++        }
++    }
++    return key;
++}
+ 
+ #ifdef POLICY_TRAINING
+ struct DeferredPolicyTrace
+@@ -1260,7 +1276,7 @@
+     // Step 4. Transposition table lookup.
+     // Use a different hash key in case of an skip move to avoid overriding full search result.
+     Pos     skipMove = ss->skipMove;
+-    HashKey posKey   = board.zobristKey() ^ (skipMove ? Hash::LCHash(skipMove) : 0);
++    HashKey posKey   = searchKey<Rule>(board) ^ (skipMove ? Hash::LCHash(skipMove) : 0);
+     Value   ttValue  = VALUE_NONE;
+     Value   ttEval   = VALUE_NONE;
+     bool    ttIsPv   = false;
+@@ -1310,6 +1326,13 @@
+     else if (!RootNode) {
+         std::tie(eval, improvement) = computeStaticEval<
+             Rule>(board, ss, alpha, beta, posKey, skipMove, ttHit, ttValue, ttEval, ttBound);
++    }
++
++    // A standard NNUE value before the restricted B3 assumes Black can
++    // play centrally. Do not prune the whole legal reply set on that basis.
++    if constexpr (Rule == STANDARD && !RootNode) {
++        if (board.ply() == 2 && options.proThirdDistance)
++            goto moves_loop;
+     }
+ 
+     // Step 7. Razoring with VCF (~68 elo)
+@@ -2063,7 +2086,7 @@
+         return alpha;
+ 
+     // Step 4. Transposition table lookup
+-    HashKey posKey  = board.zobristKey();
++    HashKey posKey  = searchKey<Rule>(board);
+     Value   ttValue = VALUE_NONE;
+     Value   ttEval  = VALUE_NONE;
+     bool    ttIsPv  = false;

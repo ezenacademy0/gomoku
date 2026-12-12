@@ -1,4 +1,5 @@
 /*
+ *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
  *  Copyright (C) 2022  Rapfi developers
  *
@@ -24,6 +25,7 @@
 #include "../eval/evalconfig.h"
 #include "../eval/evaluator.h"
 #include "../game/board.h"
+#include "../search/ab/searcher.h"
 #include "../search/hashtable.h"
 #include "../search/movepick.h"
 #include "../search/opening.h"
@@ -695,6 +697,31 @@ void searchDefend()
     think(*board, std::max<uint16_t>(options.multiPV, 1));
 }
 
+/// One-shot 15x15 exact-five Pro/Long Pro decision after B1 or W2.
+/// B1 itself is the ordinary Standard BEGIN. Continue with ordinary BOARD
+/// or TURN after B3. Do not silently substitute unrestricted search.
+void proOpening(uint8_t distance)
+{
+    if (board->size() != 15 || options.rule.rule != STANDARD
+        || options.rule.opRule != GameRule::FREEOPEN || board->passMoveCount()
+        || (board->ply() != 1 && board->ply() != 2)
+        || board->getHistoryMove(0) != board->centerPos()) {
+        ERRORL("Pro needs 15x15 Standard with center B1 and optionally W2.");
+        return;
+    }
+    if (!dynamic_cast<Search::AB::ABSearcher *>(Search::Engine.searcher())
+        || Search::Engine.dbStorage() || !options.blockMoves.empty() || options.pondering
+        || Config::GeneralCfg.reloadConfigEachMove) {
+        ERRORL("Pro needs alpha-beta without database, masks, pondering or auto reload.");
+        return;
+    }
+
+    // startThinking copies the options to the search context before returning.
+    options.proThirdDistance = distance;
+    think(*board, 1, Search::SearchOptions::BALANCE_NONE, false, true);
+    options.proThirdDistance = 0;
+}
+
 void swap2board()
 {
     options.rule.opRule = GameRule::SWAP2;
@@ -911,6 +938,8 @@ bool runProtocol()
     else if (cmd == "YXSEARCHDEFEND")      CheckBoardOK(searchDefend);
     else if (cmd == "YXDBSPLIT")           CheckBoardOK([] { auto ctx = dbCommandContext(); splitDatabase(ctx); });
     else if (cmd == "YXDBMERGE")           CheckBoardOK([] { auto ctx = dbCommandContext(); mergeDatabase(ctx); });
+    else if (cmd == "YXPRO")               CheckBoardOK([] { proOpening(3); });
+    else if (cmd == "YXLONGPRO")           CheckBoardOK([] { proOpening(4); });
     else if (cmd == "SWAP2BOARD")          CheckBoardOK(swap2board);
     else if (cmd == "TRACEBOARD")          CheckBoardOK(traceBoard);
     else if (cmd == "TRACESEARCH")         CheckBoardOK(traceSearch);

@@ -1,0 +1,590 @@
+{
+  "kind": "pro-handoff",
+  "games": 0,
+  "qualification": false,
+  "depth": 6,
+  "threads": 1,
+  "strength": 100,
+  "size": 15,
+  "hashes": {
+    "stock": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468",
+    "candidate": "539ce1207fbf1509ed641ce657027eddd75a755b69583fc90c372954a24b96fa",
+    "config.toml": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c",
+    "model210901.bin": "b3425ab5dbb73b25aad6f1c816e4700438c1fca265bf7a9c42aa3c2c006444af",
+    "mix9svqstandard_bs15.bin.lz4": "84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d"
+  },
+  "openings": [
+    {
+      "command": "YXPRO",
+      "candidate_black": true,
+      "plies": [
+        {
+          "who": "candidate",
+          "move": [
+            7,
+            7
+          ],
+          "request": "BEGIN",
+          "pv": [],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "stock",
+          "move": [
+            7,
+            4
+          ],
+          "request": "BOARD\n7,7,2\nDONE",
+          "pv": [
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              9,
+              6
+            ]
+          ],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "candidate",
+          "move": [
+            5,
+            4
+          ],
+          "request": "YXBOARD\n7,7,1\n7,4,2\nDONE\nYXPRO",
+          "pv": [
+            [
+              5,
+              4
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              7,
+              6
+            ]
+          ],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "stock",
+          "move": [
+            8,
+            5
+          ],
+          "request": "TURN 5,4",
+          "pv": [
+            [
+              8,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "candidate",
+          "move": [
+            6,
+            6
+          ],
+          "request": "TURN 8,5",
+          "pv": [
+            [
+              6,
+              6
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              7,
+              3
+            ]
+          ],
+          "reset_stock_mask": false
+        }
+      ]
+    },
+    {
+      "command": "YXPRO",
+      "candidate_black": false,
+      "plies": [
+        {
+          "who": "stock",
+          "move": [
+            7,
+            7
+          ],
+          "request": "BEGIN",
+          "pv": [],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "candidate",
+          "move": [
+            4,
+            3
+          ],
+          "request": "YXBOARD\n7,7,2\nDONE\nYXPRO",
+          "pv": [
+            [
+              4,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "stock",
+          "move": [
+            4,
+            8
+          ],
+          "request": "INFO caution_factor 5\nYXBLOCK\n5,5\n5,6\n5,7\n5,8\n5,9\n6,5\n6,6\n6,7\n6,8\n6,9\n7,5\n7,6\n7,7\n7,8\n7,9\n8,5\n8,6\n8,7\n8,8\n8,9\n9,5\n9,6\n9,7\n9,8\n9,9\nDONE\nBOARD\n7,7,1\n4,3,2\nDONE",
+          "pv": [
+            [
+              4,
+              8
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "reset_stock_mask": true
+        },
+        {
+          "who": "candidate",
+          "move": [
+            3,
+            4
+          ],
+          "request": "TURN 4,8",
+          "pv": [
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "stock",
+          "move": [
+            6,
+            8
+          ],
+          "request": "TURN 3,4",
+          "pv": [
+            [
+              6,
+              8
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "reset_stock_mask": false
+        }
+      ]
+    },
+    {
+      "command": "YXLONGPRO",
+      "candidate_black": true,
+      "plies": [
+        {
+          "who": "candidate",
+          "move": [
+            7,
+            7
+          ],
+          "request": "BEGIN",
+          "pv": [],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "stock",
+          "move": [
+            7,
+            4
+          ],
+          "request": "BOARD\n7,7,2\nDONE",
+          "pv": [
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              9,
+              6
+            ]
+          ],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "candidate",
+          "move": [
+            7,
+            3
+          ],
+          "request": "YXBOARD\n7,7,1\n7,4,2\nDONE\nYXLONGPRO",
+          "pv": [
+            [
+              7,
+              3
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "stock",
+          "move": [
+            6,
+            5
+          ],
+          "request": "TURN 7,3",
+          "pv": [
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "candidate",
+          "move": [
+            5,
+            6
+          ],
+          "request": "TURN 6,5",
+          "pv": [
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "reset_stock_mask": false
+        }
+      ]
+    },
+    {
+      "command": "YXLONGPRO",
+      "candidate_black": false,
+      "plies": [
+        {
+          "who": "stock",
+          "move": [
+            7,
+            7
+          ],
+          "request": "BEGIN",
+          "pv": [],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "candidate",
+          "move": [
+            7,
+            6
+          ],
+          "request": "YXBOARD\n7,7,2\nDONE\nYXLONGPRO",
+          "pv": [
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "stock",
+          "move": [
+            6,
+            3
+          ],
+          "request": "INFO caution_factor 5\nYXBLOCK\n4,4\n4,5\n4,6\n4,7\n4,8\n4,9\n4,10\n5,4\n5,5\n5,6\n5,7\n5,8\n5,9\n5,10\n6,4\n6,5\n6,6\n6,7\n6,8\n6,9\n6,10\n7,4\n7,5\n7,6\n7,7\n7,8\n7,9\n7,10\n8,4\n8,5\n8,6\n8,7\n8,8\n8,9\n8,10\n9,4\n9,5\n9,6\n9,7\n9,8\n9,9\n9,10\n10,4\n10,5\n10,6\n10,7\n10,8\n10,9\n10,10\nDONE\nBOARD\n7,7,1\n7,6,2\nDONE",
+          "pv": [
+            [
+              6,
+              3
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              6,
+              5
+            ]
+          ],
+          "reset_stock_mask": true
+        },
+        {
+          "who": "candidate",
+          "move": [
+            5,
+            7
+          ],
+          "request": "TURN 6,3",
+          "pv": [
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "reset_stock_mask": false
+        },
+        {
+          "who": "stock",
+          "move": [
+            8,
+            5
+          ],
+          "request": "TURN 5,7",
+          "pv": [
+            [
+              8,
+              5
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              7,
+              9
+            ]
+          ],
+          "reset_stock_mask": false
+        }
+      ]
+    }
+  ]
+}

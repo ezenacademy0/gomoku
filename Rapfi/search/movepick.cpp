@@ -1,4 +1,5 @@
 /*
+ *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
  *  Copyright (C) 2022  Rapfi developers
  *
@@ -31,6 +32,27 @@
 #include <limits>
 
 namespace {
+
+/// During Pro opening decisions the play area is a rule, not the normal
+/// neighborhood heuristic. Use all empty points for W2, and only points
+/// outside the central square for B3, even when B3 is not the root.
+int proDistance(const Board &board)
+{
+    if (board.ply() > 2 || !board.thisThread())
+        return 0;
+    return board.thisThread()->options().proThirdDistance;
+}
+
+ScoredMove *generateQuietMoves(const Board &board, ScoredMove *out)
+{
+    if (int distance = proDistance(board)) {
+        FOR_EVERY_EMPTY_POS(&board, pos)
+            if (board.ply() == 1 || Pos::distance(pos, board.centerPos()) >= distance)
+                *out++ = pos;
+        return out;
+    }
+    return generate<ALL>(board, out);
+}
 
 /// Move picking stages.
 /// Usual procedure: X_TT -> X_MOVES -> ALLMOVES.
@@ -162,7 +184,7 @@ MovePicker::MovePicker(Rule rule, const Board &board, ExtraArgs<MovePicker::ROOT
             scoreAllMoves<POLICY>();
     }
     else {
-        endMove = generate<ALL>(board, curMove);
+        endMove = generateQuietMoves(board, curMove);
         if (useNormalizedPolicy)
             scoreAllMoves<POLICY>();
     }
@@ -215,8 +237,10 @@ MovePicker::MovePicker(Rule rule, const Board &board, ExtraArgs<MovePicker::MAIN
         ttmValid = true;
     }
 
-    // check legality for defence ttmove
+    // A cached move may bypass the normal generator. Validate B3 here too.
     ttmValid = ttmValid && board.isLegal(args.ttMove);
+    if (board.ply() == 2 && ttmValid)
+        ttmValid = Pos::distance(args.ttMove, board.centerPos()) >= proDistance(board);
 
     stage += !ttmValid;
     ttMove = ttmValid ? args.ttMove : Pos::NONE;
@@ -453,7 +477,7 @@ top:
         assert(!board.p4Count(~board.sideToMove(), B_FLEX4));
 
         curMove = moves;
-        endMove = generate<ALL>(board, curMove);
+        endMove = generateQuietMoves(board, curMove);
         scoreAndSortMoves<ScoreType(MAIN_HISTORY | COUNTER_MOVE)>();
 
         stage = ALLMOVES;

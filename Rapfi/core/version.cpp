@@ -1,4 +1,5 @@
 /*
+ *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
  *  Copyright (C) 2022  Rapfi developers
  *
@@ -123,7 +124,7 @@ std::string getEngineInfo()
 {
     std::stringstream ss;
     ss << "name=\"Rapfi\", ";
-    ss << "version=\"" << getVersionInfo() << "\", ";
+    ss << "version=\"" << getVersionInfo() << " Gomoku-Lab 1\", ";
     ss << "author=\"Rapfi developers (see AUTHORS file)\", ";
     ss << "country=\"China\"";
     return ss.str();

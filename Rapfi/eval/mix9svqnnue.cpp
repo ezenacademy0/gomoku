@@ -1,4 +1,5 @@
 /*
+ *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
  *  Copyright (C) 2022  Rapfi developers
  *
@@ -372,22 +373,12 @@ void Accumulator::move(const Weight &w, Color pieceColor, int x, int y)
     typedef Batch<FeatDWConvDim, int16_t> ConvB;
     typedef Batch<FeatureDim, int32_t>    VSumB;
 
-    // Subtract value feature sum
-    int x0            = std::max(x - 6 + 1, 1);
-    int y0            = std::max(y - 6 + 1, 1);
-    int x1            = std::min(x + 6 + 1, boardSize);
-    int y1            = std::min(y + 6 + 1, boardSize);
-    int newMapConvIdx = changeNum.outer;
-    for (int yi = y0, outerIdxBase = y0 * outerBoardSize; yi <= y1;
-         yi++, outerIdxBase += outerBoardSize) {
-        for (int xi = x0; xi <= x1; xi++) {
-            int outerIdx                                           = xi + outerIdxBase;
-            versionOuterIndexTable[outerVersionIdxBase + outerIdx] = newMapConvIdx;
-            for (int b = 0; b < ConvB::NumBatch; b++)
-                I16LS::store(mapConv[newMapConvIdx].data() + b * ConvB::RegWidth, I16Op::setzero());
-            newMapConvIdx++;
-        }
-    }
+    // The four 11-cell lines plus a 3x3 convolution touch a 13x13 tile.
+    // Accumulate in local coordinates to avoid a version-table lookup on each
+    // scatter. Only playable cells are committed: the outer one-cell apron
+    // is neither pooled for the value head nor sampled by the policy head.
+    constexpr int TileWidth = 13;
+    alignas(Alignment) int16_t delta[TileWidth * TileWidth][FeatDWConvDim] {};
 
     struct OnePointChange
     {
@@ -430,6 +421,11 @@ void Accumulator::move(const Weight &w, Color pieceColor, int x, int y)
             c.oldCodebookIdx = w.mapping_index[c.mappingIdx][oldShape];
             c.newCodebookIdx = w.mapping_index[c.mappingIdx][newShape];
 
+            // Overlap codebook reads with the rest of the shape updates.
+            multiPrefetch<sizeof(int16_t) * FeatureDim>(
+                w.codebook[c.mappingIdx][c.oldCodebookIdx]);
+            multiPrefetch<sizeof(int16_t) * FeatureDim>(
+                w.codebook[c.mappingIdx][c.newCodebookIdx]);
             versionInnerIndexTable[innerVersionIdxBase + innerIdx] = newMapIdx++;
         }
     }
@@ -445,13 +441,6 @@ void Accumulator::move(const Weight &w, Color pieceColor, int x, int y)
     // Incremental update feature sum
     for (int i = 0; i < changeCount; i++) {
         const OnePointChange &c = changeTable[i];
-        if (i + 1 < changeCount) {
-            const OnePointChange &cnext = changeTable[i + 1];
-            multiPrefetch<sizeof(int16_t) * FeatureDim>(
-                w.codebook[cnext.mappingIdx][cnext.oldCodebookIdx]);
-            multiPrefetch<sizeof(int16_t) * FeatureDim>(
-                w.codebook[cnext.mappingIdx][cnext.newCodebookIdx]);
-        }
 
         // Update mapSum
         I16Op::R oldFeats[FeatB::NumBatch];
@@ -474,13 +463,13 @@ void Accumulator::move(const Weight &w, Color pieceColor, int x, int y)
             oldFeats[b] = I16Op::slli<2>(oldFeats[b]);  // mul 4
             newFeats[b] = I16Op::slli<2>(newFeats[b]);  // mul 4
         }
-        for (int dy = 0, outerIdxBase = c.y * outerBoardSize + c.x; dy <= 2;
-             dy++, outerIdxBase += outerBoardSize) {
+        // The changed feature is at most 5 steps from (x,y), so the
+        // top-left tap is in [0,10] per axis and the last is in [2,12].
+        const int tileOffset = (c.y - y + 5) * TileWidth + c.x - x + 5;
+        for (int dy = 0; dy <= 2; dy++) {
             for (int dx = 0; dx <= 2; dx++) {
-                int   outerIdx       = dx + outerIdxBase;
-                int   mapConvIdx     = versionOuterIndexTable[outerVersionIdxBase + outerIdx];
                 auto *convWeightBase = w.feature_dwconv_weight[8 - dy * 3 - dx];
-                auto *convBase       = mapConv[mapConvIdx].data();
+                auto *convBase       = delta[tileOffset + dy * TileWidth + dx];
 
                 for (int b = 0; b < ConvB::NumBatch; b++) {
                     auto convW      = I16LS::load(convWeightBase + b * ConvB::RegWidth);
@@ -507,8 +496,11 @@ void Accumulator::move(const Weight &w, Color pieceColor, int x, int y)
         }
     }
 
-    // Add value feature sum
-    newMapConvIdx = changeNum.outer;
+    // Commit the original clipped rectangle. Board (x,y) has outer-board
+    // coordinates (x+1,y+1), which map to tile coordinate (6,6).
+    const int x0 = std::max(x - 5, 1), x1 = std::min(x + 7, boardSize);
+    const int y0 = std::max(y - 5, 1), y1 = std::min(y + 7, boardSize);
+    int       newMapConvIdx = changeNum.outer;
     for (int yi = y0, outerIdxBase = y0 * outerBoardSize; yi <= y1;
          yi++, outerIdxBase += outerBoardSize) {
         int i = groupIndex[yi - 1];
@@ -516,9 +508,11 @@ void Accumulator::move(const Weight &w, Color pieceColor, int x, int y)
             int j             = groupIndex[xi - 1];
             int outerIdx      = xi + outerIdxBase;
             int oldMapConvIdx = versionOuterIndexTable[outerVersionIdxBasePrev + outerIdx];
+            versionOuterIndexTable[outerVersionIdxBase + outerIdx] = newMapConvIdx;
+            const int tileIdx = (yi - y + 5) * TileWidth + xi - x + 5;
             for (int b = 0; b < ConvB::NumBatch; b++) {
                 auto oldConvF   = I16LS::load(mapConv[oldMapConvIdx].data() + b * ConvB::RegWidth);
-                auto deltaConvF = I16LS::load(mapConv[newMapConvIdx].data() + b * ConvB::RegWidth);
+                auto deltaConvF = I16LS::load(delta[tileIdx] + b * ConvB::RegWidth);
                 auto newConvF   = I16Op::add(oldConvF, deltaConvF);
                 I16LS::store(mapConv[newMapConvIdx].data() + b * ConvB::RegWidth, newConvF);
                 oldConvF      = I16Op::max(oldConvF, I16Op::setzero());  // relu

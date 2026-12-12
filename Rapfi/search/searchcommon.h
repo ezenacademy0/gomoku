@@ -1,4 +1,5 @@
 /*
+ *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
  *  Copyright (C) 2022  Rapfi developers
  *
@@ -127,6 +128,10 @@ struct SearchOptions
         INFO_DETAIL              = 0b10,
         INFO_REALTIME_AND_DETAIL = 0b11,
     } infoMode = INFO_NONE;
+
+    /// YXPRO/YXLONGPRO only: minimum Chebyshev distance of B3 (the third
+    /// ply) from the center, including hypothetical replies to White's W2.
+    uint8_t proThirdDistance = 0;
 
     // Time control
     Time     turnTime   = 0;

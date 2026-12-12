@@ -1,4 +1,5 @@
 /*
+ *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
  *  Copyright (C) 2022  Rapfi developers
  *
@@ -32,6 +33,7 @@
 #include "../searchthread.h"
 #include "../skill.h"
 #include "parameter.h"
+#include "rootvote.h"
 #include "searcher.h"
 #include "searchstack.h"
 
@@ -51,6 +53,22 @@ using namespace Search::AB;
 namespace {
 
 enum NodeType { Root, PV, NonPV };
+
+/// Standard, Pro and Long Pro have different legal continuations through
+/// B3. Separate TT scores and moves until then; share all later positions.
+template <Rule R>
+HashKey searchKey(const Board &board)
+{
+    HashKey key = board.zobristKey();
+    if constexpr (R == STANDARD) {
+        if (board.ply() <= 2) {
+            uint8_t distance = board.thisThread()->options().proThirdDistance;
+            if (distance)
+                key ^= Hash::LCHash(0x50524f00ULL + distance);
+        }
+    }
+    return key;
+}
 
 #ifdef POLICY_TRAINING
 struct DeferredPolicyTrace
@@ -543,41 +561,17 @@ SearchThread *ABSearcher::pickBestThread(SearchEngine &threads) const
     if (bestThread->dbClient && !threads.ctx.dbParams.readonlyMode)
         return bestThread;
 
-    // Find minimum value of all threads
-    Value minValue = bestThread->rootMoves[0].value;
-    for (size_t i = 1; i < threads.size(); i++)
-        minValue = std::min(minValue, threads[i]->rootMoves[0].value);
+    if (threads.size() == 1)
+        return bestThread;
 
-    // Vote moves according to value and depth
-    std::unordered_map<Pos, int64_t> votes;
-    constexpr int                    DepthBias = 15;
+    std::vector<RootBallot> ballots;
+    ballots.reserve(threads.size());
     for (const auto &th : threads) {
-        Pos   move  = th->rootMoves[0].pv[0];
-        Value value = th->rootMoves[0].value;
-
-        votes[move] +=
-            (value - minValue + DepthBias) * th->searchDataAs<ABSearchData>()->completedDepth;
-
-        // If best thread has a winning move, other threads must have a shorter
-        // mate to replace it.
-        if (std::abs(bestThread->rootMoves[0].value) >= VALUE_MATE_IN_MAX_PLY) {
-            if (value > bestThread->rootMoves[0].value)
-                bestThread = th.get();
-        }
-        // Else if current thread has a winning/lossing move while best thread
-        // has not, replace best thread with current thread.
-        else if (std::abs(value) >= VALUE_MATE_IN_MAX_PLY && value != VALUE_NONE) {
-            bestThread = th.get();
-        }
-        // Else if current thread has a non-lossing move, select best thread
-        // according to votes.
-        else if (value > VALUE_MATED_IN_MAX_PLY
-                 && votes[move] > votes[bestThread->rootMoves[0].pv[0]]) {
-            bestThread = th.get();
-        }
+        const RootMove &rm = th->rootMoves.front();
+        ballots.push_back({rm.pv.front(), rm.value,
+                           th->searchDataAs<ABSearchData>()->completedDepth.load()});
     }
-
-    return bestThread;
+    return threads[chooseRootBallot(ballots)].get();
 }
 
 namespace {
@@ -1260,7 +1254,7 @@ Value search(Board &board, SearchStack *ss, Value alpha, Value beta, Depth depth
     // Step 4. Transposition table lookup.
     // Use a different hash key in case of an skip move to avoid overriding full search result.
     Pos     skipMove = ss->skipMove;
-    HashKey posKey   = board.zobristKey() ^ (skipMove ? Hash::LCHash(skipMove) : 0);
+    HashKey posKey   = searchKey<Rule>(board) ^ (skipMove ? Hash::LCHash(skipMove) : 0);
     Value   ttValue  = VALUE_NONE;
     Value   ttEval   = VALUE_NONE;
     bool    ttIsPv   = false;
@@ -1310,6 +1304,13 @@ Value search(Board &board, SearchStack *ss, Value alpha, Value beta, Depth depth
     else if (!RootNode) {
         std::tie(eval, improvement) = computeStaticEval<
             Rule>(board, ss, alpha, beta, posKey, skipMove, ttHit, ttValue, ttEval, ttBound);
+    }
+
+    // A standard NNUE value before the restricted B3 assumes Black can
+    // play centrally. Do not prune the whole legal reply set on that basis.
+    if constexpr (Rule == STANDARD && !RootNode) {
+        if (board.ply() == 2 && options.proThirdDistance)
+            goto moves_loop;
     }
 
     // Step 7. Razoring with VCF (~68 elo)
@@ -2063,7 +2064,7 @@ Value vcfsearch(Board &board, SearchStack *ss, Value alpha, Value beta, Depth de
         return alpha;
 
     // Step 4. Transposition table lookup
-    HashKey posKey  = board.zobristKey();
+    HashKey posKey  = searchKey<Rule>(board);
     Value   ttValue = VALUE_NONE;
     Value   ttEval  = VALUE_NONE;
     bool    ttIsPv  = false;

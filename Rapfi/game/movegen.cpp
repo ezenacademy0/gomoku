@@ -1,4 +1,5 @@
 /*
+ *  Modified 2026-12-12 for the Gomoku Lab Rapfi derivative. See docs/reproduce.md.
  *  Rapfi, a Gomoku/Renju playing engine supporting piskvork protocol.
  *  Copyright (C) 2022  Rapfi developers
  *
@@ -157,7 +158,15 @@ ScoredMove *findAllPseudoFourDefendPos(const Board &board, Color side, ScoredMov
             for (int dir = 0; dir < 4; dir++) {
                 // Check if this pos is a B4 + (B4/F4), but recognized as FORBID in Renju.
                 // If true, this is still a defend four pos for white.
-                if (board.pattern(pos, BLACK, dir) >= B4) {
+                const Pattern line = board.pattern(pos, BLACK, dir);
+                // Renju-black encodes two different fours on the same line as OL.
+                // White may still have to occupy this square to stop a straight
+                // four. The Standard line table distinguishes that case from a
+                // genuine overline, without trying the forbidden black move.
+                if (line >= B4
+                    || (line == OL
+                        && PatternConfig::lookupPattern<STANDARD>(board.getKeyAt<STANDARD>(pos, dir))
+                                   .patBlack >= B4)) {
                     *moveList++ = pos;
                     break;
                 }

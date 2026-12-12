@@ -1,6 +1,10 @@
 # Gomoku · Rapfi 개량판
 
-이 브랜치는 자체 엔진이 아닌 [Rapfi](https://github.com/dotb1ue/rapfi) 기반입니다. 2026-12-12에 확인한 개발판의 **수정 전 소스**를 먼저 고정했습니다. 이 시점의 기준 설정 및 성능은 개량 성적이 아닙니다.
+이 브랜치는 자체 엔진이 아닌 [Rapfi](https://github.com/dotb1ue/rapfi) 기반입니다. 2026-12-12에 확인한 개발판의 [수정 전 소스](https://github.com/ezenacademy0/gomoku/commit/8169a47ff88d04ab969d128e21bc51c7ed7c5ee4)를 기준으로 **Gomoku-Lab 1**을 만들었습니다.
+
+[변경 사항과 실제 검사](docs/lab1.md) · [규칙별 지원 범위](docs/pro-opening.md) · [빌드와 검증](docs/reproduce.md)
+
+렌주에서 놓쳤던 백의 유일한 승착을 복구하고, Pro·Long Pro의 셋째 수 제한을 두 번째 수부터 읽도록 했습니다. 신경망 계산과 여러 탐색 스레드의 수 선택도 수정했습니다. **지금까지의 전술·개국·처리량 검사는 20초 대국 9승 또는 10배 기력의 증명이 아닙니다.**
 
 | 비교 기준 | 버전 | 식별자 |
 |---|---|---|
