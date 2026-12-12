@@ -23,9 +23,22 @@ python3 -B tools/build_variant.py --variant tail-oracle --output build/tail
 | `standard-shield` | [강제승 증명과 잠정 선택의 패배 검사](standard-proof.md) | 위 패치 포함, 수비 효과 미확인 |
 | `caro-root` | [Caro 명령과 착수 직전 교정](caro-root.md) | 전용 명령 필요, 깊은 탐색은 표준룰 |
 | `swap2-ranked` | [Swap2 첫 제안 순위](swap2-native.md) | 빌드만으로 켜지지 않음. 문서의 전용 설정 필요 |
+| `renju-fallback` | [흑의 금수 재선택 방지](renju-fallback.md) | 합법 수가 남아 있어도 패배를 피하지 못할 수 있음 |
+| `standard-proof-v2` | [표준룰 Cert-2](standard-proof-v2.md) | RC1 전용 시간 조건과 다름 |
+| `fast-threat` | [7수 이내 승리 증명](fast-threat.md) | 기본 표준룰 전용. 자유룰 포함 비교 빌드는 [별도 절차](fast-threat-reproduce.md) |
+| `commit-vote` | [마지막 완료 깊이 투표](commit-vote-results.md) | 일반 빌드. 두 표의 기록을 출력하려면 별도 컴파일 |
+| `swap2-reply` | [Swap2 응답 v1](swap2-reply.md) | 응답 실험, 기본값 꺼짐 |
+| `swap2-reply-v2` | [Swap2 응답 v2](swap2-reply-v2.md) | 전용 설정 필요. v1과 중첩하지 않음 |
+| `caro-proof` | [Caro 연속 사 증명](caro-proof.md) | `caro-root`에 이어 자동 적용 |
+| `caro-search` | [독립 Caro 탐색](caro-search.md) | `caro-root`, `caro-proof`에 이어 자동 적용. 전용 명령 필요 |
+
+Caro의 의존 패치 두 종류만 순서를 정해 결합합니다. 예를 들어
+`python3 -B tools/build_variant.py --variant caro-search --check`는 각 단계의
+소스 트리를 확인하고, 실행 파일을 만들지 않고도 세 단계의 지문을 출력합니다.
+다른 변형은 필요한 경우 각각 하나의 패치만 적용합니다.
 
 도구는 수정 전 전체 `Rapfi/`의 Git 트리, 패치 SHA-256, 패치 적용 뒤 Git 트리를 확인합니다. 그래서 소스 안에 생성물이나 임의 수정이 있으면 실패합니다. 사용하던 파일을 지우거나 초기화하지 말고, 그때는 새 체크아웃에서 검사하세요. 실패한 빌드 폴더도 재사용하지 않습니다.
 
 성공한 출력 폴더에는 `pbrain-rapfi`, 빌드 조건을 적은 `build.json`, 선택한 실험과 원본·패치·최종 소스·실행 파일 지문을 적은 `variant.json`이 있습니다. 소스 지문이 일치해도 다른 컴파일러·설정의 실행 파일까지 같다는 뜻은 아닙니다.
 
-전체 8개 항목은 원본 복사·단일 패치 적용·트리 대조를 검사했습니다. 이 도구로 [Tail-1을 새로 컴파일](../analysis/variant-tail-build.json)하여 이전 시험 실행 파일과 같은 SHA-256을 얻었고, [실제 프로토콜에서 설정과 모델 읽기](../analysis/variant-tail-probe.json)를 확인했습니다. 모든 항목을 이 도구로 다시 컴파일한 것은 아닙니다. RC1은 같은 빌드 코드로 전체 컴파일한 뒤 이 도구의 패치 적용 결과와 소스 트리가 같음을 확인했습니다.
+전체 16개 항목은 원본 복사·등록한 단계별 패치 적용·트리 대조를 검사했습니다. 이 도구로 [Tail-1을 새로 컴파일](../analysis/variant-tail-build.json)하여 이전 시험 실행 파일과 같은 SHA-256을 얻었고, [실제 프로토콜에서 설정과 모델 읽기](../analysis/variant-tail-probe.json)를 확인했습니다. 모든 항목을 이 도구로 다시 컴파일한 것은 아닙니다. RC1은 같은 빌드 코드로 전체 컴파일한 뒤 이 도구의 패치 적용 결과와 소스 트리가 같음을 확인했습니다.

@@ -14,7 +14,7 @@ import build_rapfi as compiler
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "4fa323e8b9d04193f994b6a90325d7d33fee9462"
-# One base, one patch, one expected Git tree for Rapfi/. Not an arbitrary patch reader.
+# One immutable base. Each named step has its own patch and expected Rapfi/ tree.
 EXPERIMENTS = {
     "lab1": (None, BASE),
     "lab2-rc1": ("70d4f96d036cd7d310bf22b9a374c98e58f5bae79628c570210c3382a2ab5546",
@@ -31,7 +31,35 @@ EXPERIMENTS = {
                   "97153419bc16f978203d0c53724576d3c6563939"),
     "swap2-ranked": ("43649553ce568fb2e8b675e63e7104ffa16609422faaa3783d54a26e13bb1578",
                      "704139aa18ade609c096ce7ee51d5e1635c02792"),
+    "commit-vote": ("55d16e0030b32ae7745c18351e276b74ec3b349232878912555c93a4125caca0",
+                    "68bb535fed1c5d40d7e8ff974d8584d2ce53e212"),
+    "standard-proof-v2": ("421c93a9409de120b54be9f2cb5f7311937b15bd350bd2e6eb07470710635216",
+                          "3064f4b56bfdba60f4c888178fc0b50e209c23d3"),
+    "fast-threat": ("dcebfe4f316e9b5a2bb0796ffdfe7ed8af7e6e2509331c068882a1bb4482716b",
+                    "9ca58536c0eec300b6a50f45d297ebe214cd0670"),
+    "renju-fallback": ("cc8ef6c264535f02c108773aa40bd9d32c1841f33e99a5df0a174db2aa5f2ed1",
+                       "e0785797ebaf4569c5a7a2b97401be6fb7bbda26"),
+    "swap2-reply": ("1486a41443406547c37ea55099967dcdde11db1686fa7577168d1f0e569b634e",
+                    "b8e1eb5aabdfedf7d9d2ebcfaa352013c016868e"),
+    "swap2-reply-v2": ("2b20e6e1e17c124aaec37c0052893ea65f232db9675b03176350cc663a183e84",
+                       "70f5a6271fae695467ae0a82c4c5e47414ae698b"),
+    "caro-proof": ("e885458c745f59657cee259d60605c9739a8e813a0f737baad77e3f141c2faa5",
+                   "9abf6f470ec6805fc8d42f7bd02deb2c5a863576"),
+    "caro-search": ("263a41ac7229c88d5f03f224d58f037dfe4b55cb3c20d3e92f2a17d1e834ac74",
+                    "17f0dd0f68d423835bf9740479fc69ed38f6e817"),
 }
+
+# Complete recipes only. No arbitrary path, user-supplied order, or checkout changes.
+PREREQUISITES = {
+    "caro-proof": ("caro-root",),
+    "caro-search": ("caro-root", "caro-proof"),
+}
+
+
+def recipe(variant):
+    if variant not in EXPERIMENTS:
+        raise ValueError("unknown variant")
+    return PREREQUISITES.get(variant, ())+(variant,)
 
 
 def read_patch(root, variant):
@@ -59,7 +87,7 @@ def output_path(root, out):
 @contextmanager
 def prepared(root, variant):
     source = root/"Rapfi"
-    patch = read_patch(root, variant)
+    steps = [(step, read_patch(root, step)) for step in recipe(variant)]
     if source.is_symlink() or compiler.source_tree(source).hex() != BASE:
         raise ValueError("expected a clean pinned Lab 1 tree; local changes were not touched")
     with TemporaryDirectory(prefix="gomoku-lab-") as work:
@@ -70,16 +98,18 @@ def prepared(root, variant):
         shutil.copytree(source,clone,symlinks=True)
         if compiler.source_tree(clone).hex() != BASE:
             raise ValueError("source changed during copy")
-        if patch is not None:
+        for step, patch in steps:
+            if patch is None:
+                continue
             # Never inherit a Git index or a worktree path pointing to the caller.
             env = {k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
             env.update(GIT_CEILING_DIRECTORIES=str(home.parent),
                        GIT_CONFIG_NOSYSTEM="1",GIT_CONFIG_GLOBAL=os.devnull)
             subprocess.run(["git","apply","--whitespace=error","-"],
                            cwd=home,env=env,input=patch,check=True)
-        expected = EXPERIMENTS[variant][1]
-        if compiler.source_tree(clone).hex() != expected:
-            raise ValueError("unexpected patched source: "+variant)
+            expected = EXPERIMENTS[step][1]
+            if compiler.source_tree(clone).hex() != expected:
+                raise ValueError("unexpected patched source: "+step)
         yield home
 
 
@@ -88,6 +118,11 @@ def run(args):
     with prepared(ROOT,args.variant) as source:
         patch,tree = EXPERIMENTS[args.variant]
         result = dict(variant=args.variant, base_tree=BASE, patch_sha256=patch, source_tree=tree)
+        if args.variant in PREREQUISITES:
+            result["steps"] = [
+                dict(variant=name,patch_sha256=EXPERIMENTS[name][0],source_tree=EXPERIMENTS[name][1])
+                for name in recipe(args.variant)
+            ]
         if target:
             compiler.run(Namespace(source=source,output=target,isa=args.isa,jobs=args.jobs,
                                    cc="gcc-14",cxx="g++-14",expect_upstream=False))

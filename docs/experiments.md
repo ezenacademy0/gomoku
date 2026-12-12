@@ -76,3 +76,5 @@ python3 -B tools/check_pro.py --stock build/stock/pbrain-rapfi \
 - [FastThreat-1 강제승](fast-threat.md): 합성 48문제 × 2규칙에서 42건의 7수 이내 승리 증명을 재검산했습니다. 나머지 54건의 3수 이내 승리는 사후 검사입니다. [최초 설계](../analysis/fast-threat/prior.md.txt)
 - [RC1 독립 국소 검사](../analysis/rc1-witness/README.md): 표준룰에서 필요한 쌍 78,048개 중 누락을 찾지 못했습니다. 전체 탐색 검증과는 다릅니다.
 - [표준룰 D1 단축 진단](lab2-d1.md): 수정 전 개발판 단독 선별을 끝내고 [대국 전 해시](../analysis/lab2-d1/match-registration.md)를 보관했습니다.
+
+[투표 변경의 여섯 수를 모두 확인](vote-losses-results.md)했습니다. 표준룰에서 흑 J10을 두면 백 G10 이후 209가지 첫 수비 모두 패배합니다. H12의 결과는 미확정입니다. [D1 별도 선별 검산](lab2-d1-audit.md)에서도 사전 고정한 네 국면과 일치했습니다. 이는 D1 대국 결과가 아닙니다.

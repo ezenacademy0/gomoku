@@ -35,6 +35,28 @@ class VariantTests(unittest.TestCase):
                 with variants.prepared(root,"lab1"):
                     self.fail("must not build from a modified source")
 
+    def test_caro_prerequisites_are_checked_in_order(self):
+        self.assertEqual(variants.recipe("caro-search"), ("caro-root","caro-proof","caro-search"))
+        self.assertEqual(variants.recipe("caro-proof"), ("caro-root","caro-proof"))
+        self.assertEqual(variants.recipe("fast-threat"), ("fast-threat",))
+        with self.assertRaisesRegex(ValueError, "unknown"):
+            variants.recipe("../caro-root")
+        with patch.dict(variants.EXPERIMENTS,
+                        {"caro-proof":(variants.EXPERIMENTS["caro-proof"][0],"0"*40)}):
+            with self.assertRaisesRegex(ValueError,"unexpected patched source: caro-proof"):
+                with variants.prepared(variants.ROOT,"caro-search"):
+                    self.fail("intermediate tree mismatch was ignored")
+
+    def test_caro_missing_dependency_fails_before_copy(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            (root/"patches").mkdir()
+            (root/"patches"/"caro-search.patch").write_bytes(
+                variants.read_patch(variants.ROOT, "caro-search"))
+            with self.assertRaisesRegex(ValueError,"missing or linked patch"):
+                with variants.prepared(root,"caro-search"):
+                    self.fail("unregistered dependency was used")
+
     def test_existing_or_nested_output_is_rejected(self):
         with TemporaryDirectory() as d:
             root = Path(d)

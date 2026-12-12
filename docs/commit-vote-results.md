@@ -70,3 +70,7 @@ NEW=$(sha256sum "$BIN" | cut -d' ' -f1)
 taskset -c 0-8 python3 -B tools/commit_vote_probe.py --candidate-sha256 "$NEW" \
   --log vote-fresh.jsonl run --stock build/stock/pbrain-rapfi --candidate "$BIN" --runtime runtime
 ```
+
+## 후속 검산
+
+[기존 기록에 남은 경고를 별도로 검증](vote-losses-results.md)한 결과, 완료 기록만 사용한 선택 중 한 수에서 상대의 5수 이내 강제승을 확인했습니다.
