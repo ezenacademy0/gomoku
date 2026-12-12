@@ -1,0 +1,6 @@
+/build/
+/runtime/
+/runs/
+/Rapfi/build/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,6 @@
+# Preserve upstream bytes and keep reproducible manifests independent of core.autocrlf.
+Rapfi/** -text
+*.py text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.patch text eol=lf
