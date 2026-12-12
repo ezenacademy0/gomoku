@@ -1,7 +1,9 @@
-# Preserve upstream bytes and keep reproducible manifests independent of core.autocrlf.
-Rapfi/** -text
+# Python tool digests and plain logs use LF on every checkout.
 *.py text eol=lf
 *.json text eol=lf
 *.jsonl text eol=lf
 *.patch text eol=lf
-.lock -text
+# Preserve exact file bytes (including imported CRLF) and registered protocol digests.
+.lock -text !eol
+Rapfi/** -text !eol
+analysis/** -text !eol

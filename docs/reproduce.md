@@ -7,7 +7,17 @@ Python 3.11+, Linux x86-64, git, GCC/G++ 14, taskset 기준입니다. **저장�
 
 ## 1. 네트워크 없이 기보 검사
 
+**기보를 확인할 때는 엔진을 빌드할 필요가 없습니다.** 저장소 루트에서 Python 3.11 이상의 표준 라이브러리만 사용해 [검증표](scorecard.md)의 결과와 공개한 로그를 대조할 수 있습니다. Windows에서 Python 실행기 `py`를 설치한 경우 PowerShell 명령은 다음과 같습니다.
+
+```powershell
+py -3 -B tools/rapfi_scorecard.py --check
+py -3 -X utf8 -B tools/rapfi_scorecard.py --json
+```
+
+[줄바꿈 설정](../.gitattributes)은 Git의 자동 CRLF 변환 때문에 소스·기보·프로토콜 지문이 달라지지 않도록 합니다. 압축을 풀어 사용할 때도 파일을 편집기로 일괄 변환하지 마세요. 이 단계가 Windows에서의 엔진 빌드나 대국 실행을 검증한 것은 아닙니다. 아래는 Linux 명령입니다.
+
 ```sh
+python3 -B tools/rapfi_scorecard.py --check
 python3 -B -m unittest discover -s tests -p 'test_*.py'
 python3 -B tools/verify_rapfi.py benchmarks/selfplay-500-2t \
   --manifest-sha256 ef34a680a3ca8b3730d21b29c1c0055b050086c9ea401acbfcef3683c6d28792 \
