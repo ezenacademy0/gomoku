@@ -67,3 +67,25 @@ python3 -B tools/verify_release_match.py ./release-smoke-01 \
   --baseline ./release/pbrain-rapfi-linux-clang-avx512vnni --candidate ./variant \
   --baseline-assets ./release --candidate-assets ./dev-runtime --code tools
 ```
+
+## Lab 1 대 정식 250615: 표준룰 단축 진단 결과
+
+[전체 기보](../benchmarks/lab1-release-500-2t) · [독립 감사](../analysis/lab1-release-500-2t-audit.json) · [공식 배포판 설정 확인](../analysis/lab1-release-baseline.json) · [Lab 1 설정 확인](../analysis/lab1-release-candidate.json)
+
+**개량판 3승 0패 5무**입니다. 무효는 없었습니다. [같은 개발판과의 단축 대국](lab1-matches.md)에서 사용한 공개 개발 국면 네 개를 그대로 사용했습니다. 15×15 표준룰, CPU 7·8, 각 엔진 2스레드, 해시 128 MiB, 강도 100, 상대 시간 탐색과 외부 DB 없이 통신 포함 착수당 최대 500ms(내부 350ms)입니다.
+
+| 고정 수순 | Lab 1 흑 | Lab 1 백 |
+|---|---|---|
+| 7수 | 225수 무 | 92수 승 |
+| 10수 | 117수 승 | 225수 무 |
+| 11수 | 225수 무 | 225수 무 |
+| 14수 | 57수 승 | 225수 무 |
+
+정식 **배포판** 상대라는 뜻이지 정식 **20초 대국**이 아닙니다. 5무를 승리로 보지 않습니다. 네 쌍 중 세 쌍에서 1승 1무였지만, 컴파일러와 기준 코드 자체가 다른 만큼 이 차이를 Lab 1 패치가 만든 효과라고 볼 수 없습니다. 별도의 동일 기반 진단은 1승 1패 6무였습니다.
+
+```sh
+python3 -B tools/verify_release_match.py benchmarks/lab1-release-500-2t \
+ --manifest-sha256 56d8a8c2aa1227705537d3b58069641458db10e78c29ab84814d08258de2967b \
+ --summary-sha256 9287f4ea5bd089c5b4822619e6c9e1e24e81885f39d7711ca96b732718405bb5 \
+ --openings-sha256 e729b5659fe46b80d14b44d262b449ab43e11d9b33235f522c08e9832c4e0a4d
+```

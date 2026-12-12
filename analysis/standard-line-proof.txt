@@ -1,0 +1,1 @@
+Standard, after 72 plies: White wins within 28 further plies. Black root replies: 153; distinct cached Black positions: 1132; Black moves checked explicitly: 159522.

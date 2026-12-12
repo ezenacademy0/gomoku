@@ -1,0 +1,107 @@
+{
+  "audit": "consistent",
+  "baseline_sha256": "b1e313a98d8c6d683ecd6e0b2c1f976aee9f643636b20fead44ff89453567801",
+  "black": 4,
+  "candidate_sha256": "6600175b328f9b3cec60ef4f399b29545da3473c939dbd1f24524647e649d52b",
+  "checked_inputs": [
+    "baseline",
+    "candidate",
+    "code",
+    "baseline_assets",
+    "candidate_assets"
+  ],
+  "completed": 8,
+  "draws": 5,
+  "execution_provenance_verified": false,
+  "external_pins_matched": true,
+  "games": [
+    {
+      "candidate_color": 1,
+      "game": 1,
+      "opening_id": "stock-07-00005",
+      "peak_turn_ns": 329347456,
+      "plies": 225,
+      "result": "draw"
+    },
+    {
+      "candidate_color": 2,
+      "game": 2,
+      "opening_id": "stock-07-00005",
+      "peak_turn_ns": 326689595,
+      "plies": 92,
+      "result": "win"
+    },
+    {
+      "candidate_color": 1,
+      "game": 3,
+      "opening_id": "stock-10-00144",
+      "peak_turn_ns": 327555135,
+      "plies": 117,
+      "result": "win"
+    },
+    {
+      "candidate_color": 2,
+      "game": 4,
+      "opening_id": "stock-10-00144",
+      "peak_turn_ns": 339815206,
+      "plies": 225,
+      "result": "draw"
+    },
+    {
+      "candidate_color": 1,
+      "game": 5,
+      "opening_id": "stock-11-00123",
+      "peak_turn_ns": 335305285,
+      "plies": 225,
+      "result": "draw"
+    },
+    {
+      "candidate_color": 2,
+      "game": 6,
+      "opening_id": "stock-11-00123",
+      "peak_turn_ns": 364965627,
+      "plies": 225,
+      "result": "draw"
+    },
+    {
+      "candidate_color": 1,
+      "game": 7,
+      "opening_id": "stock-14-00050",
+      "peak_turn_ns": 329556300,
+      "plies": 57,
+      "result": "win"
+    },
+    {
+      "candidate_color": 2,
+      "game": 8,
+      "opening_id": "stock-14-00050",
+      "peak_turn_ns": 356154163,
+      "plies": 225,
+      "result": "draw"
+    }
+  ],
+  "invalid": 0,
+  "losses": 0,
+  "manifest_sha256": "56d8a8c2aa1227705537d3b58069641458db10e78c29ab84814d08258de2967b",
+  "mode": "release-diagnostic",
+  "openings_sha256": "e729b5659fe46b80d14b44d262b449ab43e11d9b33235f522c08e9832c4e0a4d",
+  "pairs": {
+    "baseline_advantage": 0,
+    "black_sweeps": 0,
+    "both_drawn": 1,
+    "candidate_advantage": 3,
+    "white_sweeps": 0
+  },
+  "pinned_threshold_met": false,
+  "planned": 8,
+  "recorded_threshold_met": false,
+  "rule": "standard",
+  "summary_sha256": "9287f4ea5bd089c5b4822619e6c9e1e24e81885f39d7711ca96b732718405bb5",
+  "unstarted": 0,
+  "versions": {
+    "baseline": "name=\"Rapfi\", version=\"0.43.01 (clang++ 19.1.7 on Linux SSE41 AVX2 AVX512 BMI2 VNNI)\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+    "candidate": "name=\"Rapfi\", version=\"0.44.01 (g++ 14.2.0 on Linux SSE41 AVX2 AVX512 BMI2 VNNI) Gomoku-Lab 1\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\""
+  },
+  "white": 4,
+  "wins": 3
+}
