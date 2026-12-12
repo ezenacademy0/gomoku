@@ -1,0 +1,318 @@
+[
+  {
+    "history": 70,
+    "depth": 16,
+    "target": "D12",
+    "base": {
+      "count": 0,
+      "symmetries": [
+        {
+          "move": "H4",
+          "score": "5"
+        },
+        {
+          "move": "F13",
+          "score": "3"
+        },
+        {
+          "move": "H4",
+          "score": "7"
+        },
+        {
+          "move": "F11",
+          "score": "2"
+        },
+        {
+          "move": "F11",
+          "score": "6"
+        },
+        {
+          "move": "F11",
+          "score": "8"
+        },
+        {
+          "move": "H4",
+          "score": "3"
+        },
+        {
+          "move": "H4",
+          "score": "3"
+        }
+      ]
+    },
+    "candidate": {
+      "count": 0,
+      "symmetries": [
+        {
+          "move": "N7",
+          "score": "1"
+        },
+        {
+          "move": "F11",
+          "score": "2"
+        },
+        {
+          "move": "H4",
+          "score": "4"
+        },
+        {
+          "move": "H4",
+          "score": "3"
+        },
+        {
+          "move": "K9",
+          "score": "3"
+        },
+        {
+          "move": "K12",
+          "score": "3"
+        },
+        {
+          "move": "H4",
+          "score": "3"
+        },
+        {
+          "move": "J8",
+          "score": "3"
+        }
+      ]
+    }
+  },
+  {
+    "history": 70,
+    "depth": 17,
+    "target": "D12",
+    "base": {
+      "count": 3,
+      "symmetries": [
+        {
+          "move": "H4",
+          "score": "2"
+        },
+        {
+          "move": "F13",
+          "score": "1"
+        },
+        {
+          "move": "H4",
+          "score": "2"
+        },
+        {
+          "move": "D12",
+          "score": "5"
+        },
+        {
+          "move": "F11",
+          "score": "5"
+        },
+        {
+          "move": "F11",
+          "score": "4"
+        },
+        {
+          "move": "D12",
+          "score": "4"
+        },
+        {
+          "move": "D12",
+          "score": "4"
+        }
+      ]
+    },
+    "candidate": {
+      "count": 0,
+      "symmetries": [
+        {
+          "move": "F13",
+          "score": "3"
+        },
+        {
+          "move": "H4",
+          "score": "3"
+        },
+        {
+          "move": "F11",
+          "score": "3"
+        },
+        {
+          "move": "H4",
+          "score": "3"
+        },
+        {
+          "move": "K9",
+          "score": "2"
+        },
+        {
+          "move": "K12",
+          "score": "1"
+        },
+        {
+          "move": "H4",
+          "score": "3"
+        },
+        {
+          "move": "J8",
+          "score": "2"
+        }
+      ]
+    }
+  },
+  {
+    "history": 71,
+    "depth": 16,
+    "target": "I10",
+    "base": {
+      "count": 2,
+      "symmetries": [
+        {
+          "move": "D11",
+          "score": "0"
+        },
+        {
+          "move": "F11",
+          "score": "-4"
+        },
+        {
+          "move": "F11",
+          "score": "-2"
+        },
+        {
+          "move": "D11",
+          "score": "-1"
+        },
+        {
+          "move": "D11",
+          "score": "-4"
+        },
+        {
+          "move": "I10",
+          "score": "640"
+        },
+        {
+          "move": "I10",
+          "score": "+M31"
+        },
+        {
+          "move": "D11",
+          "score": "-3"
+        }
+      ]
+    },
+    "candidate": {
+      "count": 5,
+      "symmetries": [
+        {
+          "move": "I10",
+          "score": "263"
+        },
+        {
+          "move": "I10",
+          "score": "478"
+        },
+        {
+          "move": "I10",
+          "score": "+M29"
+        },
+        {
+          "move": "D11",
+          "score": "-3"
+        },
+        {
+          "move": "D11",
+          "score": "0"
+        },
+        {
+          "move": "I10",
+          "score": "541"
+        },
+        {
+          "move": "I10",
+          "score": "430"
+        },
+        {
+          "move": "D11",
+          "score": "-8"
+        }
+      ]
+    }
+  },
+  {
+    "history": 71,
+    "depth": 19,
+    "target": "I10",
+    "base": {
+      "count": 3,
+      "symmetries": [
+        {
+          "move": "D11",
+          "score": "-4"
+        },
+        {
+          "move": "D11",
+          "score": "-1"
+        },
+        {
+          "move": "H11",
+          "score": "559"
+        },
+        {
+          "move": "H11",
+          "score": "268"
+        },
+        {
+          "move": "I10",
+          "score": "+M29"
+        },
+        {
+          "move": "I10",
+          "score": "+M29"
+        },
+        {
+          "move": "I10",
+          "score": "+M29"
+        },
+        {
+          "move": "D11",
+          "score": "-2"
+        }
+      ]
+    },
+    "candidate": {
+      "count": 5,
+      "symmetries": [
+        {
+          "move": "I10",
+          "score": "+M29"
+        },
+        {
+          "move": "I10",
+          "score": "+M29"
+        },
+        {
+          "move": "I10",
+          "score": "+M29"
+        },
+        {
+          "move": "D11",
+          "score": "-5"
+        },
+        {
+          "move": "D11",
+          "score": "-4"
+        },
+        {
+          "move": "I10",
+          "score": "+M29"
+        },
+        {
+          "move": "I10",
+          "score": "+M29"
+        },
+        {
+          "move": "D11",
+          "score": "-3"
+        }
+      ]
+    }
+  }
+]

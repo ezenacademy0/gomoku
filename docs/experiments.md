@@ -27,3 +27,8 @@ python3 -B tools/check_pro.py --stock build/stock/pbrain-rapfi \
 ```
 
 [빌드 명세](../analysis/build-lab2-preview.json)의 실행 파일을 위 도구로 확인했습니다. 표준룰 [역공 후보 평가](../analysis/standard-counterfour-results.json)와 렌주 [수비 후보 검사](../analysis/renju-endpoint-results.json)는 각각의 기존 JSON과 바이트가 같았고, [Pro·Long Pro 결과](../analysis/pro-opening-lab2-preview.json)는 Lab 1과 실행 파일 해시만 달랐습니다. 이 예고판은 **검사 전용**이며 Lab 1의 표준룰 A·B 및 배포판 진단 도중에 교체하지 않습니다.
+
+## 추가로 분리한 두 실험
+
+- [표준룰 5판째에서 놓친 I10](standard-quiet-threat.md): 즉시 위협처럼 보이지 않아도 다음 사삼 공격 수가 늘어나는 경우 초반 수읽기를 덜 줄이는 방식입니다. 원래 국면에서는 좋아졌지만 반사한 한 방향에서 원본이 고른 승착을 놓쳤습니다. 이 같은 대국으로 조정하고 평가한 결과이므로 기본 수읽기에 반영하지 않았습니다.
+- [Swap2 엔진 내부의 9개 제안 재정렬](swap2-native.md): Lab 1 선택 패치로, 새 국면을 만들거나 9개 중 6개를 빼는 방식과 다릅니다. 9개 모두 남기고 선택 확률만 바꿔, 깊이 22에서 예상 불리함의 대용 지표가 25.56에서 21.11로 낮아졌습니다. 같은 아홉 국면에서 측정한 결과이며 실전 승패가 아닙니다.

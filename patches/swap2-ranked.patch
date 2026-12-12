@@ -1,0 +1,312 @@
+diff --git a/Rapfi/search/opening.h b/Rapfi/search/opening.h
+--- a/Rapfi/search/opening.h
++++ b/Rapfi/search/opening.h
+@@ -27,6 +27,9 @@
+ #include <vector>
+ 
+ namespace Opening {
++
++/// The original 15x15 B/W/B proposals, in source order.
++const std::vector<std::vector<Pos>> &swap2Book();
+ 
+ /// Try to probe a opening according to the certain rule.
+ /// @param[inout] board Board state to probe a opening move. New move(s) will be put on board.
+diff --git a/Rapfi/search/opening.cpp b/Rapfi/search/opening.cpp
+--- a/Rapfi/search/opening.cpp
++++ b/Rapfi/search/opening.cpp
+@@ -30,6 +30,22 @@
+ #include <unordered_map>
+ #include <vector>
+ 
++const std::vector<std::vector<Pos>> &Opening::swap2Book()
++{
++    static const std::vector<std::vector<Pos>> openings = {
++        {Pos(6, 7), Pos(6, 4), Pos(4, 2)},
++        {Pos(3, 3), Pos(5, 5), Pos(6, 6)},
++        {Pos(3, 2), Pos(5, 4), Pos(4, 5)},
++        {Pos(5, 2), Pos(1, 5), Pos(1, 6)},
++        {Pos(8, 5), Pos(5, 8), Pos(6, 7)},
++        {Pos(5, 5), Pos(8, 8), Pos(7, 7)},
++        {Pos(13, 12), Pos(13, 9), Pos(10, 12)},
++        {Pos(11, 7), Pos(10, 6), Pos(13, 5)},
++        {Pos(3, 7), Pos(1, 8), Pos(0, 4)},
++    };
++    return openings;
++}
++
+ namespace {
+ 
+ /// Check if a move is near border by some distance.
+@@ -78,17 +94,7 @@
+         break;
+     case GameRule::SWAP2:
+         if (board.ply() == 0 && board.size() == 15) {
+-            const std::vector<std::vector<Pos>> openings = {
+-                {Pos(6, 7), Pos(6, 4), Pos(4, 2)},
+-                {Pos(3, 3), Pos(5, 5), Pos(6, 6)},
+-                {Pos(3, 2), Pos(5, 4), Pos(4, 5)},
+-                {Pos(5, 2), Pos(1, 5), Pos(1, 6)},
+-                {Pos(8, 5), Pos(5, 8), Pos(6, 7)},
+-                {Pos(5, 5), Pos(8, 8), Pos(7, 7)},
+-                {Pos(13, 12), Pos(13, 9), Pos(10, 12)},
+-                {Pos(11, 7), Pos(10, 6), Pos(13, 5)},
+-                {Pos(3, 7), Pos(1, 8), Pos(0, 4)},
+-            };
++            const auto &openings = Opening::swap2Book();
+ 
+             std::uniform_int_distribution<> choice(0, openings.size() - 1);
+             return openings[choice(prng)];
+diff --git a/Rapfi/search/ab/searcher.h b/Rapfi/search/ab/searcher.h
+--- a/Rapfi/search/ab/searcher.h
++++ b/Rapfi/search/ab/searcher.h
+@@ -43,6 +43,9 @@
+ 
+     MainHistory        mainHistory;         /// Heuristic history table
+     CounterMoveHistory counterMoveHistory;  /// Counter move history table
++
++    /// Last four complete main-thread scores, for the optional Swap2 proposer.
++    std::array<Value, 4> recentRootValues {};
+ 
+     ~ABSearchData() = default;
+ 
+diff --git a/Rapfi/search/ab/search.cpp b/Rapfi/search/ab/search.cpp
+--- a/Rapfi/search/ab/search.cpp
++++ b/Rapfi/search/ab/search.cpp
+@@ -446,6 +446,8 @@
+ 
+         // If search is complete, update completed depth.
+         if (!th.engine.isTerminating()) {
++            if (mainThread)
++                sd.recentRootValues[sd.rootDepth % 4] = th.rootMoves[0].value;
+             sd.completedDepth = sd.rootDepth;
+         }
+ 
+diff --git a/Rapfi/command/gomocup.cpp b/Rapfi/command/gomocup.cpp
+--- a/Rapfi/command/gomocup.cpp
++++ b/Rapfi/command/gomocup.cpp
+@@ -41,7 +41,9 @@
+ #include <iomanip>
+ #include <iostream>
+ #include <memory>
++#include <numeric>
+ #include <optional>
++#include <random>
+ #include <sstream>
+ 
+ #ifdef MULTI_THREADING
+@@ -65,6 +67,9 @@
+ std::atomic_bool              thinking  = false;
+ std::atomic_bool              exiting   = false;
+ std::optional<CandidateRange> candRange = std::nullopt;
++bool                          rankOffers = false;
++std::optional<PRNG>           swap2Rng;
++std::atomic_bool              cancelOffer = false;
+ 
+ void sendActionAndUpdateBoard(ActionType action, Pos bestMove)
+ {
+@@ -341,6 +346,26 @@
+         std::cin >> val;
+         Database::DatabaseCfg.search.readonlyMode = val == 1;
+     }
++    else if (token == "SWAP2_POLICY" || token == "SWAP2_SEED") {
++        // Keep malformed numbers from putting the protocol stream in fail state.
++        std::getline(std::cin, str);
++        std::istringstream arg(str);
++        std::string        extra;
++        if (!(arg >> val) || (arg >> extra)) {
++            ERRORL("Swap2 expects a single signed 64-bit integer.");
++            return;
++        }
++        if (token == "SWAP2_POLICY") {
++            if (val == 0 || val == 1)
++                rankOffers = val == 1;
++            else
++                ERRORL("Swap2 policy must be 0 or 1.");
++        }
++        else if (val < 0)
++            swap2Rng.reset();
++        else
++            swap2Rng.emplace(uint64_t(val));
++    }
+     else if (token == "SWAPABLE") {
+         std::cin >> val;
+         options.swapable = val == 1;
+@@ -722,8 +747,169 @@
+     options.proThirdDistance = 0;
+ }
+ 
++/// Opt-in exact-five Swap2. The unchanged selector still handles color
++/// decisions; the proposer ranks the existing book without removing any entry.
++namespace {
++struct OfferSearch
++{
++    Time                 started;
++    Time                 budget;
++    int                  depth;
++    std::vector<int64_t> risk;
++};
++
++void loadOffer(const std::vector<Pos> &stones)
++{
++    board->newGame(options.rule);
++    for (Pos p : stones)
++        board->move(options.rule, p);
++}
++
++void finishOffer(const OfferSearch &state)
++{
++    const auto &book = Opening::swap2Book();
++    bool complete = state.risk.size() == book.size();
++    std::vector<size_t> order(book.size());
++    std::iota(order.begin(), order.end(), size_t(0));
++
++    // No partial rankings: if interrupted or out of time, use the original
++    // uniform distribution. On success every offer still has positive mass.
++    if (complete)
++        std::stable_sort(order.begin(), order.end(), [&](size_t i, size_t j) {
++            return state.risk[i] < state.risk[j];
++        });
++    size_t total = complete ? order.size() * (order.size() + 1) / 2 : order.size();
++    PRNG random = PRNG::nondeterministic();
++    std::uniform_int_distribution<size_t> draw(0, total - 1);
++    size_t ticket = draw(swap2Rng ? *swap2Rng : random);
++    size_t rank = 0;
++    while (ticket >= (complete ? order.size() - rank : 1)) {
++        ticket -= complete ? order.size() - rank : 1;
++        ++rank;
++    }
++    size_t idx = order[rank];
++    if (!complete || (options.infoMode & Search::SearchOptions::INFO_DETAIL))
++        MESSAGEL("SWAP2_PICK " << (complete ? "ranked" : "uniform") << " " << idx
++                               << " " << state.risk.size());
++    loadOffer(book[idx]);
++    auto coord = [](Pos p) { return CoordText {p, board->size(), Config::GeneralCfg.ioCoordMode}; };
++    std::cout << coord(book[idx][0]) << ' ' << coord(book[idx][1]) << ' '
++              << coord(book[idx][2]) << std::endl;
++    thinking = false;
++}
++
++void nextOffer(const std::shared_ptr<OfferSearch> &state)
++{
++    const auto &book = Opening::swap2Book();
++    if (state->risk.size() == book.size() || cancelOffer || exiting
++        || (state->budget && now() - state->started + 25 >= state->budget))
++        return finishOffer(*state);
++
++    // The main thread may queue its own tail task. No nested pool or separate
++    // opponent process. Clear the TT to compare proposals under like conditions.
++    auto trial = options;
++    trial.swapable            = false;
++    trial.multiPV             = 1;
++    trial.balanceMode         = Search::SearchOptions::BALANCE_NONE;
++    trial.infoMode            = Search::SearchOptions::INFO_NONE;
++    trial.disableOpeningQuery = true;
++    trial.maxDepth            = state->depth;
++    loadOffer(book[state->risk.size()]);
++    Search::Engine.clear(true);
++    if (state->budget) {
++        Time left = state->budget - (now() - state->started);
++        if (left < 25)
++            return finishOffer(*state);
++        trial.setTimeControl(left, 0);
++    }
++    if (cancelOffer || exiting)
++        return finishOffer(*state);
++    Search::Engine.startThinking(*board, trial, false, [state]() {
++#ifdef MULTI_THREADING
++        std::lock_guard<std::mutex> lock(protocolMutex);
++#endif
++        auto *sd = Search::Engine.main()->searchDataAs<Search::AB::ABSearchData>();
++        if (sd->completedDepth != state->depth || cancelOffer || exiting)
++            return finishOffer(*state);
++        int64_t risk = 0;
++        for (int64_t value : sd->recentRootValues)
++            risk += value * value;
++        if (options.infoMode & Search::SearchOptions::INFO_DETAIL)
++            MESSAGEL("SWAP2_RISK " << state->risk.size() << " " << state->depth << " " << risk);
++        state->risk.push_back(risk);
++        nextOffer(state);
++    });
++}
++
++/// Accept the public x,y dialect and Rapfi's alternating x,y,side dialect.
++/// Consume to DONE and validate before mutating the board or issuing a search.
++void rankedSwap2()
++{
++    Time started = now();
++    std::vector<Pos> stones;
++    int firstTag = -1;
++    bool valid = true, done = false;
++    for (std::string token; std::cin >> token;) {
++        upperInplace(token);
++        if (token == "DONE") {
++            done = true;
++            break;
++        }
++        int x, y, tag = 0;
++        char comma;
++        std::istringstream ss(token);
++        if (stones.size() >= 5 || !(ss >> x >> comma >> y) || comma != ','
++            || (!ss.eof() && (!(ss >> comma >> tag) || comma != ',' || !ss.eof()
++                              || (tag != 1 && tag != 2)))) {
++            valid = false;
++            continue;
++        }
++        Pos p = inputCoordConvert(x, y, board->size(), Config::GeneralCfg.ioCoordMode);
++        if (firstTag < 0)
++            firstTag = tag;
++        if (!board->isInBoard(p) || std::count(stones.begin(), stones.end(), p)
++            || tag != (firstTag && stones.size() % 2 ? 3 - firstTag : firstTag))
++            valid = false;
++        stones.push_back(p);
++    }
++    if (!done || !valid || !(stones.empty() || stones.size() == 3 || stones.size() == 5)) {
++        ERRORL("Swap2 needs 0, 3 or 5 distinct chronological stones.");
++        return;
++    }
++    if (board->size() != 15 || options.rule.rule != STANDARD) {
++        ERRORL("Swap2 ranking needs 15x15 Standard (INFO rule 1).");
++        return;
++    }
++    if (!dynamic_cast<Search::AB::ABSearcher *>(Search::Engine.searcher())
++        || Search::Engine.dbStorage() || !options.blockMoves.empty() || options.pondering
++        || Config::GeneralCfg.reloadConfigEachMove || options.strengthLevel != 100
++        || options.maxNodes || options.matchTime || options.startDepth != 2
++        || options.maxDepth < 5) {
++        ERRORL("Swap2 ranking needs unrestricted full-skill alpha-beta and turn-only timing.");
++        return;
++    }
++    options.rule.opRule = GameRule::SWAP2;
++    loadOffer(stones);
++    if (!stones.empty())
++        return think(*board, 1, Search::SearchOptions::BALANCE_NONE, true);
++
++    auto state     = std::make_shared<OfferSearch>();
++    state->started = started;
++    state->budget  = options.timeLimit ? std::max<Time>(1, options.turnTime - 100) : 0;
++    state->depth   = std::min(options.maxDepth, 14);
++    if (state->budget && state->budget < 3000)
++        state->depth = std::min(state->depth, state->budget < 700 ? 7 : 10);
++    thinking = true;
++    nextOffer(state);
++}
++}  // namespace
++
+ void swap2board()
+ {
++    if (rankOffers) {
++        cancelOffer = false;
++        return rankedSwap2();
++    }
+     options.rule.opRule = GameRule::SWAP2;
+     getPosition(false);
+ 
+@@ -861,6 +1047,8 @@
+     };
+ 
+     // clang-format off
++    if (cmd == "END" || cmd == "STOP" || cmd == "YXSTOP")
++        cancelOffer = true;
+     if (cmd == "END")                          return Search::Engine.stopThinking(), true;
+     else if (cmd == "STOP" || cmd == "YXSTOP") {
+         // Raw stop first for minimal latency mid-search. A stop that races the

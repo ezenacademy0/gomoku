@@ -1,0 +1,40 @@
+diff --git a/Rapfi/search/ab/search.cpp b/Rapfi/search/ab/search.cpp
+index 4167845..e53b013 100644
+--- a/Rapfi/search/ab/search.cpp
++++ b/Rapfi/search/ab/search.cpp
+@@ -1106,6 +1106,16 @@ Depth computeLmrReduction(Board            &board,
+     // Decrease/increase reduction for moves with a good/bad history (~9 elo)
+     r -= extensionFromStatScore<Rule>(ss->statScore, depth);
+ 
++    // A quiet move can threaten a four-three on the following turn without
++    // making a live three itself. Near the root, give such new threats a
++    // full-depth verification plus one ply when ordered late by the policy.
++    if constexpr (Rule == Rule::STANDARD) {
++        if (ss->ply <= 1 && !oppo4 && ss->moveP4[self] < H_FLEX3
++            && board.p4Count(self, C_BLOCK4_FLEX3)
++                   > board.stateInfo(1).p4Count[self][C_BLOCK4_FLEX3])
++            r = std::min(r, -1.0f);
++    }
++
+     return r;
+ }
+ 
+@@ -1555,7 +1565,17 @@ moves_loop:
+         // Step 12. Pruning at shallow depth
+         // Do pruning only when we have non-losing moves, otherwise we may have a false mate.
+         // Also skip pruning if there might be a child database record we want to read.
+-        if (!RootNode && !db.checkChild && bestValue > VALUE_MATED_IN_MAX_PLY) {
++        const auto quietFourThree = [&]() {
++            if constexpr (Rule != Rule::STANDARD)
++                return false;
++            if (ss->ply != 1 || oppo4 || ss->moveP4[self] < L_FLEX2 || ss->moveP4[self] >= H_FLEX3)
++                return false;
++            ScopedMove<Rule> probe(board, move);
++            return board.p4Count(self, C_BLOCK4_FLEX3)
++                   > board.stateInfo(1).p4Count[self][C_BLOCK4_FLEX3];
++        };
++        if (!RootNode && !db.checkChild && bestValue > VALUE_MATED_IN_MAX_PLY
++            && !quietFourThree()) {
+             // Move count pruning: skip move if movecount is above threshold (~107 elo)
+             if (moveCount >= futilityMoveCount(depth, improvement > 0)) {
+ #ifdef POLICY_TRAINING
