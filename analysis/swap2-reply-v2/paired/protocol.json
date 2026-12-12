@@ -1,0 +1,30 @@
+{
+  "mode": "swap2-reply2-native-500ms",
+  "schema": 42,
+  "scope": "two native full games; no qualification or causal inference",
+  "baseline": {
+    "source": "1387d11312190ec66665d361ff07a7c70221b78a",
+    "sha256": "ee00dc311805257b583ad825d78e0d0738828d610ea765e368420615808f6468"
+  },
+  "candidate": {
+    "source": "4822c4812faaa5c6cfda48d677b050ef4db592d5",
+    "patch": "patches/swap2-reply-v2.patch",
+    "patch_registration_sha256": "7de7059bac9e17efc6dedf2bd5d6cfecb5c3066a1341d1f23da6fca0cd0fc664",
+    "sha256": "f6e9198208de5c909abfa60b2e04a8b78c8d4ebad77348262249fa4bd50d415e",
+    "during_negotiation": "INFO swap2_reply 2"
+  },
+  "rule": "Standard exact-five 15x15, native SWAP2BOARD, INFO rule 1",
+  "games": 2,
+  "candidate_seats": [1, 2],
+  "starts": "empty; native book for each proposer; no seed control, rejection, enforced parity or forced extension",
+  "profile": {
+    "logical_cpus": 1, "threads": 1, "hash_kib": 16384, "strength": 100,
+    "pondering": false, "database": false, "engine_ms": 350,
+    "turn_ms": 500, "negotiation_clock": "one budget per entire response",
+    "depth_and_node_overrides": false, "guard_seconds": 360
+  },
+  "freeze": "Before play: SHA256SUMS, manifest SHA-256 including assets/CPU/nonce, setup-only probe. After play: separate summary SHA-256 and all receipts.",
+  "stop": "First technical invalid, interruption or inconsistent evidence: preserve, quarantine, no replay or replacement. Otherwise finish both games, including repeated colors, proposals, nonactivation, clock fallback, losses or draws.",
+  "report": ["initial_seat", "actual_color", "observed_choices", "peak_decision_ns", "terminal_result", "candidate_receiver_decisions", "candidate_audits_started", "candidate_overrides", "candidate_clock_fallbacks", "candidate_incomplete_fallbacks", "candidate_pair_offers", "distinct_H3", "invalid"],
+  "qualification": false
+}

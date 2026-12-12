@@ -1,0 +1,44 @@
+{
+  "basis": "Lab 1, except Policy-M1 on Lab 2 RC1",
+  "scopes": {
+    "finishD1": {
+      "tests/test_close_lab2_d1.py": "a9b6a126fe4bda8ed6a082077dde116880ace8c5d20968087736d256d2a13d5e",
+      "tools/close_lab2_d1.py": "74be7187b941a11f62a99d77cb9c7fad3db4c9462865262221bab807003263ad"
+    },
+    "policy": {
+      "docs/mix9-policy-memo.md": "d9ad4dfdd79216901155556e39f9c3b399366d1bc6e8c870c5a92d4f356e9b2e",
+      "patches/mix9-policy-memo.patch": "0a24eaec00265cb8cae465444e1d4848f57a2a737587b6e94031cf354ac84294",
+      "tests/mix9_policy_memo.cpp": "8435e94a3656daadf945868bf135d3fce83581c19c6c11c0d91ea06ff7274833",
+      "tools/bench_mix9_policy.py": "0c4252ec249541769eff2dafff2db1b7d72a33d1e681ef1a76265af520787045"
+    },
+    "replygame": {
+      "analysis/swap2-reply-v2/paired/SHA256SUMS": "b4adb89402397556910fdca571e125695a83091f2df3895a0ed920d2ebabc2d9",
+      "analysis/swap2-reply-v2/paired/protocol.json": "56214f33ceeed93b4775564cc028779bea5fff1c2e6466efef727b241a8db193",
+      "docs/swap2-reply-v2-pair.md": "c055a2fc88046d14bdba52632ef28363145a7174bd71a1aab106fd5cea011bac",
+      "tests/test_rapfi_reply2_match.py": "5f820b33123734f867927baeb718ac8efac0717c18a8e948d2bed13f0a282001",
+      "tools/probe_reply2_match.py": "5979e9f6870765a3e58480c3bdcfa1cc32a1655375fa51d7d680327afb919c86",
+      "tools/rapfi_reply2_match.py": "80274a5e254919f370f2b9e237a99d6b35f59c5e84a4f5694cee3cdc2fea8898",
+      "tools/verify_reply2_match.py": "efdf57474e7bc46abd886b844fa866ced5c80f80c9fee0e144948cadb39b25de",
+      "tools/verify_reply2_opening.py": "c030613b06dab1d5d373bb975cdadcd3c6afebbce4159b9c649548789bc497b7"
+    },
+    "rescue": {
+      "docs/root-rescue-prior.md": "80beb8bd23e6004d133abc0f462ff3ab50f89faa1aebac7d59dbbe39ffabe9b4",
+      "patches/root-rescue.patch": "e8b12807b5d1287a1cbe8245c931b8bbb4934d56eeb2f9d5ceb7fe40c9826f97",
+      "tests/verify_root_rescue.cpp": "b785636805a154dedf5e4371e6815b913f504ef42b24d789407530184c033143",
+      "tests/verify_root_rescue.py": "45dd5f88ca41948db1f0f2e3b64f2eacd6ea3e000cc2f301b87e893cb0dd9dae"
+    },
+    "screenD1": {
+      "docs/lab2-d1-audit.md": "6fe7ac2a0c6d0412661c288e599cbb17edb6994a1db26952bab681b2fb7b1d32",
+      "tests/test_audit_lab2_d1.py": "af92c056d1dc40762bfd0bdd5aa9884d074c2fa6abcb5acf552af95ef3639113",
+      "tools/audit_lab2_d1.py": "66ac71b45caf307164999aa27c2b0d3d7bca57081cb5c29911be632247f80258"
+    },
+    "twofork": {
+      "docs/twofork.md": "393a5b6975d969bcbdcb11efd19d3b50f40f61ebc947d8a56679546681630a44",
+      "patches/twofork.patch": "c21356975bbc77c1df1c5187bb4a84f87a489ef9c9f5ef7fc6b35f83763c297c",
+      "tests/test_twofork.py": "d91a4b96d44fd77b68cd9f3f94498a5ddbbd033c0d9ea898b1da6eeb2942521b",
+      "tests/verify_twofork.cpp": "43ebe82d4146117312c4829e12aea5cd544cc2c8bc70117d3c9f7405602c1280",
+      "tools/check_twofork.py": "e8df5de2d064d33abae58785f8e3d8376043df91f70b1ea8fc7ef6932f571364"
+    }
+  },
+  "state": "source-only before compilation or execution; experimental, no performance claim"
+}
