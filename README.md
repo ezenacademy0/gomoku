@@ -2,7 +2,7 @@
 
 이 브랜치는 자체 엔진이 아닌 [Rapfi](https://github.com/dotb1ue/rapfi) 기반입니다. 2026-12-12에 확인한 개발판의 [수정 전 소스](https://github.com/ezenacademy0/gomoku/commit/8169a47ff88d04ab969d128e21bc51c7ed7c5ee4)를 기준으로 **Gomoku-Lab 1**을 만들었습니다.
 
-[대국 검증표](docs/scorecard.md) · [변경 사항과 실제 검사](docs/lab1.md) · [규칙별 지원 범위](docs/pro-opening.md) · [빌드와 검증](docs/reproduce.md)
+[열 가지 목표별 현황](docs/rule-status.md) · [대국 검증표](docs/scorecard.md) · [변경 사항과 실제 검사](docs/lab1.md) · [규칙별 지원 범위](docs/pro-opening.md) · [빌드와 검증](docs/reproduce.md)
 
 렌주에서 놓쳤던 백의 유일한 승착을 복구하고, Pro·Long Pro의 셋째 수 제한을 두 번째 수부터 읽도록 했습니다. 신경망 계산과 여러 탐색 스레드의 수 선택도 수정했습니다.
 
@@ -11,6 +11,8 @@
 [후속 패치별 검사](docs/experiments.md#세-번째-분리-검사) · [표준룰 D1 단축 진단 등록](analysis/lab2-d1/match-registration.md)
 
 **[표준룰 B 20초 비교](docs/standard-b.md): 4승 3패 3무, 무효 0판.** 개량판이 흑일 때 2승 2패 1무, 백일 때 2승 1패 2무입니다. 10판 중 9승 기준에는 미달했습니다. [별도 단축 진단 1승 1패 6무와 흑이 모두 이긴 예비 세트 A 5승 5패](docs/lab1-matches.md)는 합치지 않습니다.
+
+**[자유룰 F1 20초 비교](docs/freestyle-f1-results.md): 3승 3패 4무, 무효 0판.** 개량판 흑 1승 2패 2무, 백 2승 1패 2무입니다. 무승부를 승리로 세지 않으며 기준에 미달했습니다.
 
 | 비교 기준 | 버전 | 식별자 |
 |---|---|---|
